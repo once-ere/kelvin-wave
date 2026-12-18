@@ -2,7 +2,19 @@
 
 This notebook is a document you can run one block at a time. Each block is called a **cell**. The printed answers and images are already saved. **Already in JupyterLab?** Start at **Run the lesson** below. If the file list crowds the page, click the folder at the top left to hide it.
 
-## First setup
+## Apple silicon Mac or Ubuntu Linux
+
+Follow the [Mac and Linux guide](https://github.com/once-ere/kelvin-wave/blob/main/ports/README.md) through step 5 to install the tools and build the calculator for your computer. In Terminal, start in the `kelvin-wave` folder. Run these lines one at a time. The second line enters this lesson's folder. The last starts JupyterLab.
+
+```sh
+. .venv/bin/activate
+cd @project@
+cargo run --release --locked -- lab
+```
+
+Skip the Windows setup and go to **Run the lesson**. On a Mac use **Command+S** to save. Use Finder on a Mac or Files on Ubuntu to locate a video. After shutdown, use Terminal for the checks, `../.upstream/target/release/posim --script lesson.posim` for the calculator alone and `cd ..` to return to the project folder.
+
+## First setup on Windows
 
 1. Use Windows 11 on a 64-bit Intel or AMD processor with fused multiply-add, an instruction that multiplies and adds in one operation. Install [Git for Windows](https://git-scm.com/download/win) with the default choices to download the projects.
 2. Install [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/). Select **Desktop development with C++** and keep the recommended components. These include the linker, which joins compiled code into a program. Then install [Rust](https://rustup.rs/) with the default choices. Rust includes **Cargo**, the program that builds and tests the code. If Build Tools takes too long in Windows Sandbox, see the optional route below.

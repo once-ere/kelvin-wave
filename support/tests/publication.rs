@@ -73,6 +73,12 @@ fn instructions_precede_executed_cells_and_all_displays_are_saved() {
         // A clean Windows guest may have neither Python nor a Microsoft linker.
         // Keep the setup and the optional linker choice ahead of the first build.
         let setup = intro.split_once("cargo build").unwrap().0;
+        assert!(setup.contains("ports/README.md"));
+        assert!(setup.contains(&format!(
+            "cd {}\n",
+            dir.file_name().unwrap().to_str().unwrap()
+        )));
+        assert!(setup.contains("../.upstream/target/release/posim --script lesson.posim"));
         assert!(setup.contains("py install 3.14"));
         assert!(setup.contains("$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-gnu'"));
         assert!(intro.contains("python -m pip check"));

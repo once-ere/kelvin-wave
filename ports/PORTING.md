@@ -1,0 +1,80 @@
+# How the two ports work
+
+For installation and your first run, use the [beginner guide](README.md). These notes explain how to reproduce the changes, check a port and rebuild its outputs.
+
+## Choose one engine per checkout
+
+A **revision** is a particular saved state of a project. Git identifies it with a long string of letters and digits. The owner spells the name **rustSolveIt**, with an uppercase letter I in “It”. Both projects include the Rust implementation of SUNDIALS 7.8.0. These six lessons use the calculator and its notebook interface. They do not require a separate installation of SUNDIALS.
+
+| Operating system and processor | Exact Git revision and project |
+|---|---|
+| macOS on Apple silicon | [f656982a9eed262f5d99a7dba1753f3f19171f87](https://github.com/once-ere/rustSolveIt_macos-silicon_SUNDIALS_7_8_0/tree/f656982a9eed262f5d99a7dba1753f3f19171f87) |
+| Ubuntu on x86-64 | [c5eb83d9e27a7b3c7fc98823a87686e001121b2c](https://github.com/once-ere/rustSolveIt_linux_SUNDIALS_7_8_0/tree/c5eb83d9e27a7b3c7fc98823a87686e001121b2c) |
+
+The [engine script](engine.sh) checks the operating system, processor and Rust compiler host. A **sparse checkout** asks Git to put only selected directories and top-level files in your working folder. The script includes the four Rust projects, their local dependencies and the Jupyter connection code. It checks the repository address and revision, then runs `cargo build --locked --release -p posim` **inside** the engine folder. That command selects the calculator program. Each operating system builds it from source.
+
+To do that part manually **instead of** running the script, start in a fresh project root after installing the tools. Choose exactly one pair of lines.
+
+**Apple silicon**
+
+```sh
+git clone https://github.com/once-ere/rustSolveIt_macos-silicon_SUNDIALS_7_8_0.git .upstream
+git -C .upstream checkout --detach f656982a9eed262f5d99a7dba1753f3f19171f87
+```
+
+**Ubuntu x86-64**
+
+```sh
+git clone https://github.com/once-ere/rustSolveIt_linux_SUNDIALS_7_8_0.git .upstream
+git -C .upstream checkout --detach c5eb83d9e27a7b3c7fc98823a87686e001121b2c
+```
+
+**Both systems** use the following commands. The manual download includes the upstream examples too. Compare the printed revision with the table.
+
+```sh
+unset CARGO_TARGET_DIR CARGO_BUILD_TARGET
+cd .upstream
+git rev-parse HEAD
+cargo build --release -p posim --locked
+cd ../01-shallow-water
+../.upstream/target/release/posim --script lesson.posim
+cargo build --locked --release
+cargo test --locked --release
+cargo run --locked --release -- check
+cargo run --locked --release -- execute
+cargo run --locked --release -- media
+cd ..
+```
+
+The first script has 14 replies. Its last number is about 0.864665. The lesson compares six numerical answers. Use `bash ports/verify.sh` to repeat the Rust builds and checks in all six directories.
+
+## Adapt the code when moving from Windows
+
+1. **Program name.** Windows programs here end in `.exe`. Both other systems use `posim`. In [the notebook launcher](../support/src/notebook.rs), the function `engine` appends the ending Rust supplies for the current system. The terminal script and notebook kernel use the same absolute path.
+2. **Jupyter connection.** A **kernel specification** is a small file telling Jupyter how to start a kernel. Compare the [Mac file](https://github.com/once-ere/rustSolveIt_macos-silicon_SUNDIALS_7_8_0/blob/f656982a9eed262f5d99a7dba1753f3f19171f87/jupyter/kernelspec/kernel.json) and [Linux file](https://github.com/once-ere/rustSolveIt_linux_SUNDIALS_7_8_0/blob/c5eb83d9e27a7b3c7fc98823a87686e001121b2c/jupyter/kernelspec/kernel.json). Both select `python3 -m posim_kernel`. The launcher starts Jupyter with the active environment's `python3`. It writes the local specification in `target/jupyter/kernels/posim`. It supplies `PYTHONPATH` for the downloaded module and `POSIM_BIN` for the calculator. The special Windows shutdown code applies only to Windows.
+3. **Pictures and text.** [The renderer](../support/src/draw.rs) reads a local font and registers its actual family name. Arial works on a Mac with the font installed. Ubuntu uses Liberation Sans. [The publication tests](../support/tests/publication.rs) check for ink in each title and both axis label areas. This detects blank regions. Check wording and clipping by eye too.
+4. **Verification.** Keep the six physics models, lesson scripts, headings, units and initial conditions unchanged. Test the published files before generating replacements. [The checks](../support/src/lib.rs) recompute the tables and verify the file fingerprints. A **fingerprint** is a value calculated from file contents. The notebook comparison standardizes how Jupyter stores lines and execution numbers while retaining the code and displayed results. [The media test](../support/src/draw/audit.rs) compares samples on each graph and in every frame with the model. This also checks for missing, extra or repeated frames.
+
+## Regenerate a lesson safely
+
+**Use a spare clone.** The last word `build` in `cargo run --release --locked -- build` tells the lesson program to replace its notebook, tables, pictures, checksums and movie. The different command `cargo build --release --locked` only compiles the program.
+
+In a fresh Terminal repeat [steps 3–5](README.md#3-install-rust) with a new directory name, for example `git clone https://github.com/once-ere/kelvin-wave.git kelvin-publish` followed by `cd kelvin-publish`. The font is needed only for publishing. For a file in a different location, set `KELVIN_FONT` to its full path before publishing. For example, if you have a readable regular font at that exact location, use `export KELVIN_FONT="$HOME/Library/Fonts/Arial.ttf"`. The same setting accepts a path to Liberation Sans Regular. Do not distribute the font with the project.
+
+```sh
+cd 01-shallow-water
+cargo run --release --locked -- build
+cargo run --release --locked -- check
+cargo run --release --locked -- execute
+cargo run --release --locked -- media
+cd ..
+cargo test --manifest-path support/Cargo.toml --release --locked
+```
+
+Repeat with each folder in the [expected results table](README.md#expected-results-for-all-six-lessons). Font shapes, compression and rounding can change individual bytes. Compare a rebuilt image with the original for units, label placement and readable text. Preserve the original records when reporting a new result.
+
+## Repeat the native tests
+
+The [GitHub Actions workflow](../.github/workflows/native-ports.yml) runs on the project's public repository. A **runner** is a computer GitHub starts to carry out these commands. A maintainer can choose **Actions → Native Kelvin lessons → Run workflow**, select the revision and start the test. Each machine downloads the correct engine, checks the published lessons, tests the JupyterLab servers and regenerates the lessons in its temporary copy. The workflow has read access to the repository. It does not publish the rebuilt files. See [GitHub's machine descriptions](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) and the [project test record](../PROVENANCE.md).
+
+The [server test](test-server.sh) checks a local connection to each JupyterLab server, reads its kernel specification and notebook, requests the Lab page and shuts down the server. The separate `execute` command runs every code cell through Jupyter. These automated tests leave a distinct visual check for the person using a browser. Follow [step 6](README.md#6-open-and-run-a-lesson) to inspect the labels and movie playback.

@@ -1,0 +1,202 @@
+# Run the six Kelvin wave notebooks on a Mac or on Linux
+
+Start here with an **Apple silicon Mac** or an **Intel or AMD computer running 64-bit Ubuntu Linux**. You will download two projects, build seven programs, check the answers, and open your first lesson. You can stop after one lesson or work through all six.
+
+A **notebook** is a page containing explanations, calculations, pictures and a video. Each block on the page is a **cell**. JupyterLab is the program that shows the notebook in your browser. A **kernel** connects a code cell to the program that evaluates it. Here that program is **posim**, the calculator in rustSolveIt. Python runs JupyterLab and the connection to posim. Rust runs the calculations.
+
+A **port** makes a project work on another operating system. Both ports use the same six lesson folders. Each has its own Rust source in `src`, tests in `tests` and compiled files in `target`. A **compiler** translates source code into instructions for your processor. A **linker** joins those instructions and the libraries they need into a program. **Cargo** is the Rust tool that runs these steps and the tests.
+
+## 1. Choose your computer
+
+Open **Terminal**, the app where you type commands. On a Mac press **Command+Space**, type **Terminal** and press Return. On Ubuntu Desktop press **Ctrl+Alt+T**. Paste one command at a time and press Return. Wait until the prompt, the place where you can type the next command, reappears. Stop on an error. Keep this window open. You need internet access for downloads and a browser for the lessons.
+
+```sh
+uname -sm
+```
+
+| Result | Where to go | Calculator downloaded by the setup script |
+|---|---|---|
+| `Darwin arm64` | [Mac](#2a-mac) | [rustSolveIt for Apple silicon](https://github.com/once-ere/rustSolveIt_macos-silicon_SUNDIALS_7_8_0/tree/f656982a9eed262f5d99a7dba1753f3f19171f87) |
+| `Linux x86_64` | [Ubuntu](#2b-ubuntu) | [rustSolveIt for Linux](https://github.com/once-ere/rustSolveIt_linux_SUNDIALS_7_8_0/tree/c5eb83d9e27a7b3c7fc98823a87686e001121b2c) |
+
+**Darwin** is the system name macOS reports. The second word describes the processor type. On an M-series Mac showing `x86_64`, quit Terminal, select it in Finder, press **Command+I** and clear **Open using Rosetta** if present. Rosetta runs Intel programs on an Apple chip. Reopen Terminal and check again. Stop if your result is outside the table. This guide covers native Apple silicon and Ubuntu on x86-64. It makes no claim about Intel Macs, Linux on Arm or other Linux distributions.
+
+## 2A. Mac
+
+1. Install Apple's [Command Line Tools](https://developer.apple.com/documentation/xcode/installing-the-command-line-tools). They provide Git, which downloads versioned projects, and the linker. If Terminal says they are already installed, continue. Otherwise finish the installer before the next command.
+
+```sh
+xcode-select --install
+```
+
+2. Check that the first command below prints a directory and the second prints a version.
+
+```sh
+xcode-select -p
+git --version
+```
+
+3. **Homebrew** installs programs on your Mac. If you do not have it, follow the [official installation page](https://docs.brew.sh/Installation). The Apple silicon package installer is an option there. Complete its setup and reopen Terminal. The first line below makes the programs in its standard installation directory available in this window. Install [Python 3.13](https://formulae.brew.sh/formula/python@3.13) and [FFmpeg](https://formulae.brew.sh/formula/ffmpeg), which reads the stored movie frames for checking.
+
+```sh
+eval "$(/opt/homebrew/bin/brew shellenv)"
+brew install python@3.13 ffmpeg
+python3.13 --version
+ffmpeg -version
+```
+
+Go to [step 3](#3-install-rust).
+
+## 2B. Ubuntu
+
+Use Ubuntu 24.04 or 26.04 on x86-64. **APT** is the Ubuntu program that installs packages. **sudo** requests administrator permission for this command. Use your own password if prompted. No characters appear as you type. The first command refreshes the package list. The second installs Git, download tools, a linker, [Python and its environment tools](https://documentation.ubuntu.com/ubuntu-for-developers/howto/python-setup/), the FFmpeg video decoder and a font for drawing labels.
+
+```sh
+sudo apt update
+sudo apt install build-essential ca-certificates curl git python3 python3-venv python3-pip ffmpeg fonts-liberation
+git --version
+python3 --version
+ffmpeg -version
+```
+
+Confirm the package list if asked. Each of the last three commands should print a version. A machine without a desktop can run the automatic tests. Use a desktop and a browser for the visual checks.
+
+## 3. Install Rust
+
+**rustup** installs and selects versions of Rust. If `rustup --version` already prints a version, skip the first command. This is the [Rust project's installer](https://rust-lang.org/tools/install/). It downloads and runs a script. Review the source at the linked site if you wish, then accept the standard installation when prompted. Run these commands as your regular account.
+
+```sh
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+. "$HOME/.cargo/env"
+rustup toolchain install stable --profile minimal
+export RUSTUP_TOOLCHAIN=stable
+rustc -vV
+cargo --version
+```
+
+The dot followed by a space loads settings into this Terminal window. `$HOME` is your personal folder. `export` makes a setting available to commands you start here. In the output from `rustc`, the compiler, find **host**. Expect `aarch64-apple-darwin` on a Mac or `x86_64-unknown-linux-gnu` on Ubuntu.
+
+## 4. Get the project and set up Python
+
+A **clone** is your local copy of a Git repository. Start in your personal folder. Use a new directory. If `kelvin-wave` already exists, see [Troubleshooting](#troubleshooting) before continuing.
+
+```sh
+cd "$HOME"
+git clone https://github.com/once-ere/kelvin-wave.git
+cd kelvin-wave
+pwd
+```
+
+`cd` changes folders. `pwd` prints the current location. It should end with `/kelvin-wave`. This is the **project root**, the folder containing all six lesson folders, `support` and `ports`.
+
+A **virtual environment** is a private folder of Python tools for this project. Use just **one** of these commands to make it. A name beginning with a dot is normally hidden.
+
+**Mac**
+
+```sh
+python3.13 -m venv .venv
+```
+
+**Ubuntu**
+
+```sh
+python3 -m venv .venv
+```
+
+**Both systems** now activate that folder. **pip** installs Python packages. The [JupyterLab installation guide](https://jupyterlab.readthedocs.io/en/stable/getting_started/installation.html) describes this installation method. `ipykernel` supplies the kernel machinery. `nbconvert` runs a notebook automatically for comparison with the saved answers.
+
+```sh
+. .venv/bin/activate
+command -v python3
+python3 -m pip install jupyterlab ipykernel nbconvert
+python3 -m pip check
+```
+
+The path should end in `/kelvin-wave/.venv/bin/python3`. The last line should say **No broken requirements found**. Keep the environment active until you finish.
+
+## 5. Build and test
+
+**Bash** is a program that reads a sequence of terminal commands from a file. Run these two files from the project root. You can read [the engine setup](engine.sh) and [the test commands](verify.sh) first.
+
+```sh
+bash ports/engine.sh
+bash ports/verify.sh
+```
+
+The first script chooses the repository in step 1. It downloads the necessary files into `.upstream`, checks the exact recorded Git revision and compiles the calculator. Look for **Engine ready in .upstream/target/release/posim**. The second script builds each lesson and runs tests. A first build takes longer because all six projects have separate output folders. Let it finish. A line about zero tests can refer to a single program file. Check the final line for **PASS  All six lessons passed the saved, fresh execution and media checks.**
+
+* `check` compares the calculator's terminal output with the saved lesson and the independent Rust model. It also checks the project files.
+* `execute` runs the cells through a new Jupyter kernel and checks the answers.
+* `media` checks both curves on each graph, the initial colour picture and sampled values in every movie frame. The movie is compressed, so small colour differences are expected.
+
+The checks run locally. You can repeat both commands. Neither script replaces your lessons with newly generated answers.
+
+## 6. Open and run a lesson
+
+From the project root start with shallow water.
+
+```sh
+cd 01-shallow-water
+cargo run --release --locked -- lab
+```
+
+`--release` selects an optimized program. `--locked` requires the dependency versions recorded in `Cargo.lock`. The separate `--` passes the next word to the lesson program. Here `lab` starts JupyterLab.
+
+1. Leave Terminal running. A browser tab should open. If it does not, copy the full local address printed by JupyterLab into the browser on this computer. It begins with `http://localhost:` or `http://127.0.0.1:`. The long login code in it is private.
+2. Open **lesson.ipynb** in the file list if needed. The ending `.ipynb` identifies a Jupyter notebook. At the bottom wait for **posim (physical_object)** and **Idle**, meaning the kernel is ready. The setup block for Windows can be skipped.
+3. Click inside the notebook. Choose **Run → Run All Cells**. Wait for **Idle** again. Each code cell should have a number. A red error or a permanent star in place of a number needs attention. The last answer and number of code cells appear in the table below.
+4. Scroll up if the page jumps to the last answer. Inspect the graph with two curves. Scroll down to the still colour figure. Compare it with the first picture in the video, then press the triangle **inside the player**. Move the pointer away to see all the labels. The player should advance from **0:00 to 0:08**. The time printed in the picture measures the simulated wave.
+5. Use **File → Save Notebook**. To change an input, first use **File → Save Notebook As** and choose a different name. An edit changes the calculated answers. The saved pictures display the original inputs.
+6. Choose **File → Shut Down** and confirm. The tab may close by itself. Wait until Terminal accepts another command. If you closed only the browser tab, press **Ctrl+C** in the Terminal running this server and confirm if prompted.
+
+### Expected results for all six lessons
+
+Numbers in the last answer column are rounded. Each row describes a feature to look for in both the still figure and the movie. The lesson explains the axes and units.
+
+| Folder | Code cells | Last answer | Graph | Picture and motion |
+|---|---:|---:|---|---|
+| `01-shallow-water` | 3 | 0.864665 | Energy decreases faster than height. | A coastal crest moves from 400 to 800 km in 5.609 model hours. |
+| `02-baroclinic-ocean` | 3 | 49.55372 | The two layers move in opposite directions. | The blue centre turns red and back to blue over 49.554 days. |
+| `03-rotating-channel` | 3 | 2.41446 | The dashed wave front is steeper. | The separate solitary crest moves from 2 to 10 m in 7.947 seconds. |
+| `04-equatorial-topology` | 4 | 0.606531 | One branch is straight and one curves. | Follow the central crest east from 4 to 8 in four model time units. |
+| `05-warming-climate` | 3 | 837.09481 | Two speeds start together and separate. | Two wet regions move east. The pattern repeats after 4.309 days. |
+| `06-fjords-lakes` | 4 | 0.736403 | The stronger fjord and weaker lake currents both decrease. | The red band moves inland and weakens. The cycle takes 12 hours. |
+
+After shutdown, check your saved lesson, repeat it with a fresh kernel and return to the project root. The two dots mean the parent folder.
+
+```sh
+cargo run --release --locked -- check
+cargo run --release --locked -- execute
+cd ..
+```
+
+Repeat step 6 using the next folder in the table. For example, start the second lesson with `cd 02-baroclinic-ocean` followed by `cargo run --release --locked -- lab`. Across all six lessons expect 20 code cells, 122 displayed results and 59 numerical comparisons. When finished, type `deactivate` to leave the Python environment.
+
+## 7. Return another day
+
+Open Terminal. If you installed Homebrew in its standard location on a Mac, first run `eval "$(/opt/homebrew/bin/brew shellenv)"`. Assuming you used the original folder name, run these commands. Choose a different numbered folder to open another lesson.
+
+```sh
+. "$HOME/.cargo/env"
+export RUSTUP_TOOLCHAIN=stable
+cd "$HOME/kelvin-wave"
+. .venv/bin/activate
+cd 01-shallow-water
+cargo run --release --locked -- lab
+```
+
+## Troubleshooting
+
+| What you see | What to do |
+|---|---|
+| The clone destination already exists | Keep the old copy. From your home folder run `git clone https://github.com/once-ere/kelvin-wave.git kelvin-practice`, then `cd kelvin-practice`. Use that folder name when returning. |
+| The setup detects another engine or edited files | Keep your existing `.upstream`. Use the fresh copy above. This prevents a Windows checkout or another engine version from being used accidentally. |
+| `cargo` is missing, or the linker cannot be found | Complete step 2 for your system, run `. "$HOME/.cargo/env"` and check the host in step 3. |
+| `python3` points outside the project or JupyterLab is missing | From the project root repeat the activation and package checks in step 4. If installation says the environment is externally managed, check the path again. Install packages inside `.venv`. |
+| Cargo uses a different output directory | In this window run `unset CARGO_TARGET_DIR CARGO_BUILD_TARGET`, then repeat step 5. If you configured a different directory in Cargo's own settings, use the default layout for this checkout. |
+| No posim kernel or no calculator | Stop the server. Repeat step 5 and launch from the numbered folder with `lab`. Starting a separate JupyterLab directly can miss the project settings. |
+| A picture is missing or the player is blank | Keep the lesson beside its `graphs`, `figures` and `videos` folders. Use a current Chrome or Firefox browser. Drag `videos/wave.webm` from Finder or Files to a new browser tab. Run `cargo run --release --locked -- media` from the numbered folder to check the actual file. |
+| A check fails after editing | Save your work under another name. Compare with a separate fresh clone. Running the publishing command would replace your reference files. |
+| A test reports a missing font | Viewing and testing the supplied pictures do not need a drawing font. For new pictures see the [port notes](PORTING.md). |
+
+For the changes to the Rust source, how to rebuild the pictures in a spare copy and the limits of the tests, see the [port notes](PORTING.md).

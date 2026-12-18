@@ -15,6 +15,8 @@ Open a saved notebook for instructions, worked equations and computed answers. U
 
 ## Run a lesson
 
+**Apple silicon Mac or Ubuntu Linux** · Start with the [step-by-step setup and six worked checks](ports/README.md). Each system builds its own version of rustSolveIt. See the [port notes](ports/PORTING.md) for the changes and verification.
+
 Start with the first cell of any notebook or follow the [Windows setup instructions](PROVENANCE.md#first-build-and-execution-on-windows). Keep the six project folders beside the shared `support` library. Build and run Cargo from the individual project folder. Every project includes a terminal script, an executed notebook, tables, a graph, a field figure, an eight-second video and the evidence behind its calculations.
 
 For a fresh Windows Sandbox desktop, [prepare the Microsoft build on the host](PROVENANCE.md#short-windows-sandbox-session-with-the-microsoft-build). This lets you open a new guest and run every lesson without installing a compiler there.
