@@ -7,3 +7,4 @@ Open a saved notebook for instructions, worked equations and computed answers. U
 | Study | Question | Files |
 |---|---|---|
 | 1 · [Shallow water](01-shallow-water/lesson.ipynb) | How much energy stays within one deformation radius of shore? | [Text](01-shallow-water/chapter.md) · [Video](01-shallow-water/videos/wave.webm) |
+| 2 · [Baroclinic ocean waves](02-baroclinic-ocean/lesson.ipynb) | How can a fast upper current coexist with zero net transport? | [Text](02-baroclinic-ocean/chapter.md) · [Video](02-baroclinic-ocean/videos/wave.webm) |

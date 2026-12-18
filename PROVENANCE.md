@@ -71,3 +71,4 @@ Expect AV1, 1000 by 560 pixels, 96 decoded frames and eight seconds, with no dec
 ## Theory and test index
 
 - **[01 · Shallow water](01-shallow-water/chapter.md)**. Linearizing mass and momentum conservation around a resting layer gives a travelling wave with exponential offshore decay. The numerical check substitutes centered differences into all three equations. The energy test checks flux and the translation test checks direction. [Results](01-shallow-water/verification/comparisons.csv).
+- **[02 · Baroclinic ocean waves](02-baroclinic-ocean/chapter.md)**. Eliminating the common lid pressure gives a two-layer long-wave speed. A depth sweep, independent pressure and transport checks and transverse force balances test the solution. The cited Pacific observations are a comparison only. [Results](02-baroclinic-ocean/verification/comparisons.csv).

@@ -1,0 +1,15 @@
+[package]
+name = "baroclinic-ocean"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+publish = false
+
+[dependencies]
+kelvin-support = { path = "../support" }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+# Keep this project's builds and lockfile local.
+[workspace]
