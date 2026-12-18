@@ -1,0 +1,4 @@
+# Claims
+
+- The crossing time and solitary profile follow from two different reduced equations. Amplitude divided by depth is 0.04. Depth divided by pulse scale is about 0.16. Terms of higher order in these small ratios and transverse adjustments have been neglected.
+- [Fedorov and Melville, 1995](https://airsea.ucsd.edu/wp-content/uploads/sites/10/2019/06/1995_FEDOROV_MELVILLE-JOURNAL_OF_PHYSICAL_OCEANOGRAPHY_vol_25.pdf) studied how rotation delays breaking. [Renouard, Tómasson and Melville, 1993](https://airsea.ucsd.edu/wp-content/uploads/sites/10/2019/06/1993_Renouard_Tomasson_Melville-Physics_of_Fluids_vol_5.pdf) studied internal waves and energy transfer into additional rotating channel waves called Poincaré modes. The one-layer projection here cannot capture that radiation. It establishes no permanent solitary solution of the full rotating equations.
