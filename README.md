@@ -12,3 +12,9 @@ Open a saved notebook for instructions, worked equations and computed answers. U
 | 4 · [Equatorial topology](04-equatorial-topology/lesson.ipynb) | Why are there two net eastward branches? | [Text](04-equatorial-topology/chapter.md) · [Video](04-equatorial-topology/videos/wave.webm) |
 | 5 · [Warming and tropical rain](05-warming-climate/lesson.ipynb) | Does more water vapour require faster waves or stronger rain? | [Text](05-warming-climate/chapter.md) · [Video](05-warming-climate/videos/wave.webm) |
 | 6 · [Fjords and lakes](06-fjords-lakes/lesson.ipynb) | Where does the energy of an attenuating internal wave go? | [Text](06-fjords-lakes/chapter.md) · [Video](06-fjords-lakes/videos/wave.webm) |
+
+## Run a lesson
+
+Start with the first cell of any notebook or follow the [Windows setup instructions](PROVENANCE.md#first-build-and-execution-on-windows). Keep the six project folders beside the shared `support` library. Build and run Cargo from the individual project folder. Every project includes a terminal script, an executed notebook, tables, a graph, a field figure, an eight-second video and the evidence behind its calculations.
+
+The ocean, channel, atmosphere and basin inputs are illustrative. Each chapter separates the physical assumptions, calculations and literature comparisons. See the [fresh-download verification record](PROVENANCE.md#fresh-download-verification) for the checks performed.

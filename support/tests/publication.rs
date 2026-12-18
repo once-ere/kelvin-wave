@@ -1,0 +1,132 @@
+//! Checks of the published files that run without Jupyter or the simulator.
+//! Run these with Cargo inside support. Model-specific physics tests live
+//! in the numbered projects and can be run separately.
+use resvg::tiny_skia::Pixmap;
+use serde_json::Value;
+use sha2::{Digest, Sha256};
+use std::{
+    fs,
+    path::{Path, PathBuf},
+};
+
+fn studies() -> Vec<PathBuf> {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+    [
+        "01-shallow-water",
+        "02-baroclinic-ocean",
+        "03-rotating-channel",
+        "04-equatorial-topology",
+        "05-warming-climate",
+        "06-fjords-lakes",
+    ]
+    .map(|name| root.join(name))
+    .into()
+}
+
+#[test]
+fn published_files_match_their_fingerprints() {
+    for dir in studies() {
+        let sums = fs::read_to_string(dir.join("verification/SHA256SUMS")).unwrap();
+        let mut names = std::collections::HashSet::new();
+        for line in sums.lines() {
+            let (hash, name) = line.split_once("  ").unwrap();
+            assert!(names.insert(name), "duplicate entry for {name}");
+            let data = fs::read(dir.join(name)).unwrap();
+            assert_eq!(
+                hash,
+                format!("{:x}", Sha256::digest(&data)),
+                "{} / {name}",
+                dir.display()
+            );
+        }
+        for name in [
+            "lesson.ipynb",
+            "lesson.posim",
+            "calculations/experiment.csv",
+            "claims/README.md",
+            "hypotheses/README.md",
+            "videos/wave.webm",
+            "figures/field.png",
+            "graphs/comparison.png",
+            "tests/physics.rs",
+        ] {
+            assert!(names.contains(name), "missing checksum for {name}");
+        }
+    }
+}
+
+#[test]
+fn instructions_precede_executed_cells_and_all_displays_are_saved() {
+    for dir in studies() {
+        let book: Value =
+            serde_json::from_slice(&fs::read(dir.join("lesson.ipynb")).unwrap()).unwrap();
+        assert_eq!(book["metadata"]["kernelspec"]["name"], "posim");
+        assert_eq!(book["nbformat"], 4);
+        let cells = book["cells"].as_array().unwrap();
+        let intro = cells[0]["source"].as_str().unwrap();
+        assert!(intro.contains("Shift+Enter") && intro.contains("cargo test"));
+        let mut code = String::new();
+        let mut count = 0;
+        let mut displays = Vec::new();
+        for (i, cell) in cells.iter().enumerate() {
+            let source = cell["source"].as_str().unwrap();
+            if cell["cell_type"] == "markdown" {
+                // All local links in these lessons use plain Markdown paths.
+                for link in source.split("](").skip(1) {
+                    let file = link.split_once(')').unwrap().0;
+                    if !file.starts_with("https://") {
+                        assert!(dir.join(file).is_file(), "broken link {file}");
+                    }
+                }
+                continue;
+            }
+            assert_eq!(cells[i - 1]["cell_type"], "markdown");
+            count += 1;
+            assert_eq!(cell["execution_count"], count);
+            code.push_str(source);
+            code.push('\n');
+            for output in cell["outputs"].as_array().unwrap() {
+                assert_eq!(output["output_type"], "execute_result");
+                displays.push(output["data"]["text/plain"].as_str().unwrap());
+            }
+        }
+        assert!(count >= 3);
+        assert_eq!(code, fs::read_to_string(dir.join("lesson.posim")).unwrap());
+        let transcript = fs::read_to_string(dir.join("verification/transcript.txt")).unwrap();
+        let replies: Vec<_> = transcript
+            .lines()
+            .filter(|line| line.starts_with("Out["))
+            .map(|line| line.split_once("]= ").unwrap().1)
+            .collect();
+        assert_eq!(displays, replies);
+        assert_eq!(displays.len(), code.lines().count());
+    }
+}
+
+#[test]
+fn plots_decode_and_sample_tables_are_finite() {
+    for dir in studies() {
+        for file in ["figures/field.png", "graphs/comparison.png"] {
+            let pic = Pixmap::load_png(dir.join(file)).unwrap();
+            assert_eq!((pic.width(), pic.height()), (1000, 560));
+            // Catch a completely blank area even if there are axis labels.
+            let mut colours = std::collections::HashSet::new();
+            for y in (150..470).step_by(3) {
+                for x in (115..940).step_by(3) {
+                    let pixel = pic.pixel(x, y).unwrap();
+                    colours.insert((pixel.red(), pixel.green(), pixel.blue()));
+                }
+            }
+            assert!(colours.len() > 10);
+        }
+        for (file, rows) in [("graph.csv", 481), ("field.csv", 4410)] {
+            let data = fs::read_to_string(dir.join("calculations").join(file)).unwrap();
+            assert_eq!(data.lines().count(), rows + 1);
+            for line in data.lines().skip(1) {
+                let row: Vec<_> = line.split(',').map(|s| s.parse::<f64>().unwrap()).collect();
+                assert_eq!(row.len(), 3);
+                assert!(row.iter().all(|v| v.is_finite()));
+            }
+        }
+    }
+}

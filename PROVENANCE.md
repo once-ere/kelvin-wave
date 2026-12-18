@@ -76,3 +76,41 @@ Expect AV1, 1000 by 560 pixels, 96 decoded frames and eight seconds, with no dec
 - **[04 · Equatorial topology](04-equatorial-topology/chapter.md)**. The positive-frequency polarization gives curvature on a sphere enclosing the three-band meeting point. Summing overlap phases on two families of grids checks the integer independently. The cited correspondence connects the sphere to the Kelvin and Yanai branches. [Results](04-equatorial-topology/verification/comparisons.csv).
 - **[05 · Warming and tropical rain](05-warming-climate/chapter.md)**. Integrate the saturation relation, assume rapid conversion of converging moisture into rainfall and eliminate the pressure variable. Test the speed threshold and cycle variance. The 153 combinations are sensitivity cases. The climate studies cited in the lesson supply separate physical context. [Results](05-warming-climate/verification/comparisons.csv).
 - **[06 · Fjords and lakes](06-fjords-lakes/chapter.md)**. A prescribed decay gives a flux divergence. A specified fraction of the lost wave pseudomomentum drives a local current. Subtract its work before partitioning turbulent energy into heat and mixing. Tests close the budget and integrate loss along each shore. [Results](06-fjords-lakes/verification/comparisons.csv).
+
+## Fresh-download verification
+
+On 17 December 2026, Pacific time, the published studies at [40a1989](https://github.com/once-ere/kelvin-wave/commit/40a1989adeffff6b3e9779165deda6e6439cdb06) were cloned from GitHub into a separate directory. The specified sparse checkout of rustSolveIt was downloaded again. The release build of posim and all six independent projects succeeded with the locked versions and locally cached Cargo dependencies. Each project passed its physics tests, the saved-output check and the fresh Jupyter execution. Each numbered project also passed Clippy with warnings treated as errors in the authoring checkout.
+
+| Study | Rust physics tests | Executed code cells | Matching script and kernel displays | Numerical comparisons | Decoded frames |
+|---|---:|---:|---:|---:|---:|
+| Shallow water | 3 | 3 | 14 | 6 | 96 |
+| Baroclinic ocean | 3 | 3 | 19 | 9 | 96 |
+| Rotating channel | 4 | 3 | 21 | 9 | 96 |
+| Equatorial topology | 3 | 4 | 14 | 9 | 96 |
+| Warming climate | 3 | 3 | 21 | 10 | 96 |
+| Fjords and lakes | 3 | 4 | 33 | 16 | 96 |
+| **Total** | **19** | **20** | **122** | **59** | **576** |
+
+The display count includes confirmations for variables and functions. All 114 published file fingerprints matched on the fresh download. All local notebook links resolved. FFmpeg decoded the 12 PNG images and all six WebM recordings without errors. The notebook tests exercised the actual upstream kernel through nbconvert. They did not automate the browser interface.
+
+### Check the collection
+
+After the setup above, start in the repository root. The following commands rerun all physics tests and live notebook comparisons. The last command runs three further [publication tests](support/tests/publication.rs) that check file fingerprints, notebook structure and replies, local links, decoded images and numerical tables. These three tests also work independently of the upstream engine and Python.
+
+```powershell
+$projects = Get-ChildItem -Directory | Where-Object { $_.Name -match '^0[1-6]-' }
+foreach ($project in $projects) {
+    Push-Location $project.FullName
+    try {
+        cargo test --release --locked
+        if ($LASTEXITCODE -ne 0) { throw "Physics tests failed in $project" }
+        cargo run --release --locked -- execute
+        if ($LASTEXITCODE -ne 0) { throw "Notebook execution failed in $project" }
+    } finally {
+        Pop-Location
+    }
+}
+cargo test --release --locked --manifest-path support/Cargo.toml
+```
+
+The checks verify computation, packaging and reproducibility for the published inputs. Applying the models to an actual shore, basin or future climate requires observational constraints and an assessment of the neglected processes.
