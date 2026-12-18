@@ -18,6 +18,21 @@ pub struct Study {
     pub experiment: String,
 }
 
+// JupyterLab creates a hidden folder of recovery copies even when the user
+// only opens a CSV table. Exclude just that directory. A file with the same
+// name and any other unexpected entry must still affect the check.
+fn is_checkpoint(name: &str, is_directory: bool) -> bool {
+    name == ".ipynb_checkpoints" && is_directory
+}
+
+#[test]
+fn only_jupyter_backup_directories_are_exempt() {
+    assert!(is_checkpoint(".ipynb_checkpoints", true));
+    assert!(!is_checkpoint(".ipynb_checkpoints", false));
+    assert!(!is_checkpoint("experiment-checkpoint.csv", false));
+    assert!(!is_checkpoint("unexpected", true));
+}
+
 fn inventory(root: &Path) -> String {
     let mut names = vec![
         "lesson.ipynb".into(),
@@ -38,10 +53,16 @@ fn inventory(root: &Path) -> String {
         "verification",
     ] {
         for entry in fs::read_dir(root.join(dir)).unwrap() {
-            let file = entry.unwrap().file_name().into_string().unwrap();
-            if file != "SHA256SUMS" {
-                names.push(format!("{dir}/{file}"));
+            let entry = entry.unwrap();
+            let file = entry.file_name().into_string().unwrap();
+            let kind = entry.file_type().unwrap();
+            if is_checkpoint(&file, kind.is_dir())
+                || (dir == "verification" && file == "SHA256SUMS")
+            {
+                continue;
             }
+            assert!(kind.is_file(), "unexpected entry in {dir}/{file}");
+            names.push(format!("{dir}/{file}"));
         }
     }
     names.sort();
