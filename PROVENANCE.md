@@ -183,3 +183,11 @@ Run `cargo run --release --locked -- media` inside each numbered directory with 
 | Fjords and lakes | 481 | 480 | 16,767 | 96 | 1.2981 |
 
 The final rerun used [6b86b80](https://github.com/once-ere/kelvin-wave/commit/6b86b80) for the checker and the same six browser saves. All six builds, 19 physics tests, six `check` runs and six fresh `execute` runs passed. The two support unit tests and three publication tests passed. Formatting and Clippy checks passed for each project and the support library. The six published videos each decoded as 1000 by 560 pixel AV1 with 96 frames in 8.000 seconds. The original Chrome test tabs were closed and the six test servers stopped after the saves.
+
+## Isolated dependency and build test on 17 December 2026
+
+The test started from [125f506](https://github.com/once-ere/kelvin-wave/commit/125f50692e2288ab47da625edb27ea19903ecd61) in a newly created directory containing a space on an existing Windows 11 x64 installation. The host supplied Git 2.51.2, the Microsoft linker, rustup and Python 3.14.5. This test covers fresh project downloads and dependencies. It does not establish whether installation of those four prerequisites succeeds on a blank Windows system.
+
+- The test used empty Cargo and rustup home directories, disabled the user's global Git configuration and cloned both repositories using the commands under **First setup**. The upstream checkout resolved to `266393f94aeae2f2bdc30c1062e0d3b69052a5ae`.
+- Rust and Cargo 1.100.1 were freshly installed into the test directory. A new Python virtual environment initially contained only pip 26.1.1. With the pip cache disabled, the published installation command resolved JupyterLab 4.7.0, ipykernel 7.4.0, nbconvert 7.18.0 and nbformat 5.11.1. `python -m pip check` reported no broken requirements.
+- The pinned upstream release built with the two previously noted warnings. Every project built with its own lockfile and build directory. All 19 physics tests, 122 comparisons of script replies against the saved notebooks and 59 numeric comparisons passed. This step did not launch JupyterLab. The earlier browser results above apply to JupyterLab 4.4.10.
