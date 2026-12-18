@@ -10,9 +10,12 @@ pub fn multiply([a, b]: Complex, [c, d]: Complex) -> Complex {
     [a * c - b * d, a * d + b * c]
 }
 pub fn mode(theta: f64, phi: f64, phase: f64) -> State {
-    let (s, r) = theta.sin_cos();
-    let (y, x) = phi.sin_cos();
-    let factor = [phase.cos() * FRAC_1_SQRT_2, phase.sin() * FRAC_1_SQRT_2];
+    // The mesh study prints fourteen decimal places. Use the same Rust
+    // trigonometric functions on every grid, including the phase rotation.
+    let (s, r) = libm::sincos(theta);
+    let (y, x) = libm::sincos(phi);
+    let (sine, cosine) = libm::sincos(phase);
+    let factor = [cosine * FRAC_1_SQRT_2, sine * FRAC_1_SQRT_2];
     [[x, r * y], [y, -r * x], [s, 0.]].map(|z| multiply(z, factor))
 }
 fn overlap(a: State, b: State) -> Complex {
@@ -32,7 +35,11 @@ pub fn chern(n: usize, warp: f64, twist: f64) -> f64 {
     let vertex = |j: usize, k: usize| {
         let t = PI * j as f64 / n as f64;
         let p = PI * k as f64 / n as f64;
-        mode(t + warp * t.sin(), p, twist * (2. * p + 3. * t).sin())
+        mode(
+            t + warp * libm::sin(t),
+            p,
+            twist * libm::sin(2. * p + 3. * t),
+        )
     };
     let mut total = 0.;
     for j in 0..n {
@@ -48,7 +55,9 @@ pub fn chern(n: usize, warp: f64, twist: f64) -> f64 {
                 product = multiply(product, overlap(corners[i], corners[(i + 1) % 4]));
             }
             assert!(product[0].hypot(product[1]) > 1e-10);
-            total -= product[1].atan2(product[0]);
+            // atan2 retains the quadrant. Rounding any individual angle
+            // before summing it would bias the finer grids.
+            total -= libm::atan2(product[1], product[0]);
         }
     }
     total / TAU

@@ -291,6 +291,7 @@ name = "equatorial-topology"
 version = "0.1.0"
 dependencies = [
  "kelvin-support",
+ "libm",
 ]
 
 [[package]]
