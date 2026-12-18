@@ -61,7 +61,11 @@ exp(-0.5)
 
 ![Scaled Kelvin height centered on the equator](figures/field.png)
 
-[Watch the Kelvin branch](videos/wave.webm). The field is $\exp(-y^2/2)\cos[2\pi(x-t)/4]$. Follow a crest four units east. This movie illustrates confinement. The integer comes from the polarization calculation.
+### Video · Watch the Kelvin branch
+
+<video controls preload="metadata" width="100%" src="videos/wave.webm">Watch the Kelvin branch</video>
+
+The field is $\exp(-y^2/2)\cos[2\pi(x-t)/4]$. Follow a crest four units east. This movie illustrates confinement. The integer comes from the polarization calculation.
 
 ## Claims
 

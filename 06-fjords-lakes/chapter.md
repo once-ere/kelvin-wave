@@ -89,7 +89,11 @@ mixing_ratio*lake_heat/(0.01/4)
 
 ![Internal interface initially depressed near the fjord mouth](figures/field.png)
 
-[Play the 12-hour fjord cycle](videos/wave.webm). A red depression travels about 25.9 km in a cycle. Both signs fade along and away from the shore. Colours track displacement. The mixing estimate requires the separate energy budget.
+### Video · Play the 12-hour fjord cycle
+
+<video controls preload="metadata" width="100%" src="videos/wave.webm">Play the 12-hour fjord cycle</video>
+
+A red depression travels about 25.9 km in a cycle. Both signs fade along and away from the shore. Colours track displacement. The mixing estimate requires the separate energy budget.
 
 ## Claims
 

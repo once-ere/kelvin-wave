@@ -62,7 +62,11 @@ pulse_length
 
 ![Pulse at the start of the channel segment](figures/field.png)
 
-[Follow the solitary wave](videos/wave.webm) from 2 to 10 m. Its peak is largest along the bottom edge. This is a second initial condition. The video does not imply that the steepening cosine automatically becomes this pulse.
+### Video · Follow the solitary wave
+
+<video controls preload="metadata" width="100%" src="videos/wave.webm">Follow the solitary wave</video>
+
+Follow the solitary wave from 2 to 10 m. Its peak is largest along the bottom edge. This is a second initial condition. The video does not imply that the steepening cosine automatically becomes this pulse.
 
 ## Claims
 

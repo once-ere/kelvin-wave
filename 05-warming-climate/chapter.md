@@ -62,7 +62,11 @@ sqrt(fast/2.3e-11)/1000
 
 ![Rainfall relative to a background in the faster warm case](figures/field.png)
 
-[Play the warm case](videos/wave.webm). Red marks convergence and extra rain. Blue indicates a deficit relative to the background. The initial maximum is a quarter wavelength east of the maximum eastward wind. The plotted field repeats every wavelength.
+### Video · Play the warm case
+
+<video controls preload="metadata" width="100%" src="videos/wave.webm">Play the warm case</video>
+
+Red marks convergence and extra rain. Blue indicates a deficit relative to the background. The initial maximum is a quarter wavelength east of the maximum eastward wind. The plotted field repeats every wavelength.
 
 ## Claims
 

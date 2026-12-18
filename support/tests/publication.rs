@@ -71,12 +71,25 @@ fn instructions_precede_executed_cells_and_all_displays_are_saved() {
         let cells = book["cells"].as_array().unwrap();
         let intro = cells[0]["source"].as_str().unwrap();
         assert!(intro.contains("Shift+Enter") && intro.contains("cargo test"));
+        assert!(intro.contains("0:08") && intro.contains("Windows File Explorer"));
+        let mut players = 0;
         let mut code = String::new();
         let mut count = 0;
         let mut displays = Vec::new();
         for (i, cell) in cells.iter().enumerate() {
             let source = cell["source"].as_str().unwrap();
             if cell["cell_type"] == "markdown" {
+                // A regular link is intercepted by JupyterLab's text editor.
+                // Only the browser's video element should open the WebM file.
+                assert!(!source.contains("](videos/wave.webm)"));
+                for tag in source.split("<video ").skip(1) {
+                    let attrs = tag.split_once('>').unwrap().0;
+                    assert!(
+                        attrs.contains("controls") && attrs.contains("src=\"videos/wave.webm\"")
+                    );
+                    assert!(tag.contains("</video>"));
+                    players += 1;
+                }
                 // All local links in these lessons use plain Markdown paths.
                 for link in source.split("](").skip(1) {
                     let file = link.split_once(')').unwrap().0;
@@ -96,6 +109,7 @@ fn instructions_precede_executed_cells_and_all_displays_are_saved() {
                 displays.push(output["data"]["text/plain"].as_str().unwrap());
             }
         }
+        assert_eq!(players, 1, "each lesson needs its own playable video");
         assert!(count >= 3);
         assert_eq!(code, fs::read_to_string(dir.join("lesson.posim")).unwrap());
         let transcript = fs::read_to_string(dir.join("verification/transcript.txt")).unwrap();

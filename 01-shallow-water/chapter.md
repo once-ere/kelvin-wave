@@ -59,7 +59,11 @@ Height falls to about 37 percent at 198 km. The energy density there is already 
 
 ![Surface elevation at time zero with shore at the bottom](figures/field.png)
 
-[Play the surface wave](videos/wave.webm). Red means raised water and blue means lowered water. Follow the red crest at 400 km. It reaches 800 km in one period. The water itself does not travel that distance.
+### Video · Play the surface wave
+
+<video controls preload="metadata" width="100%" src="videos/wave.webm">Play the surface wave</video>
+
+Red means raised water and blue means lowered water. Follow the red crest at 400 km. It reaches 800 km in one period. The water itself does not travel that distance.
 
 ## Claims
 

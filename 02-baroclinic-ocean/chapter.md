@@ -57,7 +57,11 @@ envelope(width)
 
 ![Interface depression at the initial time](figures/field.png)
 
-[Watch a wavelength pass](videos/wave.webm). Red indicates a deeper interface, blue a shallower one. At about day 25 the central blue region has turned red. Negative vertical coordinates are south of the equator. The horizontal axis spans one wavelength with repeating ends.
+### Video · Watch a wavelength pass
+
+<video controls preload="metadata" width="100%" src="videos/wave.webm">Watch a wavelength pass</video>
+
+Red indicates a deeper interface, blue a shallower one. At about day 25 the central blue region has turned red. Negative vertical coordinates are south of the equator. The horizontal axis spans one wavelength with repeating ends.
 
 ## Claims
 
