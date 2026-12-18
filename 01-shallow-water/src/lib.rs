@@ -16,7 +16,10 @@ pub fn radius() -> f64 {
     speed() / ROTATION
 }
 pub fn elevation(x: f64, y: f64, t: f64) -> f64 {
-    AMPLITUDE * (-y / radius()).exp() * (TAU * (x - speed() * t) / WAVELENGTH).cos()
+    // Nearby samples are subtracted in the derivative test. Even a one-bit
+    // change in a sample can survive rounding in the final residual table.
+    // Use the same Rust implementations on both Windows toolchains.
+    AMPLITUDE * libm::exp(-y / radius()) * libm::cos(TAU * (x - speed() * t) / WAVELENGTH)
 }
 pub fn velocity(x: f64, y: f64, t: f64) -> f64 {
     speed() * elevation(x, y, t) / DEPTH
@@ -59,7 +62,7 @@ pub fn study() -> Study {
             ("period_hours", WAVELENGTH / speed() / 3600.),
             ("crest_at_radius_m", elevation(0., radius(), 0.)),
             ("wall_velocity_m_s", velocity(0., 0., 0.)),
-            ("energy_fraction_inside_radius", 1. - (-2_f64).exp()),
+            ("energy_fraction_inside_radius", 1. - libm::exp(-2.)),
         ],
         graph: Graph {
             axes: Axes {
