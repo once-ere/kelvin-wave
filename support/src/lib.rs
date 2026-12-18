@@ -1,0 +1,127 @@
+//! Common publishing and verification code. Each study owns its physical
+//! assumptions, numerical model, executable, data and tests.
+mod draw;
+mod notebook;
+mod video;
+pub use draw::{Axes, Graph, Map};
+use sha2::{Digest, Sha256};
+use std::{fs, path::Path};
+
+pub struct Study {
+    pub chapter: &'static str,
+    /// Numeric output lines, in the order in which the user sees them.
+    pub results: Vec<(&'static str, f64)>,
+    pub graph: Graph,
+    pub map: Map,
+    /// A further numerical experiment specific to this chapter.
+    pub experiment: String,
+}
+
+fn inventory(root: &Path) -> String {
+    let mut names = vec![
+        "lesson.ipynb".into(),
+        "lesson.posim".into(),
+        "chapter.md".into(),
+        "Cargo.lock".into(),
+        "Cargo.toml".into(),
+    ];
+    for dir in [
+        "src",
+        "tests",
+        "figures",
+        "graphs",
+        "videos",
+        "claims",
+        "hypotheses",
+        "calculations",
+        "verification",
+    ] {
+        for entry in fs::read_dir(root.join(dir)).unwrap() {
+            let file = entry.unwrap().file_name().into_string().unwrap();
+            if file != "SHA256SUMS" {
+                names.push(format!("{dir}/{file}"));
+            }
+        }
+    }
+    names.sort();
+    names
+        .into_iter()
+        .map(|name| {
+            let content = fs::read(root.join(&name)).unwrap();
+            format!("{:x}  {name}\n", Sha256::digest(content))
+        })
+        .collect()
+}
+
+pub fn run(study: Study) {
+    let root = std::env::current_dir().unwrap();
+    assert!(
+        root.join("chapter.md").exists(),
+        "run in the individual study folder"
+    );
+    let action = std::env::args().nth(1).unwrap_or_else(|| "check".into());
+    if action == "lab" {
+        notebook::lab(&root);
+        return;
+    }
+    assert!(
+        matches!(action.as_str(), "check" | "build" | "execute"),
+        "choose check, build, execute or lab"
+    );
+    let build = action == "build";
+    if build {
+        for dir in [
+            "calculations",
+            "claims",
+            "hypotheses",
+            "figures",
+            "graphs",
+            "videos",
+            "verification",
+        ] {
+            fs::create_dir_all(root.join(dir)).unwrap();
+        }
+    }
+    // Tests and reruns must never silently replace a reference value.
+    let publish = |file: &str, value: &str| {
+        let path = root.join(file);
+        if build {
+            fs::write(path, value).unwrap();
+        } else {
+            assert!(
+                fs::read_to_string(path).unwrap() == value,
+                "mismatch in {file}"
+            );
+        }
+    };
+    let mut scalars = String::from("quantity,value\n");
+    for (name, v) in &study.results {
+        assert!(v.is_finite());
+        scalars += &format!("{name},{v:.12e}\n");
+    }
+    publish("calculations/scalars.csv", &scalars);
+    publish("calculations/experiment.csv", &study.experiment);
+    for (heading, path) in [
+        ("Claims", "claims/README.md"),
+        ("Hypothesis", "hypotheses/README.md"),
+    ] {
+        let section = study
+            .chapter
+            .split_once(&format!("## {heading}\n"))
+            .unwrap()
+            .1
+            .split("\n## ")
+            .next()
+            .unwrap();
+        publish(path, &format!("# {heading}\n\n{}\n", section.trim()));
+    }
+    notebook::verify(&root, &study, build, action != "check", &publish);
+    if build {
+        draw::render(&root, &study.graph, &study.map);
+    }
+    publish("verification/SHA256SUMS", &inventory(&root));
+    println!(
+        "PASS  {} numerical comparisons and project file checks",
+        study.results.len()
+    );
+}

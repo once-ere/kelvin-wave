@@ -1,0 +1,73 @@
+# Provenance and reproduction
+
+## What was used
+
+- The base of this repository was `3ae33dc962201eb54ab355d2578eef466a132905`. Its [license](LICENSE) is retained.
+- The notebook engine and interface are [once-ere, rustSolveIt for Windows 11, SUNDIALS 7.8.0](https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0/tree/266393f94aeae2f2bdc30c1062e0d3b69052a5ae). Commit `266393f94aeae2f2bdc30c1062e0d3b69052a5ae` was downloaded as a partial clone and built locally. Its [notebook protocol](https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0/blob/266393f94aeae2f2bdc30c1062e0d3b69052a5ae/jupyter/README.md) supplies the posim kernel. Its [grammar](https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0/blob/266393f94aeae2f2bdc30c1062e0d3b69052a5ae/grammar.md) defines expressions, variables and functions. The studies use that calculator directly. They do not call the engine's rigid-body or SUNDIALS time integrators.
+- The numerical inputs are declared teaching examples. No measurement files, copied plots or downloaded footage enter the calculations. Each `chapter.md` gives the theory, assumptions, predictions and links for its scientific claims. Each `src/lib.rs` implements the model independently of the notebook expressions.
+- The authored computation, tests, plotting, AV1 video compression and WebM packaging are Rust. The upstream Jupyter interface and the notebook execution program use Python. The terminal script and `check` need only the Rust executables. No Python science code is required.
+- Tested on Windows x86-64 with Rust and Cargo 1.100.1, Python 3.14.5, JupyterLab 4.4.10, ipykernel 7.1.0, nbconvert 7.16.6 and nbformat 5.10.4. Each project's Cargo.lock fixes its Rust dependencies. Build the upstream binary from **inside** its root to apply its floating-point settings. The vendored spec_math crate issued two deprecation warnings.
+
+## First build and execution on Windows
+
+This notebook is a document you can run one block at a time. Each block is called a **cell**. The printed answers and images are already saved. Scroll down to read them. To calculate them yourself, follow these steps.
+
+1. Use Windows 11 on a 64-bit Intel or AMD processor that supports fused multiply-add, an instruction that multiplies and adds in one operation. Install [Git](https://git-scm.com/download/win) to download the files, [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) with Desktop development with C++ for the Windows linker, [Rust](https://rustup.rs/) with its default Microsoft toolchain and [Python](https://www.python.org/downloads/windows/) with the option to add it to PATH. Rust includes **Cargo**, the program that builds and tests the code. Python runs the JupyterLab notebook interface.
+2. Open PowerShell from Start in a folder you can write to. Copy the following lines in order, waiting for each to finish. If you already downloaded this repository, open PowerShell in its top folder and skip the first two lines. Use the upstream download and checkout lines once per copy. Stop if a command reports an error.
+
+```powershell
+git clone https://github.com/once-ere/kelvin-wave.git
+Set-Location kelvin-wave
+git clone --filter=blob:none --no-checkout https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git .upstream
+git -C .upstream sparse-checkout set .cargo posim quantum physical_object special_functions sundials_rs vendor jupyter
+git -C .upstream checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+Push-Location .upstream
+cargo build --release -p posim --locked
+Pop-Location
+python -m pip install jupyterlab ipykernel nbconvert
+Set-Location 01-shallow-water
+cargo build --release --locked
+cargo test --release --locked
+cargo run --release --locked -- check
+cargo run --release --locked -- lab
+```
+
+3. **posim** is rustSolveIt's calculation engine. Its **kernel**, the program connecting cells to the engine, should appear as **posim (physical_object)** in the browser. Open `lesson.ipynb` from the file list if needed. Choose **Run → Run All Cells**, or select the first cell and press **Shift+Enter** repeatedly. Wait for the numbers beside the code to appear. If the kernel is missing, close the server and restart with the last command from this project folder. A missing executable usually means the build in `.upstream` failed.
+4. A line beginning with `let` stores a value. A line beginning with `def` defines a function, a rule for calculating a value from inputs. A bare expression prints its value. The messages “set” and “defined” confirm setup. In code, `*` means multiply, `/` means divide, `sqrt` takes the positive square root, and `1e-4` means 0.0001. Read the predictions before each calculation. The last sections explain the graph, the colour figure and the eight-second video. Open `videos/wave.webm` locally in a browser with AV1 video support if the link offers a download.
+5. To experiment, use **File → Save Notebook As** and choose a new name. Change one input and run all cells in order. The images, tables and video show the published inputs. Cell edits affect printed results only. Use **Kernel → Restart Kernel and Run All Cells** on the original to start over. Stop the server with **Ctrl+C** in PowerShell and confirm if prompted.
+6. In this same project folder, `cargo run --release --locked -- execute` reruns the saved lesson through Jupyter and compares all results. `cargo run --release --locked -- build` regenerates the published files from `chapter.md` and `src/lib.rs`, replacing the notebook and media. Use a spare copy for that command. For a terminal-only run use `..\.upstream\target\release\posim.exe --script lesson.posim`. A successful Cargo check ends with **PASS**. Each project has its own commands and files.
+
+## Reproduce another project
+
+From the repository root, enter the desired numbered directory instead of `01-shallow-water`. The upstream clone can be reused. Only the first Cargo build needs network access once dependencies are cached. The shared Rust library in `support` is a relative path dependency. Keep the repository layout intact. Each numbered project has its own source, tests, manifest, dependency lock and local build directory. There is no top-level Cargo workspace.
+
+Within that project run the following PowerShell commands. A successful test run reports passed tests with zero failures. The final command opens the interactive browser interface and waits until you stop it.
+
+```powershell
+cargo build --release --locked
+cargo test --release --locked
+cargo clippy --release --locked --all-targets -- -D warnings
+cargo run --release --locked -- check
+cargo run --release --locked -- execute
+cargo run --release --locked -- lab
+```
+
+To recreate all outputs **in the current project**, run `cargo run --release --locked -- build` followed by `cargo run --release --locked -- check`. This rewrites the published artifacts. Use the included lockfile and Windows Arial Regular. If the font is elsewhere, set `$env:KELVIN_FONT` to the full path of that font. Font versions, processor math and encoders can affect regenerated bytes. Review `git diff` before accepting changes. For an independent video check install FFmpeg and run
+
+```powershell
+ffprobe -v error -count_frames -show_entries stream=codec_name,width,height,nb_read_frames:format=duration videos/wave.webm
+ffmpeg -v error -xerror -i videos/wave.webm -f null -
+```
+
+Expect AV1, 1000 by 560 pixels, 96 decoded frames and eight seconds, with no decoder errors. FFmpeg is used only for inspection.
+
+## Audit trail
+
+1. [Notebook assembly](support/src/notebook.rs) combines [common first-cell instructions](support/start.md) with each chapter. Each fenced posim block becomes one code cell. Their concatenation forms `lesson.posim`. The batch engine writes `verification/transcript.txt`. Build runs the generated notebook in a fresh upstream kernel via nbconvert. Only the temporary project directory under `target` receives the local kernel specification.
+2. Every displayed reply must match the script. Every numerical result must match the separate Rust calculation within $10^{-15}+10^{-10}|r|$ where $r$ is the Rust result. The first term handles rounding near zero. The second permits small floating-point differences at larger scales. See `verification/comparisons.csv` and `calculations/scalars.csv`. A shared algebra error can survive agreement, so `tests/physics.rs` also checks physical identities or convergence. The study-specific experiment is in `calculations/experiment.csv`.
+3. [Rendering](support/src/draw.rs) draws two curves at 481 points and evaluates the field at each of 832 by 328 positions per frame. `calculations/graph.csv` stores the plotted values in the units on the axes. `calculations/field.csv` samples every eighth pixel and both far edges at initial time. `figures/field.png` and `graphs/comparison.png` use those same functions. [Video encoding](support/src/video.rs) uses 12 frames per second. Frame index $j$ from 0 through 95 represents $j/95$ of the stated model interval. The colour range stays fixed. The neutral colour means zero.
+4. `claims/README.md` and `hypotheses/README.md` extract the chapter's statements for review. `verification/SHA256SUMS` records SHA-256, a file fingerprint, for project source, tests, inputs and published results. `check` reruns the script, reconstructs the notebook using saved displays and checks the files. `execute` repeats the calculation in a fresh Jupyter kernel too. Both stop on discrepancies. Git records shared source and documentation separately.
+
+## Theory and test index
+
+- **[01 · Shallow water](01-shallow-water/chapter.md)**. Linearizing mass and momentum conservation around a resting layer gives a travelling wave with exponential offshore decay. The numerical check substitutes centered differences into all three equations. The energy test checks flux and the translation test checks direction. [Results](01-shallow-water/verification/comparisons.csv).
