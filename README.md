@@ -9,3 +9,4 @@ Open a saved notebook for instructions, worked equations and computed answers. U
 | 1 · [Shallow water](01-shallow-water/lesson.ipynb) | How much energy stays within one deformation radius of shore? | [Text](01-shallow-water/chapter.md) · [Video](01-shallow-water/videos/wave.webm) |
 | 2 · [Baroclinic ocean waves](02-baroclinic-ocean/lesson.ipynb) | How can a fast upper current coexist with zero net transport? | [Text](02-baroclinic-ocean/chapter.md) · [Video](02-baroclinic-ocean/videos/wave.webm) |
 | 3 · [Rotating channels](03-rotating-channel/lesson.ipynb) | When does the front steepen and what can preserve a pulse? | [Text](03-rotating-channel/chapter.md) · [Video](03-rotating-channel/videos/wave.webm) |
+| 4 · [Equatorial topology](04-equatorial-topology/lesson.ipynb) | Why are there two net eastward branches? | [Text](04-equatorial-topology/chapter.md) · [Video](04-equatorial-topology/videos/wave.webm) |
