@@ -1,0 +1,21 @@
+let initial = 300
+let warming = 4
+def moisture(change) { exp(2500000/461*(1/initial-1/(initial+change))) }
+let factor = moisture(warming)
+factor
+let water = 40
+let heating = 16.875
+let dry = 900
+def coupled(change,response) { sqrt(dry*(1+response*change)-heating*water*moisture(change)) }
+coupled(0,0)
+coupled(warming,0)
+let fast = coupled(warming,0.06)
+fast
+heating*water*(factor-1)/(dry*warming)
+let wavelength = 6000000
+def rain(change,wind) { 86400*water*moisture(change)*2*pi*wind/wavelength }
+rain(0,1)
+rain(warming,1)
+rain(warming,0.7)
+wavelength/fast/86400
+sqrt(fast/2.3e-11)/1000

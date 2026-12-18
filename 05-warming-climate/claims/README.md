@@ -1,0 +1,5 @@
+# Claims
+
+- [Penn State's atmospheric science course](https://courses.ems.psu.edu/meteo300/book/export/html/2) gives the saturation relation. The moisture scaling, immediate rain response and two dry restoring terms are illustrative assumptions.
+- [Chien and colleagues, 2024](https://doi.org/10.1029/2024MS004378) varied ocean temperature on an idealized ocean-covered planet. Their simulated waves sped up by about 7.1 percent per kelvin and weakened in amplitude by 4.7 percent per kelvin. Their analysis discusses changing interaction between vertical patterns of atmospheric motion.
+- [Bartana and colleagues, 2022 conference abstract](https://doi.org/10.5194/egusphere-egu22-1083) compared 13 climate models. They found increased Kelvin wave power and faster propagation in their projections. Power measures variability in selected ranges of frequency and wavenumber. They examined outgoing radiation and upper winds. Neither diagnostic is identical to the imposed wind or peak rainfall in this exercise. These findings do not establish a universal local rainfall change.
