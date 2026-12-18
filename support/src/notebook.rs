@@ -4,14 +4,41 @@ use crate::Study;
 use serde_json::{Value, json};
 use std::{fs, path::Path, process::Command};
 
+// The upstream specification asks for an interrupt message. On Windows the
+// Python kernel rejects that message, including during a normal shutdown.
+// Use Jupyter's operating-system signal instead, only in our local copy.
+fn local_kernel_spec(mut spec: Value, windows: bool) -> Value {
+    if windows {
+        spec["interrupt_mode"] = json!("signal");
+    }
+    spec
+}
+
+#[test]
+fn windows_changes_only_the_local_interrupt_method() {
+    let original = json!({
+        "argv": ["python", "-m", "posim_kernel", "-f", "{connection_file}"],
+        "display_name": "posim (physical_object)",
+        "language": "posim",
+        "interrupt_mode": "message"
+    });
+    assert_eq!(local_kernel_spec(original.clone(), false), original);
+    let mut windows = local_kernel_spec(original.clone(), true);
+    assert_eq!(windows["interrupt_mode"], "signal");
+    windows["interrupt_mode"] = json!("message");
+    assert_eq!(windows, original);
+}
+
 fn jupyter(root: &Path, module: &str) -> Command {
     let upstream = root.parent().unwrap().join(".upstream");
     let local = root.join("target/jupyter");
     let kernel = local.join("kernels/posim");
     fs::create_dir_all(&kernel).unwrap();
-    fs::copy(
-        upstream.join("jupyter/kernelspec/kernel.json"),
+    let source = fs::read(upstream.join("jupyter/kernelspec/kernel.json")).unwrap();
+    let spec = local_kernel_spec(serde_json::from_slice(&source).unwrap(), cfg!(windows));
+    fs::write(
         kernel.join("kernel.json"),
+        serde_json::to_vec_pretty(&spec).unwrap(),
     )
     .unwrap();
     let mut cmd = Command::new("python");
