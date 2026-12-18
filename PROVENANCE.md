@@ -142,3 +142,20 @@ The interactive tests on 17 December 2026 used Windows, Chrome, JupyterLab 4.4.1
 The first live test exposed a failure that decoding the files alone missed. Clicking a Markdown link to `wave.webm` opened JupyterLab's text editor. It reported “File Load Error” because the binary file was not UTF-8 text. The six chapters now use an HTML video element with browser controls and the same relative file path. Each includes a still image for readers whose viewer does not support video. The first working player showed the wave progressing from 0 to 5.609 model hours and stopped at 0:08.
 
 The updated publication test requires one inline player and rejects a standalone Markdown link to the video in each notebook. The first cell explains how to distinguish the still figure from the movie and how to open the file outside JupyterLab if necessary. The sources were regenerated through the live kernel using the Rust `build` command. The plotted data, graphics and video files did not require a numerical or encoding change.
+
+### Checking the plotted values in the published media
+
+Run `cargo run --release --locked -- media` inside each numbered directory with the FFmpeg executable on PATH. This optional check uses [Rust](support/src/draw/audit.rs) to read the two PNG files, call FFmpeg to decode the WebM video into red, green and blue intensities, and compare the delivered pixels with the functions in each project's `src/lib.rs`. FFmpeg is unnecessary for generating the media or viewing them in Chrome.
+
+- For each of the two curves the check looks for the corresponding line colour within five pixels in each direction at 481 evenly spaced horizontal coordinates. At least 475 must match. Small gaps are expected where lines cross or a dashed line turns steeply.
+- At every fourth interior pixel along each axis the initial figure must match the model colour exactly. That gives 16,767 positions per image. For each successive video frame the program samples the same positions at the time assigned to that frame, including both endpoints. It rejects missing or extra frames and identical consecutive sampled fields.
+- Compression changes colours slightly. The check averages the absolute differences across positions and three colour channels for each frame. Every frame must stay below five levels on a scale of 0 to 255. The last column reports the largest of these 96 averages. This is a test of rendering and compression. The physics tests and numerical comparisons separately check the models.
+
+| Study | Solid line hits | Dashed line hits | Exact initial positions | Frames checked | Largest mean error |
+|---|---:|---:|---:|---:|---:|
+| Shallow water | 481 | 481 | 16,767 | 96 | 1.3143 |
+| Baroclinic ocean | 481 | 480 | 16,767 | 96 | 1.3610 |
+| Rotating channel | 481 | 481 | 16,767 | 96 | 1.3011 |
+| Equatorial topology | 481 | 481 | 16,767 | 96 | 1.3787 |
+| Warming climate | 479 | 480 | 16,767 | 96 | 1.4411 |
+| Fjords and lakes | 481 | 480 | 16,767 | 96 | 1.2981 |

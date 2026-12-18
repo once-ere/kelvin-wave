@@ -68,9 +68,13 @@ pub fn run(study: Study) {
         notebook::lab(&root);
         return;
     }
+    if action == "media" {
+        draw::audit::verify(&study.graph, &study.map);
+        return;
+    }
     assert!(
         matches!(action.as_str(), "check" | "build" | "execute"),
-        "choose check, build, execute or lab"
+        "choose check, build, execute, media or lab"
     );
     let build = action == "build";
     if build {

@@ -1,6 +1,7 @@
 //! Draw both static and moving plots from the same dimensional functions.
 //! Every horizontal and vertical coordinate passed to a model is in the
 //! physical or dimensionless units printed on the corresponding axis.
+pub mod audit;
 use resvg::{
     tiny_skia::{Pixmap, Transform},
     usvg,
