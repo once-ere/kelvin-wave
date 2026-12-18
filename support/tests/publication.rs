@@ -31,7 +31,11 @@ fn published_files_match_their_fingerprints() {
         for line in sums.lines() {
             let (hash, name) = line.split_once("  ").unwrap();
             assert!(names.insert(name), "duplicate entry for {name}");
-            let data = fs::read(dir.join(name)).unwrap();
+            let mut data = fs::read(dir.join(name)).unwrap();
+            // Validate source and results even after a normal JupyterLab save.
+            if name == "lesson.ipynb" {
+                data = kelvin_support::canonical_saved(&data).into_bytes();
+            }
             assert_eq!(
                 hash,
                 format!("{:x}", Sha256::digest(&data)),
@@ -58,8 +62,10 @@ fn published_files_match_their_fingerprints() {
 #[test]
 fn instructions_precede_executed_cells_and_all_displays_are_saved() {
     for dir in studies() {
-        let book: Value =
-            serde_json::from_slice(&fs::read(dir.join("lesson.ipynb")).unwrap()).unwrap();
+        let book: Value = serde_json::from_str(&kelvin_support::canonical_saved(
+            &fs::read(dir.join("lesson.ipynb")).unwrap(),
+        ))
+        .unwrap();
         assert_eq!(book["metadata"]["kernelspec"]["name"], "posim");
         assert_eq!(book["nbformat"], 4);
         let cells = book["cells"].as_array().unwrap();

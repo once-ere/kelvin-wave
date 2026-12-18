@@ -4,6 +4,7 @@ mod draw;
 mod notebook;
 mod video;
 pub use draw::{Axes, Graph, Map};
+pub use notebook::canonical_saved;
 use sha2::{Digest, Sha256};
 use std::{fs, path::Path};
 
@@ -47,7 +48,10 @@ fn inventory(root: &Path) -> String {
     names
         .into_iter()
         .map(|name| {
-            let content = fs::read(root.join(&name)).unwrap();
+            let mut content = fs::read(root.join(&name)).unwrap();
+            if name == "lesson.ipynb" {
+                content = notebook::canonical_saved(&content).into_bytes();
+            }
             format!("{:x}  {name}\n", Sha256::digest(content))
         })
         .collect()
@@ -88,10 +92,17 @@ pub fn run(study: Study) {
         if build {
             fs::write(path, value).unwrap();
         } else {
-            assert!(
-                fs::read_to_string(path).unwrap() == value,
-                "mismatch in {file}"
-            );
+            let mut saved = fs::read_to_string(path).unwrap();
+            if file == "lesson.ipynb" {
+                let canonical = notebook::canonical_saved(saved.as_bytes());
+                if canonical != saved {
+                    println!(
+                        "Checking normalized Jupyter text and results. The saved notebook differs in file representation."
+                    );
+                }
+                saved = canonical;
+            }
+            assert!(saved == value, "mismatch in {file}");
         }
     };
     let mut scalars = String::from("quantity,value\n");

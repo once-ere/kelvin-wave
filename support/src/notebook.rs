@@ -26,13 +26,78 @@ fn jupyter(root: &Path, module: &str) -> Command {
 }
 
 pub fn lab(root: &Path) {
+    // JupyterLab remembers the layout and open tabs, even across unrelated
+    // projects on the same localhost port. Keep this lesson's workspace local.
+    let workspace = root.join("target/jupyter/workspaces");
+    fs::create_dir_all(&workspace).unwrap();
     assert!(
         jupyter(root, "jupyterlab")
+            .arg(format!("--LabApp.workspaces_dir={}", workspace.display()))
             .arg("lesson.ipynb")
             .status()
             .unwrap()
             .success()
     );
+}
+
+// Jupyter saves multiline fields as arrays of lines. The notebook standard
+// also permits single strings. Compare their text, preserving every newline.
+fn multiline(value: &Value) -> String {
+    match value {
+        Value::String(s) => s.clone(),
+        Value::Array(lines) => lines
+            .iter()
+            .map(|line| line.as_str().expect("expected a line of notebook text"))
+            .collect(),
+        _ => panic!("missing notebook text or output"),
+    }
+}
+
+// Check the lesson rather than Jupyter's indentation, timing data or session
+// counters. Keep every source and every displayed number in the comparison.
+fn read_saved(mut saved: Value) -> Value {
+    assert_eq!(
+        saved["metadata"]["kernelspec"]["name"], "posim",
+        "select the posim kernel"
+    );
+    assert_eq!(saved["nbformat"], 4);
+    saved["metadata"]["language_info"]
+        .as_object_mut()
+        .unwrap()
+        .remove("mimetype");
+    let mut count = 0;
+    for cell in saved["cells"]
+        .as_array_mut()
+        .expect("missing notebook cells")
+    {
+        cell["source"] = json!(multiline(&cell["source"]));
+        cell["metadata"]
+            .as_object_mut()
+            .unwrap()
+            .remove("execution");
+        if cell["cell_type"] == "code" {
+            count += 1;
+            assert!(
+                cell["execution_count"].is_number(),
+                "Run All Cells and save before checking"
+            );
+            cell["execution_count"] = json!(count);
+            for output in cell["outputs"].as_array_mut().unwrap() {
+                assert_eq!(
+                    output["output_type"], "execute_result",
+                    "unexpected notebook output"
+                );
+                output["execution_count"] = json!(count);
+                output["data"]["text/plain"] = json!(multiline(&output["data"]["text/plain"]));
+            }
+        }
+    }
+    saved
+}
+
+pub fn canonical_saved(data: &[u8]) -> String {
+    let saved = read_saved(serde_json::from_slice(data).expect("invalid notebook JSON"));
+    serde_json::to_string_pretty(&saved).unwrap() + "\n"
 }
 
 fn execute(root: &Path, book: &mut Value) {
@@ -72,12 +137,7 @@ fn execute(root: &Path, book: &mut Value) {
                 output["output_type"], "execute_result",
                 "unexpected kernel message {output}"
             );
-            let plain = &output["data"]["text/plain"];
-            let value = match plain {
-                Value::String(s) => s.clone(),
-                Value::Array(lines) => lines.iter().map(|l| l.as_str().unwrap()).collect(),
-                _ => panic!("no text output"),
-            };
+            let value = multiline(&output["data"]["text/plain"]);
             let mut item = output.clone();
             item["data"]["text/plain"] = json!(value);
             cell["outputs"].as_array_mut().unwrap().push(item);
@@ -136,7 +196,7 @@ pub fn verify(root: &Path, study: &Study, build: bool, live: bool, publish: &imp
     if live {
         execute(root, &mut book);
     } else {
-        let saved: Value = serde_json::from_slice(&fs::read("lesson.ipynb").unwrap()).unwrap();
+        let saved = read_saved(serde_json::from_slice(&fs::read("lesson.ipynb").unwrap()).unwrap());
         for (i, cell) in book["cells"].as_array_mut().unwrap().iter_mut().enumerate() {
             if cell["cell_type"] == "code" {
                 for key in ["execution_count", "outputs"] {
@@ -179,4 +239,16 @@ pub fn verify(root: &Path, study: &Study, build: bool, live: bool, publish: &imp
             "saved"
         }
     );
+}
+
+#[test]
+fn saved_lines_and_repeated_execution_keep_the_same_display() {
+    let saved = json!({"nbformat":4,"metadata":{"kernelspec":{"name":"posim"},"language_info":{"mimetype":"text/plain"}},
+        "cells":[{"metadata":{"execution":{}},"cell_type":"code","source":["let n = 2\n","n"],"execution_count":4,
+        "outputs":[{"output_type":"execute_result","execution_count":4,"data":{"text/plain":["2"]}}]}]});
+    let book = read_saved(saved);
+    assert_eq!(book["cells"][0]["source"], "let n = 2\nn");
+    assert_eq!(book["cells"][0]["execution_count"], 1);
+    assert_eq!(book["cells"][0]["outputs"][0]["data"]["text/plain"], "2");
+    assert_eq!(multiline(&json!("text")), "text");
 }

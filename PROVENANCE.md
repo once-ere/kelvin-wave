@@ -114,3 +114,14 @@ cargo test --release --locked --manifest-path support/Cargo.toml
 ```
 
 The checks verify computation, packaging and reproducibility for the published inputs. Applying the models to an actual shore, basin or future climate requires observational constraints and an assessment of the neglected processes.
+
+## JupyterLab browser verification
+
+The interactive tests on 17 December 2026 used Windows, Chrome, JupyterLab 4.4.10 and the pinned posim engine. The first test used the separate download described above. The installed Python packages already met the requirements. Launch from the numbered project with `cargo run --release --locked -- lab`.
+
+### Opening, running and saving
+
+- An unrelated saved JupyterLab layout initially left only a sliver of notebook beside the file browser. The launcher now isolates workspaces under each project's `target/jupyter/workspaces`. The retest opened the introduction and the correct kernel without restoring unrelated tabs. Click the folder icon at the upper left to hide or show the file pane.
+- **Run → Run All Cells** in the shallow-water notebook returned 0.8646647167633873 in the third cell. Saving that run changed notebook strings to arrays of lines. The old `check` command then crashed. The corrected command passed on the actual saved file, matching all 14 displays and six numerical results.
+- The Rust checks accept Jupyter's choice of line representation, indentation, execution timestamps, execution counters and the additional language MIME field. They compare the complete lesson text, cell structure and displayed results in the publication format. A changed answer or source remains a failure. The notebook hash in these checks uses that normalized representation. To check the exact published bytes, run `Get-FileHash lesson.ipynb -Algorithm SHA256` before using Save and compare with `verification/SHA256SUMS`. Other files always use the raw bytes.
+- On Windows, stop the server before recompiling the running project. A running executable can prevent Cargo from replacing it.
