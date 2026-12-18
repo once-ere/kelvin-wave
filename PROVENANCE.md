@@ -231,3 +231,22 @@ The test used the signed Git for Windows installer (2.56.1.windows.2, default op
 The [Python install manager](https://docs.python.org/3/using/windows.html) and the standalone installer have different setup steps. The instructions now cover the manager. The guest installed the Python Software Foundation's signed `python-manager-26.5.msix` with `Add-AppxPackage`, then used `py install 3.14`. Python 3.14.11 initially had only pip 26.3. The first setup commands installed JupyterLab 4.7.0, ipykernel 7.4.0, nbconvert 7.18.0 and nbformat 5.11.1. The package check reported no broken requirements. The warning about script locations did not prevent the Rust launcher from invoking Python modules.
 
 After [the shallow-water fix](https://github.com/once-ere/kelvin-wave/commit/7fd79f1) and [the topology fix](https://github.com/once-ere/kelvin-wave/commit/51afb76), both projects passed the release build, physics tests, saved-file checks and fresh kernel execution with the GNU tools in the guest. All 28 displayed results in these two notebooks matched the scripts.
+
+### JupyterLab in the clean Windows 11 guest
+
+On 17 December 2026, Pacific time, the guest updated its GitHub clone to [1d8fb87](https://github.com/once-ere/kelvin-wave/commit/1d8fb877e1408d113c6727a8549840d0116dc818) and used the optional GNU tools above for posim and the six separate projects. In each numbered folder the release build, tests and `check` passed before `lab` opened a local JupyterLab 4.7.0 tab in the guest's Microsoft Edge 159.0.4402.55. All six tabs used **posim (physical_object)**. The test used **Run → Run All Cells**, waited for the numbered answers and **Idle**, then saved with **Ctrl+S**. The browser zoom was reduced to fit the diagrams on the small guest screen.
+
+The [Edge save record](support/verification/windows-sandbox-edge-2026-12-17.csv) gives each guest file's modification time, counts, final answer and raw SHA-256 fingerprints in the same order as the [earlier Chrome test](#results-in-chrome). The test preserved the six actual saves before further checks. JupyterLab changed the file formatting. After joining lists of lines, every cell source and all 122 replies in 20 code cells agreed with the published copies. Execution counts started at one in each notebook and increased by one per code cell. Each guest project passed `check` again on its browser save and `execute` with a fresh kernel. All 19 physics tests, 59 numerical comparisons and five support tests passed.
+
+Each row below records observations in the guest. The middle and last columns of times are read from the model clock inside the picture. The separate playback control reached **0:08** in all six tabs.
+
+| Study | Graph and still image | During playback | Last frame |
+|---|---|---|---|
+| Shallow water | Energy fell faster than height. The strongest colours were at the coast. | At 2.126 hours the crest starting at 400 km was near 550 km. | 5.609 hours |
+| Ocean | The two layers flowed in opposite directions. The equatorial centre was blue. | At 18.257 days the red maximum had moved east from the left boundary. | 49.554 days |
+| Channel | The later front was steeper near 2 m. The solitary crest began at 2 m. | At 3.012 seconds the crest was near 5 m. | 7.947 seconds, near 10 m |
+| Topology | Both branches had positive slopes. The colour bands were centred on the equator. | At 1.474 time units the crest that started at 4 was near 5.5. | 4 time units |
+| Warming | The two speed curves separated from 15 m/s. The first wet maximum was at 1,500 km. | At 1.587 days it was near 3,700 km. | 4.309 days |
+| Fjord and lake | Both currents decreased alongshore. The initial field was strongest at the fjord mouth. | At 4.421 hours the first red maximum was near 9 km. | 12 hours |
+
+The guest's file checks covered the exact graph, figure and video bytes. The independent frame-by-frame decoding and pixel checks described above ran on the host on these same files. Playback in the guest required no separately installed video player.
