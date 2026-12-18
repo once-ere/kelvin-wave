@@ -11,3 +11,4 @@ Open a saved notebook for instructions, worked equations and computed answers. U
 | 3 · [Rotating channels](03-rotating-channel/lesson.ipynb) | When does the front steepen and what can preserve a pulse? | [Text](03-rotating-channel/chapter.md) · [Video](03-rotating-channel/videos/wave.webm) |
 | 4 · [Equatorial topology](04-equatorial-topology/lesson.ipynb) | Why are there two net eastward branches? | [Text](04-equatorial-topology/chapter.md) · [Video](04-equatorial-topology/videos/wave.webm) |
 | 5 · [Warming and tropical rain](05-warming-climate/lesson.ipynb) | Does more water vapour require faster waves or stronger rain? | [Text](05-warming-climate/chapter.md) · [Video](05-warming-climate/videos/wave.webm) |
+| 6 · [Fjords and lakes](06-fjords-lakes/lesson.ipynb) | Where does the energy of an attenuating internal wave go? | [Text](06-fjords-lakes/chapter.md) · [Video](06-fjords-lakes/videos/wave.webm) |
