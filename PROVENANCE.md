@@ -317,3 +317,54 @@ foreach ($round in 1..6) {
 }
 Get-Date
 ```
+
+## Short Windows Sandbox session with the Microsoft build
+
+Use this route to run all six notebooks in a new Windows 11 desktop without waiting there for the C++ installer. The **host** is the physical computer. The **guest** is its disposable Windows Sandbox desktop. The **Microsoft build** here means Rust compiled for `x86_64-pc-windows-msvc` with Microsoft's Visual C++ tools. The C runtime supplies standard routines the compiled programs use. The default build expects a runtime file on the computer. The optional [packaging program](support/windows/src/main.rs) links that runtime into each executable. Both builds use the same Rust sources and pinned engine.
+
+### Prepare on the host
+
+1. Use a Windows 11 Intel or AMD computer with [Windows Sandbox installed](https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-install/), fused multiply-add and 16 GiB of spare memory. Follow [First setup](#first-setup) on the host through the Git downloads and checkout of rustSolveIt. Stop just before `Push-Location .upstream`. Use the default Microsoft tools. Python is needed only inside the guest for this route. Use a fresh clone if you have edited tracked files. Keep your original work.
+2. In PowerShell at the top of `kelvin-wave`, run these commands. The helper is a separate Cargo project with its own source, lockfile, tests and build folder. It builds the six projects and the engine in their own directories, packages committed lessons with the required kernel files, and runs each copied executable's `check`.
+
+```powershell
+cargo test --manifest-path support/windows/Cargo.toml --release --locked
+cargo run --manifest-path support/windows/Cargo.toml --release --locked
+```
+
+3. Wait for six **PASS** lines and **Open** followed by a path ending in `Lessons.wsb`. Paste that path into File Explorer's address bar and press Enter. Use one viewer window. The configuration uses [Microsoft's software renderer](https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-configure-using-wsb-file) by disabling the virtual graphics processor. It maps only the generated input directory, read-only, to `C:\Input`. It runs no logon command. Keep that folder in place.
+
+### Run in the guest
+
+1. Wait for the guest taskbar. Check that Start opens and closes. For a stale picture, bring the viewer to the foreground and press Escape. If the desktop stays black, preserve anything needed from the guest before discarding it. Reopen the same generated file in a fresh session. The host build remains available. Closing Windows Sandbox discards unsaved guest work and files saved only inside it.
+2. In the guest install Python using step 3 of [First setup](#first-setup). Open a new PowerShell window **inside the guest** and run the following. The read-only package needs a writable copy so that Jupyter can save changes.
+
+```powershell
+python -m pip install jupyterlab ipykernel nbconvert
+python -m pip check
+Set-Location $env:USERPROFILE
+Copy-Item -Recurse C:\Input\kelvin-wave .
+Set-Location kelvin-wave\01-shallow-water
+.\target\release\shallow-water.exe check
+.\target\release\shallow-water.exe lab
+```
+
+3. Expect **No broken requirements found**, **PASS**, and a browser tab with the notebook. Start at **Run the lesson** in the first cell. Use **Run → Run All Cells**, inspect the two still images and play the video through 0:08. Save with **Ctrl+S**, choose **File → Shut Down**, confirm and wait for **Server stopped**. From the same folder use `.\target\release\shallow-water.exe execute` to compare a fresh execution. Use the full host checkout for development or rebuilding.
+4. For each next lesson run `Set-Location ..` then enter its folder with `Set-Location`. Replace the program name in the three commands above with the corresponding name below.
+
+| Guest folder | Executable in `target\release` |
+|---|---|
+| `01-shallow-water` | `shallow-water.exe` |
+| `02-baroclinic-ocean` | `baroclinic-ocean.exe` |
+| `03-rotating-channel` | `rotating-channel.exe` |
+| `04-equatorial-topology` | `equatorial-topology.exe` |
+| `05-warming-climate` | `warming-climate.exe` |
+| `06-fjords-lakes` | `fjords-lakes.exe` |
+
+### Display test on 18 December 2026
+
+The earlier viewer froze during an installation that took 2 hours and 42 minutes. The package moves compilation outside that session and makes the guest replaceable. This is a workaround for the viewer failure. Its precise Windows cause is unknown. The test changed no host display, power or security settings.
+
+The first diagnostic guest needed a [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) for the ordinary build. The installer had a valid Microsoft Corporation signature and reported version 14.44.35211.0. In a second fresh guest running Windows build 26100, the packaged Microsoft programs passed all six checks before installing Python, Rust, Build Tools or the redistributable. The system copy of `vcruntime140.dll` was absent. All seven executable hashes matched the host. The packaging tests passed and Clippy reported no warnings in the helper.
+
+The test used the generated configuration through the [Windows Sandbox command line](https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-cli), with one additional empty writable folder for test records. The published configuration omits that extra folder. The controller used the same guest commands with hidden PowerShell windows and separate working directories for the six programs. This test covers software display and execution of host-built programs. The previous day's tests cover compiler installation and compilation inside the guest.
