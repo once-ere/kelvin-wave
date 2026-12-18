@@ -553,3 +553,19 @@ Both project names use **rustSolveIt** with a capital I. The downloaded [Apple s
 ### Ubuntu under Windows on 18 December 2026
 
 A separate Ubuntu 24.04 environment under Windows Subsystem for Linux 2 used the x86-64 Linux engine, Rust 1.93.1, Python 3.12.3, JupyterLab 4.7.0, ipykernel 7.4.0, nbconvert 7.18.0 and FFmpeg 6.1.1. The engine was built from a full Linux clone with `cargo build --release --locked -p posim`. All six terminal transcripts agreed with the published transcripts. The revised first cells passed [the verification script](ports/verify.sh) in that checkout. All 19 physics tests, eight shared tests, 59 numerical comparisons and 122 displays passed. The 12 curves, six initial figures and 576 decoded frames passed. The largest mean absolute colour difference in one frame was 1.4411 out of 255. This was a command-line test including fresh kernel execution.
+
+### Native runs on 18 December 2026
+
+The [first run](https://github.com/once-ere/kelvin-wave/actions/runs/50315326707) tested [72db980](https://github.com/once-ere/kelvin-wave/commit/72db98076822f60c7812cea042ff8d8888e9bbea). A [second run](https://github.com/once-ere/kelvin-wave/actions/runs/50316867130) tested [f908f5b](https://github.com/once-ere/kelvin-wave/commit/f908f5b449b20ff0d5922bb06ae39bb9666e887e), including all six revised first cells. All six jobs passed. The [workflow](.github/workflows/native-ports.yml) used GitHub-hosted machines with development tools preinstalled. Each machine used Rust and Cargo 1.100.1, JupyterLab 4.7.0, ipykernel 7.4.0 and nbconvert 7.18.0.
+
+| Second run and processor | Python | FFmpeg | Worst frame average, published | Worst frame average, regenerated |
+|---|---|---|---:|---:|
+| [macOS 15.8.3, Apple silicon](https://github.com/once-ere/kelvin-wave/actions/runs/50316867130/job/155209124265) | 3.13.17 | 9.1 | 1.5992 | 1.5992 |
+| [Ubuntu 24.04.5, x86-64](https://github.com/once-ere/kelvin-wave/actions/runs/50316867130/job/155209123895) | 3.13.18 | 6.1.1 | 1.4411 | 1.4338 |
+| [Ubuntu 26.04.1, x86-64](https://github.com/once-ere/kelvin-wave/actions/runs/50316867130/job/155209124371) | 3.13.18 | 8.0.1 | 1.4411 | 1.4338 |
+
+Each job compiled its pinned engine and six independent lesson programs. The 19 physics and eight shared Rust tests passed. Each machine checked the saved notebooks and executed all six through fresh kernels. Across the six lessons, 122 displayed results matched the terminal scripts and 59 numerical comparisons passed. The server test then started JupyterLab separately for each study, confirmed the posim kernel specification and notebook, requested the Lab page and shut the server down. The runner regenerated all six notebooks, tables, graphs, figures and movies in its own copy and repeated the checks, including fresh execution and all eight shared tests.
+
+The [per-lesson record](ports/verification/2026-12-18.csv) contains 72 rows. Each combination of run, machine and lesson has one row for the published files and one for the regenerated files. Display and numerical counts describe one execution or check. Each set of six movies passed the model comparison at 16,767 field locations in every one of 576 frames. The frame average measures absolute colour differences on the 0 to 255 scale. Every average was below 5. Every rebuilt movie also reported AV1, 1,000 by 560 pixels, 96 frames at 12 frames per second and 8 seconds duration.
+
+In the separate local Ubuntu checkout I inspected all six regenerated graphs and six regenerated field pictures. The titles, legends, units and axes were visible without clipping. The native jobs tested JupyterLab servers, kernels, decoded movies and label presence automatically. They did not exercise browser controls or test installation on a bare Mac. The Windows visual records describe separate interactive runs.
