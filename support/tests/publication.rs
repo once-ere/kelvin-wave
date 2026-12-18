@@ -77,6 +77,10 @@ fn instructions_precede_executed_cells_and_all_displays_are_saved() {
         assert!(setup.contains("$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-gnu'"));
         assert!(intro.contains("python -m pip check"));
         assert!(intro.contains("File → Shut Down") && intro.contains("Server stopped"));
+        // Edge closed the tabs it opened for JupyterLab in Windows Sandbox.
+        // Do not make the reader wait for a dialog in a tab that has gone.
+        assert!(intro.contains("tab may close automatically"));
+        assert!(!intro.contains("Wait for **Server stopped**"));
         assert!(intro.contains("Shift+Enter") && intro.contains("cargo test"));
         assert!(intro.contains("0:08") && intro.contains("Windows File Explorer"));
         let mut players = 0;
