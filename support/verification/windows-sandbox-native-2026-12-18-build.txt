@@ -1,0 +1,336 @@
+Clean Windows 11 Sandbox | 18 December 2026 | local UTC-08:00
+Selected guest results. File fingerprints use SHA-256.
+The engine log covers posim. Logs 01native through 06native cover the six study builds.
+All seven builds used the confirmed checkout. Values of 0 after exit indicate success.
+
+[Initial checks before installing software]
+2026-12-18T05:33:24.3299276-08:00
+Caption                         Version    OSArchitecture
+-------                         -------    --------------
+Microsoft Windows 11 Enterprise 10.0.26100 64-bit
+mapped entries 0
+git False
+rustc False
+rustup False
+cargo False
+link False
+cl False
+python False
+py False
+jupyter False
+ffmpeg False
+.cargo False
+.rustup False
+kelvin-wave False
+C:\Program Files\Microsoft Visual Studio False
+C:\Program Files (x86)\Microsoft Visual Studio False
+C:\Program Files (x86)\Windows Kits False
+C:\Windows\System32\vcruntime140.dll False
+free GB 77.2
+
+[Downloads, installer and selected versions]
+vs_BuildTools.exe DEA6CEB162ACFEBEC31D8E3B64F9E6B03DD7383CC43352061EA8D55217A71129
+Valid CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+2026-12-18T05:33:47.3745179-08:00
+git-setup.exe 4666C08263A3D9E2B2631CC27A4B4B4FAC67CE9815470B8FE10219DC09BD8B1F
+Valid CN=Johannes Schindelin, O=Johannes Schindelin, L=Bruehl, C=DE
+gitsetup started 2026-12-18T05:34:17.2971219-08:00
+gitsetup exit 0 2026-12-18T05:34:30.6167413-08:00
+git version 2.56.1.windows.2
+rustup-init.exe 0DC87B5146CAE6CC2F7DD73BA0C44D5937CDBB50B3937D6A5BB3B9A8F303876B
+rustsetup started 2026-12-18T05:35:00.1465093-08:00
+rustsetup exit 0 2026-12-18T05:35:16.4540433-08:00
+stable-x86_64-pc-windows-msvc (default)
+Python install manager package
+D2C237955A362FE6176680F577D0E8BC11FCA75D55CF7905DA6BEA2393139418
+py started 2026-12-18T05:33:59.7522304-08:00
+py exit 0 at 2026-12-18T05:34:01.8905210-08:00
+pylab started 2026-12-18T05:34:01.8925270-08:00
+pylab exit 0 at 2026-12-18T05:34:19.1552766-08:00
+Python 3.14.11
+
+ipykernel                 7.4.0
+jupyter_client            8.10.0
+jupyterlab                4.7.0
+nbconvert                 7.18.0
+pyzmq                     27.3.0
+No broken requirements found.
+
+ffmpeg.zip 6F58CE889F59C311410F7D2B18895B33C03456463486F3B1EBC93D97A0F54541
+ffmpeg version 8.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
+NuGet
+Valid CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+8.0.1+f1bac09ffe15d584a1ff2de4efad15c0944c4ffb.f1bac09ffe15d584a1ff2de4efad15c0944c4ffb
+winsdk started 2026-12-18T05:37:17.1776677-08:00
+winsdk exit 0 2026-12-18T05:37:30.3739798-08:00
+Microsoft.Windows.SDK.CPP.10.0.26100.9457.nupkg 1C8B332ABBA402808880DDBA4D70E663F834DED44CF4771A2C191E9485E7CDCD
+  Subject Name: CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+  Subject Name: CN=NuGet.org Repository by Microsoft, O=NuGet.org Repository by Microsoft, L=Redmond, S=Washington, C=US
+Successfully verified package 'Microsoft.Windows.SDK.CPP.10.0.26100.9457'.
+exit 0
+Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457.nupkg 52BD17C63D3B6D268F385C358F34D0EB595B9C1DEB3273855ABD2EC5C095D132
+  Subject Name: CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+  Subject Name: CN=NuGet.org Repository by Microsoft, O=NuGet.org Repository by Microsoft, L=Redmond, S=Washington, C=US
+Successfully verified package 'Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457'.
+exit 0
+Build Tools payload.vsix files checked against the installer catalog
+Microsoft.VC.14.52.Tools.HostX64.TargetX64.base 0386D1AEE8FE2A6800220CAE6A2D3B68A2E658557B5AC53DD7BF86EEE8044605
+Microsoft.VC.14.52.Tools.HostX64.TargetX64.Res.base 653D33EB66DF4E71E3BCAEDFA00AC0DE0E1934B0C2A17ED87E3AD99568C49B59
+Microsoft.VC.14.52.CRT.Headers.base 97FAC068E1B7D84D2596394523FFD13F4D93878F7313361D39BBF7579A803FE4
+Microsoft.VC.14.52.CRT.x64.Desktop.base 6E94791C63D5BD58F1495E2E0AB6C37756F1B06FC9400EF72C729EA0661413D3
+Microsoft.VC.14.52.CRT.x64.Store.base B42AF543B1261F0FCE5B88FB9FE876C1E3D7579CF768F37CBD676AA571942A07
+link.exe 14.52.37032.0 Valid CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+cl.exe 19.52.37032.0 Valid CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+lib.exe 14.52.37032.0 Valid CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Separate Visual Studio installation status after the test
+2026-12-18T05:51:01.7494566-08:00
+C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools 18.13.12514.329 complete=False reboot=False
+
+[Compiler and versions in the guest]
+2026-12-18T05:51:43.3348897-08:00
+rustc 1.100.1 (20ddd0171 2026-11-25)
+binary: rustc
+commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+commit-date: 2026-11-25
+host: x86_64-pc-windows-msvc
+release: 1.100.1
+LLVM version: 23.1.5
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+Microsoft (R) Incremental Linker Version 14.52.37032.0
+rustflags = ["-C", "target-feature=+fma"]
+link.exe 5aaf9365fabd86eb2a7f3fccd85c835e1453c462a93d44270058ba583414c276 14.52.37032.0 Valid CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+vcruntime140.dll 9d12c295fba8685169363c04bc6fccf59b411056a9e7ba4fb0c9925890c949f0 14.52.37032.0 Valid CN=Microsoft Windows Software Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+
+[Fresh downloads and Cargo build exit codes in the confirmed checkout]
+getnative exit 0 2026-12-18T05:39:59.9477057-08:00
+f53c87e732d8df63f04eb3bdb1d3d493343a1303
+getposim exit 0 2026-12-18T05:40:00.8041050-08:00
+getsparse exit 0 2026-12-18T05:40:00.8414688-08:00
+pin exit 0 2026-12-18T05:40:02.4369637-08:00
+266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+engine exit 0 2026-12-18T05:40:13.1535290-08:00
+new target 01-shallow-water
+01native exit 0 2026-12-18T05:40:24.2665208-08:00
+new target 02-baroclinic-ocean
+02native exit 0 2026-12-18T05:40:35.1440693-08:00
+new target 03-rotating-channel
+03native exit 0 2026-12-18T05:40:47.2555669-08:00
+new target 04-equatorial-topology
+04native exit 0 2026-12-18T05:41:01.8654583-08:00
+new target 05-warming-climate
+05native exit 0 2026-12-18T05:41:13.5926983-08:00
+new target 06-fjords-lakes
+06native exit 0 2026-12-18T05:41:26.9850581-08:00
+
+[Last executable link in each verbose Rust build log]
+Numbers give source lines in each local log. The compiler doubles backslashes.
+The linker invocation is shortened to the program name and path.
+engine (53, 56, 57, 60)
+INFO rustc_codegen_ssa::back::link preparing Executable to "C:\\Users\\WDAGUtilityAccount\\confirmed\\kelvin-wave\\.upstream\\target\\release\\build\\posim/1885d318e2a31ad6\\out\\posim.exe"
+invoking linker "C:\\Users\\WDAGUtilityAccount\\build-tools\\compiler\\Contents\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe" [arguments omitted]
+INFO rustc_codegen_ssa::back::link reporting linker output: flavor=Msvc(No)
+Finished `release` profile [optimized] target(s) in 10.63s
+01native (10032, 10035, 10036, 10039)
+INFO rustc_codegen_ssa::back::link preparing Executable to "C:\\Users\\WDAGUtilityAccount\\confirmed\\kelvin-wave\\01-shallow-water\\target\\release\\build\\shallow-water/94f73a2786ecc464\\out\\shallow_water.exe"
+invoking linker "C:\\Users\\WDAGUtilityAccount\\build-tools\\compiler\\Contents\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe" [arguments omitted]
+INFO rustc_codegen_ssa::back::link reporting linker output: flavor=Msvc(No)
+Finished `release` profile [optimized] target(s) in 11.00s
+02native (10032, 10035, 10036, 10039)
+INFO rustc_codegen_ssa::back::link preparing Executable to "C:\\Users\\WDAGUtilityAccount\\confirmed\\kelvin-wave\\02-baroclinic-ocean\\target\\release\\build\\baroclinic-ocean/f5b1c1c2ca57ce1b\\out\\baroclinic_ocean.exe"
+invoking linker "C:\\Users\\WDAGUtilityAccount\\build-tools\\compiler\\Contents\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe" [arguments omitted]
+INFO rustc_codegen_ssa::back::link reporting linker output: flavor=Msvc(No)
+Finished `release` profile [optimized] target(s) in 10.80s
+03native (10032, 10035, 10036, 10039)
+INFO rustc_codegen_ssa::back::link preparing Executable to "C:\\Users\\WDAGUtilityAccount\\confirmed\\kelvin-wave\\03-rotating-channel\\target\\release\\build\\rotating-channel/df35c62471a0abb4\\out\\rotating_channel.exe"
+invoking linker "C:\\Users\\WDAGUtilityAccount\\build-tools\\compiler\\Contents\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe" [arguments omitted]
+INFO rustc_codegen_ssa::back::link reporting linker output: flavor=Msvc(No)
+Finished `release` profile [optimized] target(s) in 11.77s
+04native (10032, 10035, 10036, 10039)
+INFO rustc_codegen_ssa::back::link preparing Executable to "C:\\Users\\WDAGUtilityAccount\\confirmed\\kelvin-wave\\04-equatorial-topology\\target\\release\\build\\equatorial-topology/6dbf2be57b0234a3\\out\\equatorial_topology.exe"
+invoking linker "C:\\Users\\WDAGUtilityAccount\\build-tools\\compiler\\Contents\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe" [arguments omitted]
+INFO rustc_codegen_ssa::back::link reporting linker output: flavor=Msvc(No)
+Finished `release` profile [optimized] target(s) in 14.42s
+05native (10032, 10035, 10036, 10039)
+INFO rustc_codegen_ssa::back::link preparing Executable to "C:\\Users\\WDAGUtilityAccount\\confirmed\\kelvin-wave\\05-warming-climate\\target\\release\\build\\warming-climate/f27cd284436bd0e6\\out\\warming_climate.exe"
+invoking linker "C:\\Users\\WDAGUtilityAccount\\build-tools\\compiler\\Contents\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe" [arguments omitted]
+INFO rustc_codegen_ssa::back::link reporting linker output: flavor=Msvc(No)
+Finished `release` profile [optimized] target(s) in 11.65s
+06native (10032, 10035, 10036, 10039)
+INFO rustc_codegen_ssa::back::link preparing Executable to "C:\\Users\\WDAGUtilityAccount\\confirmed\\kelvin-wave\\06-fjords-lakes\\target\\release\\build\\fjords-lakes/c6f725218bc2fcf9\\out\\fjords_lakes.exe"
+invoking linker "C:\\Users\\WDAGUtilityAccount\\build-tools\\compiler\\Contents\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe" [arguments omitted]
+INFO rustc_codegen_ssa::back::link reporting linker output: flavor=Msvc(No)
+Finished `release` profile [optimized] target(s) in 13.30s
+
+[Tests and checks before opening JupyterLab]
+2026-12-18T05:40:44.2119171-08:00
+support exit 0 2026-12-18T05:41:00.8308774-08:00
+package exit 0 2026-12-18T05:41:01.3988899-08:00
+01test exit 0 2026-12-18T05:41:01.9088551-08:00
+01check exit 0 2026-12-18T05:41:02.0356305-08:00
+01media exit 0 2026-12-18T05:41:02.3925663-08:00
+01probe exit 0 2026-12-18T05:41:03.9422789-08:00
+02test exit 0 2026-12-18T05:41:05.0149957-08:00
+02check exit 0 2026-12-18T05:41:05.1234222-08:00
+02media exit 0 2026-12-18T05:41:05.3810786-08:00
+02probe exit 0 2026-12-18T05:41:05.7012478-08:00
+03test exit 0 2026-12-18T05:41:06.5383049-08:00
+03check exit 0 2026-12-18T05:41:06.6174422-08:00
+03media exit 0 2026-12-18T05:41:06.9103349-08:00
+03probe exit 0 2026-12-18T05:41:07.1257463-08:00
+04test exit 0 2026-12-18T05:41:07.6642203-08:00
+04check exit 0 2026-12-18T05:41:07.7818213-08:00
+04media exit 0 2026-12-18T05:41:08.0712858-08:00
+04probe exit 0 2026-12-18T05:41:08.3787091-08:00
+05test exit 0 2026-12-18T05:41:15.9953700-08:00
+05check exit 0 2026-12-18T05:41:16.3199823-08:00
+05media exit 0 2026-12-18T05:41:17.0707240-08:00
+05probe exit 0 2026-12-18T05:41:17.6511890-08:00
+06test exit 0 2026-12-18T05:41:28.2281824-08:00
+06check exit 0 2026-12-18T05:41:28.3107755-08:00
+06media exit 0 2026-12-18T05:41:28.5110951-08:00
+06probe exit 0 2026-12-18T05:41:28.6701224-08:00
+support
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+package
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+01test
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+02test
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+03test
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+04test
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+05test
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+06test
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[Executable paths, hashes, architecture, linker version and runtime import]
+2026-12-18T05:41:46.0006348-08:00
+.upstream\target\release\posim.exe 2fef52f16d328f2280844ce49279acd4eac8a1d6fe750aac22030d9083c2bf05 x64 14.52 VCRUNTIME140.dll
+01-shallow-water\target\release\shallow-water.exe 9450fb6107a8130557a88e98c83edbb26682535a5f647854ad630220cb1e6098 x64 14.52 VCRUNTIME140.dll
+02-baroclinic-ocean\target\release\baroclinic-ocean.exe 84a17628c6017579553191ef4f3da0df2753c1bdf776217c928d0107e0319c53 x64 14.52 VCRUNTIME140.dll
+03-rotating-channel\target\release\rotating-channel.exe ed5b24e3ea968e5bad79889deefcffbc340bb087780107da32273e9b326023d9 x64 14.52 VCRUNTIME140.dll
+04-equatorial-topology\target\release\equatorial-topology.exe a669b2e68a08a333652fdd557363fe9e4a1c776054edfff6a5aca77044e4fe9d x64 14.52 VCRUNTIME140.dll
+05-warming-climate\target\release\warming-climate.exe b0045751dc24ed032ec2395a63e43464db4c480ac3690fe9b27610052654be10 x64 14.52 VCRUNTIME140.dll
+06-fjords-lakes\target\release\fjords-lakes.exe fa739bbc1e6b4897dd87365023fcbb74347979884eeb179f7a324b3f6e3809ec x64 14.52 VCRUNTIME140.dll
+
+[JupyterLab launchers and server ports]
+01-shallow-water process 11696
+port 8888
+02-baroclinic-ocean process 11888
+port 8889
+03-rotating-channel process 3908
+port 8890
+04-equatorial-topology process 1820
+port 8891
+05-warming-climate process 2808
+port 8892
+06-fjords-lakes process 6276
+port 8786
+
+[Live processes with notebooks open]
+Columns give program, process ID, executable hash, runtime signature status and runtime hash.
+The final two lines give the runtime location and the Edge file version.
+2026-12-18T05:42:14.1903318-08:00
+baroclinic-ocean 11888 84a17628c6017579553191ef4f3da0df2753c1bdf776217c928d0107e0319c53 Valid 9d12c295fba8685169363c04bc6fccf59b411056a9e7ba4fb0c9925890c949f0
+equatorial-topology 1820 a669b2e68a08a333652fdd557363fe9e4a1c776054edfff6a5aca77044e4fe9d Valid 9d12c295fba8685169363c04bc6fccf59b411056a9e7ba4fb0c9925890c949f0
+fjords-lakes 6276 fa739bbc1e6b4897dd87365023fcbb74347979884eeb179f7a324b3f6e3809ec Valid 9d12c295fba8685169363c04bc6fccf59b411056a9e7ba4fb0c9925890c949f0
+posim 8772 2fef52f16d328f2280844ce49279acd4eac8a1d6fe750aac22030d9083c2bf05 Valid 9d12c295fba8685169363c04bc6fccf59b411056a9e7ba4fb0c9925890c949f0
+posim 11436 2fef52f16d328f2280844ce49279acd4eac8a1d6fe750aac22030d9083c2bf05 Valid 9d12c295fba8685169363c04bc6fccf59b411056a9e7ba4fb0c9925890c949f0
+posim 12056 2fef52f16d328f2280844ce49279acd4eac8a1d6fe750aac22030d9083c2bf05 Valid 9d12c295fba8685169363c04bc6fccf59b411056a9e7ba4fb0c9925890c949f0
+posim 12384 2fef52f16d328f2280844ce49279acd4eac8a1d6fe750aac22030d9083c2bf05 Valid 9d12c295fba8685169363c04bc6fccf59b411056a9e7ba4fb0c9925890c949f0
+posim 12604 2fef52f16d328f2280844ce49279acd4eac8a1d6fe750aac22030d9083c2bf05 Valid 9d12c295fba8685169363c04bc6fccf59b411056a9e7ba4fb0c9925890c949f0
+posim 13456 2fef52f16d328f2280844ce49279acd4eac8a1d6fe750aac22030d9083c2bf05 Valid 9d12c295fba8685169363c04bc6fccf59b411056a9e7ba4fb0c9925890c949f0
+rotating-channel 3908 ed5b24e3ea968e5bad79889deefcffbc340bb087780107da32273e9b326023d9 Valid 9d12c295fba8685169363c04bc6fccf59b411056a9e7ba4fb0c9925890c949f0
+shallow-water 11696 9450fb6107a8130557a88e98c83edbb26682535a5f647854ad630220cb1e6098 Valid 9d12c295fba8685169363c04bc6fccf59b411056a9e7ba4fb0c9925890c949f0
+warming-climate 2808 b0045751dc24ed032ec2395a63e43464db4c480ac3690fe9b27610052654be10 Valid 9d12c295fba8685169363c04bc6fccf59b411056a9e7ba4fb0c9925890c949f0
+processes 12
+C:\Users\WDAGUtilityAccount\build-tools\compiler\Contents\VC\Tools\MSVC\14.52.37025\bin\Hostx64\x64\VCRUNTIME140.dll
+159.0.4402.55
+
+[After File > Shut Down on all six servers]
+2026-12-18T05:50:07.0052567-08:00
+01-shallow-water servers 0 kernels 0 notebook 2026-12-18T05:46:25.3605260-08:00
+02-baroclinic-ocean servers 0 kernels 0 notebook 2026-12-18T05:45:41.5076250-08:00
+03-rotating-channel servers 0 kernels 0 notebook 2026-12-18T05:45:02.4797530-08:00
+04-equatorial-topology servers 0 kernels 0 notebook 2026-12-18T05:44:16.7500448-08:00
+05-warming-climate servers 0 kernels 0 notebook 2026-12-18T05:43:37.6993840-08:00
+06-fjords-lakes servers 0 kernels 0 notebook 2026-12-18T05:42:47.4016381-08:00
+posim 0
+Edge 5
+still listening 0
+python 0
+01-shallow-water shutdown 3 errors 0
+02-baroclinic-ocean shutdown 3 errors 0
+03-rotating-channel shutdown 3 errors 0
+04-equatorial-topology shutdown 3 errors 0
+05-warming-climate shutdown 3 errors 0
+06-fjords-lakes shutdown 3 errors 0
+2026-12-18T05:50:07.8394988-08:00
+application errors 0
+Desktop Window Manager
+  Id StartTime
+  -- ---------
+4172 12/18/2026 5:33:14 AM
+
+[Saved notebook checks and fresh kernel executions]
+01saved exit 0 2026-12-18T05:50:22.2942927-08:00
+01execute exit 0 2026-12-18T05:50:24.9825572-08:00
+02saved exit 0 2026-12-18T05:50:25.0143215-08:00
+02execute exit 0 2026-12-18T05:50:27.5719619-08:00
+03saved exit 0 2026-12-18T05:50:27.6036205-08:00
+03execute exit 0 2026-12-18T05:50:30.2253092-08:00
+04saved exit 0 2026-12-18T05:50:30.2575237-08:00
+04execute exit 0 2026-12-18T05:50:32.8338592-08:00
+05saved exit 0 2026-12-18T05:50:32.8657834-08:00
+05execute exit 0 2026-12-18T05:50:35.4230814-08:00
+06saved exit 0 2026-12-18T05:50:35.4427226-08:00
+06execute exit 0 2026-12-18T05:50:38.0421868-08:00
+01 execute, standard error bytes 0
+14 posim outputs match the freshly executed notebook
+PASS  6 numerical comparisons and project file checks
+02 execute, standard error bytes 0
+19 posim outputs match the freshly executed notebook
+PASS  9 numerical comparisons and project file checks
+03 execute, standard error bytes 0
+21 posim outputs match the freshly executed notebook
+PASS  9 numerical comparisons and project file checks
+04 execute, standard error bytes 0
+14 posim outputs match the freshly executed notebook
+PASS  9 numerical comparisons and project file checks
+05 execute, standard error bytes 0
+21 posim outputs match the freshly executed notebook
+PASS  10 numerical comparisons and project file checks
+06 execute, standard error bytes 0
+33 posim outputs match the freshly executed notebook
+PASS  16 numerical comparisons and project file checks
+
+[After fresh executions]
+2026-12-18T05:50:55.3511036-08:00
+01-shallow-water servers 0 kernels 0 notebook 2026-12-18T05:46:25.3605260-08:00
+02-baroclinic-ocean servers 0 kernels 0 notebook 2026-12-18T05:45:41.5076250-08:00
+03-rotating-channel servers 0 kernels 0 notebook 2026-12-18T05:45:02.4797530-08:00
+04-equatorial-topology servers 0 kernels 0 notebook 2026-12-18T05:44:16.7500448-08:00
+05-warming-climate servers 0 kernels 0 notebook 2026-12-18T05:43:37.6993840-08:00
+06-fjords-lakes servers 0 kernels 0 notebook 2026-12-18T05:42:47.4016381-08:00
+posim 0
+Edge 5
+still listening 0
+python 0
+01-shallow-water shutdown 3 errors 0
+02-baroclinic-ocean shutdown 3 errors 0
+03-rotating-channel shutdown 3 errors 0
+04-equatorial-topology shutdown 3 errors 0
+05-warming-climate shutdown 3 errors 0
+06-fjords-lakes shutdown 3 errors 0
+2026-12-18T05:50:56.1753023-08:00
+application errors 0
+Desktop Window Manager
+  Id StartTime
+  -- ---------
+4172 12/18/2026 5:33:14 AM
+Seven unchanged executables
+Application log readable True

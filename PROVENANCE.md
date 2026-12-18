@@ -408,3 +408,138 @@ The host repackaged [f795368](https://github.com/once-ere/kelvin-wave/commit/f79
 The revised instructions appeared under **Run the lesson**. All six lessons were run and saved again using **Run → Run All Cells** and **Ctrl+S** in Edge. The [revised save record](support/verification/windows-sandbox-msvc-revised-2026-12-18.csv) covers the notebooks now published. All sources and 122 results matched across 20 code cells. The 18 media fingerprints matched the first run. The visual observations above apply to those same files. The second pass tested the new text, execution, saves and shutdown.
 
 All six tabs again closed automatically after **File → Shut Down** and confirmation. Before and after the six additional fresh executions, the test found no Python or posim process, no remaining server or kernel records and no listener on the six test ports. All six `check` and six `execute` commands passed. No matching Windows Application error or hang was recorded through 05:29:37 Pacific time.
+
+## Clean Windows 11 Sandbox build and interactive test
+
+On 18 December 2026 all seven Rust programs were compiled, linked and run inside a new Windows 11 Sandbox. All six lessons passed in JupyterLab there. The **guest** is the temporary Windows system inside Sandbox. The **host** is the computer running Sandbox. The guest downloaded all source code and tools itself.
+
+| Evidence from this run | What to check |
+|---|---|
+| [Selected guest log](support/verification/windows-sandbox-native-2026-12-18-build.txt) | Starting state, software versions, signatures, compiler records, program fingerprints, running processes and shutdown |
+| [JupyterLab saves](support/verification/windows-sandbox-native-2026-12-18-saves.csv) | Local save times, cell counts, number of results, final displayed values and file fingerprints |
+| [Measurements by lesson](support/verification/windows-sandbox-native-2026-12-18-media.csv) | Rust tests, numerical checks, graph and frame measurements, movie format and fingerprints of all 18 media files |
+
+### What the guest built
+
+The [Sandbox configuration](support/windows/Kelvin.wsb) allocated 16,384 MB and disabled the virtual graphics processor, microphone and camera. This test added one empty writable folder for guest logs and saved notebooks. The host used the [Sandbox command line](https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-cli) to run PowerShell under the signed-in guest account. The interactive work used the visible Sandbox desktop.
+
+At 05:33:24 Pacific time the guest reported 64-bit Windows 11 Enterprise, build 26100. The initial checks found no Git, Rust, Cargo, C++ compiler, linker, Python, Jupyter or FFmpeg commands. The standard Visual Studio, Windows Kits, Rust and project directories and the system copy of `vcruntime140.dll` were absent. All times in the records use the local offset UTC−08:00.
+
+The **Microsoft build** here means that Rust's compiler, `rustc`, compiled the Rust source for `x86_64-pc-windows-msvc`. Microsoft's linker, `link.exe`, joined the compiled code and libraries into Windows programs. Microsoft Visual C++ supplied the linker and support libraries. The Windows software development kit supplied Windows headers and libraries. The six lesson programs each start JupyterLab and perform checks. The seventh program, `posim.exe`, evaluates the notebook expressions through the rustSolveIt kernel.
+
+The **runtime** is support code that a running program calls. A dynamic-link library is a separate file Windows loads into a process. Here all seven programs imported `VCRUNTIME140.dll`. The preceding [host package test](#interactive-microsoft-build-in-edge-on-18-december-2026) built the runtime into the programs. A valid Windows digital signature identified its publisher as Microsoft Windows Software Compatibility Publisher, organization Microsoft Corporation. The signature applies to that library. The new Rust executables are local builds. A SHA-256 fingerprint is a value computed from all the bytes of a file. It lets us check which copy ran.
+
+### How the guest obtained the tools
+
+For ordinary use follow [First setup](#first-setup) and let Build Tools finish. The following details reproduce the specific tool selection in this test. **The complete Visual Studio Build Tools installation was still in progress at 05:51:01.** This run demonstrates compilation, linking, execution and shutdown with the files below. It does not measure a completed installation of the full workload.
+
+1. The guest installed Git for Windows 2.56.1.windows.2, Rust and Cargo 1.100.1 with the default Microsoft target, and Python 3.14.11 via the Python install manager. Rust setup ran while Build Tools was installing. The Jupyter packages in the log passed `python -m pip check`.
+2. The guest checked the SHA-256 fingerprint and Microsoft signature of the [Build Tools installer](https://download.visualstudio.microsoft.com/download/pr/9c7f87fc-cb71-46b9-8031-d25fdb20ff5a/dea6ceb162acfebec31d8e3b64f9e6b03dd7383cc43352061ea8d55217a71129/vs_BuildTools.exe). It started installation with [these options](https://learn.microsoft.com/en-us/visualstudio/install/use-command-line-parameters-to-install-visual-studio) `--quiet --wait --norestart --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended`. The installer reported version 18.13.12514.329.
+3. In the guest, the installer downloaded the five archives listed under **Build Tools payload.vsix files** in the log. For each package identifier, the test located its versioned folder under `C:\ProgramData\Microsoft\VisualStudio\Packages`. It compared the SHA-256 value of `payload.vsix` with the matching package's payload entry in the installer's `catalog.json`. It then extracted the `Contents/VC/*` entries from each archive with `tar.exe -xf $file -C $output 'Contents/VC/*'`, where `$file` is the archive path and `$output` is the new folder `$HOME\build-tools\compiler`. This depends on this installer layout and the packages still being present. Windows reported valid Microsoft Corporation signatures for `link.exe`, `cl.exe` and `lib.exe`.
+4. In `$HOME\build-tools`, the test used the Microsoft-signed [NuGet program](https://dist.nuget.org/win-x86-commandline/latest/nuget.exe) version 8.0.1 to obtain the [64-bit Windows kit](https://www.nuget.org/packages/Microsoft.Windows.SDK.CPP.x64/10.0.26100.9457) and its common files. Both packages passed the Microsoft author and NuGet repository signature checks. The commands below show the package selection and how to set the same search paths in a guest PowerShell window.
+
+```powershell
+$base = Join-Path $HOME 'build-tools'
+Set-Location $base
+.\nuget.exe install Microsoft.Windows.SDK.CPP.x64 -Version 10.0.26100.9457 -Source https://api.nuget.org/v3/index.json -OutputDirectory sdk -NonInteractive -DirectDownload -NoHttpCache
+if ($LASTEXITCODE) { throw 'Windows kit download failed' }
+foreach ($package in Get-ChildItem sdk -Recurse -Filter '*.nupkg') {
+    .\nuget.exe verify -Signatures $package.FullName
+    if ($LASTEXITCODE) { throw $package.FullName }
+}
+
+# The compiler folder name and the link.exe file version differ.
+$vc = Join-Path $base 'compiler\Contents\VC\Tools\MSVC\14.52.37025'
+$bin = Join-Path $vc 'bin\Hostx64\x64'
+$sdk = Join-Path $base 'sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c'
+$include = Join-Path $base 'sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0'
+$env:Path = "$bin;$env:Path"
+$env:LIB = "$vc\lib\x64;$sdk\ucrt\x64;$sdk\um\x64"
+$env:INCLUDE = "$vc\include;$include\ucrt;$include\shared;$include\um;$include\winrt"
+$env:VCINSTALLDIR = "$base\compiler\Contents\VC\"
+$env:VCToolsInstallDir = "$vc\"
+$env:VSCMD_ARG_TGT_ARCH = 'x64'
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = Join-Path $bin 'link.exe'
+$env:RUSTC_LOG = 'rustc_codegen_ssa::back::link=info'
+```
+
+### Compiling and checking the seven programs
+
+In an initial checkout, a PowerShell command using `Start-Process -Wait` stayed open after Cargo reported completion. A separate status check returned an empty exit code. Both trials were excluded. After the verified run, the stalled PowerShell process was stopped once it had no children and no compilation was active. The recorded run used a second download into `$HOME\confirmed\kelvin-wave` in the same clean guest. Each project had its own new `target` directory. Cargo could reuse dependency downloads made inside the guest. The test read both output streams concurrently with `System.Diagnostics.Process`, waited for each program and checked its numeric exit code.
+
+To repeat the builds, keep the environment above. Use a new `confirmed` folder. These commands show the equivalent steps in an interactive PowerShell window. The [lesson revision](https://github.com/once-ere/kelvin-wave/tree/f53c87e732d8df63f04eb3bdb1d3d493343a1303) and [engine revision](https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0/tree/266393f94aeae2f2bdc30c1062e0d3b69052a5ae) are fixed. Stop on any error. The option `--locked` requires the recorded dependency versions. The option `-vv` prints detailed build commands.
+
+```powershell
+Set-Location $HOME
+New-Item -ItemType Directory -Name confirmed -ErrorAction Stop
+Set-Location confirmed
+git clone https://github.com/once-ere/kelvin-wave.git
+Set-Location kelvin-wave
+git checkout --detach f53c87e732d8df63f04eb3bdb1d3d493343a1303
+git clone --filter=blob:none --no-checkout https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git .upstream
+git -C .upstream sparse-checkout set .cargo posim quantum physical_object special_functions sundials_rs vendor jupyter
+git -C .upstream checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+
+# Start in the engine directory so Cargo reads its fused multiply-add setting.
+Push-Location .upstream
+cargo build --release -p posim --locked -vv
+if ($LASTEXITCODE) { throw 'Engine build failed' }
+Pop-Location
+$lessons = Get-ChildItem -Directory -Filter '0*'
+foreach ($lesson in $lessons) {
+    Push-Location $lesson.FullName
+    cargo build --release --locked -vv
+    if ($LASTEXITCODE) { throw $lesson.Name }
+    Pop-Location
+}
+$env:RUSTC_LOG = ''
+```
+
+All seven builds returned zero. The upstream `spec_math` dependency used two deprecated Rust constants, `std::f64::NAN` and `std::f64::INFINITY`. Each final compiler trace named the same Microsoft linker, version 14.52.37032.0. Its `/dump /headers` and `/dump /dependents` reports showed a 64-bit x86 program, linker version 14.52 and the runtime import for each executable. At 05:42:14 the six launchers and six engine processes had the expected executable fingerprints. All twelve had loaded the signed `VCRUNTIME140.dll` from the guest's linker directory, version 14.52.37032.0. Keep that directory on the search path when starting the lessons this way.
+
+The guest used FFmpeg 8.1.1 Essentials for decoding and its companion `ffprobe` to count frames. The archive fingerprint matched the [Windows Package Manager record](https://github.com/microsoft/winget-pkgs/blob/master/manifests/g/Gyan/FFmpeg/Essentials/8.1.1/Gyan.FFmpeg.Essentials.installer.yaml). Extract the archive under `$base` for the commands below. Run them in the repository root. Each program name is its folder name without the number and hyphen.
+
+```powershell
+$env:Path = "$base\ffmpeg-8.1.1-essentials_build\bin;$env:Path"
+cargo test --manifest-path support/Cargo.toml --release --locked
+if ($LASTEXITCODE) { throw 'Shared tests failed' }
+cargo test --manifest-path support/windows/Cargo.toml --release --locked
+if ($LASTEXITCODE) { throw 'Packaging tests failed' }
+foreach ($lesson in $lessons) {
+    Push-Location $lesson.FullName
+    $exe = '.\target\release\' + $lesson.Name.Substring(3) + '.exe'
+    cargo test --release --locked
+    if ($LASTEXITCODE) { throw $lesson.Name }
+    foreach ($action in 'check','media') {
+        & $exe $action
+        if ($LASTEXITCODE) { throw "$action failed in $lesson" }
+    }
+    ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=codec_name,width,height,nb_read_frames,avg_frame_rate:format=duration -of json videos/wave.webm
+    if ($LASTEXITCODE) { throw 'Movie inspection failed' }
+    Pop-Location
+}
+```
+
+### What happened in the six JupyterLab tabs
+
+To run the lessons one at a time, stay in this PowerShell session. From the repository root, enter a numbered folder, for example `Set-Location 01-shallow-water`. Run `.\target\release\shallow-water.exe lab`, substituting the corresponding program name for each study. Follow [Run the lesson](#run-the-lesson). After shutdown, run that same executable with `check` and then `execute` in place of `lab`. Return with `Set-Location ..` before starting the next lesson.
+
+For this test the six launchers ran concurrently in their respective folders. Each opened a distinct server in Microsoft Edge inside the guest. The Edge file version was 159.0.4402.55. In each tab I chose **Run → Run All Cells**, checked the numbered results and **Idle**, saved with **Ctrl+S**, viewed the graph and figure, then played the embedded video from **0:00 to 0:08**. The times inside the pictures describe the model. Positions estimated from the axes are approximate.
+
+| Lesson and server port | Graph and initial figure | Motion observed in the player |
+|---|---|---|
+| 1 · Shallow water · 8888 | Energy declined faster offshore than crest height. The crest near 400 km faded away from the shore. | It passed about 550 km at 2.126 hours and 710 km at 4.369 hours. The pattern repeated at 5.609 hours. |
+| 2 · Baroclinic ocean · 8889 | Currents at the equator had opposite signs, about +9.34 and −0.49 cm/s. A blue centre separated red edges. | The red maximum reached about 3,700 km at 18.257 days and 7,800 km near 39 days. The centre was blue again at 49.554 days. |
+| 3 · Rotating channel · 8890 | The dashed front was steeper near 2 m. The separate solitary crest started at 2 m and weakened across the channel. | It passed 5 m near 3.012 seconds, then 8.2 m near 6.19 seconds, and reached 10 m at 7.947 seconds. |
+| 4 · Equatorial topology · 8891 | The straight Kelvin and curved Yanai branches rose. The equatorial crest at 4 lay between troughs at 2 and 6. | In the scaled coordinates the crest passed 5.5 at time 1.516 and 7.1 at 3.116. It reached the right edge at time 4. |
+| 5 · Warming climate · 8892 | The two speeds diverged from 15 m/s toward 6.61 and 16.12 m/s. Wet regions started near 1,500 and 7,500 km. | The first moved to about 3,700 km at 1.587 days and 6,100 km at 3.311 days. The pattern repeated at 4.309 days. |
+| 6 · Fjords and lakes · 8786 | Both currents weakened with distance. The fjord current exceeded the lake current. Red was strongest at the mouth near the shore. | The red band travelled inland to about 10 km at 4.547 hours and 20 km at 9.221 hours. The cycle ended at 12 hours. |
+
+### Cross-checks and shutdown
+
+* **Numerical results.** All 19 physics tests, eight shared tests and two packaging tests passed inside the guest. The six checks before launch passed all 59 numerical comparisons.
+* **Browser saves.** Before shutdown I copied out the six saved notebooks and verified their fingerprints against the guest. The comparison required the `posim` kernel, matching cell types and source text, consecutive execution counts from one and exactly the expected results in order. It joined text stored as arrays of lines before comparing. All 20 code cells and 122 displayed results matched. Saving in JupyterLab changed the file representation, which explains the separate saved and published fingerprints.
+* **Media.** The 18 guest files matched the published files byte for byte by SHA-256. The guest ran the [Rust media checks](support/src/draw/audit.rs) on those files. On each of 12 curves, 479 to 481 of 481 predicted locations had the expected colour within five pixels along each axis. The required minimum was 475. All six still figures matched the model exactly at 16,767 sampled field locations each.
+* **Video frames.** Each movie was an eight-second AV1 video, 1,000 by 560 pixels at 12 frames per second. The decoder read all 96 frames per movie, 576 in total. The test sampled the same 16,767 locations in every frame. No two consecutive sampled fields were identical. For each frame the test averaged the absolute differences from predicted red, green and blue values, each on a scale from 0 to 255. The largest frame average was 1.4411, below the limit of 5. The sampling excludes borders and labels. The interactive check covered the visible labels and playback.
+* **Shutdown.** I chose **File → Shut Down** and confirmed separately for each server. All six tabs closed automatically. At 05:50:07 all six logs contained shutdown messages and no matching Python fatal error, assertion, traceback, ignored exception, socket error 10038 or Jupyter error line. No Python or posim processes, Jupyter server or kernel records, or listeners on the six ports remained.
+* **Repeat after shutdown.** All six `check` and six `execute` commands returned zero. The fresh kernels reproduced all 122 results and the 59 numerical checks passed again. Each execution's error stream was empty. The shutdown checks still passed and all seven executable fingerprints were unchanged. From 05:33:24 to 05:50:56 the Windows Application log showed no event numbered 1000, 1001 or 1002 mentioning `python.exe`, `posim.exe` or `dwm.exe` (Desktop Window Manager). The viewer stayed responsive throughout the interactive test. These observations cover this run only.
