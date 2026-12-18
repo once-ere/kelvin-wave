@@ -50,7 +50,7 @@ fn axis_value(axis: (&str, f64, f64), frac: f64) -> f64 {
 
 fn canvas(axes: &Axes, kind: &str, grid: bool) -> String {
     let mut s = String::from(
-        "<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='560' font-family='Arial'><rect width='1000' height='560' fill='#faf9f4'/><rect x='36' y='26' width='6' height='52' fill='#008080'/>",
+        "<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='560' font-family='sans-serif'><rect width='1000' height='560' fill='#faf9f4'/><rect x='36' y='26' width='6' height='52' fill='#008080'/>",
     );
     label(&mut s, 58, 41, ("start", 16, TEAL), kind);
     label(&mut s, 57, 78, ("start", 31, INK), axes.title);
@@ -201,12 +201,35 @@ fn frame(m: &Map, opt: &usvg::Options, t: f64, mut csv: Option<&mut String>) -> 
     p
 }
 
+// Resolve the typeface only when publishing. Viewing and checking the
+// existing pictures and videos needs no locally installed drawing font.
+fn plot_font() -> std::path::PathBuf {
+    if let Some(path) = std::env::var_os("KELVIN_FONT") {
+        return path.into();
+    }
+    [
+        "C:/Windows/Fonts/arial.ttf",
+        "/System/Library/Fonts/Supplemental/Arial.ttf",
+        "/Library/Fonts/Arial.ttf",
+        "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+    ]
+    .iter()
+    .map(std::path::PathBuf::from)
+    .find(|file| file.is_file())
+    .expect("set KELVIN_FONT to the path of Arial or Liberation Sans Regular")
+}
+
 pub fn render(root: &Path, g: &Graph, m: &Map) {
     let mut opt = usvg::Options::default();
-    // Read a local typeface. No font files are copied into the repository.
-    let font = std::env::var("KELVIN_FONT").unwrap_or_else(|_| "C:/Windows/Fonts/arial.ttf".into());
-    opt.fontdb_mut()
-        .load_font_data(fs::read(font).expect("set KELVIN_FONT to Arial Regular"));
+    // Register the actual family in the file. Hard-coding Arial in the
+    // drawing would silently omit labels when only Liberation Sans is loaded.
+    let db = opt.fontdb_mut();
+    db.load_font_data(fs::read(plot_font()).expect("cannot read the plot font"));
+    let family = db.faces().next().expect("invalid plot font").families[0]
+        .0
+        .clone();
+    db.set_sans_serif_family(family);
     graph_image(g, &opt, root);
     let mut data = format!("{},{},{}\n", m.axes.x.0, m.axes.y.0, m.unit);
     frame(m, &opt, 0., Some(&mut data))

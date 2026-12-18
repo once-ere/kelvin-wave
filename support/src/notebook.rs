@@ -2,7 +2,11 @@
 //! including function definitions, before trusting the numerical comparisons.
 use crate::Study;
 use serde_json::{Value, json};
-use std::{fs, path::Path, process::Command};
+use std::{
+    fs,
+    path::{Path, PathBuf},
+    process::Command,
+};
 
 // Jupyter owns the Python process that connects to the Rust engine. The
 // upstream module starts IPKernelApp and returns after the event loop stops.
@@ -78,6 +82,22 @@ fn reject_shutdown_failures_even_after_the_last_answer() {
     assert!(!kernel_failed("[NbConvertApp] Converting notebook"));
 }
 
+// Both ways of running the lesson must use the same local engine. A program
+// called posim elsewhere on the machine might implement another grammar.
+fn engine(root: &Path) -> PathBuf {
+    let path = root
+        .parent()
+        .unwrap()
+        .join(".upstream/target/release")
+        .join(format!("posim{}", std::env::consts::EXE_SUFFIX));
+    assert!(
+        path.is_file(),
+        "Build posim first. Expected {}",
+        path.display()
+    );
+    path
+}
+
 fn jupyter(root: &Path, module: &str) -> Command {
     let upstream = root.parent().unwrap().join(".upstream");
     let local = root.join("target/jupyter");
@@ -90,13 +110,15 @@ fn jupyter(root: &Path, module: &str) -> Command {
         serde_json::to_vec_pretty(&spec).unwrap(),
     )
     .unwrap();
-    let mut cmd = Command::new("python");
+    // The two Unix kernels use python3 in the activated virtual environment.
+    // Keep the Windows launcher and its shutdown handling unchanged.
+    let mut cmd = Command::new(if cfg!(windows) { "python" } else { "python3" });
     cmd.args(["-m", module])
         .env("JUPYTER_PATH", &local)
         .env("JUPYTER_RUNTIME_DIR", local.join("runtime"))
         .env("IPYTHONDIR", local.join("ipython"))
         .env("PYTHONPATH", upstream.join("jupyter"))
-        .env("POSIM_BIN", upstream.join("target/release/posim.exe"))
+        .env("POSIM_BIN", engine(root))
         .env("PYTHONUTF8", "1");
     cmd
 }
@@ -251,7 +273,7 @@ pub fn verify(root: &Path, study: &Study, build: bool, live: bool, publish: &imp
         add(false, explanation);
     }
     publish("lesson.posim", &script);
-    let out = Command::new("../.upstream/target/release/posim.exe")
+    let out = Command::new(engine(root))
         .args(["--script", "lesson.posim"])
         .output()
         .expect("build posim first");

@@ -140,6 +140,21 @@ fn plots_decode_and_sample_tables_are_finite() {
         for file in ["figures/field.png", "graphs/comparison.png"] {
             let pic = Pixmap::load_png(dir.join(file)).unwrap();
             assert_eq!((pic.width(), pic.height()), (1000, 560));
+            // An unavailable font can leave every curve and colour intact
+            // while erasing the text. Look for dark ink in three regions
+            // that contain only the title and the two axis labels.
+            for (left, right, top, bottom) in
+                [(55, 980, 50, 85), (100, 950, 517, 555), (5, 45, 145, 473)]
+            {
+                let ink: usize = (top..bottom)
+                    .map(|y| {
+                        (left..right)
+                            .filter(|&x| pic.pixel(x, y).unwrap().red() < 100)
+                            .count()
+                    })
+                    .sum();
+                assert!(ink > 80, "missing plot label in {file} at {left},{top}");
+            }
             // Catch a completely blank area even if there are axis labels.
             let mut colours = std::collections::HashSet::new();
             for y in (150..470).step_by(3) {

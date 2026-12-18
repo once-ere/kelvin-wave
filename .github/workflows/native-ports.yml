@@ -1,0 +1,74 @@
+name: Native Kelvin lessons
+on: workflow_dispatch
+permissions:
+  contents: read
+
+jobs:
+  lessons:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-24.04, ubuntu-26.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Install the decoder, typeface and notebook tools
+        run: |
+          uname -sm
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            sw_vers
+            xcode-select -p
+            command -v ffmpeg || brew install ffmpeg
+            command -v jq || brew install jq
+          else
+            cat /etc/os-release
+            sudo apt-get update -qq
+            sudo apt-get install -y ffmpeg fonts-liberation jq
+          fi
+          rustup toolchain install stable --profile minimal
+          echo 'RUSTUP_TOOLCHAIN=stable' >> "$GITHUB_ENV"
+          python3 -m venv .venv
+          . .venv/bin/activate
+          python3 -m pip install --quiet jupyterlab ipykernel nbconvert
+          python3 -V
+          python3 -m pip list | grep -E '^(jupyterlab |ipykernel |nbconvert |pyzmq )'
+          ffmpeg -version | sed -n '1p'
+      - name: Compile the matching engine
+        run: |
+          rustc -vV
+          cargo -V
+          bash ports/engine.sh
+      - name: Test the published lessons and media
+        run: |
+          . .venv/bin/activate
+          bash ports/verify.sh
+          git diff --exit-code --stat
+      - name: Start and stop each JupyterLab server
+        run: |
+          . .venv/bin/activate
+          bash ports/test-server.sh
+      - name: Regenerate and verify in this disposable runner only
+        run: |
+          . .venv/bin/activate
+          for lesson in 0[1-6]-*; do
+            (
+              cd "$lesson"
+              echo "Publishing $lesson"
+              bin="target/release/${lesson#*-}"
+              "$bin" build
+              "$bin" check
+              "$bin" execute
+              "$bin" media
+              ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=codec_name,width,height,nb_read_frames,avg_frame_rate:format=duration videos/wave.webm
+            )
+          done
+          cargo test --release --locked --manifest-path support/Cargo.toml
