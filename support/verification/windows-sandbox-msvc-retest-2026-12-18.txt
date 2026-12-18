@@ -1,0 +1,101 @@
+Windows Sandbox on 18 December 2026
+Tested project revision f795368
+Rust target x86_64-pc-windows-msvc
+Guest ports 8888, 8889, 8890, 8891, 8892, 8982 in project order
+
+SHA-256 fingerprints for this particular build
+The guest files matched these host files. Rebuilding with other tools or paths
+can produce different executable bytes.
+
+posim.exe 70802e35b85c41596d13165d507d03ec1e098b75d8d250e8f708878f68d6e0ea
+shallow-water.exe a4730bc98a6fc6230b25b4efc443b401d7bc31c313ebff783c7768682f47809b
+baroclinic-ocean.exe 8d08bee5f78418a7c2442c1a809c2f82f3b89e8cb44ea676e083443c23a51594
+rotating-channel.exe a553c714c4424d0b8f73609c2eef62692fcba818e65dde69fa154209c4b4666c
+equatorial-topology.exe d7a35cae32f442b66eb98027aa01450c2029b7b2ca00cd3ce01f5fe2ba371823
+warming-climate.exe 4ada8e3436ce62afc634ca46a2098dfda6bd46a8d67304a5bc2306438550c4ec
+fjords-lakes.exe 50dd60b32064f645ea23498de644c981efca2d44bc9ca807d40c8afe49632d4e
+
+Selected output from the guest after the interactive saves and shutdowns
+The first and last sets of counts bracket the additional check and execute runs.
+The servers and kernels columns count Jupyter runtime files for each project.
+The shutdown and errors columns count matching lines per server log.
+The three shutdown lines describe one shutdown. The application errors count
+uses Windows Application events 1000, 1001 and 1002 mentioning python.exe,
+posim.exe or dwm.exe since 04:27:18 Pacific time. The timestamps include
+the time zone offset. The saved notebook file times precede the shutdowns.
+
+2026-12-18T05:29:20.8550297-08:00
+01-shallow-water servers 0 kernels 0 notebook 2026-12-18T05:27:51.3635753-08:00
+02-baroclinic-ocean servers 0 kernels 0 notebook 2026-12-18T05:27:41.7968015-08:00
+03-rotating-channel servers 0 kernels 0 notebook 2026-12-18T05:27:32.3662548-08:00
+04-equatorial-topology servers 0 kernels 0 notebook 2026-12-18T05:27:22.8120192-08:00
+05-warming-climate servers 0 kernels 0 notebook 2026-12-18T05:26:55.2300912-08:00
+06-fjords-lakes servers 0 kernels 0 notebook 2026-12-18T05:26:39.9220527-08:00
+posim 0
+7 matching exe hashes
+still listening 0
+python 0
+01-shallow-water shutdown 3 errors 0
+02-baroclinic-ocean shutdown 3 errors 0
+03-rotating-channel shutdown 3 errors 0
+04-equatorial-topology shutdown 3 errors 0
+05-warming-climate shutdown 3 errors 0
+06-fjords-lakes shutdown 3 errors 0
+2026-12-18T05:29:21.2885502-08:00
+application errors 0
+01-shallow-water check
+14 posim outputs match the saved notebook
+PASS  6 numerical comparisons and project file checks
+01-shallow-water execute
+14 posim outputs match the freshly executed notebook
+PASS  6 numerical comparisons and project file checks
+02-baroclinic-ocean check
+19 posim outputs match the saved notebook
+PASS  9 numerical comparisons and project file checks
+02-baroclinic-ocean execute
+19 posim outputs match the freshly executed notebook
+PASS  9 numerical comparisons and project file checks
+03-rotating-channel check
+21 posim outputs match the saved notebook
+PASS  9 numerical comparisons and project file checks
+03-rotating-channel execute
+21 posim outputs match the freshly executed notebook
+PASS  9 numerical comparisons and project file checks
+04-equatorial-topology check
+14 posim outputs match the saved notebook
+PASS  9 numerical comparisons and project file checks
+04-equatorial-topology execute
+14 posim outputs match the freshly executed notebook
+PASS  9 numerical comparisons and project file checks
+05-warming-climate check
+21 posim outputs match the saved notebook
+PASS  10 numerical comparisons and project file checks
+05-warming-climate execute
+21 posim outputs match the freshly executed notebook
+PASS  10 numerical comparisons and project file checks
+06-fjords-lakes check
+33 posim outputs match the saved notebook
+PASS  16 numerical comparisons and project file checks
+06-fjords-lakes execute
+33 posim outputs match the freshly executed notebook
+PASS  16 numerical comparisons and project file checks
+2026-12-18T05:29:36.8984561-08:00
+01-shallow-water servers 0 kernels 0 notebook 2026-12-18T05:27:51.3635753-08:00
+02-baroclinic-ocean servers 0 kernels 0 notebook 2026-12-18T05:27:41.7968015-08:00
+03-rotating-channel servers 0 kernels 0 notebook 2026-12-18T05:27:32.3662548-08:00
+04-equatorial-topology servers 0 kernels 0 notebook 2026-12-18T05:27:22.8120192-08:00
+05-warming-climate servers 0 kernels 0 notebook 2026-12-18T05:26:55.2300912-08:00
+06-fjords-lakes servers 0 kernels 0 notebook 2026-12-18T05:26:39.9220527-08:00
+posim 0
+7 matching exe hashes
+still listening 0
+python 0
+01-shallow-water shutdown 3 errors 0
+02-baroclinic-ocean shutdown 3 errors 0
+03-rotating-channel shutdown 3 errors 0
+04-equatorial-topology shutdown 3 errors 0
+05-warming-climate shutdown 3 errors 0
+06-fjords-lakes shutdown 3 errors 0
+2026-12-18T05:29:37.0095645-08:00
+application errors 0
+DONE
