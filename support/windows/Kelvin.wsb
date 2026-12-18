@@ -1,0 +1,6 @@
+<Configuration>
+  <VGpu>Disable</VGpu>
+  <MemoryInMB>16384</MemoryInMB>
+  <AudioInput>Disable</AudioInput>
+  <VideoInput>Disable</VideoInput>
+</Configuration>
