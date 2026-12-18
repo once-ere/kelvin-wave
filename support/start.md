@@ -4,8 +4,19 @@ This notebook is a document you can run one block at a time. Each block is calle
 
 ## First setup
 
-1. Use Windows 11 on a 64-bit Intel or AMD processor that supports fused multiply-add, an instruction that multiplies and adds in one operation. Install [Git](https://git-scm.com/download/win) to download the files, [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) with Desktop development with C++ for the Windows linker, [Rust](https://rustup.rs/) with its default Microsoft toolchain and [Python](https://www.python.org/downloads/windows/) with the option to add it to PATH. Rust includes **Cargo**, the program that builds and tests the code. Python runs the JupyterLab notebook interface.
-2. Open PowerShell from Start in a folder you can write to. Copy the following lines in order, waiting for each to finish. If you already downloaded this repository, open PowerShell in its top folder and skip the first two lines. Use the upstream download and checkout lines once per copy. Stop if a command reports an error.
+1. Use Windows 11 on a 64-bit Intel or AMD processor with fused multiply-add, an instruction that multiplies and adds in one operation. Install [Git for Windows](https://git-scm.com/download/win) with the default choices to download the projects.
+2. Install [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/). Select **Desktop development with C++** and keep the recommended components. These include the linker, which joins compiled code into a program. Then install [Rust](https://rustup.rs/) with the default choices. Rust includes **Cargo**, the program that builds and tests the code. If Build Tools takes too long in Windows Sandbox, see the optional route below.
+3. [Download the Python install manager for Windows](https://www.python.org/downloads/windows/). Open the downloaded `.msix` package and select **Install**. If Windows has no app to open it, open **Downloads** in File Explorer, right-click empty space and choose **Open in Terminal** or open PowerShell there. Run `Add-AppxPackage -Path .\python-manager-26.5.msix` with the actual downloaded file name. Open a new PowerShell window from Start. Run `py install 3.14` to install Python, which runs JupyterLab. If you already installed Python 3.14 using the standalone installer with **Add python.exe to PATH**, skip the manager and the `py install` command.
+4. In a new PowerShell window, run `git --version`, `cargo --version` and `python --version` one at a time. Each should print a version number. If Windows cannot find one, check its installation and reopen PowerShell before continuing.
+
+**Optional route for Windows Sandbox.** The Microsoft installer can spend several minutes on each component. To work while it finishes, install Rust first. If asked about missing C++ tools, choose to continue without installing them again. The following two lines install and select Rust's GNU tools, which supply their own linker. Run them before building anything. The second line applies only to this PowerShell window. Repeat it in each new window you use for this route.
+
+```powershell
+rustup toolchain install stable-x86_64-pc-windows-gnu --profile minimal --no-self-update
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-gnu'
+```
+
+**Download and build once.** Start in a folder you can write to. Copy the following lines in order, waiting for each to finish. If you already have this repository, start in its top folder and skip the first two lines. The folder `.upstream` holds rustSolveIt. Stop if a command reports an error.
 
 ```powershell
 git clone https://github.com/once-ere/kelvin-wave.git
@@ -17,7 +28,10 @@ Push-Location .upstream
 cargo build --release -p posim --locked
 Pop-Location
 python -m pip install jupyterlab ipykernel nbconvert
+python -m pip check
 ```
+
+A warning that Python scripts are outside `PATH`, the list of places Windows searches for programs, is harmless here. These commands start Python directly. The last line should report **No broken requirements found**.
 
 ## Open this lesson
 
@@ -33,7 +47,7 @@ cargo run --release --locked -- lab
 
 ## Run the lesson
 
-1. **posim** is rustSolveIt's calculation engine. Its **kernel**, the program connecting cells to the engine, should appear as **posim (physical_object)** in the browser. Open `lesson.ipynb` from the file list if needed. Choose **Run → Run All Cells**, or select the first cell and press **Shift+Enter** repeatedly. Wait for the numbers beside the code to appear. If the kernel is missing, close the server and restart with the last command from this project folder. A missing executable usually means the build in `.upstream` failed.
-2. A line beginning with `let` stores a value. A line beginning with `def` defines a function, a rule for calculating a value from inputs. A bare expression prints its value. The messages “set” and “defined” confirm setup. In code, `*` means multiply, `/` means divide, `sqrt` takes the positive square root, and `1e-4` means 0.0001. Read the predictions before each calculation. The last sections explain the graph, the colour figure and the eight-second video. The first two pictures are still images. Scroll past them to **Video** and press the triangle inside the player. The playback clock should advance from 0:00 to 0:08. The clock inside the picture shows time in the model. If the player is blank, open the project's `videos` folder in Windows File Explorer and drag `wave.webm` onto a new Chrome tab. Opening that file from JupyterLab's file list can give a text encoding error.
+1. **posim** is rustSolveIt's calculation engine. Its **kernel**, the program connecting cells to the engine, should appear as **posim (physical_object)** in the browser. Open `lesson.ipynb` from the file list if needed. Wait for **Idle** at the bottom. If the Run menu stays grey, click inside the notebook. Choose **Run → Run All Cells**, or select the first cell and press **Shift+Enter** repeatedly. Wait for the numbers beside the code to appear. If the kernel is missing, close the server and restart with the last command from this project folder. A missing executable usually means the build in `.upstream` failed.
+2. A line beginning with `let` stores a value. A line beginning with `def` defines a function, a rule for calculating a value from inputs. A bare expression prints its value. The messages “set” and “defined” confirm setup. In code, `*` means multiply, `/` means divide, `sqrt` takes the positive square root, and `1e-4` means 0.0001. Read the predictions before each calculation. The last sections explain the graph, the colour figure and the eight-second video. If the page jumps to the last answer, scroll up to find the graph. The first two pictures are still images. Scroll past them to **Video** and press the triangle inside the player. The playback clock should advance from 0:00 to 0:08. The clock inside the picture shows time in the model. If the player is blank, open the project's `videos` folder in Windows File Explorer and drag `wave.webm` onto a new browser tab. Opening that file from JupyterLab's file list can give a text encoding error.
 3. To experiment, use **File → Save Notebook As** and choose a new name. Change one input and run all cells in order. The images, tables and video show the published inputs. Cell edits affect printed results only. Use **Kernel → Restart Kernel and Run All Cells** on the original to start over. Stop the server with **Ctrl+C** in PowerShell and confirm if prompted.
 4. After stopping the server, `cargo run --release --locked -- execute` runs the published cell sources through Jupyter and compares them with the saved lesson. `cargo run --release --locked -- build` regenerates the published files from `chapter.md` and `src/lib.rs`, replacing the notebook and media. Use a spare copy for that command. For a terminal-only run use `..\.upstream\target\release\posim.exe --script lesson.posim`. A successful Cargo check ends with **PASS**. To start another lesson in the same PowerShell window, use `Set-Location ..` to return to `kelvin-wave`.

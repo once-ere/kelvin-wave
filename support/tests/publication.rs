@@ -70,6 +70,12 @@ fn instructions_precede_executed_cells_and_all_displays_are_saved() {
         assert_eq!(book["nbformat"], 4);
         let cells = book["cells"].as_array().unwrap();
         let intro = cells[0]["source"].as_str().unwrap();
+        // A clean Windows guest may have neither Python nor a Microsoft linker.
+        // Keep the setup and the optional linker choice ahead of the first build.
+        let setup = intro.split_once("cargo build").unwrap().0;
+        assert!(setup.contains("py install 3.14"));
+        assert!(setup.contains("$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-gnu'"));
+        assert!(intro.contains("python -m pip check"));
         assert!(intro.contains("Shift+Enter") && intro.contains("cargo test"));
         assert!(intro.contains("0:08") && intro.contains("Windows File Explorer"));
         let mut players = 0;
