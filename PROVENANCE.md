@@ -286,3 +286,34 @@ The final clone used [a7b959d](https://github.com/once-ere/kelvin-wave/commit/a7
 The Sandbox viewer stopped updating during the long installation. Reconnecting and restarting the guest's desktop window manager did not restore its picture. After saving the test evidence and stopping the servers, the test restarted only the disposable guest. [Windows Sandbox preserves data across in-guest restarts](https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/). The tools and files were still present. All six JupyterLab servers launched again and connected to their kernels. The viewer remained black. The Microsoft runs therefore establish successful builds, fresh Jupyter executions and JupyterLab connections. The six interactive **Run All Cells** operations, manual saves and visual playback checks were performed earlier in this same guest with the GNU build. The later automatic saves are excluded from the interactive results.
 
 All six final servers received shutdown requests. The independent port and process check found zero remaining listeners on their ports, zero project server records and no Cargo or posim processes. In the last command-line repeat, Windows logged a Python application error at 21:10:47 during study 6. All 33 replies and 16 numerical checks for that study still matched. The intermittent process failure remains unresolved. A passing numerical check does not establish a clean process exit for every child kernel.
+
+### Windows kernel shutdown repair, 18 December 2026
+
+This retest supersedes the unresolved shutdown result above. A kernel is the process that connects the browser to the Rust engine. It uses ZeroMQ, a message library, to exchange requests and replies over communication endpoints called sockets. The Windows failure occurred when the session was closing. The program running the notebook could exit successfully even when its child process crashed.
+
+The [launcher](support/src/notebook.rs) still runs the pinned upstream `posim_kernel` module. On Windows the Rust code supplies a short Python startup command to Jupyter. [Python's module runner](https://docs.python.org/3.14/library/runpy.html#runpy.run_module) runs the original entry point. When its event loop returns normally, the command [unregisters](https://docs.python.org/3.14/library/atexit.html#atexit.unregister) the kernel application's exit callback and invokes that same [close method](https://github.com/ipython/ipykernel/blob/main/ipykernel/kernelapp.py) immediately. This lets the kernel stop its worker threads and close its sockets while Python is still running. Startup errors leave the original callback registered. The command takes no code from the notebook. The calculations, plots, video generation and checks remain Rust. There is no change to the upstream files or installed packages.
+
+This is a repair to the order of shutdown. The tests do not identify which individual socket failed. The launcher retains signal interrupts and now rejects captured native assertions and Python fatal errors during `execute`, even with a zero exit status from the parent. This check is a second line of defence. It cannot detect a child failure that emits no diagnostic.
+
+The fresh Windows 11 guest used Python 3.14.11, JupyterLab 4.7.0, ipykernel 7.4.0, jupyter_client 8.10.0, nbconvert 7.18.0 and pyzmq 27.3.0. The initial attempt to run copied programs without the Visual C++ runtime failed at startup and is excluded. The following measurements use the working runtime.
+
+* With the original launcher settings from [b24edb4](https://github.com/once-ere/kelvin-wave/commit/b24edb4), three rounds of all six notebooks returned the expected output counts and zero parent status. Four of the 18 runs reported the native socket assertion, once each in studies 1 and 4 and twice in study 6.
+* A separate diagnostic used Jupyter's kernel manager to start a fresh process, wait for readiness, execute `sqrt(4)`, stop the client channels, request shutdown and read the process exit status. With the original command, 6 of 24 exited with zero, 15 with one and 3 with Windows status `0x40000015`. Only the last three are counted as native crashes. With the revised command all 60 exited with zero. No retries were discarded.
+* On the host all 19 physics tests, the five shared unit tests and the three publication tests passed. Each project also passed formatting, Clippy with warnings denied, `check`, `execute` and `media`. The host used Rust 1.100.1 for `x86_64-pc-windows-msvc`, Python 3.14.5 and ipykernel 7.1.0.
+* The [per-project results](support/verification/windows-shutdown-2026-12-18.csv) record six more rounds of the full notebooks in the guest, using the rebuilt programs. All 36 executions passed. Each round matched all 122 replies and all 59 numerical comparisons. No Windows Application event 1000, 1001 or 1002 for Python, posim or the desktop window manager appeared from 04:22:29 through 04:24:29 Pacific time. No Python or posim process was left. The error-byte column measures the Rust program's standard error stream. The launcher checks the separate output of nbconvert internally.
+
+To repeat the full stress test, build as above, then run the following in the repository root. In Windows Event Viewer open **Windows Logs → Application** and check the same time interval for errors from `python.exe`. A finite run cannot exclude every timing-dependent failure.
+
+```powershell
+Get-Date
+foreach ($round in 1..6) {
+    foreach ($study in Get-ChildItem -Directory -Filter '0*') {
+        Push-Location $study.FullName
+        try {
+            cargo run --release --locked -- execute
+            if ($LASTEXITCODE -ne 0) { throw "Failed in $study on round $round" }
+        } finally { Pop-Location }
+    }
+}
+Get-Date
+```

@@ -4,18 +4,39 @@ use crate::Study;
 use serde_json::{Value, json};
 use std::{fs, path::Path, process::Command};
 
-// The upstream specification asks for an interrupt message. On Windows the
-// Python kernel rejects that message, including during a normal shutdown.
-// Use Jupyter's operating-system signal instead, only in our local copy.
+// Jupyter owns the Python process that connects to the Rust engine. The
+// upstream module starts IPKernelApp and returns after the event loop stops.
+// On Windows, finish its normal socket cleanup *before* Python finalization.
+// The same bound method was registered at startup. Unregister it only after
+// a normal return, so errors during startup still have the fallback handler.
+// The argument to Python's -c runs the pinned module, never notebook text.
+const WINDOWS_KERNEL: &str = "import atexit, runpy
+from ipykernel.kernelapp import IPKernelApp
+runpy.run_module('posim_kernel', run_name='__main__')
+app = IPKernelApp.instance()
+atexit.unregister(app.close)
+app.close()";
+
 fn local_kernel_spec(mut spec: Value, windows: bool) -> Value {
     if windows {
+        // Guard the pinned entry point. Preserve the connection-file argument
+        // and any flags after the module name verbatim, without a shell.
+        let args = spec["argv"].as_array_mut().expect("kernel command");
+        assert_eq!(
+            args.get(1..3),
+            Some([json!("-m"), json!("posim_kernel")].as_slice()),
+            "review the upstream kernel entry point"
+        );
+        args[1] = json!("-c");
+        args[2] = json!(WINDOWS_KERNEL);
+        // Windows ipykernel rejects a message interrupt during shutdown.
         spec["interrupt_mode"] = json!("signal");
     }
     spec
 }
 
 #[test]
-fn windows_changes_only_the_local_interrupt_method() {
+fn windows_wraps_only_the_pinned_module_and_selects_signal() {
     let original = json!({
         "argv": ["python", "-m", "posim_kernel", "-f", "{connection_file}"],
         "display_name": "posim (physical_object)",
@@ -23,10 +44,38 @@ fn windows_changes_only_the_local_interrupt_method() {
         "interrupt_mode": "message"
     });
     assert_eq!(local_kernel_spec(original.clone(), false), original);
-    let mut windows = local_kernel_spec(original.clone(), true);
-    assert_eq!(windows["interrupt_mode"], "signal");
-    windows["interrupt_mode"] = json!("message");
-    assert_eq!(windows, original);
+    let mut expected = original.clone();
+    expected["argv"] = json!(["python", "-c", WINDOWS_KERNEL, "-f", "{connection_file}"]);
+    expected["interrupt_mode"] = json!("signal");
+    assert_eq!(local_kernel_spec(original, true), expected);
+}
+
+#[test]
+#[should_panic(expected = "review the upstream kernel entry point")]
+fn never_redirect_an_unrecognized_kernel() {
+    local_kernel_spec(json!({"argv":["python", "-m", "another_kernel"]}), true);
+}
+
+// A successful nbconvert exit alone missed a native crash in its child.
+fn kernel_failed(stderr: &str) -> bool {
+    stderr.lines().any(|line| {
+        line.contains("Assertion failed:")
+            || line.contains("Fatal Python error:")
+            || line.contains("Windows fatal exception:")
+            || line.contains("Exception ignored in atexit callback")
+    })
+}
+
+#[test]
+fn reject_shutdown_failures_even_after_the_last_answer() {
+    assert!(kernel_failed(
+        "Converting notebook\nAssertion failed: Socket operation on non-socket [10038]"
+    ));
+    assert!(kernel_failed("Fatal Python error: Aborted"));
+    assert!(kernel_failed(
+        "Exception ignored in atexit callback: cleanup"
+    ));
+    assert!(!kernel_failed("[NbConvertApp] Converting notebook"));
 }
 
 fn jupyter(root: &Path, module: &str) -> Command {
@@ -143,10 +192,10 @@ fn execute(root: &Path, book: &mut Value) {
         .arg(path)
         .output()
         .expect("install JupyterLab in the active Python environment");
+    let stderr = String::from_utf8_lossy(&result.stderr);
     assert!(
-        result.status.success(),
-        "{}",
-        String::from_utf8_lossy(&result.stderr)
+        result.status.success() && !kernel_failed(&stderr),
+        "{stderr}"
     );
     let actual: Value = serde_json::from_slice(&result.stdout).expect("executed notebook");
     let cells = book["cells"].as_array_mut().unwrap();
