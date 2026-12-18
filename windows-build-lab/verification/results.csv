@@ -1,0 +1,8 @@
+date,example,build_system,uses_vcpkg,direct_vcruntime140_import,direct_z_dll_import,host_exit,sandbox_after_install_exit,observed_result
+2026-12-18,Rust static,Cargo,no,no,no,0,0,6.50 cubic metres
+2026-12-18,Rust dynamic,Cargo,no,yes,no,0,0,6.50 cubic metres
+2026-12-18,C3 lag,c3c and link.exe,no,yes,no,0,0,2 samples and squared error 1 and 8 metres per second
+2026-12-18,C3 surge,CMake and Ninja,no,yes,no,0,0,index 4 and excess 15 cm and repaired value 18 cm
+2026-12-18,C3 packet,c3c and link.exe,yes,yes,yes,0,0,CRC-32 cbf43926 and 72 of 72 single-bit changes detected
+2026-12-18,C3 buoy,CMake and Ninja,yes,yes,yes,0,0,256 bytes to 43 and all 256 bytes restored and damaged checksum rejected
+2026-12-18,Python calling fit.dll,cl.exe and CPython,no,yes,no,0,0,3 tests passed with intercept 2.200000 cm and slope 2.933333 cm per minute

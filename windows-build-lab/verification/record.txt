@@ -1,0 +1,46 @@
+Windows build lab, 18 December 2026
+All times below use Pacific standard time, UTC minus eight hours.
+
+Sections 5 through 7 and 14 through 15 in the guide give the reproduction steps.
+All programs were compiled on the x64 host. The Windows 11 build 26100 guest
+already had Python. The controller sent the files through an existing Sandbox
+mapping and invoked PowerShell in the guest through wsb exec. The new Examples.wsb
+configuration was generated and parsed separately. Its only mapping points to the
+prepared folder, requests read-only access and names C:\LabInput as the destination.
+The test did not open a separate viewer from that file.
+
+The installer was fetched from https://aka.ms/vc14/vc_redist.x64.exe in the guest.
+SHA-256 of that particular download
+7aca0477c32519e54d888102ecf02495c8c05f83d61858a73bf75958ddc29835
+The link can deliver a newer package. See runtime.csv for the publisher checks.
+The tester checked the signature and digest again immediately before installation.
+
+Before installation, the static Rust executable exited 0 and printed 6.50.
+The dynamic executable exited -1073741515 (0xC0000135) with empty standard output.
+The guest installer ran from 04:58:17 to 05:02:19 using /install /quiet /norestart.
+It exited 0. The same dynamic executable then printed 6.50 and exited 0.
+
+The two batches in transfers.csv identify the packages tested before and after
+the runtime installation and after the final rebuild, respectively. In each
+case the guest compared SHA-256 values against the host copies before running.
+Build timestamps can change file hashes across builds. These are transfer checks,
+not a requirement that new compilations reproduce identical files. No installers
+or compiled test binaries are distributed in this repository.
+
+results.csv records the final replay. Direct imports were checked with Microsoft
+DUMPBIN /DEPENDENTS on the six executables and the Python example's fit.dll.
+In the last row the imports describe fit.dll and the exit code describes Python.
+The three Rust tests ran under Cargo for each linkage mode on the host. The
+Python unit tests ran on both systems. The guest used the executable self-checks
+for Rust and C3. The clean host copy used a directory name containing a space.
+In a scratch copy the deliberately wrong surge value produced CTest exit 8.
+After adding --clean-first, restoring the original file with its earlier timestamp
+and rebuilding produced exit 0. The manual Rust project and C3 link steps on
+page 19 also succeeded.
+
+The document source was converted from README.md by typeset.py. MiKTeX TeXworks
+ran pdfLaTeX twice on Guide.tex. The log reported 20 pages. The final PDF has
+20 bookmarks and 28 distinct external link destinations. All pages were rendered
+with Poppler and reviewed. The final TeX log had no missing characters or overfull
+boxes. MiKTeX also issued a reminder about checking for package updates on the
+command line. No system-wide package update was performed.

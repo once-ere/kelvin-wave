@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.24)
+project(Surge LANGUAGES C)
+enable_testing()
+include(../BuildC3.cmake)
+build_c3(surge)

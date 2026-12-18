@@ -1,0 +1,15 @@
+/build/
+/rust/target/
+**/__pycache__/
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.obj
+*.pdb
+*.exe
+*.dll
+*.lib
+*.exp
+*.ilk
