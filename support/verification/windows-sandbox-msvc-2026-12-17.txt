@@ -1,0 +1,77 @@
+Windows 11 Sandbox, 17 December 2026, Pacific time
+Selected output after installation and guest restart
+
+The two revisions identify kelvin-wave and rustSolveIt respectively.
+Each project includes its starting and finishing time. The first PASS
+checks the published notebook. The second checks a fresh execution.
+The final event is a separate Windows process error. DONE identifies
+completion of the command sequence. See PROVENANCE.md for limitations.
+
+a7b959d661cf432e7e3db7b9e258b0464af64589
+266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+stable-x86_64-pc-windows-msvc (default)
+Python 3.14.11
+No broken requirements found.
+
+01-shallow-water
+2026-12-17T21:10:19.9173843-08:00
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+14 posim outputs match the saved notebook
+PASS  6 numerical comparisons and project file checks
+14 posim outputs match the freshly executed notebook
+PASS  6 numerical comparisons and project file checks
+2026-12-17T21:10:23.2086334-08:00
+
+02-baroclinic-ocean
+2026-12-17T21:10:23.2086334-08:00
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+19 posim outputs match the saved notebook
+PASS  9 numerical comparisons and project file checks
+19 posim outputs match the freshly executed notebook
+PASS  9 numerical comparisons and project file checks
+2026-12-17T21:10:26.2280936-08:00
+
+03-rotating-channel
+2026-12-17T21:10:26.2280936-08:00
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+21 posim outputs match the saved notebook
+PASS  9 numerical comparisons and project file checks
+21 posim outputs match the freshly executed notebook
+PASS  9 numerical comparisons and project file checks
+2026-12-17T21:10:32.2922003-08:00
+
+04-equatorial-topology
+2026-12-17T21:10:32.2922003-08:00
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+14 posim outputs match the saved notebook
+PASS  9 numerical comparisons and project file checks
+14 posim outputs match the freshly executed notebook
+PASS  9 numerical comparisons and project file checks
+2026-12-17T21:10:38.3481443-08:00
+
+05-warming-climate
+2026-12-17T21:10:38.3481443-08:00
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+21 posim outputs match the saved notebook
+PASS  10 numerical comparisons and project file checks
+21 posim outputs match the freshly executed notebook
+PASS  10 numerical comparisons and project file checks
+2026-12-17T21:10:44.4706674-08:00
+
+06-fjords-lakes
+2026-12-17T21:10:44.4706674-08:00
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+33 posim outputs match the saved notebook
+PASS  16 numerical comparisons and project file checks
+33 posim outputs match the freshly executed notebook
+PASS  16 numerical comparisons and project file checks
+2026-12-17T21:10:48.3814838-08:00
+
+Shared support tests
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+2026-12-17T21:10:48.8246103-08:00
+
+Windows Application event 1000 for python.exe during this run
+9:10:47 PM KERNELBASE.dll 40000015
+DONE
