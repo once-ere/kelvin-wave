@@ -17,4 +17,8 @@ Open a saved notebook for instructions, worked equations and computed answers. U
 
 Start with the first cell of any notebook or follow the [Windows setup instructions](PROVENANCE.md#first-build-and-execution-on-windows). Keep the six project folders beside the shared `support` library. Build and run Cargo from the individual project folder. Every project includes a terminal script, an executed notebook, tables, a graph, a field figure, an eight-second video and the evidence behind its calculations.
 
+In JupyterLab, wait for **posim (physical_object) | Idle** at the bottom. If the **Run** commands stay grey on a newly opened page, click the notebook and allow it to finish loading. If you have made no edits, refresh the tab with **Ctrl+R**. Choose **Run → Run All Cells**. The page may jump to the last answer. Scroll up to find the graph, then down past the still picture to play the video. Move the pointer outside the player during playback to uncover the horizontal axis.
+
+See the [six browser runs](PROVENANCE.md#results-in-chrome) for the expected graphs, pictures and final video times.
+
 The ocean, channel, atmosphere and basin inputs are illustrative. Each chapter separates the physical assumptions, calculations and literature comparisons. See the [fresh-download verification record](PROVENANCE.md#fresh-download-verification) for the checks performed.

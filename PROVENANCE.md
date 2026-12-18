@@ -102,11 +102,11 @@ On 17 December 2026, Pacific time, the published studies at [40a1989](https://gi
 | Fjords and lakes | 3 | 4 | 33 | 16 | 96 |
 | **Total** | **19** | **20** | **122** | **59** | **576** |
 
-The display count includes confirmations for variables and functions. All 114 published file fingerprints matched on the fresh download. All local notebook links resolved. FFmpeg decoded the 12 PNG images and all six WebM recordings without errors. The notebook tests exercised the actual upstream kernel through nbconvert. They did not automate the browser interface.
+The display count includes confirmations for variables and functions. All 114 published file fingerprints matched on the fresh download. All local notebook links resolved. FFmpeg decoded the 12 PNG images and all six WebM recordings without errors. This initial test exercised the upstream kernel through nbconvert. The [subsequent browser tests](#jupyterlab-browser-verification) exposed problems in the interactive workflow and checked the corrections.
 
 ### Check the collection
 
-After the setup above, start in the repository root. The following commands rerun all physics tests and live notebook comparisons. The last command runs three further [publication tests](support/tests/publication.rs) that check file fingerprints, notebook structure and replies, local links, decoded images and numerical tables. These three tests also work independently of the upstream engine and Python.
+After the setup above, start in the repository root. The following commands rerun all physics tests and live notebook comparisons. The last command runs two unit tests for saving and recovery folders and three [publication tests](support/tests/publication.rs) that check file fingerprints, notebook structure and replies, local links, decoded images and numerical tables. These five tests also work independently of the upstream engine and Python.
 
 ```powershell
 $projects = Get-ChildItem -Directory | Where-Object { $_.Name -match '^0[1-6]-' }
@@ -133,9 +133,11 @@ The interactive tests on 17 December 2026 used Windows, Chrome, JupyterLab 4.4.1
 ### Opening, running and saving
 
 - An unrelated saved JupyterLab layout initially left only a sliver of notebook beside the file browser. The launcher now isolates workspaces under each project's `target/jupyter/workspaces`. The retest opened the introduction and the correct kernel without restoring unrelated tabs. Click the folder icon at the upper left to hide or show the file pane.
+- One ocean tab showed a notebook but the **Run** commands were grey and the bottom bar lacked the kernel status. Refreshing the unedited tab with **Ctrl+R** restored **posim (physical_object) | Idle** and enabled **Run All Cells**. Allow the page to finish loading and select the notebook first. Save any edits before refreshing.
 - **Run → Run All Cells** in the shallow-water notebook returned 0.8646647167633873 in the third cell. Saving that run changed notebook strings to arrays of lines. The old `check` command then crashed. The corrected command passed on the actual saved file, matching all 14 displays and six numerical results.
 - The Rust checks accept Jupyter's choice of line representation, indentation, execution timestamps, execution counters and the additional language MIME field. They compare the complete lesson text, cell structure and displayed results in the publication format. A changed answer or source remains a failure. The notebook hash in these checks uses that normalized representation. To check the exact published bytes, run `Get-FileHash lesson.ipynb -Algorithm SHA256` before using Save and compare with `verification/SHA256SUMS`. Other files always use the raw bytes.
 - On Windows, stop the server before recompiling the running project. A running executable can prevent Cargo from replacing it.
+- After **Ctrl+C**, Cargo may print `STATUS_CONTROL_C_EXIT`. This is the Windows interruption status seen when stopping the launcher. Check that PowerShell has returned to its prompt before the next command.
 - In the fjord notebook, **Compare 492 combinations** opened the table in JupyterLab. It also created a recovery copy in `calculations/.ipynb_checkpoints`. The file checker tried to read the directory as a file and Windows reported “Access is denied.” The [corrected checker](support/src/lib.rs) leaves this backup in place and skips only directories with this exact name when scanning for published files. The actual table remains covered by its fingerprint. A regression test distinguishes the directory from files and other folders. The saved fjord notebook passed all 33 display checks and 16 numerical comparisons with the backup present.
 
 ### Video playback
@@ -144,9 +146,28 @@ The first live test exposed a failure that decoding the files alone missed. Clic
 
 The updated publication test requires one inline player and rejects a standalone Markdown link to the video in each notebook. The first cell explains how to distinguish the still figure from the movie and how to open the file outside JupyterLab if necessary. The sources were regenerated through the live kernel using the Rust `build` command. The plotted data, graphics and video files did not require a numerical or encoding change.
 
+### Results in Chrome
+
+On 17 December 2026 the separate test download was updated with the lesson files from [cf54ed3](https://github.com/once-ere/kelvin-wave/commit/cf54ed3). The published copies remained untouched during interactive use. All six launches used the individual Cargo projects, with one Chrome tab per project. The browser run used the installed toolchain and Jupyter packages. It did not test installation on an empty Windows machine.
+
+1. For each project, follow **Open this lesson** above. Wait for the kernel to become idle. Select **Run → Run All Cells**, wait for the numbered answers and the idle indicator to return, then press **Ctrl+S**. Check for **Saving completed**. The numbers in the second column below count the replies in each successive code cell, including setup messages.
+2. Scroll back to the comparison graph if the page jumps to the last answer. Inspect the axes, units and both lines. Compare the still picture with the initial frame, then press Play. Check for motion in the indicated direction, the time inside the picture and the return of the Play button at 0:08. Each of the six players reached the end in Chrome. The controls may cover the lower axis while the pointer is over the player.
+3. Close the test tab and stop the server. In that project, run `cargo run --release --locked -- check` on the saved file. Use `cargo run --release --locked -- execute` to compare it with a fresh execution through the Jupyter kernel. Both commands preserve the saved notebook. Retain any JupyterLab recovery directories to exercise the fix in [6b86b80](https://github.com/once-ere/kelvin-wave/commit/6b86b80).
+
+| Study | Replies by cell | Comparison graph | Initial colour figure | Motion and final model time |
+|---|---|---|---|---|
+| 1 · Shallow water | 9, 4, 1 | Energy density decreases faster offshore than height. | The largest surface changes are at the coast along the bottom. | The crest moves along the coast to the right. The clock reaches 5.609 hours. |
+| 2 · Baroclinic ocean | 7, 6, 6 | At the equator the upper current is about +9.34 cm/s and the lower current −0.49 cm/s. | A blue centre lies between red edges. | The centre turns red near half a period and returns to blue at 49.554 days. |
+| 3 · Rotating channel | 9, 5, 7 | The dashed curve descends more steeply near 2 m. | The solitary crest starts at 2 m and weakens across the channel. | Its centre reaches 10 m at 7.947 seconds. |
+| 4 · Equatorial topology | 2, 3, 5, 4 | The straight Kelvin line and curved Yanai line both rise through the selected frequency. | Red crests and blue troughs are centred on the equator. | The pattern moves east by four scaled distance units in four scaled time units. |
+| 5 · Warming climate | 5, 9, 7 | Both curves start at 15 m/s. The solid line falls and the dashed line rises. | The first positive rainfall anomaly is near 1,500 km. | Wet and dry regions move east and repeat at 4.309 days. |
+| 6 · Fjords and lakes | 7, 9, 8, 9 | Both currents decrease alongshore. The fjord curve stays above the lake curve. | The strongest depression is near the mouth at the shore. | The disturbance travels into the fjord and weakens with distance. The cycle ends at 12 hours. |
+
+The [browser save record](support/verification/jupyterlab-2026-12-17.csv) gives the local file modification time with its time zone, code cell and reply counts, the last displayed value and two SHA-256 fingerprints for each study. The first fingerprint covers the actual bytes saved by JupyterLab and can vary across runs. The second covers the published notebook. All cell sources and all 122 displayed replies from the 20 executed cells matched after joining Jupyter's lists of lines. The standalone posim scripts reproduced these replies. The numerical comparisons cover 59 numbers. The other 63 replies confirm variable assignments or function definitions.
+
 ### Checking the plotted values in the published media
 
-Run `cargo run --release --locked -- media` inside each numbered directory with the FFmpeg executable on PATH. This optional check uses [Rust](support/src/draw/audit.rs) to read the two PNG files, call FFmpeg to decode the WebM video into red, green and blue intensities, and compare the delivered pixels with the functions in each project's `src/lib.rs`. FFmpeg is unnecessary for generating the media or viewing them in Chrome.
+Run `cargo run --release --locked -- media` inside each numbered directory with the FFmpeg executable on PATH. The test used FFmpeg 8.1.1. This optional check uses [Rust](support/src/draw/audit.rs) to read the two PNG files, call FFmpeg to decode the WebM video into red, green and blue intensities, and compare the delivered pixels with the functions in each project's `src/lib.rs`. FFmpeg is unnecessary for generating the media or viewing them in Chrome.
 
 - For each of the two curves the check looks for the corresponding line colour within five pixels in each direction at 481 evenly spaced horizontal coordinates. At least 475 must match. Small gaps are expected where lines cross or a dashed line turns steeply.
 - At every fourth interior pixel along each axis the initial figure must match the model colour exactly. That gives 16,767 positions per image. For each successive video frame the program samples the same positions at the time assigned to that frame, including both endpoints. It rejects missing or extra frames and identical consecutive sampled fields.
@@ -160,3 +181,5 @@ Run `cargo run --release --locked -- media` inside each numbered directory with 
 | Equatorial topology | 481 | 481 | 16,767 | 96 | 1.3787 |
 | Warming climate | 479 | 480 | 16,767 | 96 | 1.4411 |
 | Fjords and lakes | 481 | 480 | 16,767 | 96 | 1.2981 |
+
+The final rerun used [6b86b80](https://github.com/once-ere/kelvin-wave/commit/6b86b80) for the checker and the same six browser saves. All six builds, 19 physics tests, six `check` runs and six fresh `execute` runs passed. The two support unit tests and three publication tests passed. Formatting and Clippy checks passed for each project and the support library. The six published videos each decoded as 1000 by 560 pixel AV1 with 96 frames in 8.000 seconds. The original Chrome test tabs were closed and the six test servers stopped after the saves.
