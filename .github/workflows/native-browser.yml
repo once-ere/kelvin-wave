@@ -67,7 +67,8 @@ jobs:
         run: |
           . .venv/bin/activate
           if [[ "$RUNNER_OS" == macOS ]]; then
-            node ports/browser/lessons.cjs
+            # Keep the temporary Mac's graphical session awake during playback.
+            caffeinate -di node ports/browser/lessons.cjs
           else
             xvfb-run -a -s "-screen 0 1920x1200x24" node ports/browser/lessons.cjs
           fi

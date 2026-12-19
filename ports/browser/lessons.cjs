@@ -212,7 +212,20 @@ async function run(browser, project, machine) {
     }
     const closed = new Promise(resolve => launcher.once('close', resolve));
     const rt = path.join(dir, 'target/jupyter/runtime');
-    let stage = 'server start';
+    let stage;
+    let timer;
+    // A timed-out browser call or an inherited server pipe must not occupy
+    // the entire job. Keep the failing lesson and operation in the job log.
+    function progress(name, limit = 75000) {
+        stage = name;
+        console.log(project, 'starting', stage);
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+            console.error(project, 'timeout during', stage);
+            process.exit(1);
+        }, limit);
+    }
+    progress('server start');
     try {
         const record = await waitFor(() => {
             if (launcher.exitCode !== null) throw Error('Launcher exited at startup');
@@ -224,7 +237,7 @@ async function run(browser, project, machine) {
         assert.ok(record.token && Number.isInteger(record.port));
         secret = record.token;
         address = 'http://127.0.0.1:' + record.port;
-        stage = 'notebook load';
+        progress('notebook load');
         await page.goto(address + '/lab/tree/lesson.ipynb?token=' + encodeURIComponent(secret),
                         {waitUntil: 'domcontentloaded'});
         const heading = page.locator('.jp-Notebook .jp-RenderedMarkdown h1').first();
@@ -234,14 +247,14 @@ async function run(browser, project, machine) {
         await idle();
         await heading.click();
         await sleep(700);
-        stage = 'Run All Cells';
+        progress('Run All Cells');
         const menu = name => page.locator('.lm-MenuBar-item').filter({hasText: name}).first().click();
         const action = name => page.locator('.lm-Menu-itemLabel').filter({hasText: name}).first().click();
         await menu(/^Run$/);
         await action(/^Run All Cells$/);
         await sleep(1900);
         await idle();
-        stage = 'save';
+        progress('save');
         await page.keyboard.press('ControlOrMeta+s');
         const saved = await waitFor(() => {
             try {
@@ -251,9 +264,9 @@ async function run(browser, project, machine) {
         }, stage, 15000);
         const summary = checkSave(original, saved);
         console.log(project, 'saved', JSON.stringify(summary));
-        stage = 'media';
+        progress('media', 120000);
         const media = await inspectMedia(page, dir, label);
-        stage = 'File menu shutdown';
+        progress('File menu shutdown');
         await menu(/^File$/);
         await action(/^Shut Down(?:…|\.\.\.)?$/);
         await page.locator('.jp-Dialog button').filter({hasText: /^Shut Down$/}).click();
@@ -262,7 +275,7 @@ async function run(browser, project, machine) {
         assert.ok(/Kernel shutdown:/.test(log) && /shutdown request/.test(log));
         assert.ok(!/Traceback \(most recent call last\)|Fatal Python error|Exception ignored|^\[E /m.test(log));
         assert.ok(!fs.readdirSync(rt).some(f => /^(jpserver-|kernel-)/.test(f)));
-        stage = 'Rust check of the actual browser save';
+        progress('Rust check of the actual browser save');
         const check = command(bin, ['check'], dir);
         assert.match(check, /PASS/);
         checkSave(original, read(file));
@@ -280,6 +293,7 @@ async function run(browser, project, machine) {
         console.error(project, stage, detail.slice(0, 650));
         process.exitCode = 1;
     } finally {
+        progress('closing the browser context');
         await context.close();
         if (address && launcher.exitCode === null) {
             // Only the loopback test instance we started can receive this token.
@@ -289,6 +303,7 @@ async function run(browser, project, machine) {
         if (launcher.exitCode === null) {
             await waitFor(() => launcher.exitCode !== null, 'cleanup', 6000).catch(() => launcher.kill());
         }
+        clearTimeout(timer);
     }
 }
 
@@ -297,7 +312,7 @@ async function main() {
     fs.symlinkSync(path.join(root, '.upstream'), path.join(copyRoot, '.upstream'), 'dir');
     const projects = fs.readdirSync(root).filter(p => /^0[1-6]-/.test(p)).sort();
     assert.equal(projects.length, 6);
-    const browser = await chromium.launch({headless: false});
+    const browser = await chromium.launch({headless: false, timeout: 45000});
     try {
         const machine = {
             revision: command('git', ['rev-parse', 'HEAD']),
@@ -309,9 +324,24 @@ async function main() {
             browser: browser.version(), playwright: require('playwright-core/package.json').version
         };
         console.log(machine);
-        for (const project of projects) await run(browser, project, machine);
+        for (const project of projects) {
+            await run(browser, project, machine);
+            if (process.exitCode) break;
+        }
     } finally {
+        const quit = setTimeout(() => {
+            console.error('Browser did not close');
+            process.exit(1);
+        }, 30000);
         await browser.close();
+        clearTimeout(quit);
     }
 }
-main().catch(error => { console.error(error); process.exitCode = 1; });
+main().then(() => {
+    // Success already requires the server, kernel and browser to exit.
+    // If the event loop still has active work, report it explicitly.
+    setTimeout(() => {
+        console.error('Unexpected handles after teardown', process.getActiveResourcesInfo());
+        process.exit(1);
+    }, 15000).unref();
+}).catch(error => { console.error(error); process.exit(1); });
