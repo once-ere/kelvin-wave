@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" font-family="sans-serif">
+<rect x="0" y="0" width="1000" height="560" fill="#faf9f4" stroke="none" stroke-width="2" rx="0"/>
+<rect x="36" y="25" width="6" height="53" fill="#006f77" stroke="none" stroke-width="2" rx="0"/>
+<text x="58" y="40" fill="#006f77" font-size="16" text-anchor="start">03   /   TRAJECTORIES OF CONSTANT ELEVATION</text>
+<text x="56" y="78" fill="#123449" font-size="31" text-anchor="start">Why the descending face steepens</text>
+<path d="M40 101L960 101" stroke="#bccfce" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="45" y="140" fill="#006f77" font-size="17" text-anchor="start" font-weight="bold">A   Positions relative to a point moving at speed c</text>
+<text x="637" y="140" fill="#006f77" font-size="17" text-anchor="start" font-weight="bold">B   Change of spacing</text>
+<path d="M87 415L570 415" stroke="#123449" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M557.4 421.1 L570 415 L557.4 408.9Z" stroke="#123449" stroke-width="1" fill="#123449" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M87 415L87 167" stroke="#123449" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M93.1 179.6 L87 167 L80.9 179.6Z" stroke="#123449" stroke-width="1" fill="#123449" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="68" y="420" fill="#123449" font-size="17" text-anchor="end">0</text>
+<path d="M92 415L530 415" stroke="#466579" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="68" y="310" fill="#123449" font-size="17" text-anchor="end">0.5</text>
+<path d="M92 305L530 305" stroke="#466579" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="68" y="200" fill="#123449" font-size="17" text-anchor="end">1</text>
+<path d="M92 195L530 195" stroke="#466579" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="107" y="176" fill="#123449" font-size="17" text-anchor="start">Fraction of crossing time</text>
+<text x="324" y="478" fill="#123449" font-size="18" text-anchor="middle">Position (m)</text>
+<path d="M125 415L300.5616816506357 195" stroke="#006f77" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="125" cy="415" fill="#006f77" r="5"/>
+<text x="125" y="441" fill="#006f77" font-size="17" text-anchor="middle">1</text>
+<path d="M222.5 415L317.5132974444322 195" stroke="#006f77" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="222.5" cy="415" fill="#006f77" r="5"/>
+<text x="222.5" y="441" fill="#006f77" font-size="17" text-anchor="middle">1.5</text>
+<path d="M320 415L320 195" stroke="#123449" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="320" cy="415" fill="#123449" r="5"/>
+<text x="320" y="441" fill="#123449" font-size="17" text-anchor="middle">2</text>
+<path d="M417.5 415L322.48670255556783 195" stroke="#b64027" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="417.5" cy="415" fill="#b64027" r="5"/>
+<text x="417.5" y="441" fill="#b64027" font-size="17" text-anchor="middle">2.5</text>
+<path d="M515 415L339.43831834936435 195" stroke="#b64027" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="515" cy="415" fill="#b64027" r="5"/>
+<text x="515" y="441" fill="#b64027" font-size="17" text-anchor="middle">3</text>
+<rect x="633" y="188" width="316" height="105" fill="#d5eeec" stroke="none" stroke-width="2" rx="0"/>
+<text x="652" y="216" fill="#006f77" font-size="20" text-anchor="start" font-weight="bold">Positive elevation</text>
+<text x="652" y="244" fill="#123449" font-size="18" text-anchor="start">Approaches from the left</text>
+<path d="M654 268L803 268" stroke="#006f77" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M790.4 274.1 L803 268 L790.4 261.9Z" stroke="#006f77" stroke-width="1" fill="#006f77" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="633" y="316" width="316" height="105" fill="#fae3cf" stroke="none" stroke-width="2" rx="0"/>
+<text x="652" y="345" fill="#b64027" font-size="20" text-anchor="start" font-weight="bold">Negative elevation</text>
+<text x="652" y="373" fill="#123449" font-size="18" text-anchor="start">Approaches from the right</text>
+<path d="M803 398L654 398" stroke="#b64027" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M666.6 391.9 L654 398 L666.6 404.1Z" stroke="#b64027" stroke-width="1" fill="#b64027" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 500L960 500" stroke="#bccfce" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="500" y="537" fill="#123449" font-size="19" text-anchor="middle">The closer two neighbouring lines come, the larger the change of height per metre becomes.</text>
+</svg>

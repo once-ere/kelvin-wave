@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" font-family="sans-serif">
+<rect x="0" y="0" width="1000" height="560" fill="#faf9f4" stroke="none" stroke-width="2" rx="0"/>
+<rect x="36" y="25" width="6" height="53" fill="#006f77" stroke="none" stroke-width="2" rx="0"/>
+<text x="58" y="40" fill="#006f77" font-size="16" text-anchor="start">03   /   AT THE CREST     •     LOOKING DOWN AND ACROSS</text>
+<text x="56" y="78" fill="#123449" font-size="31" text-anchor="start">Elevation across a rotating channel</text>
+<path d="M40 101L960 101" stroke="#bccfce" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="139" fill="#006f77" font-size="17" text-anchor="start" font-weight="bold">A   Looking down on the channel</text>
+<text x="528" y="139" fill="#006f77" font-size="17" text-anchor="start" font-weight="bold">B   Section through the crest</text>
+<rect x="55" y="190" width="395" height="222" fill="#d5eeec" stroke="none" stroke-width="2" rx="0"/>
+<path d="M125 396L345 396" stroke="#006f77" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M332.4 402.1 L345 396 L332.4 389.9Z" stroke="#006f77" stroke-width="1" fill="#006f77" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M125 348.5L318.9166944720493 348.5" stroke="#006f77" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M306.3 354.6 L318.9166944720493 348.5 L306.3 342.4Z" stroke="#006f77" stroke-width="1" fill="#006f77" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M125 301L295.9258381589369 301" stroke="#006f77" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M283.3 307.1 L295.9258381589369 301 L283.3 294.9Z" stroke="#006f77" stroke-width="1" fill="#006f77" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M125 253.5L275.6607887983887 253.5" stroke="#006f77" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M263.1 259.6 L275.6607887983887 253.5 L263.1 247.4Z" stroke="#006f77" stroke-width="1" fill="#006f77" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M125 206L257.7983734106141 206" stroke="#006f77" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M245.2 212.1 L257.7983734106141 206 L245.2 199.9Z" stroke="#006f77" stroke-width="1" fill="#006f77" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M55 185L450 185" stroke="#123449" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M55 417L450 417" stroke="#123449" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="254" y="171" fill="#123449" font-size="20" text-anchor="middle">Far wall</text>
+<text x="258" y="447" fill="#123449" font-size="20" text-anchor="middle">Right wall</text>
+<path d="M85 390L85 220" stroke="#123449" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M91.1 232.6 L85 220 L78.9 232.6Z" stroke="#123449" stroke-width="1" fill="#123449" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84" y="210" fill="#123449" font-size="20" text-anchor="middle">y</text>
+<path d="M388 447L450 447" stroke="#123449" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M437.4 453.1 L450 447 L437.4 440.9Z" stroke="#123449" stroke-width="1" fill="#123449" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="467" y="452" fill="#123449" font-size="20" text-anchor="middle">x</text>
+<path d="M125 187L125 416" stroke="#b64027" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M591 417L948 417" stroke="#123449" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M935.4 423.1 L948 417 L935.4 410.9Z" stroke="#123449" stroke-width="1" fill="#123449" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M591 417L591 179" stroke="#123449" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M597.1 191.6 L591 179 L584.9 191.6Z" stroke="#123449" stroke-width="1" fill="#123449" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="591" y="168" fill="#123449" font-size="17" text-anchor="start">Elevation (mm)</text>
+<text x="591" y="443" fill="#123449" font-size="17" text-anchor="middle">0</text>
+<path d="M591 417L591 422" stroke="#466579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="748" y="443" fill="#123449" font-size="17" text-anchor="middle">1</text>
+<path d="M748 417L748 422" stroke="#466579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="905" y="443" fill="#123449" font-size="17" text-anchor="middle">2</text>
+<path d="M905 417L905 422" stroke="#466579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="569" y="424" fill="#123449" font-size="17" text-anchor="middle">0</text>
+<path d="M591 417L905 417" stroke="#466579" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
+<text x="569" y="322" fill="#123449" font-size="17" text-anchor="middle">2</text>
+<path d="M591 315L905 315" stroke="#466579" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
+<text x="569" y="220" fill="#123449" font-size="17" text-anchor="middle">4</text>
+<path d="M591 213L905 213" stroke="#466579" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
+<path d="M591 213.00L598.85 215.56L606.7 218.08L614.55 220.58L622.4 223.04L630.25 225.48L638.1 227.88L645.95 230.25L653.8 232.59L661.65 234.90L669.5 237.19L677.35 239.44L685.2 241.67L693.05 243.87L700.9 246.04L708.75 248.18L716.6 250.30L724.45 252.39L732.3 254.46L740.15 256.49L748 258.51L755.85 260.49L763.7 262.46L771.55 264.40L779.4 266.31L787.25 268.20L795.1 270.07L802.95 271.91L810.8 273.73L818.65 275.52L826.5 277.30L834.35 279.05L842.2 280.78L850.05 282.49L857.9 284.18L865.75 285.84L873.6 287.49L881.45 289.11L889.3 290.71L897.15 292.30L905 293.86" stroke="#006f77" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="591" cy="213" fill="#b64027" r="6"/>
+<circle cx="905" cy="294" fill="#b64027" r="6"/>
+<text x="655" y="199" fill="#b64027" font-size="18" text-anchor="middle">4.00 mm</text>
+<text x="892" y="278" fill="#b64027" font-size="18" text-anchor="middle">2.41 mm</text>
+<text x="749" y="476" fill="#123449" font-size="18" text-anchor="middle">Distance across channel (m)</text>
+<path d="M40 500L960 500" stroke="#bccfce" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="500" y="537" fill="#123449" font-size="19" text-anchor="middle">The arrows in A represent along-channel velocity. The curve in B gives elevation at the same section.</text>
+</svg>
