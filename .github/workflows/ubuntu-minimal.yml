@@ -1,0 +1,40 @@
+name: Ubuntu Minimal installation and JupyterLab
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  clean:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        release: ['24.04', '26.04']
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Boot a verified Ubuntu Minimal disk on the host
+        run: bash ports/clean-install/boot-ubuntu.sh "${{ matrix.release }}"
+      - name: Prove the initial state and install the guide's Ubuntu packages
+        run: ssh -F "$VM_WORK/ssh.conf" guest bash -s -- "${{ matrix.release }}" < ports/clean-install/ubuntu.sh
+      - name: Install Rust, clone main, install JupyterLab and verify all lessons in the guest
+        run: ssh -F "$VM_WORK/ssh.conf" guest bash -s -- "$GITHUB_SHA" < ports/clean-install/student.sh
+      - name: Use the guide's Cargo commands, JupyterLab menus and players
+        run: ssh -F "$VM_WORK/ssh.conf" guest bash -s < ports/clean-install/inspect.sh
+      - name: Copy only package lists and browser records out of the guest
+        if: always() && env.VM_WORK != ''
+        run: |
+          mkdir -p evidence
+          ssh -F "$VM_WORK/ssh.conf" guest 'test -f before.tsv' || exit 0
+          scp -F "$VM_WORK/ssh.conf" guest:before.tsv evidence/
+          scp -F "$VM_WORK/ssh.conf" guest:after.tsv evidence/
+          scp -F "$VM_WORK/ssh.conf" 'guest:kelvin-wave/support/target/browser-evidence/*.png' evidence/
+          scp -F "$VM_WORK/ssh.conf" 'guest:kelvin-wave/support/target/browser-evidence/*.json' evidence/
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lessons-ubuntu-${{ matrix.release }}
+          path: evidence/
+          retention-days: 14

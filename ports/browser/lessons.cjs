@@ -10,6 +10,8 @@ const path = require('node:path');
 const { setTimeout: sleep } = require('node:timers/promises');
 const { chromium } = require('playwright-core');
 
+const guide = process.env.KELVIN_GUIDE_TEST === '1';
+const cargoArgs = action => ['run', '--release', '--locked', '--', action];
 const root = path.resolve(__dirname, '../..');
 const evidence = path.join(root, 'support/target/browser-evidence');
 const copyRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'kelvin-lab-'));
@@ -40,6 +42,9 @@ function prepare(project) {
     }
     fs.writeFileSync(file, JSON.stringify(empty));
     assert.ok(code(read(file)).every(c => !c.outputs.length && c.execution_count === null));
+    // Reuse only this project's compiled files when repeating the exact
+    // Cargo commands from the beginner guide in a disposable notebook copy.
+    if (guide) fs.symlinkSync(path.join(root, project, 'target'), path.join(dir, 'target'), 'dir');
     const config = path.join(dir, 'target/config');
     fs.mkdirSync(config, {recursive: true});
     // Playwright opens the browser on this machine. Keep Jupyter authentication on.
@@ -257,7 +262,7 @@ async function run(browser, project, machine) {
                  JUPYTERLAB_SETTINGS_DIR: path.join(config, 'settings')};
     // On both native Unix targets, give just this test server its own
     // process group. A failed browser test must also stop its Python child.
-    const launcher = spawn(bin, ['lab'], {
+    const launcher = spawn(guide ? 'cargo' : bin, guide ? cargoArgs('lab') : ['lab'], {
         cwd: dir, env, detached: true, stdio: ['ignore','pipe','pipe']
     });
     // Never print or upload a server's private login URL.
@@ -314,7 +319,12 @@ async function run(browser, project, machine) {
         await sleep(1900);
         await idle();
         progress('save');
-        await page.keyboard.press('ControlOrMeta+s');
+        if (guide) {
+            await menu(/^File$/);
+            await action(/^Save Notebook$/);
+        } else {
+            await page.keyboard.press('ControlOrMeta+s');
+        }
         const saved = await waitFor(() => {
             try {
                 const book = read(file);
@@ -335,12 +345,18 @@ async function run(browser, project, machine) {
         assert.ok(!/Traceback \(most recent call last\)|Fatal Python error|Exception ignored|^\[E /m.test(log));
         assert.ok(!fs.readdirSync(rt).some(f => /^(jpserver-|kernel-)/.test(f)));
         progress('Rust check of the actual browser save');
-        const check = command(bin, ['check'], dir);
+        const check = guide ? command('cargo', cargoArgs('check'), dir) : command(bin, ['check'], dir);
         assert.match(check, /PASS/);
         checkSave(original, read(file));
         const info = {project, machine, ...summary, media, check, shutdown: 'clean',
                       original: hash(fs.readFileSync(path.join(root, project, 'lesson.ipynb'))),
                       saved: hash(fs.readFileSync(file)), executable: hash(fs.readFileSync(bin))};
+        if (guide) {
+            progress('fresh kernel after browser shutdown', 120000);
+            info.execute = command('cargo', cargoArgs('execute'), dir);
+            assert.ok(info.execute.includes(summary.replies + ' posim outputs match the freshly executed notebook'));
+            assert.match(info.execute, /PASS/);
+        }
         fs.writeFileSync(path.join(evidence, label + '.json'), JSON.stringify(info, null, 2));
         console.log('PASS', project, check);
     } catch (error) {
@@ -367,6 +383,7 @@ async function run(browser, project, machine) {
 async function main() {
     fs.mkdirSync(evidence, {recursive: true});
     fs.symlinkSync(path.join(root, '.upstream'), path.join(copyRoot, '.upstream'), 'dir');
+    if (guide) fs.symlinkSync(path.join(root, 'support'), path.join(copyRoot, 'support'), 'dir');
     const projects = fs.readdirSync(root).filter(p => /^0[1-6]-/.test(p)).sort();
     assert.equal(projects.length, 6);
     await testCleanup();
