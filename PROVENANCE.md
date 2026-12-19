@@ -1,5 +1,13 @@
 # Provenance and reproduction
 
+## Twelve notebooks in a clean Windows 11 Sandbox
+
+On 19 December 2026 I started with a Windows 11 Enterprise guest in which all 22 tested developer commands were absent. I used one installation for twelve new project checkouts. The [test report](support/verification/sandbox-be9a162/README.md) records the [starting inventory](support/verification/sandbox-be9a162/baseline.csv), [manual commands](support/verification/sandbox-be9a162/commands.csv), software versions, failures, corrections, browser captures and [frame measurements](support/verification/sandbox-be9a162/scientific.csv). The revised [PDF](instructions.pdf) has twelve complete Sandbox procedures on pages 262–417.
+
+The first builds exposed a C3 library discovery error. [The CMake correction](https://github.com/once-ere/kelvin-wave/commit/fc884edc7671da8d09527fd0c15a6c2879221ffa) let the guest use the installed Microsoft libraries. All six C3 projects compiled and linked. No guest Wolfram activation was available. Licensed WolframScript 15.0.1 on the physical computer generated the [six publications](support/windows/published/README.md). The guest executed all twelve notebooks with posim in JupyterLab and checked their media. This test does not establish that WolframScript can be installed or activated in the guest.
+
+All [244 replies](support/verification/sandbox-be9a162/runs.csv), [118 numerical answers](support/verification/sandbox-be9a162/answers.csv), 60 still images and 24 videos passed. A separate checkout of [168ae33](https://github.com/once-ere/kelvin-wave/tree/168ae333e236b7353917892c2d3338cacff7088a) in the same guest [verified the saved results again](support/verification/sandbox-be9a162/recheck.csv). No tracked notebook was changed.
+
 ## Twelve Windows lessons tested from the printed manual
 
 On 19 December 2026 I tested the twelve C3 and WolframScript procedures on pages 176–260 in new local checkouts on an existing Windows 11 development computer. I executed 654 printed PowerShell lines and followed the explicit skip instructions for 24 Python and FFmpeg installer lines. All six C3 lessons compiled and linked through CMake. All twelve notebooks ran in JupyterLab with posim, saved and reopened successfully. The separate Shift+Enter and kernel restart checks also passed.

@@ -1,0 +1,41 @@
+command_directory_or_package,present
+tool git,False
+tool rustc,False
+tool rustup,False
+tool cargo,False
+tool link,False
+tool cl,False
+tool msbuild,False
+tool python,False
+tool python3,False
+tool py,False
+tool pip,False
+tool jupyter,False
+tool jupyter-lab,False
+tool ffmpeg,False
+tool ffprobe,False
+tool posim,False
+tool node,False
+tool npm,False
+tool c3c,False
+tool cmake,False
+tool wolframscript,False
+tool WolframKernel,False
+C:\Program Files\Wolfram Research,False
+C:\Program Files\CMake,False
+$HOME\.c3,False
+C:\Program Files (x86)\Microsoft Visual Studio\Installer,False
+C:\Program Files (x86)\Windows Kits\10,False
+$HOME\.cargo,False
+$HOME\.rustup,False
+$HOME\.jupyter,False
+$HOME\.cache\pip,False
+$HOME\.venv,False
+$HOME\Kelvin*,False
+$HOME\kelvin-wave,False
+$HOME\AppData\Local\pip\cache,False
+app Microsoft.DesktopAppInstaller,False
+app Microsoft.WindowsStore,False
+app PythonSoftwareFoundation.PythonManager,False
+WinGet,False
+Edge,True

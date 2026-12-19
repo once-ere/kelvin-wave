@@ -8,7 +8,9 @@ const {execFileSync} = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
-const home = require('node:os').homedir();
+// A maintainer can copy the guest's KelvinC01 ... KelvinW06 folders to
+// one directory. Keep the real user profile for pdftotext and its fonts.
+const home = process.env.KELVIN_SAVED_ROOT || require('node:os').homedir();
 const read = file => fs.readFileSync(file,'utf8').replaceAll('\r','');
 const text = value => Array.isArray(value) ? value.join('') : value;
 const saved = process.argv.includes('--saved');
