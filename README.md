@@ -1,5 +1,7 @@
 # Kelvin waves in rustSolveIt
 
+**Local C3 and WolframScript projects.** The [project index and build commands](C3-WOLFRAM.md) cover all ten Rust projects and six Python programs. The [verification record](support/verification/c3-wolfram/README.md) includes the numerical and media checks.
+
 **Start here before opening a notebook.** Read the [installation manual](instructions.md) in your browser or [download the printable PDF](https://github.com/once-ere/kelvin-wave/raw/refs/heads/main/instructions.pdf). Choose your lesson and operating system in the first table. Each choice gives a complete procedure from installing the tools to checking your saved answers. The [LaTeX source](instructions.tex) is also available.
 
 **Using Windows Sandbox?** Choose **Sandbox** on page 1 of the PDF or **Windows Sandbox** in the Markdown table. Pages 110–175 give a complete procedure for each lesson on a temporary Windows 11 desktop without developer tools or Microsoft Store. Keep the manual on the physical computer and record your results before closing Sandbox.

@@ -1,5 +1,9 @@
 # Provenance and reproduction
 
+## C3 and Wolfram Language ports on local Windows
+
+On 19 December 2026 I built and tested [16 C3 projects and 16 WolframScript projects](C3-WOLFRAM.md) against the original inputs at `1b6c13a`. The [test record](support/verification/c3-wolfram/README.md) identifies the local tools, separate notebook inputs, numerical criteria, frame checks and Sandbox packaging test. It includes a [register of 216 generated files](support/verification/c3-wolfram/outputs.sha256) and repeatable CMake checks for the lesson publications and calculator reports. The notebook execution tests used Jupyter's local posim kernel. The JupyterLab checks used the server interface with browser opening disabled.
+
 ## Clean Windows 11 Sandbox test of the PDF
 
 On 19 December 2026 I tested the [Windows procedures at `a611084`](https://github.com/once-ere/kelvin-wave/tree/a61108432de23ba0766674b247f8486e17f66236) in Windows Sandbox. The first guest exposed missing Microsoft Store, App Installer, WinGet and Python support. The second empty guest completed the corrected installation with Microsoft Build Tools and separately installed Windows SDK libraries. The [test report](support/verification/sandbox-a611084/README.md) distinguishes the two guests, command execution, automation, installation order and checks that were limited to syntax or layout.
