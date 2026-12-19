@@ -1,0 +1,118 @@
+name: Gemini calculators and Notebook 01
+on: workflow_dispatch
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-24.04, ubuntu-26.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    env:
+      RUSTUP_TOOLCHAIN: stable
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - name: Check the machine and install the notebook tools
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir results
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            test "$(uname -sm)" = "Darwin arm64"
+            sw_vers | tee results/system.txt
+            xcode-select -p
+            brew install python@3.13
+            "$(brew --prefix python@3.13)/bin/python3.13" -m venv .venv
+          else
+            test "$(uname -sm)" = "Linux x86_64"
+            cat /etc/os-release | tee results/system.txt
+            sudo apt-get update -qq
+            sudo apt-get install -y build-essential python3-venv
+            /usr/bin/python3 -m venv .venv
+          fi
+          . .venv/bin/activate
+          python -m pip install --quiet jupyterlab ipykernel nbconvert
+          python -m pip check
+          rustup toolchain install stable --profile minimal --component rustfmt,clippy
+          {
+            git rev-parse HEAD
+            uname -sm
+            rustc -vV
+            cargo -V
+            python -V
+            python -m pip list | grep -E '^(jupyterlab |ipykernel |nbconvert |pyzmq )'
+          } | tee -a results/system.txt
+
+      - name: Build and test both calculators and the extracted Rust distribution
+        run: |
+          set -euo pipefail
+          . .venv/bin/activate
+          out="$PWD/results"
+          python -m unittest discover -s gemini -v 2>&1 | tee results/python-tests.txt
+          python -m zipfile -e gemini/coastal_kelvin_wave.zip "$RUNNER_TEMP/distribution"
+          package="$RUNNER_TEMP/distribution/coastal_kelvin_wave"
+          diff -r gemini/coastal_kelvin_wave "$package"
+          (
+            cd gemini/coastal_kelvin_wave
+            cargo fmt --check
+            cargo clippy --release --locked --all-targets -- -D warnings
+            cargo build --release --locked
+            cargo test --release --locked 2>&1 | tee "$out/rust-tests.txt"
+          )
+          (
+            cd "$package"
+            cargo build --release --locked
+            cargo test --release --locked 2>&1 | tee "$out/zip-tests.txt"
+          )
+          for example in notebook_01 gemini_default; do
+            flags=(--csv)
+            if [[ "$example" == notebook_01 ]]; then flags+=(--notebook-01); fi
+            python gemini/kelvin_wave_calculator.py "${flags[@]}" > "results/$example-python.csv"
+            gemini/coastal_kelvin_wave/target/release/coastal_kelvin_wave "${flags[@]}" > "results/$example-rust.csv"
+            "$package/target/release/coastal_kelvin_wave" "${flags[@]}" | diff - "results/$example-rust.csv"
+          done
+
+      - name: Build rustSolveIt and run Notebook 01 with a fresh posim kernel
+        run: |
+          set -euo pipefail
+          . .venv/bin/activate
+          bash ports/engine.sh
+          git -C .upstream rev-parse HEAD | tee -a results/system.txt
+          (
+            cd 01-shallow-water
+            cargo test --release --locked
+            cargo run --release --locked -- check
+            cargo run --release --locked -- execute
+          ) 2>&1 | tee results/notebook.txt
+          file .upstream/target/release/posim 01-shallow-water/target/release/shallow-water gemini/coastal_kelvin_wave/target/release/coastal_kelvin_wave | tee -a results/system.txt
+
+      - name: Compare the two sets of inputs and all 26 results
+        run: |
+          set -euo pipefail
+          . .venv/bin/activate
+          # Compute a new table in this disposable checkout. Keep the published
+          # Windows record separate from the values calculated on this machine.
+          table=gemini/verification/comparison.csv
+          cp "$table" "$RUNNER_TEMP/windows.csv"
+          python gemini/verify.py --write | tee results/verification.txt
+          cp "$table" results/comparison.csv
+          cp "$RUNNER_TEMP/windows.csv" "$table"
+          git diff --exit-code --stat
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: calculators-${{ matrix.os }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 14
