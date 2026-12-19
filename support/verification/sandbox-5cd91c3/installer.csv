@@ -1,0 +1,12 @@
+package,start_utc_minus_8,signature_logged_utc_minus_8,elapsed_ms
+000_TestMSI,13:57:34.372,13:59:34.640,120268
+015_Microsoft.Build.FileTracker.Msi,13:59:43.233,14:01:43.432,120199
+038_Microsoft.VisualStudio.Setup.Configuration,14:01:44.659,14:03:44.873,120214
+040_Microsoft.VisualStudio.Setup.WMIProvider,14:03:45.206,14:05:45.443,120237
+067_Microsoft.VisualCpp.Redist.14_000_vcRuntimeMinimum_x86,14:05:49.112,14:07:49.311,120199
+067_Microsoft.VisualCpp.Redist.14_001_vcRuntimeAdditional_x86,14:07:49.642,14:09:49.824,120182
+088_Microsoft.VisualCpp.Redist.14_000_vcRuntimeMinimum_x64,14:09:52.712,14:11:52.953,120241
+088_Microsoft.VisualCpp.Redist.14_001_vcRuntimeAdditional_x64,14:11:53.317,14:13:53.558,120241
+089_Microsoft.VisualCpp.RuntimeDebug.14,14:13:54.873,14:15:55.094,120221
+090_Microsoft.VisualCpp.RuntimeDebug.14,14:15:55.472,14:17:55.701,120229
+091_Microsoft.VisualCpp.CRT.ClickOnce.Msi,14:17:56.144,14:19:56.361,120217

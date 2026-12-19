@@ -1,5 +1,13 @@
 # Provenance and reproduction
 
+## New Windows 11 Sandbox test of pages 261–417
+
+On 19 December 2026 I started a new Windows 11 Enterprise Sandbox without the developer tools listed in the [initial inventory](support/verification/sandbox-5cd91c3/baseline.csv). All twelve guest checkouts used [5cd91c3](https://github.com/once-ere/kelvin-wave/tree/5cd91c3df7b0c1921e4283df67fbb145af46329a) directly. Each built its own posim calculator. CMake compiled and linked all six C3 projects. As page 261 specifies, the other six procedures used WolframScript publications from the repository. The guest ran their notebook calculations with posim. There was no guest Wolfram installation or activation.
+
+The [report](support/verification/sandbox-5cd91c3/README.md) includes the [2,328 printed command lines](support/verification/sandbox-5cd91c3/commands.csv), [twelve interactive runs](support/verification/sandbox-5cd91c3/runs.csv), [118 numerical answers](support/verification/sandbox-5cd91c3/answers.csv), six sheets of browser captures, [playback records](support/verification/sandbox-5cd91c3/playback.csv) and [decoded picture fingerprints](support/verification/sandbox-5cd91c3/decoded.csv). It distinguishes the one shared installation from the individual commands and the unused WinGet alternative. All 244 replies, 60 images and 24 videos passed. No tracked lesson notebook changed.
+
+The report also records a host Defender warning on an automation command line, the separate file scans, additional test-only folder mappings and the correction to Windows PowerShell process monitoring. I left Defender enabled. The test program now verifies the first launch from the student's setup session and checks that a new PowerShell process can reopen the saved lesson using the final page's instructions.
+
 ## Twelve notebooks in a clean Windows 11 Sandbox
 
 On 19 December 2026 I started with a Windows 11 Enterprise guest in which all 22 tested developer commands were absent. I used one installation for twelve new project checkouts. The [test report](support/verification/sandbox-be9a162/README.md) records the [starting inventory](support/verification/sandbox-be9a162/baseline.csv), [manual commands](support/verification/sandbox-be9a162/commands.csv), software versions, failures, corrections, browser captures and [frame measurements](support/verification/sandbox-be9a162/scientific.csv). The revised [PDF](instructions.pdf) has twelve complete Sandbox procedures on pages 262–417.

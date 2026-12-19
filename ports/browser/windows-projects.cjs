@@ -5,6 +5,8 @@
 // --practice PROJECT also checks Shift+Enter and kernel restart on a copy.
 // Add --sandbox for the test guest. Add --published only for a Wolfram
 // publication imported from a separately licensed computer.
+// --current-shell coordinates the first launch with the PowerShell
+// window that performed the installation. See current-shell.ps1.
 // Run only on a disposable checkout. The interface clears and saves outputs.
 'use strict';
 const fs = require('node:fs');
@@ -23,6 +25,7 @@ const fallback = practice || process.argv[3] === '--fallback';
 const manual = fallback || process.argv[3] === '--manual';
 const sandbox = process.argv.includes('--sandbox');
 const published = process.argv.includes('--published');
+const currentShell = process.argv.includes('--current-shell');
 const originals = process.argv[3] === '--originals';
 const evidence = path.join(root,'support/target/windows-browser');
 const sha = f => createHash('sha256').update(fs.readFileSync(f)).digest('hex');
@@ -220,12 +223,28 @@ async function run(browser, project, machine, previous=null) {
     const context=await browser.newContext({viewport:{width:1500,height:1040},deviceScaleFactor:1});
     const page=await context.newPage();
     page.setDefaultTimeout(24000);
-    const child=spawn(manual ? 'powershell.exe' : originals ? 'cargo' : programs[lang],args,{
+    // A new console in the guest does not inherit the student's temporary
+    // build settings. Do not let those settings hide a missing reopen line.
+    if (sandbox && previous && process.env.KELVIN_INITIAL_PATH) {
+        for (const name of Object.keys(env)) {
+            if (/^(LIB|INCLUDE|VCINSTALLDIR|VCToolsInstallDir|VSCMD_ARG_TGT_ARCH|CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER|RUSTUP_TOOLCHAIN|POSIM_BIN|PYTHONPATH)$/i.test(name))
+                delete env[name];
+            if (name.toUpperCase()==='PATH') env[name]=process.env.KELVIN_INITIAL_PATH;
+        }
+    }
+    const attached=currentShell && !previous;
+    const child=attached ? null : spawn(manual ? 'powershell.exe' : originals ? 'cargo' : programs[lang],args,{
         cwd:originals ? dir : root,env,windowsHide:true,stdio:['ignore','pipe','pipe']
     });
-    const closed=new Promise(resolve=>child.once('close',resolve));
+    const closed=child && new Promise(resolve=>child.once('close',resolve));
     let log='',address,secret,stage;
-    for (const stream of [child.stdout,child.stderr]) stream.on('data',v=>{log+=String(v);});
+    if(child) {
+        for (const stream of [child.stdout,child.stderr]) stream.on('data',v=>{log+=String(v);});
+    } else {
+        // Signal only a directory name. No executable command or private
+        // server URL is sent to the caller.
+        fs.writeFileSync(path.join(config,'ready'),project,{flag:'wx'});
+    }
     const progress=s=>{stage=s; console.log(project,s);};
     const shot=s=>path.join(evidence,project+(fallback ? '-fallback-' : previous ? '-reopen-' : '-')+s+'.png');
     const save=()=>menu('File',/^Save Notebook$/);
@@ -241,7 +260,8 @@ async function run(browser, project, machine, previous=null) {
     try {
         progress('starting local JupyterLab');
         const server=await waitFor(()=>{
-            if(child.exitCode!==null) throw Error('Launcher exited with status '+child.exitCode);
+            if(child && child.exitCode!==null) throw Error('Launcher exited with status '+child.exitCode);
+            if(attached && fs.existsSync(path.join(config,'complete'))) throw Error('First server exited before opening');
             const name=records()[0];
             if(!name) return false;
             try{return read(path.join(rt,name));}catch{return false;}
@@ -251,7 +271,7 @@ async function run(browser, project, machine, previous=null) {
         secret=server.token;
         address='http://127.0.0.1:'+server.port;
         progress('opening lesson.ipynb');
-        if(fallback) {
+        if(fallback || attached) {
             // Open the file for this server only. Never print or copy its private URL.
             assert.ok(Number.isInteger(server.pid));
             const html=path.join(rt,'jpserver-file-to-run-'+server.pid+'-open.html');
@@ -321,10 +341,22 @@ async function run(browser, project, machine, previous=null) {
         progress('File > Shut Down');
         await menu('File',/^Shut Down(?:…|\.\.\.)?$/);
         await page.locator('.jp-Dialog button').filter({hasText:/^Shut Down$/}).click();
-        await waitFor(()=>child.exitCode!==null,'launcher shutdown',manual ? 150000 : 45000);
-        assert.equal(await closed,0);
+        if(attached) {
+            await waitFor(()=>fs.existsSync(path.join(config,'complete')),'PowerShell verification',150000);
+            assert.equal(fs.readFileSync(path.join(config,'complete'),'utf8').trim(),'0');
+            log=fs.readFileSync(path.join(config,'verification.txt'),'utf8');
+        } else {
+            await waitFor(()=>child.exitCode!==null,'launcher shutdown',manual ? 150000 : 45000);
+            assert.equal(await closed,0);
+        }
         if(published) assert.ok(log.includes('PASS published lesson '+study+' closed'));
         else if(!originals) assert.ok(log.includes('PASS '+study+': '+counts.replies+' replies'));
+        if(sandbox && previous) {
+            // On the final page of each Sandbox procedure the new shell
+            // must verify the linker signature and all three libraries.
+            assert.match(log,/^Valid\s+True\s+True\s+True\s*$/m,'Expected a valid linker and three library files');
+            console.log(project,'reopen linker Valid, library checks True True True');
+        }
         assert.ok(!/Traceback \(most recent call last\)|Fatal Python error|Exception ignored|^\[E /m.test(log));
         assert.ok(!fs.readdirSync(rt).some(n=>/^(jpserver-|kernel-)/.test(n)));
         checkSave(original,read(file));
@@ -360,7 +392,8 @@ async function run(browser, project, machine, previous=null) {
         throw Error(project+' '+stage+' '+detail.slice(0,1300));
     } finally {
         await context.close();
-        if(address && child.exitCode===null) {
+        const stillRunning = child ? child.exitCode===null : !fs.existsSync(path.join(config,'complete'));
+        if(address && stillRunning) {
             // Only this run's authenticated loopback server, on the failure path.
             await fetch(address+'/api/shutdown',{method:'POST',redirect:'error',
                 headers:{Authorization:'token '+secret},signal:AbortSignal.timeout(4000)}).catch(()=>{});
@@ -371,7 +404,9 @@ async function main() {
     assert.equal(process.platform,'win32');
     assert.ok(process.argv[2] && path.resolve(__dirname,'../..').toLowerCase()!==root.toLowerCase(),
         'Give the separate disposable checkout as the first argument');
-    const chosen=process.argv.slice(originals || manual ? 4 : 3).filter(x=>!['--sandbox','--published'].includes(x));
+    const chosen=process.argv.slice(originals || manual ? 4 : 3).filter(x=>!['--sandbox','--published','--current-shell'].includes(x));
+    if(currentShell) assert.ok(sandbox && manual && !fallback && process.env.KELVIN_INITIAL_PATH,
+        'Use current-shell.ps1 in a fresh Sandbox manual checkout');
     const list=chosen.length ? chosen : targets;
     assert.ok(list.every(name=>targets.includes(name)));
     if(manual) assert.equal(list.length,1,'Use --manual with one project in its own fresh manual checkout');

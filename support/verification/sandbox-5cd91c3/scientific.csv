@@ -1,0 +1,25 @@
+project,check,comparison_first_of_481,comparison_second_of_481,profile_upper_of_480,profile_lower_of_480,map_frames,sites_per_frame,worst_mean_rgb_error_of_255,profile_frames,minimum_upper_hits_of_480,minimum_lower_hits_of_480
+c3-01-shallow-water,before launch,481,481,480,480,96,16767,1.32194,96,480,480
+c3-01-shallow-water,after save,481,481,480,480,96,16767,1.32194,96,480,480
+wolfram-01-shallow-water,before launch,481,481,480,480,96,16767,1.32194,96,480,480
+wolfram-01-shallow-water,after save,481,481,480,480,96,16767,1.32194,96,480,480
+c3-02-baroclinic-ocean,before launch,481,481,480,480,96,16767,1.30711,96,480,480
+c3-02-baroclinic-ocean,after save,481,481,480,480,96,16767,1.30711,96,480,480
+wolfram-02-baroclinic-ocean,before launch,481,481,480,480,96,16767,1.30711,96,480,480
+wolfram-02-baroclinic-ocean,after save,481,481,480,480,96,16767,1.30711,96,480,480
+c3-03-rotating-channel,before launch,481,481,480,480,96,16767,1.54613,96,480,480
+c3-03-rotating-channel,after save,481,481,480,480,96,16767,1.54613,96,480,480
+wolfram-03-rotating-channel,before launch,481,481,480,480,96,16767,1.54613,96,480,480
+wolfram-03-rotating-channel,after save,481,481,480,480,96,16767,1.54613,96,480,480
+c3-04-equatorial-topology,before launch,481,481,480,480,96,16767,1.37794,96,480,480
+c3-04-equatorial-topology,after save,481,481,480,480,96,16767,1.37794,96,480,480
+wolfram-04-equatorial-topology,before launch,481,481,480,480,96,16767,1.37794,96,480,480
+wolfram-04-equatorial-topology,after save,481,481,480,480,96,16767,1.37794,96,480,480
+c3-05-warming-climate,before launch,481,481,480,480,96,16767,1.36427,96,480,480
+c3-05-warming-climate,after save,481,481,480,480,96,16767,1.36427,96,480,480
+wolfram-05-warming-climate,before launch,481,481,480,480,96,16767,1.36427,96,480,480
+wolfram-05-warming-climate,after save,481,481,480,480,96,16767,1.36427,96,480,480
+c3-06-fjords-lakes,before launch,481,481,480,480,96,16767,1.3448,96,480,480
+c3-06-fjords-lakes,after save,481,481,480,480,96,16767,1.3448,96,480,480
+wolfram-06-fjords-lakes,before launch,481,481,480,480,96,16767,1.3448,96,480,480
+wolfram-06-fjords-lakes,after save,481,481,480,480,96,16767,1.3448,96,480,480
