@@ -17,7 +17,7 @@ The **map video** shows motion over an area. The **comparison video** shows two 
 
 ## Run a lesson
 
-**Apple silicon Mac or Ubuntu Linux** · Start with the [step-by-step setup and six worked checks](ports/README.md). Each system builds its own version of rustSolveIt. See the [port notes](ports/PORTING.md) for the changes and verification.
+**Apple silicon Mac or Ubuntu Linux** · Start with the [step-by-step setup and six worked checks](ports/README.md). Each system builds its own version of rustSolveIt. See the [port notes](ports/PORTING.md) and [JupyterLab results for all six rewritten notebooks](ports/verification/native-2026-12-19/README.md).
 
 Start with the first cell of any notebook or follow the [Windows setup instructions](PROVENANCE.md#first-build-and-execution-on-windows). Keep the six project folders beside the shared `support` library. Build and run Cargo from the individual project folder. Every project includes a terminal script, an executed notebook, tables, two explanatory diagrams, two graphs, a colour map, two eight-second videos and numerical checks.
 

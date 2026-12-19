@@ -1,5 +1,11 @@
 # Provenance and reproduction
 
+## Rewritten notebooks on Apple silicon and Ubuntu
+
+On 19 December 2026 in Coordinated Universal Time, all six rewritten notebooks passed on macOS 15.8.3 on Apple silicon and on Ubuntu 24.04.5 and 26.04.1 on x86-64. Each test started on a fresh GitHub machine with developer tools already available. Each machine built the matching rustSolveIt calculator and six Rust programs. An independent run also rebuilt the published calculations, graphs, figures and movies in temporary copies.
+
+On each system the automated browser test opened JupyterLab in Chromium, ran all 20 code cells from cleared outputs, saved the notebooks and verified 122 results and 59 numerical comparisons. All 12 diagrams, 12 graphs and six maps matched the published images. All 12 videos played to the end. The [test record](ports/verification/native-2026-12-19/README.md) includes the exact revisions, correction to the browser test, individual playback measurements, checks of all encoded frames and reproduction instructions.
+
 ## Clean Windows 11 Sandbox test of the rewritten notebooks
 
 On 18 December 2026 the [repeat test of main at `148eab7`](support/verification/sandbox-148eab7/README.md) passed. In a new Windows 11 guest the Visual Studio Build Tools installer completed the Microsoft C++ x64/x86 component. Microsoft’s two NuGet packages supplied the Windows development kit headers and libraries. Rust compiled the calculator and six lesson programs in the guest. The installed Microsoft linker produced all seven executables.

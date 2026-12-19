@@ -151,6 +151,8 @@ cargo run --release --locked -- lab
 
 ### Expected results for all six lessons
 
+The [Mac and Linux test record](verification/native-2026-12-19/README.md) shows the results of running all six lessons in JupyterLab. It includes checks for every diagram, graph, map and video and explains how to repeat them.
+
 Numbers in the last answer column are rounded. Each row describes the original graph and map video. See the [second comparison in each lesson](../support/verification/two-treatments.md) for the new graphs and videos. The lesson explains the axes and units.
 
 | Folder | Code cells | Last answer | Graph | Picture and motion |
