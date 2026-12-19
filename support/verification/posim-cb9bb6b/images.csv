@@ -1,0 +1,7 @@
+lesson,matching_images,first_curve_hits_of_481,second_curve_hits_of_481,worst_map_mean_absolute_channel_error_of_255,minimum_upper_profile_hits_of_480,minimum_lower_profile_hits_of_480
+01-shallow-water,5,481,481,1.3143,480,480
+02-baroclinic-ocean,5,481,480,1.3610,480,480
+03-rotating-channel,5,481,481,1.3011,480,480
+04-equatorial-topology,5,481,481,1.3787,480,480
+05-warming-climate,5,479,480,1.4411,480,480
+06-fjords-lakes,5,481,480,1.2981,480,480

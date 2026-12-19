@@ -1,5 +1,11 @@
 # Provenance and reproduction
 
+## Notebook 01 restored and six original JupyterLab runs verified
+
+On 19 December 2026 I restored the local `01-shallow-water/lesson.ipynb` from GitHub `main` at `cb9bb6b`. The local copy had selected Python for posim instructions. All six original notebooks now match their published file digests. No change to the published lesson files was necessary.
+
+The [verification report](support/verification/posim-cb9bb6b/README.md) contains screenshots, file digests, results and repeatable commands. In a separate checkout, the [Windows browser test](ports/browser/windows-projects.cjs) operated the JupyterLab menus in visible Chrome. It cleared all saved outputs and confirmed the live posim kernel for each session. All 20 code cells produced the 122 expected replies, all 59 numerical comparisons passed and all six servers shut down cleanly. The 25 lesson tests and eight shared Rust tests passed. The browser displayed 30 matching images and played all 12 movies to the end.
+
 ## CMake builds and language instructions on Windows
 
 On 19 December 2026 I tested all 16 C3 ports through CMake script mode and separate CMake configuration and Ninja builds. All four additional Windows lab programs now use CMake and passed CTest. The [build report](support/verification/cmake-windows/README.md) records the two local test copies, 104 C3 and WolframScript command results, both Sandbox packages, twelve JupyterLab launcher checks, the correction for spaces in WolframScript paths and the independent check of the local Notebook 01 kernel.

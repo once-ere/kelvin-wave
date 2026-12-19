@@ -1,0 +1,13 @@
+lesson,file,encoded_frames,played_to_seconds,distinct_browser_frame_times,first_time_ms,last_time_ms,reported_dropped_frames,sha256
+01-shallow-water,wave.webm,96,8,95,83,7917,0,fd4faff9e8609d20812a8c73060801a41d25ad492c271755a834bbf39c1ac46a
+01-shallow-water,profiles.webm,96,8,96,0,7917,0,45ba15564ea1617f4c286ad0655e604fa93125051d0bcba989ec871008e9cb1a
+02-baroclinic-ocean,wave.webm,96,8,95,83,7917,0,c2af14a988a528913f3f7b7f23427f9bbbee64c5d3bccec32683d8fda7dad634
+02-baroclinic-ocean,profiles.webm,96,8,96,0,7917,0,9e2e24adf4c9539ee5dee20011b4f7c03496ad94895ba5661337ada31551a6f5
+03-rotating-channel,wave.webm,96,8,92,83,7917,0,6d4b3b73321683b235ebede1db89cfcb50fe7b1f01b10eee249c5572eaf13587
+03-rotating-channel,profiles.webm,96,8,96,0,7917,0,8f21257fab09f79fe70d9af63b4a8d8c81caee6f248ffa9f5081d70b467b76b2
+04-equatorial-topology,wave.webm,96,8,95,83,7917,0,0f964d1635dc12581eaabe5bf8c035c3e89945b442ff51823eae2d79bfc31256
+04-equatorial-topology,profiles.webm,96,8,96,0,7917,0,c20ab23676a4a23783dc07ff0038525a98349164bc55dd9da1b7a8c036699b44
+05-warming-climate,wave.webm,96,8,95,83,7917,0,4f80cd7fc92b9b8f61818bf3c5c7f7cadf3dceb1e775ddec5fc045c5d44ee4f2
+05-warming-climate,profiles.webm,96,8,96,0,7917,0,3d10f0bfa4dd87ec29cce8771af0c1b23e31365ce439d758f0e3f88dfad5a750
+06-fjords-lakes,wave.webm,96,8,95,83,7917,0,b37985cf7dd9dd568a2a0c20aacd8834fd74368f5f9a2c0920ac6ecb7c008404
+06-fjords-lakes,profiles.webm,96,8,96,0,7917,0,6b67f4105d1f2d7b4db1094dc94f54a8d81f9ce055be859cc95b06172bd73f52
