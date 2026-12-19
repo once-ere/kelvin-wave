@@ -1,0 +1,25 @@
+system,job,lesson,total_cells,code_cells,initial_replies,fresh_replies,final_value,numerical_checks,saved_check,browser_image_matches,wave_seconds,wave_dropped_frames,profiles_seconds,profiles_dropped_frames
+Windows 11,local,01-shallow-water,18,3,0,14,0.8646647167633873,6,pass,,,,,
+Windows 11,local,02-baroclinic-ocean,15,3,0,19,49.55371955948746,9,pass,,,,,
+Windows 11,local,03-rotating-channel,15,3,0,21,2.4144598168787583,9,pass,,,,,
+Windows 11,local,04-equatorial-topology,17,4,0,14,0.6065306597126334,9,pass,,,,,
+Windows 11,local,05-warming-climate,16,3,0,21,837.0948140632391,10,pass,,,,,
+Windows 11,local,06-fjords-lakes,17,4,0,33,0.7364028618842733,16,pass,,,,,
+macos-15,155830997896,01-shallow-water,18,3,0,14,0.8646647167633873,6,pass,5,8,2,8,0
+macos-15,155830997896,02-baroclinic-ocean,15,3,0,19,49.55371955948746,9,pass,5,8,0,8,0
+macos-15,155830997896,03-rotating-channel,15,3,0,21,2.4144598168787583,9,pass,5,8,0,8,0
+macos-15,155830997896,04-equatorial-topology,17,4,0,14,0.6065306597126334,9,pass,5,8,0,8,0
+macos-15,155830997896,05-warming-climate,16,3,0,21,837.0948140632391,10,pass,5,8,0,8,0
+macos-15,155830997896,06-fjords-lakes,17,4,0,33,0.7364028618842733,16,pass,5,8,0,8,0
+ubuntu-24.04,155830997645,01-shallow-water,18,3,0,14,0.8646647167633873,6,pass,5,8,0,8,0
+ubuntu-24.04,155830997645,02-baroclinic-ocean,15,3,0,19,49.55371955948746,9,pass,5,8,0,8,0
+ubuntu-24.04,155830997645,03-rotating-channel,15,3,0,21,2.4144598168787583,9,pass,5,8,0,8,0
+ubuntu-24.04,155830997645,04-equatorial-topology,17,4,0,14,0.6065306597126334,9,pass,5,8,0,8,0
+ubuntu-24.04,155830997645,05-warming-climate,16,3,0,21,837.0948140632391,10,pass,5,8,0,8,0
+ubuntu-24.04,155830997645,06-fjords-lakes,17,4,0,33,0.7364028618842733,16,pass,5,8,0,8,0
+ubuntu-26.04,155830997789,01-shallow-water,18,3,0,14,0.8646647167633873,6,pass,5,8,0,8,0
+ubuntu-26.04,155830997789,02-baroclinic-ocean,15,3,0,19,49.55371955948746,9,pass,5,8,0,8,0
+ubuntu-26.04,155830997789,03-rotating-channel,15,3,0,21,2.4144598168787583,9,pass,5,8,0,8,0
+ubuntu-26.04,155830997789,04-equatorial-topology,17,4,0,14,0.6065306597126334,9,pass,5,8,0,8,0
+ubuntu-26.04,155830997789,05-warming-climate,16,3,0,21,837.0948140632391,10,pass,5,8,0,8,0
+ubuntu-26.04,155830997789,06-fjords-lakes,17,4,0,33,0.7364028618842733,16,pass,5,8,0,8,0

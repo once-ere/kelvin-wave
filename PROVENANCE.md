@@ -1,5 +1,29 @@
 # Provenance and reproduction
 
+## Standalone installation manuals and notebook tests
+
+On 19 December 2026 [revision `5b13d40`](https://github.com/once-ere/kelvin-wave/commit/5b13d40f541c33c83bab2f071f38346abd2cc318) added the [Markdown manual](instructions.md), [LaTeX source](instructions.tex) and [printable manual](instructions.pdf). The six tracked notebooks each have a complete six-page procedure for Windows 11, Apple silicon macOS and Ubuntu Linux. The manuals contain all 18 procedures in full. The repository's Rust calculator ZIP contains no other notebooks. No lesson, notebook, calculator or media file changed.
+
+### Reproduce the PDF
+
+With MiKTeX installed, open a terminal in the folder containing `instructions.tex`. Run each line once. The second pass resolves the navigation links.
+
+```text
+pdflatex -interaction=nonstopmode -halt-on-error instructions.tex
+pdflatex -interaction=nonstopmode -halt-on-error instructions.tex
+```
+
+I used MiKTeX 26.5 with the installed packages, directing intermediate files to a temporary folder. I checked all 109 rendered pages and all 18 index destinations. I compared the Markdown command blocks with the LaTeX blocks and extracted PDF text. All 924 shell command lines, including the repeated instructions, agreed exactly. The six PowerShell procedures passed the PowerShell syntax parser. The 12 Mac and Ubuntu procedures passed the Bash syntax check. These checks cannot verify an installer dialog.
+
+### What ran
+
+The [24 notebook results](support/verification/instructions-50503238781.csv) are from [the lesson revision tested](https://github.com/once-ere/kelvin-wave/tree/c2f8aff50171e56a4be77ca8b385e00c25110b18). For each lesson the tests started with a disposable copy containing no saved replies. The browser ran all cells, saved the copy and shut down. The lesson program checked each saved file. Each system reproduced 122 replies across six lessons and passed 59 numerical checks. The check used the full numbers before rounding them in the manual.
+
+* **Windows 11 x64.** In a separate clone I built the pinned Windows calculator and all six Rust programs using the Microsoft target, Rust 1.100.1 and a new Python 3.14.5 environment with JupyterLab 4.7.0. I ran the Cargo tests, `check`, `execute`, `media` and the six plain text calculations. A Windows adaptation of the [browser test](ports/browser/lessons.cjs) used Chrome 159.0.8154.108 and Playwright 1.56.1. In the first concurrent attempt one connection reached the server before it was listening. I repeated all six sequentially, waiting for the server to respond. The live kernel before and after each run and the saved kernel were all `posim`. The Windows browser run concerned the calculations and saving. The blank browser media fields indicate that the Rust media checks were run separately.
+* **Other systems.** The [native browser workflow](.github/workflows/native-browser.yml) ran on [macOS 15.8.3, Apple silicon](https://github.com/once-ere/kelvin-wave/actions/runs/50503238781/job/155830997896), [Ubuntu 24.04.5](https://github.com/once-ere/kelvin-wave/actions/runs/50503238781/job/155830997645) and [Ubuntu 26.04.1](https://github.com/once-ere/kelvin-wave/actions/runs/50503238781/job/155830997789). All 90 browser image comparisons passed. All 36 video playbacks reached eight seconds. The Mac browser reported two dropped frames in the first map movie. The separate decoded-frame checks passed.
+
+These runs used computers with developer tools already present. They verified the program builds, calculations and JupyterLab operation using isolated copies. They did not repeat installation on a new operating system. Browser automation cleared outputs in temporary copies before opening them. The published manual describes the equivalent action through JupyterLab's Edit menu.
+
 ## Gemini calculators and Notebook 01
 
 ### First installations on Ubuntu and reinstallation on Apple silicon
