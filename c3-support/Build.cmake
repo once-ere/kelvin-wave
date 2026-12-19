@@ -34,7 +34,32 @@ endif()
 set(out "${port}/build")
 file(MAKE_DIRECTORY "${out}/calculations" "${out}/claims" "${out}/hypotheses" "${out}/verification"
     "${out}/graphs" "${out}/figures" "${out}/videos")
-execute_process(COMMAND "${c3}" compile ${inputs} --stdlib "${stdlib}" --linker=builtin
+# The Sandbox instructions install the Microsoft SDK libraries via NuGet.
+# C3 cannot discover that installation in the Windows registry. Use the
+# verified x64 libraries on the current PowerShell LIB search path when
+# present. Leave the normal desktop discovery in place otherwise.
+set(override)
+set(sdk_root "")
+set(msvc_lib "")
+file(TO_CMAKE_PATH "$ENV{LIB}" library_dirs)
+foreach(dir IN LISTS library_dirs)
+    if(EXISTS "${dir}/kernel32.lib" AND NOT sdk_root)
+        get_filename_component(candidate "${dir}/../.." ABSOLUTE)
+        if(EXISTS "${candidate}/um/x64/kernel32.lib" AND EXISTS "${candidate}/ucrt/x64/ucrt.lib")
+            set(sdk_root "${candidate}")
+        endif()
+    endif()
+    if(EXISTS "${dir}/libcmt.lib" AND EXISTS "${dir}/vcruntime.lib" AND NOT msvc_lib)
+        set(msvc_lib "${dir}")
+    endif()
+endforeach()
+if(sdk_root AND msvc_lib)
+    # C3 expects the SDK root and MSVC library directory in one argument.
+    # Escape the separator so CMake does not turn it into two arguments.
+    list(APPEND override --win-vs-dirs "${sdk_root}\;${msvc_lib}")
+    message(STATUS "C3 x64 libraries from ${sdk_root} and ${msvc_lib}")
+endif()
+execute_process(COMMAND "${c3}" compile ${inputs} --stdlib "${stdlib}" --linker=builtin ${override}
     --wincrt=dynamic --single-module=yes -O1 -o kelvin
     WORKING_DIRECTORY "${out}" COMMAND_ERROR_IS_FATAL ANY)
 if(NOT EXISTS "${out}/kelvin.exe")
