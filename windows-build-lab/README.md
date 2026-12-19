@@ -17,9 +17,9 @@ Read sections 2–4 to learn what is built, what is loaded and what a signature 
 | Section | Language | Build route | Check |
 |---|---|---|---|
 | 8 | Rust | Cargo in two modes | Excess volume |
-| 9 | C3 | Direct | Pulse delay |
+| 9 | C3 | CMake | Pulse delay |
 | 10 | C3 | CMake | False surge |
-| 11 | C3 | Direct and vcpkg | Damaged message |
+| 11 | C3 | CMake and vcpkg | Damaged message |
 | 12 | C3 | CMake and vcpkg | Lossless compression |
 | 13 | Python | Microsoft C library | Water-level trend |
 
@@ -118,9 +118,9 @@ Expect `x64` and programs under Visual Studio. `dumpbin.exe` examines compiled f
 
 **Rust.** Install [rustup](https://rustup.rs/), which manages Rust versions. **Cargo** is Rust's build and test program. Install the stable Microsoft target toolchain with the first command below. A toolchain is a set of programs that work together to produce an executable.
 
-**C3.** Download the Windows x64 package from [C3’s official installation guide](https://c3-lang.org/getting-started/prebuilt-binaries/). Extract the whole package, including its standard library. Add the directory containing `c3c.exe` to your user **Path**, the list of folders Windows searches for commands. To do this, search Start for **Edit environment variables for your account**, select Path, Edit, New, enter the directory and confirm.
+**C3.** Download the Windows x64 package from [C3’s official installation guide](https://c3-lang.org/getting-started/prebuilt-binaries/). Extract the whole package into `.c3` in your Windows home folder. Check that `$HOME\.c3` contains `c3c.exe`, `lib` and `c3c_rt`. Add the directory containing `c3c.exe` to your user **Path**, the list of folders Windows searches for commands. To do this, search Start for **Edit environment variables for your account**, select Path, Edit, New, enter the directory and confirm.
 
-**CMake and Ninja.** Install [CMake](https://cmake.org/download/) with its Path option. Extract [Ninja](https://github.com/ninja-build/ninja/releases) and put its folder on Path if needed. CMake describes how to build the program and generates build instructions. Ninja follows those instructions. The two direct C3 projects use neither as their project build system.
+**CMake and Ninja.** Install [CMake](https://cmake.org/download/) in `C:\Program Files\CMake` with its Path option. Extract [Ninja](https://github.com/ninja-build/ninja/releases) and put its folder on Path if needed. CMake describes how to build the program and generates build instructions. Ninja follows those instructions. All four C3 examples use CMake and Ninja.
 
 **Python.** Install the official [Python install manager](https://www.python.org/downloads/windows/) and run `py install 3.14`. A working 64-bit Python 3.14 installation also suffices. The tests need only its standard library.
 
@@ -133,8 +133,8 @@ rustup toolchain install stable-x86_64-pc-windows-msvc --profile minimal
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 rustc -vV
 cargo --version
-c3c --version
-cmake --version
+& "$HOME\.c3\c3c.exe" --version
+& 'C:\Program Files\CMake\bin\cmake.exe' --version
 ninja --version
 python -VV
 python -c "import struct; print(8 * struct.calcsize('P'))"
@@ -172,7 +172,7 @@ Set-Location .\kelvin-wave\windows-build-lab
 
 The first command after entering the folder installs the requested dependency into `build\packages`, compiles, links and tests. The second runs the results again. Expect **PASS**. The last checks DLL imports and creates an optional Sandbox package. No installer starts automatically.
 
-> Choose just one lab by giving its name to `Build.ps1`. The direct projects are `lag` and `packet`. The CMake projects are `surge` and `buoy`. Only `packet` and `buoy` use vcpkg. A vcpkg package can internally use CMake even when the C3 application is linked directly.
+> Use `.\Build.ps1 lag`, `.\Build.ps1 surge`, `.\Build.ps1 packet` or `.\Build.ps1 buoy` to run one C3 example. Each calls CMake to configure, build and test the program. Only `packet` and `buoy` need vcpkg.
 
 ## Rust · How much water crossed a limit?
 
@@ -205,7 +205,7 @@ The script uses `cargo test` and `cargo build` with `--release` for optimized co
 
 ## C3 · Time a travelling pulse
 
-**Route A.** Compile the application directly without CMake or vcpkg. Open `c3\direct\lag.c3`.
+**Route A.** Use CMake without vcpkg. The historical folder name `direct` identifies this example. Open `c3\direct\lag.c3`.
 
 Two gauges are 80 metres apart. Each records one value every five seconds. The first series is 1, 3, 7, 4, 2, 1. The second is 0, 0, 1, 3, 6, 4, 2, 1, 0, 0. **Lag** means the delay between the two recordings of the same pulse.
 
@@ -222,9 +222,9 @@ dumpbin /dependents .\build\lag\lag.exe
 
 ### What the script does
 
-It enters `build\lag`, calls `c3c compile-only` with `--target windows-x64`, `--single-module=yes` and `--wincrt=dynamic`, and writes `lag.obj`. The single-module option collects the compiled pieces in one object.
+CMake reads `c3\direct\CMakeLists.txt` and `c3\BuildC3.cmake`. It generates Ninja rules that compile the source into `build\lag\lag.obj`. The single-module option collects the compiled pieces in one object.
 
-Next `link.exe` combines that object with the libraries named in `Build-DirectLesson` in `Build.ps1`. `msvcrt.lib` selects the release DLL runtime libraries for the modern Microsoft tools. `dbghelp.lib` supplies functions used by C3's debugging support. The resulting `lag.exe` checks the predicted delay and error.
+The CMake link rule uses Microsoft `link.exe` and the libraries in `BuildC3.cmake`. `msvcrt.lib` selects the release DLL runtime libraries for the modern Microsoft tools. `dbghelp.lib` supplies functions used by C3's debugging support. The resulting `lag.exe` checks the predicted delay and error.
 
 > Expect **lag: 2 samples, error 1, speed 8 m/s** and a direct import of `VCRUNTIME140.dll`. An unresolved symbol at link time means the linker could not find a required definition. Check the library list and the selected architecture.
 
@@ -258,7 +258,7 @@ dumpbin /dependents build\surge\surge.exe
 
 ## C3 · Detect a changed message
 
-**Route C.** Link the application directly and use vcpkg for zlib. Open `c3\vcpkg\packet.c3`. A **bit** is one binary digit, 0 or 1. A **byte** holds eight bits. The nine characters `123456789` occupy nine bytes in the character encoding called ASCII. This gives 72 positions where a single bit might change.
+**Route C.** Use CMake to link the application with zlib from vcpkg. Open `c3\vcpkg\packet.c3`. A **bit** is one binary digit, 0 or 1. A **byte** holds eight bits. The nine characters `123456789` occupy nine bytes in the character encoding called ASCII. This gives 72 positions where a single bit might change.
 
 ### One calculation, two ways
 
@@ -427,9 +427,9 @@ python python\test_fit.py
 
 The Microsoft tools directory was 14.52.37025. The compiler file version was 19.52.37032.0, the linker was 14.52.37032.0 and the SDK was 10.0.28000.0. The system Redistributable and `vcruntime140.dll` were 14.52.37029. The Windows signature check reported Valid. Python 3.14.5 loaded its own valid 14.42.34438.0 copy.
 
-The tests used Rust and Cargo 1.100.1, C3 0.8.7, CMake 4.1.2, Ninja 1.13.2, vcpkg dated 27 July 2026 and zlib 1.3.2, package revision 2. Both compiled Rust variants passed three tests each. CTest passed both CMake programs. The two direct C3 programs passed their internal checks. Python passed three tests.
+The tests used Rust and Cargo 1.100.1, C3 0.8.7, CMake 4.1.2, Ninja 1.13.2, vcpkg dated 27 July 2026 and zlib 1.3.2, package revision 2. Both compiled Rust variants passed three tests each. On 19 December the revised CMake build passed all four C3 tests in CTest. Python passed three tests.
 
-The surge example also failed as expected when 34 replaced 33. A copy preserving the original file date exposed stale build output. The script now rebuilds the two CMake examples from source on every run. Restoring 33 passed.
+The surge example also failed as expected when 34 replaced 33. A copy preserving the original file date exposed stale build output. Restoring 33 passed. The revised script uses a clean CMake build for all four C3 programs.
 
 ### Windows Sandbox
 
@@ -447,7 +447,7 @@ For a program whose users can install software, start with a supported shared re
 
 For a small Rust program that must run on a bare desktop, compare a static CRT build as in section 8. Verify what remains in its import list. Updates to statically included code require rebuilding and replacing the affected program. Shared libraries can be serviced independently. Check the distribution terms for each component before distributing it.
 
-For C3, choose the simplest route that describes all required libraries. A direct build can use a package manager. A CMake project can have no external packages. The choice of build system is independent of how you obtain dependencies.
+For C3, record the CMake project, compiler, linker, libraries and test command. In this lab CMake builds all four applications. The two that call zlib also require the vcpkg package manifest.
 
 For Python, document the interpreter version and architecture, the Python packages, and each separately compiled extension or DLL. A Python script that calls no native extension of your own normally needs no local C compilation. The interpreter can still use the Visual C++ runtime.
 
@@ -473,25 +473,21 @@ cargo run --release --locked --manifest-path my-flow\Cargo.toml
 
 Edit `my-flow\src\main.rs` in a text editor. Change the readings, predict the new answer and update the corresponding test. Rebuild before distributing the new program.
 
-### Link a C3 program yourself
+### Configure, build and test a C3 project with CMake
 
-From the lab folder use the developer window. The commands make a separate build folder, compile one source file and link the resulting object with the same libraries as route A. A space separates arguments. The variable named `libs` stores several file names at once.
+In the lab folder, use x64 Developer PowerShell. The source directory after `-S` contains the CMake project. The directory after `-B` holds the generated files. `-G Ninja` chooses the build program. Type each line separately. Stop on errors.
 
 ```powershell
-New-Item -ItemType Directory -Force build\manual
-Push-Location build\manual
-$src = '..\..\c3\direct\lag.c3'
-$flags = '--target','windows-x64','--single-module=yes','--wincrt=dynamic'
-c3c compile-only $src $flags -o lag.obj
-$libs = 'msvcrt.lib','kernel32.lib','user32.lib','ws2_32.lib'
-$libs += 'advapi32.lib','shell32.lib','legacy_stdio_definitions.lib','dbghelp.lib'
-link.exe /nologo /subsystem:console /out:lag.exe lag.obj $libs
-.\lag.exe
-dumpbin /dependents lag.exe
-Pop-Location
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$ct = 'C:\Program Files\CMake\bin\ctest.exe'
+$cfg = '-DCMAKE_BUILD_TYPE=Release','-DCMAKE_C_COMPILER=cl'
+& $cm -S c3\direct -B build\manual -G Ninja @cfg
+& $cm --build build\manual --clean-first --verbose
+& $ct --test-dir build\manual --verbose --no-tests=error
+dumpbin /dependents build\manual\lag.exe
 ```
 
-Check each command before continuing. Expect 8 m/s and a shared runtime import. To start your own direct C3 project, substitute your own source path and output name. Include any extra libraries used by your functions.
+Expect 8 m/s, one passing test and the shared runtime import. For a new project, copy the source folder beside `direct`, keep the shared `BuildC3.cmake` and give the new build its own directory. Use the new source name without its extension in `build_c3`.
 
 ## Reproduce the guide and check the sources
 

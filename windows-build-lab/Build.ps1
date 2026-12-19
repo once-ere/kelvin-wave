@@ -7,38 +7,23 @@ function Invoke-LabTool([string]$Program, [string[]]$Arguments) {
     & $Program @Arguments
     if ($LASTEXITCODE -ne 0) { throw "$Program failed with exit code $LASTEXITCODE" }
 }
-function Build-DirectLesson([string]$Name, [string]$Folder, [bool]$WithZlib) {
-    $source = Join-Path $PSScriptRoot "c3\$Folder\$Name.c3"
-    $work = New-Item -ItemType Directory -Force "build\$Name"
-    Push-Location $work.FullName
-    try {
-        Invoke-LabTool c3c @('compile-only',$source,'--target','windows-x64',
-            '--single-module=yes','--wincrt=dynamic','-o',"$Name.obj")
-        # C3's standard library uses Windows networking and debugging functions.
-        $libs = @('msvcrt.lib','kernel32.lib','user32.lib','ws2_32.lib',
-            'advapi32.lib','shell32.lib','legacy_stdio_definitions.lib','dbghelp.lib')
-        if ($WithZlib) {
-            $libs += "$packages\x64-windows\lib\z.lib"
-            Copy-Item "$packages\x64-windows\bin\z.dll" . -Force
-        }
-        Invoke-LabTool link.exe (@('/nologo','/subsystem:console',"/out:$Name.exe","$Name.obj") + $libs)
-        Invoke-LabTool ".\$Name.exe" @()
-    } finally { Pop-Location }
-}
 function Build-CMakeLesson([string]$Name, [string]$Folder, [bool]$WithZlib) {
+    $cmake = 'C:\Program Files\CMake\bin\cmake.exe'
+    $ctest = Join-Path (Split-Path -Parent $cmake) 'ctest.exe'
     $options = @('-S',"c3\$Folder",'-B',"build\$Name",'-G','Ninja',
-        '-DCMAKE_BUILD_TYPE=Release','-DCMAKE_C_COMPILER=cl')
+        '-DCMAKE_BUILD_TYPE=Release','-DCMAKE_C_COMPILER=cl',
+        "-DC3_COMPILER:FILEPATH=$env:USERPROFILE\.c3\c3c.exe")
     if ($WithZlib) {
         # vcpkg install already ran. Keep CMake pointed at that exact tree.
         $options += @("-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake",
             "-DVCPKG_INSTALLED_DIR=$packages",'-DVCPKG_TARGET_TRIPLET=x64-windows',
             '-DVCPKG_MANIFEST_MODE=OFF','-DVCPKG_APPLOCAL_DEPS=OFF')
     }
-    Invoke-LabTool cmake $options
+    Invoke-LabTool $cmake $options
     # A restored example may have an older timestamp than the failed test.
     # Rebuild these tiny projects to ensure that the source on disk is tested.
-    Invoke-LabTool cmake @('--build',"build\$Name",'--clean-first','--verbose')
-    Invoke-LabTool ctest @('--test-dir',"build\$Name",'--verbose','--no-tests=error')
+    Invoke-LabTool $cmake @('--build',"build\$Name",'--clean-first','--verbose')
+    Invoke-LabTool $ctest @('--test-dir',"build\$Name",'--verbose','--no-tests=error')
 }
 Push-Location $PSScriptRoot
 try {
@@ -55,9 +40,9 @@ try {
         Invoke-LabTool "$env:VCPKG_ROOT\vcpkg.exe" @('install','--triplet','x64-windows',
             '--x-manifest-root=c3',"--x-install-root=$packages")
     }
-    if ($Example -in 'lag','all') { Build-DirectLesson lag direct $false }
+    if ($Example -in 'lag','all') { Build-CMakeLesson lag direct $false }
     if ($Example -in 'surge','all') { Build-CMakeLesson surge cmake $false }
-    if ($Example -in 'packet','all') { Build-DirectLesson packet vcpkg $true }
+    if ($Example -in 'packet','all') { Build-CMakeLesson packet vcpkg $true }
     if ($Example -in 'buoy','all') { Build-CMakeLesson buoy cmake-vcpkg $true }
     if ($Example -in 'rust','all') {
         # Keep the two Cargo products apart. Restore the caller's options on error.

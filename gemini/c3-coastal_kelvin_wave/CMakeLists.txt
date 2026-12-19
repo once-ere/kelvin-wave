@@ -1,5 +1,8 @@
 cmake_minimum_required(VERSION 3.22)
-# Script mode uses no generator, make utility or separate C compiler.
+# -P builds immediately. A configured build uses the same compilation rule.
+if(NOT DEFINED CMAKE_SCRIPT_MODE_FILE)
+    project(c3-coastal_kelvin_wave LANGUAGES NONE)
+endif()
 set(port "${CMAKE_CURRENT_LIST_DIR}")
 get_filename_component(root "${port}/../../" ABSOLUTE)
 set(sources c3-support/common.c3 gemini/c3-coastal_kelvin_wave/wave.c3 gemini/c3-coastal_kelvin_wave/main.c3)

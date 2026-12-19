@@ -51,9 +51,9 @@ Read sections 2--4 to learn what is built, what is loaded and what a signature p
 \textcolor{sea}{\textbf{Section}} & \textcolor{sea}{\textbf{Language}} & \textcolor{sea}{\textbf{Build route}} & \textcolor{sea}{\textbf{Check}} \\
 \hline
 8 & Rust & Cargo in two modes & Excess volume \\
-9 & C3 & Direct & Pulse delay \\
+9 & C3 & CMake & Pulse delay \\
 10 & C3 & CMake & False surge \\
-11 & C3 & Direct and vcpkg & Damaged message \\
+11 & C3 & CMake and vcpkg & Damaged message \\
 12 & C3 & CMake and vcpkg & Lossless compression \\
 13 & Python & Microsoft C library & Water-level trend \\
 \end{tabular*}\par}
@@ -124,8 +124,8 @@ Expect {\small\ttfamily x64} and programs under Visual Studio. {\small\ttfamily 
 \clearpage
 \lesson{06}{Add the language and build tools}{SETUP}
 \textbf{Rust.} Install \href{https://rustup.rs/}{rustup}, which manages Rust versions. \textbf{Cargo} is Rust's build and test program. Install the stable Microsoft target toolchain with the first command below. A toolchain is a set of programs that work together to produce an executable.\par
-\textbf{C3.} Download the Windows x64 package from \href{https://c3-lang.org/getting-started/prebuilt-binaries/}{C3's official installation guide}. Extract the whole package, including its standard library. Add the directory containing {\small\ttfamily c3c.exe} to your user \textbf{Path}, the list of folders Windows searches for commands. To do this, search Start for \textbf{Edit environment variables for your account}, select Path, Edit, New, enter the directory and confirm.\par
-\textbf{CMake and Ninja.} Install \href{https://cmake.org/download/}{CMake} with its Path option. Extract \href{https://github.com/ninja-build/ninja/releases}{Ninja} and put its folder on Path if needed. CMake describes how to build the program and generates build instructions. Ninja follows those instructions. The two direct C3 projects use neither as their project build system.\par
+\textbf{C3.} Download the Windows x64 package from \href{https://c3-lang.org/getting-started/prebuilt-binaries/}{C3's official installation guide}. Extract the whole package into {\small\ttfamily .c3} in your Windows home folder. Check that {\small\ttfamily \$HOME\textbackslash{}.c3} contains {\small\ttfamily c3c.exe}, {\small\ttfamily lib} and {\small\ttfamily c3c\_\allowbreak{}rt}. Add the directory containing {\small\ttfamily c3c.exe} to your user \textbf{Path}, the list of folders Windows searches for commands. To do this, search Start for \textbf{Edit environment variables for your account}, select Path, Edit, New, enter the directory and confirm.\par
+\textbf{CMake and Ninja.} Install \href{https://cmake.org/download/}{CMake} in {\small\ttfamily C:\textbackslash{}Program Files\textbackslash{}CMake} with its Path option. Extract \href{https://github.com/ninja-build/ninja/releases}{Ninja} and put its folder on Path if needed. CMake describes how to build the program and generates build instructions. Ninja follows those instructions. All four C3 examples use CMake and Ninja.\par
 \textbf{Python.} Install the official \href{https://www.python.org/downloads/windows/}{Python install manager} and run {\small\ttfamily py install 3.14}. A working 64-bit Python 3.14 installation also suffices. The tests need only its standard library.\par
 \subtopic{Check in a new developer window}
 Repeat section 5 step 3. Run each line separately. Stop at the first missing command. The lab used C3 0.8.7 and CMake 4.1.2. The CMake files require at least 3.24.\par
@@ -134,8 +134,8 @@ rustup toolchain install stable-x86_64-pc-windows-msvc --profile minimal
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 rustc -vV
 cargo --version
-c3c --version
-cmake --version
+& "$HOME\.c3\c3c.exe" --version
+& 'C:\Program Files\CMake\bin\cmake.exe' --version
 ninja --version
 python -VV
 python -c "import struct; print(8 * struct.calcsize('P'))"
@@ -167,7 +167,7 @@ Set-Location .\kelvin-wave\windows-build-lab
 \end{verbatim}
 }
 The first command after entering the folder installs the requested dependency into {\small\ttfamily build\textbackslash{}packages}, compiles, links and tests. The second runs the results again. Expect \textbf{PASS}. The last checks DLL imports and creates an optional Sandbox package. No installer starts automatically.\par
-\note{Choose just one lab by giving its name to {\small\ttfamily Build.ps1}. The direct projects are {\small\ttfamily lag} and {\small\ttfamily packet}. The CMake projects are {\small\ttfamily surge} and {\small\ttfamily buoy}. Only {\small\ttfamily packet} and {\small\ttfamily buoy} use vcpkg. A vcpkg package can internally use CMake even when the C3 application is linked directly.}
+\note{Use {\small\ttfamily .\textbackslash{}Build.ps1 lag}, {\small\ttfamily .\textbackslash{}Build.ps1 surge}, {\small\ttfamily .\textbackslash{}Build.ps1 packet} or {\small\ttfamily .\textbackslash{}Build.ps1 buoy} to run one C3 example. Each calls CMake to configure, build and test the program. Only {\small\ttfamily packet} and {\small\ttfamily buoy} need vcpkg.}
 \finish{07}{20}
 \clearpage
 \lesson{08}{Rust · How much water crossed a limit?}{EXPERIMENTS}
@@ -190,7 +190,7 @@ The script uses {\small\ttfamily cargo test} and {\small\ttfamily cargo build} w
 \finish{08}{20}
 \clearpage
 \lesson{09}{C3 · Time a travelling pulse}{EXPERIMENTS}
-\textbf{Route A.} Compile the application directly without CMake or vcpkg. Open {\small\ttfamily c3\textbackslash{}direct\textbackslash{}lag.c3}.\par
+\textbf{Route A.} Use CMake without vcpkg. The historical folder name {\small\ttfamily direct} identifies this example. Open {\small\ttfamily c3\textbackslash{}direct\textbackslash{}lag.c3}.\par
 Two gauges are 80 metres apart. Each records one value every five seconds. The first series is 1, 3, 7, 4, 2, 1. The second is 0, 0, 1, 3, 6, 4, 2, 1, 0, 0. \textbf{Lag} means the delay between the two recordings of the same pulse.\par
 \subtopic{Match the shapes}
 Try five delays, from zero through four samples. Compare the same six values from the first recording with six consecutive values from the second. Subtract each pair, square the differences to keep positive and negative errors from cancelling, then add them. Choose the smallest sum.\par
@@ -201,8 +201,8 @@ dumpbin /dependents .\build\lag\lag.exe
 \end{verbatim}
 }
 \subtopic{What the script does}
-It enters {\small\ttfamily build\textbackslash{}lag}, calls {\small\ttfamily c3c compile-only} with {\small\ttfamily --target windows-x64}, {\small\ttfamily --single-module=yes} and {\small\ttfamily --wincrt=dynamic}, and writes {\small\ttfamily lag.obj}. The single-module option collects the compiled pieces in one object.\par
-Next {\small\ttfamily link.exe} combines that object with the libraries named in {\small\ttfamily Build-DirectLesson} in {\small\ttfamily Build.ps1}. {\small\ttfamily msvcrt.lib} selects the release DLL runtime libraries for the modern Microsoft tools. {\small\ttfamily dbghelp.lib} supplies functions used by C3's debugging support. The resulting {\small\ttfamily lag.exe} checks the predicted delay and error.\par
+CMake reads {\small\ttfamily c3\textbackslash{}direct\textbackslash{}CMakeLists.txt} and {\small\ttfamily c3\textbackslash{}BuildC3.cmake}. It generates Ninja rules that compile the source into {\small\ttfamily build\textbackslash{}lag\textbackslash{}lag.obj}. The single-module option collects the compiled pieces in one object.\par
+The CMake link rule uses Microsoft {\small\ttfamily link.exe} and the libraries in {\small\ttfamily BuildC3.cmake}. {\small\ttfamily msvcrt.lib} selects the release DLL runtime libraries for the modern Microsoft tools. {\small\ttfamily dbghelp.lib} supplies functions used by C3's debugging support. The resulting {\small\ttfamily lag.exe} checks the predicted delay and error.\par
 \note{Expect \textbf{lag: 2 samples, error 1, speed 8 m/s} and a direct import of {\small\ttfamily VCRUNTIME140.dll}. An unresolved symbol at link time means the linker could not find a required definition. Check the library list and the selected architecture.}
 \finish{09}{20}
 \clearpage
@@ -225,7 +225,7 @@ dumpbin /dependents build\surge\surge.exe
 \finish{10}{20}
 \clearpage
 \lesson{11}{C3 · Detect a changed message}{EXPERIMENTS}
-\textbf{Route C.} Link the application directly and use vcpkg for zlib. Open {\small\ttfamily c3\textbackslash{}vcpkg\textbackslash{}packet.c3}. A \textbf{bit} is one binary digit, 0 or 1. A \textbf{byte} holds eight bits. The nine characters {\small\ttfamily 123456789} occupy nine bytes in the character encoding called ASCII. This gives 72 positions where a single bit might change.\par
+\textbf{Route C.} Use CMake to link the application with zlib from vcpkg. Open {\small\ttfamily c3\textbackslash{}vcpkg\textbackslash{}packet.c3}. A \textbf{bit} is one binary digit, 0 or 1. A \textbf{byte} holds eight bits. The nine characters {\small\ttfamily 123456789} occupy nine bytes in the character encoding called ASCII. This gives 72 positions where a single bit might change.\par
 \subtopic{One calculation, two ways}
 A \textbf{cyclic redundancy check} (CRC) calculates a short check value from a sequence of bits. The CRC-32 operation used by zlib produces a 32-bit result. It helps detect accidental damage. A matching CRC cannot prove who sent the message or rule out all possible changes.\par
 The program checks the standard result for all nine bytes. It then checks the first four bytes and passes that result into the calculation for the final five. These two ways must agree. Finally the program changes one bit, recalculates, restores it and repeats for every position.\par
@@ -349,8 +349,8 @@ python python\test_fit.py
 \textbf{Recorded on 18 December 2026, Windows x64.} A fresh copy in a folder containing a space repeated the complete host build. All six source examples passed there and again in the guest. {\small\ttfamily verification/results.csv} gives the individual checks and the measured results.\par
 \subtopic{Host}
 The Microsoft tools directory was 14.52.37025. The compiler file version was 19.52.37032.0, the linker was 14.52.37032.0 and the SDK was 10.0.28000.0. The system Redistributable and {\small\ttfamily vcruntime140.dll} were 14.52.37029. The Windows signature check reported Valid. Python 3.14.5 loaded its own valid 14.42.34438.0 copy.\par
-The tests used Rust and Cargo 1.100.1, C3 0.8.7, CMake 4.1.2, Ninja 1.13.2, vcpkg dated 27 July 2026 and zlib 1.3.2, package revision 2. Both compiled Rust variants passed three tests each. CTest passed both CMake programs. The two direct C3 programs passed their internal checks. Python passed three tests.\par
-The surge example also failed as expected when 34 replaced 33. A copy preserving the original file date exposed stale build output. The script now rebuilds the two CMake examples from source on every run. Restoring 33 passed.\par
+The tests used Rust and Cargo 1.100.1, C3 0.8.7, CMake 4.1.2, Ninja 1.13.2, vcpkg dated 27 July 2026 and zlib 1.3.2, package revision 2. Both compiled Rust variants passed three tests each. On 19 December the revised CMake build passed all four C3 tests in CTest. Python passed three tests.\par
+The surge example also failed as expected when 34 replaced 33. A copy preserving the original file date exposed stale build output. Restoring 33 passed. The revised script uses a clean CMake build for all four C3 programs.\par
 \subtopic{Windows Sandbox}
 The test reused a Windows 11 build 26100 guest already running Python 3.14.11. Before installation, System32 lacked {\small\ttfamily vcruntime140.dll}. The static Rust copy returned zero. The dynamic copy printed nothing and returned \(-\)1073741515, the signed decimal form of {\small\ttfamily 0xC0000135}.\par
 Windows reported a \textbf{Valid} Microsoft Corporation signature on the x64 installer, version 14.52.37025.0. It exited with zero. The installed runtime file had the same version and a valid Microsoft Windows Software Compatibility Publisher signature. Python loaded its own valid 14.51.36247.0 runtime. These filenames, versions and publisher checks are separate observations.\par
@@ -361,7 +361,7 @@ Windows reported a \textbf{Valid} Microsoft Corporation signature on the x64 ins
 \subtopic{Pick a delivery method}
 For a program whose users can install software, start with a supported shared release runtime. Identify the target architecture. Record the compiler and linker versions. Build the program and run its tests on the host. Inspect each executable and DLL, including libraries supplied by other projects. Provide the official installer link, the required library versions and the tested setup steps.\par
 For a small Rust program that must run on a bare desktop, compare a static CRT build as in section 8. Verify what remains in its import list. Updates to statically included code require rebuilding and replacing the affected program. Shared libraries can be serviced independently. Check the distribution terms for each component before distributing it.\par
-For C3, choose the simplest route that describes all required libraries. A direct build can use a package manager. A CMake project can have no external packages. The choice of build system is independent of how you obtain dependencies.\par
+For C3, record the CMake project, compiler, linker, libraries and test command. In this lab CMake builds all four applications. The two that call zlib also require the vcpkg package manifest.\par
 For Python, document the interpreter version and architecture, the Python packages, and each separately compiled extension or DLL. A Python script that calls no native extension of your own normally needs no local C compilation. The interpreter can still use the Visual C++ runtime.\par
 \subtopic{How this applies to Kelvin waves}
 The original term \textbf{Microsoft build} covered the Rust simulation engine {\small\ttfamily posim.exe} and the six lesson programs built for {\small\ttfamily x86\_\allowbreak{}64-pc-windows-msvc}. Python runs JupyterLab and the adapter between the notebooks and that engine. Those are distinct processes.\par
@@ -380,23 +380,19 @@ cargo run --release --locked --manifest-path my-flow\Cargo.toml
 \end{verbatim}
 }
 Edit {\small\ttfamily my-flow\textbackslash{}src\textbackslash{}main.rs} in a text editor. Change the readings, predict the new answer and update the corresponding test. Rebuild before distributing the new program.\par
-\subtopic{Link a C3 program yourself}
-From the lab folder use the developer window. The commands make a separate build folder, compile one source file and link the resulting object with the same libraries as route A. A space separates arguments. The variable named {\small\ttfamily libs} stores several file names at once.\par
+\subtopic{Configure, build and test a C3 project with CMake}
+In the lab folder, use x64 Developer PowerShell. The source directory after {\small\ttfamily -S} contains the CMake project. The directory after {\small\ttfamily -B} holds the generated files. {\small\ttfamily -G Ninja} chooses the build program. Type each line separately. Stop on errors.\par
 {\color{muted}\fontsize{9.7}{12}\selectfont\begin{verbatim}
-New-Item -ItemType Directory -Force build\manual
-Push-Location build\manual
-$src = '..\..\c3\direct\lag.c3'
-$flags = '--target','windows-x64','--single-module=yes','--wincrt=dynamic'
-c3c compile-only $src $flags -o lag.obj
-$libs = 'msvcrt.lib','kernel32.lib','user32.lib','ws2_32.lib'
-$libs += 'advapi32.lib','shell32.lib','legacy_stdio_definitions.lib','dbghelp.lib'
-link.exe /nologo /subsystem:console /out:lag.exe lag.obj $libs
-.\lag.exe
-dumpbin /dependents lag.exe
-Pop-Location
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$ct = 'C:\Program Files\CMake\bin\ctest.exe'
+$cfg = '-DCMAKE_BUILD_TYPE=Release','-DCMAKE_C_COMPILER=cl'
+& $cm -S c3\direct -B build\manual -G Ninja @cfg
+& $cm --build build\manual --clean-first --verbose
+& $ct --test-dir build\manual --verbose --no-tests=error
+dumpbin /dependents build\manual\lag.exe
 \end{verbatim}
 }
-Check each command before continuing. Expect 8 m/s and a shared runtime import. To start your own direct C3 project, substitute your own source path and output name. Include any extra libraries used by your functions.\par
+Expect 8 m/s, one passing test and the shared runtime import. For a new project, copy the source folder beside {\small\ttfamily direct}, keep the shared {\small\ttfamily BuildC3.cmake} and give the new build its own directory. Use the new source name without its extension in {\small\ttfamily build\_\allowbreak{}c3}.\par
 \finish{19}{20}
 \clearpage
 \lesson{20}{Reproduce the guide and check the sources}{VERIFICATION}
