@@ -1,0 +1,9 @@
+{
+  "name": "kelvin-jupyterlab-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser checks for the six native rustSolveIt lessons",
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

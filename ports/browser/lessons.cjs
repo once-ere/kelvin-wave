@@ -1,0 +1,317 @@
+// End-to-end JupyterLab tests. All scientific calculations, plot generation
+// and the independent checks of decoded movie frames stay in the Rust projects.
+'use strict';
+const assert = require('node:assert/strict');
+const { spawn, execFileSync } = require('node:child_process');
+const { createHash } = require('node:crypto');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { setTimeout: sleep } = require('node:timers/promises');
+const { chromium } = require('playwright-core');
+
+const root = path.resolve(__dirname, '../..');
+const evidence = path.join(root, 'support/target/browser-evidence');
+const copyRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'kelvin-lab-'));
+const files = ['geometry.png', 'balance.png', 'comparison.png', 'field.png',
+               'wave.webm', 'profiles.png', 'profiles.webm'];
+const clock = Array.from({length: 96}, (_, i) => Math.round(i * 1000 / 12));
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
+const plain = s => Array.isArray(s) ? s.join('') : s;
+const code = book => book.cells.filter(c => c.cell_type === 'code');
+const command = (exe, args, cwd = root) =>
+    execFileSync(exe, args, {cwd, encoding: 'utf8', timeout: 90000}).trim();
+
+// The new instance has its own temporary notebooks, credentials and workspace.
+// Run each compiled lesson's actual "lab" command from its own scratch copy.
+function prepare(project) {
+    const dir = path.join(copyRoot, project);
+    fs.cpSync(path.join(root, project), dir, {
+        recursive: true,
+        filter: p => !['target', '.ipynb_checkpoints'].includes(path.basename(p))
+    });
+    const file = path.join(dir, 'lesson.ipynb');
+    const original = read(file);
+    const empty = structuredClone(original);
+    for (const cell of code(empty)) {
+        cell.outputs = [];
+        cell.execution_count = null;
+    }
+    fs.writeFileSync(file, JSON.stringify(empty));
+    assert.ok(code(read(file)).every(c => !c.outputs.length && c.execution_count === null));
+    const config = path.join(dir, 'target/config');
+    fs.mkdirSync(config, {recursive: true});
+    // Playwright opens the browser on this machine. Keep Jupyter authentication on.
+    fs.writeFileSync(path.join(config, 'jupyter_server_config.py'),
+        'c.ServerApp.open_browser = False\nc.ServerApp.ip = "127.0.0.1"\n');
+    const bin = path.join(root, project, 'target/release', project.slice(3));
+    return {project, file, original, dir, bin, config};
+}
+
+async function waitFor(condition, description, ms = 45000) {
+    const until = Date.now() + ms;
+    do {
+        const value = await condition();
+        if (value) return value;
+        await sleep(200);
+    } while (Date.now() < until);
+    throw Error('Timed out waiting for ' + description);
+}
+
+function checkSave(original, saved) {
+    assert.equal(saved.metadata.kernelspec.name, 'posim');
+    assert.equal(saved.cells.length, original.cells.length);
+    let number = 0;
+    const replies = [];
+    saved.cells.forEach((cell, i) => {
+        const reference = original.cells[i];
+        assert.equal(cell.cell_type, reference.cell_type);
+        assert.ok(plain(cell.source) === plain(reference.source), 'Source changed in cell ' + i);
+        if (cell.cell_type !== 'code') return;
+        assert.equal(cell.execution_count, ++number);
+        assert.equal(cell.outputs.length, reference.outputs.length);
+        cell.outputs.forEach((output, j) => {
+            assert.equal(output.output_type, 'execute_result');
+            const text = plain(output.data['text/plain']);
+            assert.equal(text, plain(reference.outputs[j].data['text/plain']));
+            replies.push(text);
+        });
+    });
+    return {cells: saved.cells.length, codeCells: number, priorReplies: 0,
+            replies: replies.length, last: replies.at(-1)};
+}
+
+// Obtain the actual encoded frame times separately from the browser. Playback
+// callbacks concern presentation and can miss frames, particularly time zero.
+function probe(file) {
+    const meta = JSON.parse(command('ffprobe', ['-v','error','-select_streams','v:0',
+        '-show_entries','stream=codec_name,width,height,avg_frame_rate:frame=best_effort_timestamp_time:format=duration',
+        '-of','json',file]));
+    const s = meta.streams[0];
+    assert.deepEqual([s.codec_name, s.width, s.height, s.avg_frame_rate,
+                      Number(meta.format.duration)], ['av1', 1000, 560, '12/1', 8]);
+    const times = meta.frames.map(frame => Math.round(1000 * Number(frame.best_effort_timestamp_time)));
+    assert.deepEqual(times, clock);
+    return times.length;
+}
+
+async function inspectImage(img, file, shot) {
+    const data = fs.readFileSync(file);
+    // Compare the image JupyterLab actually drew with a second decode of the
+    // checked-in file. This detects swapped pictures even at identical sizes.
+    const size = await img.evaluate(async (element, base64) => {
+        const reference = new Image();
+        reference.src = 'data:image/png;base64,' + base64;
+        await Promise.all([element.decode(), reference.decode()]);
+        const canvas = document.createElement('canvas');
+        canvas.width = reference.naturalWidth;
+        canvas.height = reference.naturalHeight;
+        const ctx = canvas.getContext('2d', {willReadFrequently: true});
+        function pixels(source) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(source, 0, 0);
+            return ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        }
+        const a = pixels(reference), b = pixels(element);
+        if (a.some((v, i) => v !== b[i])) throw Error('Different image pixels');
+        return [element.naturalWidth, element.naturalHeight];
+    }, data.toString('base64'));
+    assert.deepEqual(size, [1000, 560]);
+    await img.screenshot({path: shot});
+    return {name: path.basename(file), sha256: hash(data), size, pixelsEqual: true};
+}
+
+async function play(page, video, file, shot) {
+    const encoded = probe(file);
+    await video.evaluate(v => {
+        if (!v.controls || v.error) throw Error('Video is unavailable');
+        v.testTimes = [];
+        const observe = (_, frame) => {
+            v.testTimes.push(Math.round(frame.mediaTime * 1000));
+            if (!v.ended) v.requestVideoFrameCallback(observe);
+        };
+        v.requestVideoFrameCallback(observe);
+    });
+    // A real click on the centre of Chromium's native media player starts it.
+    await video.click();
+    await page.mouse.move(3, 3);
+    await waitFor(() => video.evaluate(v => v.currentTime >= 3.4), 'motion in ' + file, 20000);
+    await video.screenshot({path: shot});
+    await waitFor(() => video.evaluate(v => v.ended), 'end of ' + file, 20000);
+    const result = await video.evaluate(v => {
+        const q = v.getVideoPlaybackQuality();
+        return {duration: v.duration, end: v.currentTime, width: v.videoWidth,
+                height: v.videoHeight, dropped: q.droppedVideoFrames,
+                total: q.totalVideoFrames, times: [...new Set(v.testTimes)]};
+    });
+    assert.deepEqual([result.duration, result.end, result.width, result.height], [8, 8, 1000, 560]);
+    assert.ok(result.times.every(t => clock.includes(t)), 'Unexpected presentation time');
+    assert.ok(result.times.length >= 90 && result.times[0] <= 100 && result.times.at(-1) > 7800,
+              'Incomplete playback ' + JSON.stringify(result));
+    return {name: path.basename(file), sha256: hash(fs.readFileSync(file)), encoded, ...result};
+}
+
+// JupyterLab adds cells to the page as the reader scrolls. Work only with
+// visible cells. Centring one item can move a second one out of view.
+async function inspectMedia(page, dir, label) {
+    const notebook = page.locator('.jp-Notebook').first();
+    const seen = new Map();
+    const wheel = async delta => {
+        await page.mouse.move(870, 510);
+        await page.mouse.wheel(0, delta);
+        await sleep(280);
+    };
+    await wheel(-80000);
+    await sleep(650);
+    for (let n = 0; n < 100 && seen.size < files.length; ++n) {
+        const visible = await notebook.evaluate(nb => {
+            const panel = nb.getBoundingClientRect();
+            return Array.from(nb.querySelectorAll('.jp-RenderedMarkdown img, video'))
+                .filter(el => {
+                    const r = el.getBoundingClientRect();
+                    return r.width > 0 && r.top < panel.bottom && r.bottom > panel.top;
+                }).map(el => el.getAttribute('src').split('/').pop().split('?')[0]);
+        });
+        const name = visible.find(s => files.includes(s) && !seen.has(s));
+        if (!name) {
+            await wheel(465);
+            continue;
+        }
+        const movie = name.endsWith('.webm');
+        const tag = movie ? 'video' : 'img';
+        const el = notebook.locator(tag + '[src*="' + name + '"]').first();
+        await el.evaluate(item => item.scrollIntoView({block: 'center'}));
+        await sleep(460);
+        const box = await el.boundingBox();
+        assert.ok(box && box.width > 350 && box.height > 190, 'Image too small ' + name);
+        const folder = movie ? 'videos' : ['comparison.png', 'profiles.png'].includes(name) ? 'graphs' : 'figures';
+        const file = path.join(dir, folder, name);
+        const shot = path.join(evidence, label + '-' + name + '.png');
+        const measurement = movie ? await play(page, el, file, shot) : await inspectImage(el, file, shot);
+        seen.set(name, measurement);
+        console.log(label, name, movie ? [measurement.end, measurement.times.length, measurement.dropped] : 'pixels match');
+    }
+    assert.deepEqual([...seen.keys()].sort(), [...files].sort());
+    return [...seen.values()];
+}
+
+async function run(browser, project, machine) {
+    const label = project.slice(0, 2);
+    const {dir, bin, file, original, config} = prepare(project);
+    const context = await browser.newContext({viewport: {width: 1500, height: 1040}, deviceScaleFactor: 1});
+    const page = await context.newPage();
+    page.setDefaultTimeout(28000);
+    const env = {...process.env, JUPYTER_CONFIG_DIR: config,
+                 JUPYTERLAB_SETTINGS_DIR: path.join(config, 'settings')};
+    const launcher = spawn(bin, ['lab'], {cwd: dir, env, stdio: ['ignore','pipe','pipe']});
+    // Never print or upload a server's private login URL.
+    let log = '', secret = '', address;
+    for (const stream of [launcher.stdout, launcher.stderr]) {
+        stream.on('data', chunk => { log += String(chunk); });
+    }
+    const closed = new Promise(resolve => launcher.once('close', resolve));
+    const rt = path.join(dir, 'target/jupyter/runtime');
+    let stage = 'server start';
+    try {
+        const record = await waitFor(() => {
+            if (launcher.exitCode !== null) throw Error('Launcher exited at startup');
+            if (!fs.existsSync(rt)) return false;
+            const name = fs.readdirSync(rt).find(f => /^jpserver-\d+\.json$/.test(f));
+            if (!name) return false;
+            try { return read(path.join(rt, name)); } catch { return false; }
+        }, stage);
+        assert.ok(record.token && Number.isInteger(record.port));
+        secret = record.token;
+        address = 'http://127.0.0.1:' + record.port;
+        stage = 'notebook load';
+        await page.goto(address + '/lab/tree/lesson.ipynb?token=' + encodeURIComponent(secret),
+                        {waitUntil: 'domcontentloaded'});
+        const heading = page.locator('.jp-Notebook .jp-RenderedMarkdown h1').first();
+        await heading.waitFor();
+        assert.ok((await heading.innerText()).includes(project));
+        const idle = () => page.waitForFunction(() => document.body.innerText.includes('posim (physical_object) | Idle'));
+        await idle();
+        await heading.click();
+        await sleep(700);
+        stage = 'Run All Cells';
+        const menu = name => page.locator('.lm-MenuBar-item').filter({hasText: name}).first().click();
+        const action = name => page.locator('.lm-Menu-itemLabel').filter({hasText: name}).first().click();
+        await menu(/^Run$/);
+        await action(/^Run All Cells$/);
+        await sleep(1900);
+        await idle();
+        stage = 'save';
+        await page.keyboard.press('ControlOrMeta+s');
+        const saved = await waitFor(() => {
+            try {
+                const book = read(file);
+                return code(book).every(c => c.execution_count !== null) && book;
+            } catch { return false; }
+        }, stage, 15000);
+        const summary = checkSave(original, saved);
+        console.log(project, 'saved', JSON.stringify(summary));
+        stage = 'media';
+        const media = await inspectMedia(page, dir, label);
+        stage = 'File menu shutdown';
+        await menu(/^File$/);
+        await action(/^Shut Down(?:…|\.\.\.)?$/);
+        await page.locator('.jp-Dialog button').filter({hasText: /^Shut Down$/}).click();
+        await waitFor(() => launcher.exitCode !== null, stage);
+        assert.equal(await closed, 0);
+        assert.ok(/Kernel shutdown:/.test(log) && /shutdown request/.test(log));
+        assert.ok(!/Traceback \(most recent call last\)|Fatal Python error|Exception ignored|^\[E /m.test(log));
+        assert.ok(!fs.readdirSync(rt).some(f => /^(jpserver-|kernel-)/.test(f)));
+        stage = 'Rust check of the actual browser save';
+        const check = command(bin, ['check'], dir);
+        assert.match(check, /PASS/);
+        checkSave(original, read(file));
+        const info = {project, machine, ...summary, media, check, shutdown: 'clean',
+                      original: hash(fs.readFileSync(path.join(root, project, 'lesson.ipynb'))),
+                      saved: hash(fs.readFileSync(file)), executable: hash(fs.readFileSync(bin))};
+        fs.writeFileSync(path.join(evidence, label + '.json'), JSON.stringify(info, null, 2));
+        console.log('PASS', project, check);
+    } catch (error) {
+        // A viewport screenshot contains no browser address bar or server logs.
+        if (!page.isClosed() && stage !== 'notebook load') {
+            await page.screenshot({path: path.join(evidence, label + '-error.png')}).catch(() => {});
+        }
+        const detail = String(error).replaceAll(secret || 'unused', '[removed]').replace(/token=[^\s"']+/g, 'token=[removed]');
+        console.error(project, stage, detail.slice(0, 650));
+        process.exitCode = 1;
+    } finally {
+        await context.close();
+        if (address && launcher.exitCode === null) {
+            // Only the loopback test instance we started can receive this token.
+            await fetch(address + '/api/shutdown', {method: 'POST', redirect: 'error',
+                headers: {Authorization: 'token ' + secret}, signal: AbortSignal.timeout(4000)}).catch(() => {});
+        }
+        if (launcher.exitCode === null) {
+            await waitFor(() => launcher.exitCode !== null, 'cleanup', 6000).catch(() => launcher.kill());
+        }
+    }
+}
+
+async function main() {
+    fs.mkdirSync(evidence, {recursive: true});
+    fs.symlinkSync(path.join(root, '.upstream'), path.join(copyRoot, '.upstream'), 'dir');
+    const projects = fs.readdirSync(root).filter(p => /^0[1-6]-/.test(p)).sort();
+    assert.equal(projects.length, 6);
+    const browser = await chromium.launch({headless: false});
+    try {
+        const machine = {
+            revision: command('git', ['rev-parse', 'HEAD']),
+            engine: command('git', ['-C','.upstream','rev-parse','HEAD']),
+            calculator: hash(fs.readFileSync(path.join(root, '.upstream/target/release/posim'))),
+            platform: command('uname', ['-sm']),
+            rust: command('rustc', ['-V']), python: command('python3', ['-V']),
+            lab: command('python3', ['-m','jupyterlab','--version']),
+            browser: browser.version(), playwright: require('playwright-core/package.json').version
+        };
+        console.log(machine);
+        for (const project of projects) await run(browser, project, machine);
+    } finally {
+        await browser.close();
+    }
+}
+main().catch(error => { console.error(error); process.exitCode = 1; });
