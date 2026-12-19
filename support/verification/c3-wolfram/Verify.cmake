@@ -1,0 +1,71 @@
+cmake_minimum_required(VERSION 3.22)
+# Inspect completed builds without regenerating them. The same check works
+# with a student's modified original notebook because the reference digest
+# comes from the published lesson register.
+get_filename_component(root "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
+find_program(probe ffprobe REQUIRED)
+set(expected
+  calculations/experiment.csv calculations/field.csv calculations/graph.csv
+  calculations/profiles.csv calculations/scalars.csv claims/README.md
+  figures/balance.png figures/field.png figures/geometry.png graphs/comparison.png
+  graphs/profiles.png hypotheses/README.md lesson.ipynb lesson.posim
+  verification/comparisons.csv verification/transcript.txt videos/profiles.webm videos/wave.webm)
+list(SORT expected)
+foreach(study IN ITEMS 01-shallow-water 02-baroclinic-ocean 03-rotating-channel
+    04-equatorial-topology 05-warming-climate 06-fjords-lakes)
+  file(STRINGS "${root}/${study}/verification/SHA256SUMS" original)
+  foreach(language IN ITEMS c3 wolfram)
+    set(work "${root}/${language}-${study}/build")
+    file(STRINGS "${work}/verification/SHA256SUMS" inventory)
+    set(seen "")
+    foreach(entry IN LISTS inventory)
+      if(NOT entry MATCHES "^([a-f0-9]+)  (.+)$")
+        message(FATAL_ERROR "Invalid entry in ${work}")
+      endif()
+      set(hash "${CMAKE_MATCH_1}")
+      set(name "${CMAKE_MATCH_2}")
+      if(NOT name IN_LIST expected OR name IN_LIST seen)
+        message(FATAL_ERROR "Unexpected or duplicate file ${name}")
+      endif()
+      list(APPEND seen "${name}")
+      file(SHA256 "${work}/${name}" actual)
+      if(NOT actual STREQUAL hash)
+        message(FATAL_ERROR "Changed after publication: ${work}/${name}")
+      endif()
+      if(name MATCHES "^(lesson[.](ipynb|posim)|verification/transcript[.]txt|(claims|hypotheses)/README[.]md)$")
+        if(NOT entry IN_LIST original)
+          message(FATAL_ERROR "Different from original: ${work}/${name}")
+        endif()
+      endif()
+      if(name MATCHES "[.]webm$")
+        execute_process(COMMAND "${probe}" -v error -select_streams v:0 -count_frames
+          -show_entries stream=codec_name,width,height,nb_read_frames,r_frame_rate:format=duration
+          -of default=noprint_wrappers=1:nokey=1 "${work}/${name}"
+          OUTPUT_VARIABLE info OUTPUT_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL ANY)
+        string(REPLACE "\r" "" info "${info}")
+        if(NOT info STREQUAL "av1\n1000\n560\n12/1\n96\n8.000000")
+          message(FATAL_ERROR "${name} has unexpected stream properties: ${info}")
+        endif()
+      elseif(name MATCHES "[.]png$")
+        file(READ "${work}/${name}" header LIMIT 24 HEX)
+        # The last eight bytes of the IHDR prefix give the width and height.
+        if(NOT header STREQUAL "89504e470d0a1a0a0000000d49484452000003e800000230")
+          message(FATAL_ERROR "Expected a 1000 by 560 PNG in ${name}")
+        endif()
+      endif()
+    endforeach()
+    list(SORT seen)
+    if(NOT seen STREQUAL expected)
+      message(FATAL_ERROR "Incomplete publication in ${work}")
+    endif()
+    message(STATUS "PASS ${language} ${study} including the canonical notebook and 192 frames")
+  endforeach()
+endforeach()
+file(SHA256 "${root}/windows-build-lab/Guide.tex" source)
+foreach(lang IN ITEMS c3 wolfram)
+  file(SHA256 "${root}/${lang}-windows-build-lab-typeset/build/Guide.tex" converted)
+  if(NOT source STREQUAL converted)
+    message(FATAL_ERROR "Unexpected ${lang} guide")
+  endif()
+endforeach()
+message(STATUS "PASS 216 lesson files and both guides")

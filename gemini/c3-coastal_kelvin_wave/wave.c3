@@ -64,7 +64,7 @@ fn int calculator(String[] args,bool python)
             case "--csv": csv=true;
             case "-h":
             case "--help":
-                io::printn("coastal_kelvin_wave [--notebook-01] [--csv]");
+                io::printn(python ? "usage: kelvin_wave_calculator.py [-h] [--notebook-01] [--csv]\n\nCoastal Kelvin wave calculator\n\noptions:\n  -h, --help     show this help message and exit\n  --notebook-01  use lesson 01 inputs\n  --csv          print comma-separated values" : "coastal_kelvin_wave [--notebook-01] [--csv]");
                 return 0;
             default:
                 io::eprintfn("expected --notebook-01, --csv or --help");

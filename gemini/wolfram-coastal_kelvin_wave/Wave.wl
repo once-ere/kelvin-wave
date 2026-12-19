@@ -33,7 +33,7 @@ decimal[x_,n_,scientific_,python_]:=Module[{a=Abs[SetPrecision[x,Infinity]],e=0,
  s=IntegerString[i,10,Max[n+1,IntegerLength[i]]];s=StringDrop[s,-n]<>"."<>StringTake[s,-n];
  If[x<0,"-",""]<>s<>If[scientific,"e"<>If[e<0,"-",If[python,"+",""]]<>IntegerString[Abs[e],10,Max[If[python,2,1],IntegerLength[e]]],""]];
 calculator[python_]:=Module[{csv=MemberQ[args,"--csv"],v,number},
- If[MemberQ[args,"-h"|"--help"],Print["coastal_kelvin_wave [--notebook-01] [--csv]"];Return[]];
+ If[MemberQ[args,"-h"|"--help"],Print[If[python,"usage: kelvin_wave_calculator.py [-h] [--notebook-01] [--csv]\n\nCoastal Kelvin wave calculator\n\noptions:\n  -h, --help     show this help message and exit\n  --notebook-01  use lesson 01 inputs\n  --csv          print comma-separated values","coastal_kelvin_wave [--notebook-01] [--csv]"]];Return[]];
  If[Complement[args,{"--csv","--notebook-01"}]!={},Print["expected --notebook-01, --csv or --help"];Exit[If[python,2,1]]];
  v=report[MemberQ[args,"--notebook-01"],python];
  Print[If[csv,"quantity,value","Coastal Kelvin wave inputs"]];

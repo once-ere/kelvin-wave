@@ -8,6 +8,9 @@ expected={19.809088823063014,198.09088823063013,5.609097526068358,
  0.07357588823428847,0.09904544411531507,0.8646647167633873};
 need[And@@MapThread[near,{report[True,True][[10;;15]],expected}],"Notebook 01"];
 point=calculateKelvinWave[];
+observation=calculateKelvinWave[9.81,40.,1025.,.0001,.2,400000.];
+need[And@@MapThread[near,{Values[observation],report[True,True][[{10,11,16,17,18,19,20,21,22}]]}],"public observation fields"];
+need[calculateKelvinWave[9.81,40.,1025.,-.0001]===$Failed,"rotation sign"];
 need[near[point["sea_surface_elevation_m"],.4207626434174402]&&near[point["pressure_anomaly_pa"],4230.873570223215],"default"];
 p=wave[False];
 need[near[sample[p,point["phase_speed_m_s"] 3600,point["rossby_radius_km"] 1000,3600][[3]],.5/E],"moving crest"];
