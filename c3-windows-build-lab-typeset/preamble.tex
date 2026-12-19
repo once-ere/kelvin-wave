@@ -1,0 +1,40 @@
+% !TeX program = pdflatex
+% !TeX encoding = UTF-8
+% Generated from README.md by typeset.py. This file also compiles on its own.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\definecolor{ink}{HTML}{142D44}
+\definecolor{sea}{HTML}{006863}
+\definecolor{pale}{HTML}{E6F4F2}
+\definecolor{muted}{HTML}{405973}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={The Microsoft build and the signed runtime},pdfauthor={Kelvin Wave project}}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.18in}
+\setlength{\topmargin}{-0.55in}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\footskip}{23pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+\newcommand{\lesson}[3]{%
+  \pdfbookmark[0]{#2}{section#1}%
+  {\small\bfseries\color{sea}KELVIN WAVE\enspace / \enspace WINDOWS 11\hfill #3\enspace / \enspace #1}\par
+  {\color{sea}\hrule height 1.1pt}\vspace{9pt}
+  {\color{ink}\fontsize{22}{25}\selectfont\bfseries #2\par}\vspace{2pt}}
+\newcommand{\subtopic}[1]{\par\addvspace{6pt}{\color{sea}\large\bfseries #1\par}\nopagebreak}
+\newcommand{\note}[1]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{9pt}%
+\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\finish}[2]{\vfill{\color{muted}\hrule height 0.4pt}\vspace{2pt}
+{\small\color{muted}Build and run \enspace / \enspace Rust, C3 and Python\hfill #1\enspace of\enspace #2}\par}
+\begin{document}
+\color{ink}\raggedright
+\linespread{1.05}\selectfont
