@@ -27,6 +27,8 @@ M5 Mac desktop (host)
 
 **What counts as unprovisioned.** To provision a computer is to prepare it for a job. For this [first installation test](../clean-install/README.md#what-unprovisioned-means-for-this-test), the guest must start from an original macOS installation with no previously supplied developer tools, lesson software, saved settings or downloaded packages for the project. A local account, internet access and the ordinary apps supplied with macOS are expected. Record the starting history **and** inspect the guest. Creating another account on the development Mac, hiding tools, or uninstalling them cannot establish that history. Once you install the first tool the guest is provisioned.
 
+**What has been tested.** All six notebooks passed a [separate JupyterLab test on Apple silicon](../../PROVENANCE.md#separate-jupyterlab-test-on-computers-supplied-by-github). That Mac already had developer tools. The first installation in a new UTM guest on an M5 remains unverified.
+
 ## 1. Prepare the host
 
 1. Save your usual work. Check that you have a current backup. Connect power and a reliable, trusted internet connection. Choose a time when the Mac can finish a large download and installation without closing the lid. Print the [record](RECORD.md) or copy its headings onto paper.
