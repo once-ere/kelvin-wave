@@ -7995,7 +7995,11 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
 ```
 
-Wait for a browser tab. If necessary, copy the complete address starting with `http://localhost:` or `http://127.0.0.1:` from PowerShell to Edge. Keep the login token, the private text after `token=`, to yourself.
+Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
+
+`%USERPROFILE%\KelvinC01\c3-01-shallow-water\build\jupyter\runtime`
+
+Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
@@ -8281,7 +8285,11 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 & $ws -script "$project\main.wls" lab
 ```
 
-Wait for a browser tab. If necessary, copy the complete address starting with `http://localhost:` or `http://127.0.0.1:` from PowerShell to Edge. Keep the login token, the private text after `token=`, to yourself.
+Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
+
+`%USERPROFILE%\KelvinW01\wolfram-01-shallow-water\build\jupyter\runtime`
+
+Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
@@ -8575,7 +8583,11 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
 ```
 
-Wait for a browser tab. If necessary, copy the complete address starting with `http://localhost:` or `http://127.0.0.1:` from PowerShell to Edge. Keep the login token, the private text after `token=`, to yourself.
+Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
+
+`%USERPROFILE%\KelvinC02\c3-02-baroclinic-ocean\build\jupyter\runtime`
+
+Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
@@ -8861,7 +8873,11 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 & $ws -script "$project\main.wls" lab
 ```
 
-Wait for a browser tab. If necessary, copy the complete address starting with `http://localhost:` or `http://127.0.0.1:` from PowerShell to Edge. Keep the login token, the private text after `token=`, to yourself.
+Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
+
+`%USERPROFILE%\KelvinW02\wolfram-02-baroclinic-ocean\build\jupyter\runtime`
+
+Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
@@ -9155,7 +9171,11 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
 ```
 
-Wait for a browser tab. If necessary, copy the complete address starting with `http://localhost:` or `http://127.0.0.1:` from PowerShell to Edge. Keep the login token, the private text after `token=`, to yourself.
+Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
+
+`%USERPROFILE%\KelvinC03\c3-03-rotating-channel\build\jupyter\runtime`
+
+Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
@@ -9441,7 +9461,11 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 & $ws -script "$project\main.wls" lab
 ```
 
-Wait for a browser tab. If necessary, copy the complete address starting with `http://localhost:` or `http://127.0.0.1:` from PowerShell to Edge. Keep the login token, the private text after `token=`, to yourself.
+Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
+
+`%USERPROFILE%\KelvinW03\wolfram-03-rotating-channel\build\jupyter\runtime`
+
+Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
@@ -9735,7 +9759,11 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
 ```
 
-Wait for a browser tab. If necessary, copy the complete address starting with `http://localhost:` or `http://127.0.0.1:` from PowerShell to Edge. Keep the login token, the private text after `token=`, to yourself.
+Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
+
+`%USERPROFILE%\KelvinC04\c3-04-equatorial-topology\build\jupyter\runtime`
+
+Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
@@ -10025,7 +10053,11 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 & $ws -script "$project\main.wls" lab
 ```
 
-Wait for a browser tab. If necessary, copy the complete address starting with `http://localhost:` or `http://127.0.0.1:` from PowerShell to Edge. Keep the login token, the private text after `token=`, to yourself.
+Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
+
+`%USERPROFILE%\KelvinW04\wolfram-04-equatorial-topology\build\jupyter\runtime`
+
+Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
@@ -10323,7 +10355,11 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
 ```
 
-Wait for a browser tab. If necessary, copy the complete address starting with `http://localhost:` or `http://127.0.0.1:` from PowerShell to Edge. Keep the login token, the private text after `token=`, to yourself.
+Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
+
+`%USERPROFILE%\KelvinC05\c3-05-warming-climate\build\jupyter\runtime`
+
+Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
@@ -10609,7 +10645,11 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 & $ws -script "$project\main.wls" lab
 ```
 
-Wait for a browser tab. If necessary, copy the complete address starting with `http://localhost:` or `http://127.0.0.1:` from PowerShell to Edge. Keep the login token, the private text after `token=`, to yourself.
+Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
+
+`%USERPROFILE%\KelvinW05\wolfram-05-warming-climate\build\jupyter\runtime`
+
+Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
@@ -10903,7 +10943,11 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
 ```
 
-Wait for a browser tab. If necessary, copy the complete address starting with `http://localhost:` or `http://127.0.0.1:` from PowerShell to Edge. Keep the login token, the private text after `token=`, to yourself.
+Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
+
+`%USERPROFILE%\KelvinC06\c3-06-fjords-lakes\build\jupyter\runtime`
+
+Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
@@ -11193,7 +11237,11 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 & $ws -script "$project\main.wls" lab
 ```
 
-Wait for a browser tab. If necessary, copy the complete address starting with `http://localhost:` or `http://127.0.0.1:` from PowerShell to Edge. Keep the login token, the private text after `token=`, to yourself.
+Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
+
+`%USERPROFILE%\KelvinW06\wolfram-06-fjords-lakes\build\jupyter\runtime`
+
+Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 

@@ -21,7 +21,16 @@
 \newcommand{\sm}{\fontsize{9.8pt}{12pt}\selectfont}
 \newcommand{\bodyfont}{\fontsize{10.65pt}{13.25pt}\selectfont}
 \newcommand{\cmdfont}{\fontsize{9.5pt}{11.7pt}\selectfont}
-\newcommand{\idcode}[1]{{\ttfamily\fontsize{10.1pt}{12pt}\selectfont #1}}
+% Keep two literal hyphens in command options when readers copy from the PDF.
+% The empty group prevents the font from combining the pair into an en dash.
+\ExplSyntaxOn
+\newcommand{\idcode}[1]{{
+  \ttfamily\fontsize{10.1pt}{12pt}\selectfont
+  \tl_set:Nn \l_tmpa_tl {#1}
+  \tl_replace_all:Nnn \l_tmpa_tl {--} {-{}-}
+  \tl_use:N \l_tmpa_tl
+}}
+\ExplSyntaxOff
 \newcommand{\para}[1]{\par\addvspace{5pt}{\bodyfont #1\par}}
 \newcommand{\topic}[1]{\par\addvspace{9pt}{\color{teal}\fontsize{12.5pt}{14.2pt}\selectfont\bfseries #1\par}\nobreak}
 \newcommand{\online}[1]{\par\addvspace{3pt}{\sm\ttfamily\href{#1}{#1}\par}}
@@ -5443,7 +5452,9 @@ Get-Item "$project\build\lesson.ipynb"
 \begin{Verbatim}
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
 \end{Verbatim}
-\para{Wait for a browser tab. If necessary, copy the complete address starting with \idcode{http://localhost:} or \idcode{http://127.0.0.1:} from PowerShell to Edge. Keep the login token, the private text after \idcode{token=}, to yourself.}
+\para{Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.}
+\para{\idcode{\%USERPROFILE\%\textbackslash{}KelvinC01\textbackslash{}c3-01-shallow-water\textbackslash{}build\textbackslash{}jupyter\textbackslash{}runtime}}
+\para{Open the newest file starting with \idcode{jpserver-file-to-run-} in Edge. Windows may hide the \idcode{.html} ending. This file grants access to the running server. Keep it private.}
 \para{Open \idcode{lesson.ipynb} from the file list if it did not open automatically. This session starts inside the generated \idcode{build} folder. Skip \idcode{input.ipynb} and \idcode{fresh.ipynb}, which the publisher used while preparing the lesson.}
 \para{The heading should end in \idcode{01-shallow-water}. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.}
 \topic{13. Confirm the calculation language}
@@ -5625,7 +5636,9 @@ Get-Item "$project\build\lesson.ipynb"
 \begin{Verbatim}
 & $ws -script "$project\main.wls" lab
 \end{Verbatim}
-\para{Wait for a browser tab. If necessary, copy the complete address starting with \idcode{http://localhost:} or \idcode{http://127.0.0.1:} from PowerShell to Edge. Keep the login token, the private text after \idcode{token=}, to yourself.}
+\para{Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.}
+\para{\idcode{\%USERPROFILE\%\textbackslash{}KelvinW01\textbackslash{}wolfram-01-shallow-water\textbackslash{}build\textbackslash{}jupyter\textbackslash{}runtime}}
+\para{Open the newest file starting with \idcode{jpserver-file-to-run-} in Edge. Windows may hide the \idcode{.html} ending. This file grants access to the running server. Keep it private.}
 \para{Open \idcode{lesson.ipynb} from the file list if it did not open automatically. This session starts inside the generated \idcode{build} folder. Skip \idcode{input.ipynb} and \idcode{fresh.ipynb}, which the publisher used while preparing the lesson.}
 \para{The heading should end in \idcode{01-shallow-water}. Its opening instructions describe the original Rust project. For this copy keep using the WolframScript commands printed here.}
 \topic{13. Confirm the calculation language}
@@ -5813,7 +5826,9 @@ Get-Item "$project\build\lesson.ipynb"
 \begin{Verbatim}
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
 \end{Verbatim}
-\para{Wait for a browser tab. If necessary, copy the complete address starting with \idcode{http://localhost:} or \idcode{http://127.0.0.1:} from PowerShell to Edge. Keep the login token, the private text after \idcode{token=}, to yourself.}
+\para{Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.}
+\para{\idcode{\%USERPROFILE\%\textbackslash{}KelvinC02\textbackslash{}c3-02-baroclinic-ocean\textbackslash{}build\textbackslash{}jupyter\textbackslash{}runtime}}
+\para{Open the newest file starting with \idcode{jpserver-file-to-run-} in Edge. Windows may hide the \idcode{.html} ending. This file grants access to the running server. Keep it private.}
 \para{Open \idcode{lesson.ipynb} from the file list if it did not open automatically. This session starts inside the generated \idcode{build} folder. Skip \idcode{input.ipynb} and \idcode{fresh.ipynb}, which the publisher used while preparing the lesson.}
 \para{The heading should end in \idcode{02-baroclinic-ocean}. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.}
 \topic{13. Confirm the calculation language}
@@ -5995,7 +6010,9 @@ Get-Item "$project\build\lesson.ipynb"
 \begin{Verbatim}
 & $ws -script "$project\main.wls" lab
 \end{Verbatim}
-\para{Wait for a browser tab. If necessary, copy the complete address starting with \idcode{http://localhost:} or \idcode{http://127.0.0.1:} from PowerShell to Edge. Keep the login token, the private text after \idcode{token=}, to yourself.}
+\para{Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.}
+\para{\idcode{\%USERPROFILE\%\textbackslash{}KelvinW02\textbackslash{}wolfram-02-baroclinic-ocean\textbackslash{}build\textbackslash{}jupyter\textbackslash{}runtime}}
+\para{Open the newest file starting with \idcode{jpserver-file-to-run-} in Edge. Windows may hide the \idcode{.html} ending. This file grants access to the running server. Keep it private.}
 \para{Open \idcode{lesson.ipynb} from the file list if it did not open automatically. This session starts inside the generated \idcode{build} folder. Skip \idcode{input.ipynb} and \idcode{fresh.ipynb}, which the publisher used while preparing the lesson.}
 \para{The heading should end in \idcode{02-baroclinic-ocean}. Its opening instructions describe the original Rust project. For this copy keep using the WolframScript commands printed here.}
 \topic{13. Confirm the calculation language}
@@ -6183,7 +6200,9 @@ Get-Item "$project\build\lesson.ipynb"
 \begin{Verbatim}
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
 \end{Verbatim}
-\para{Wait for a browser tab. If necessary, copy the complete address starting with \idcode{http://localhost:} or \idcode{http://127.0.0.1:} from PowerShell to Edge. Keep the login token, the private text after \idcode{token=}, to yourself.}
+\para{Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.}
+\para{\idcode{\%USERPROFILE\%\textbackslash{}KelvinC03\textbackslash{}c3-03-rotating-channel\textbackslash{}build\textbackslash{}jupyter\textbackslash{}runtime}}
+\para{Open the newest file starting with \idcode{jpserver-file-to-run-} in Edge. Windows may hide the \idcode{.html} ending. This file grants access to the running server. Keep it private.}
 \para{Open \idcode{lesson.ipynb} from the file list if it did not open automatically. This session starts inside the generated \idcode{build} folder. Skip \idcode{input.ipynb} and \idcode{fresh.ipynb}, which the publisher used while preparing the lesson.}
 \para{The heading should end in \idcode{03-rotating-channel}. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.}
 \topic{13. Confirm the calculation language}
@@ -6365,7 +6384,9 @@ Get-Item "$project\build\lesson.ipynb"
 \begin{Verbatim}
 & $ws -script "$project\main.wls" lab
 \end{Verbatim}
-\para{Wait for a browser tab. If necessary, copy the complete address starting with \idcode{http://localhost:} or \idcode{http://127.0.0.1:} from PowerShell to Edge. Keep the login token, the private text after \idcode{token=}, to yourself.}
+\para{Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.}
+\para{\idcode{\%USERPROFILE\%\textbackslash{}KelvinW03\textbackslash{}wolfram-03-rotating-channel\textbackslash{}build\textbackslash{}jupyter\textbackslash{}runtime}}
+\para{Open the newest file starting with \idcode{jpserver-file-to-run-} in Edge. Windows may hide the \idcode{.html} ending. This file grants access to the running server. Keep it private.}
 \para{Open \idcode{lesson.ipynb} from the file list if it did not open automatically. This session starts inside the generated \idcode{build} folder. Skip \idcode{input.ipynb} and \idcode{fresh.ipynb}, which the publisher used while preparing the lesson.}
 \para{The heading should end in \idcode{03-rotating-channel}. Its opening instructions describe the original Rust project. For this copy keep using the WolframScript commands printed here.}
 \topic{13. Confirm the calculation language}
@@ -6553,7 +6574,9 @@ Get-Item "$project\build\lesson.ipynb"
 \begin{Verbatim}
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
 \end{Verbatim}
-\para{Wait for a browser tab. If necessary, copy the complete address starting with \idcode{http://localhost:} or \idcode{http://127.0.0.1:} from PowerShell to Edge. Keep the login token, the private text after \idcode{token=}, to yourself.}
+\para{Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.}
+\para{\idcode{\%USERPROFILE\%\textbackslash{}KelvinC04\textbackslash{}c3-04-equatorial-topology\textbackslash{}build\textbackslash{}jupyter\textbackslash{}runtime}}
+\para{Open the newest file starting with \idcode{jpserver-file-to-run-} in Edge. Windows may hide the \idcode{.html} ending. This file grants access to the running server. Keep it private.}
 \para{Open \idcode{lesson.ipynb} from the file list if it did not open automatically. This session starts inside the generated \idcode{build} folder. Skip \idcode{input.ipynb} and \idcode{fresh.ipynb}, which the publisher used while preparing the lesson.}
 \para{The heading should end in \idcode{04-equatorial-topology}. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.}
 \topic{13. Confirm the calculation language}
@@ -6736,7 +6759,9 @@ Get-Item "$project\build\lesson.ipynb"
 \begin{Verbatim}
 & $ws -script "$project\main.wls" lab
 \end{Verbatim}
-\para{Wait for a browser tab. If necessary, copy the complete address starting with \idcode{http://localhost:} or \idcode{http://127.0.0.1:} from PowerShell to Edge. Keep the login token, the private text after \idcode{token=}, to yourself.}
+\para{Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.}
+\para{\idcode{\%USERPROFILE\%\textbackslash{}KelvinW04\textbackslash{}wolfram-04-equatorial-topology\textbackslash{}build\textbackslash{}jupyter\textbackslash{}runtime}}
+\para{Open the newest file starting with \idcode{jpserver-file-to-run-} in Edge. Windows may hide the \idcode{.html} ending. This file grants access to the running server. Keep it private.}
 \para{Open \idcode{lesson.ipynb} from the file list if it did not open automatically. This session starts inside the generated \idcode{build} folder. Skip \idcode{input.ipynb} and \idcode{fresh.ipynb}, which the publisher used while preparing the lesson.}
 \para{The heading should end in \idcode{04-equatorial-topology}. Its opening instructions describe the original Rust project. For this copy keep using the WolframScript commands printed here.}
 \topic{13. Confirm the calculation language}
@@ -6925,7 +6950,9 @@ Get-Item "$project\build\lesson.ipynb"
 \begin{Verbatim}
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
 \end{Verbatim}
-\para{Wait for a browser tab. If necessary, copy the complete address starting with \idcode{http://localhost:} or \idcode{http://127.0.0.1:} from PowerShell to Edge. Keep the login token, the private text after \idcode{token=}, to yourself.}
+\para{Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.}
+\para{\idcode{\%USERPROFILE\%\textbackslash{}KelvinC05\textbackslash{}c3-05-warming-climate\textbackslash{}build\textbackslash{}jupyter\textbackslash{}runtime}}
+\para{Open the newest file starting with \idcode{jpserver-file-to-run-} in Edge. Windows may hide the \idcode{.html} ending. This file grants access to the running server. Keep it private.}
 \para{Open \idcode{lesson.ipynb} from the file list if it did not open automatically. This session starts inside the generated \idcode{build} folder. Skip \idcode{input.ipynb} and \idcode{fresh.ipynb}, which the publisher used while preparing the lesson.}
 \para{The heading should end in \idcode{05-warming-climate}. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.}
 \topic{13. Confirm the calculation language}
@@ -7107,7 +7134,9 @@ Get-Item "$project\build\lesson.ipynb"
 \begin{Verbatim}
 & $ws -script "$project\main.wls" lab
 \end{Verbatim}
-\para{Wait for a browser tab. If necessary, copy the complete address starting with \idcode{http://localhost:} or \idcode{http://127.0.0.1:} from PowerShell to Edge. Keep the login token, the private text after \idcode{token=}, to yourself.}
+\para{Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.}
+\para{\idcode{\%USERPROFILE\%\textbackslash{}KelvinW05\textbackslash{}wolfram-05-warming-climate\textbackslash{}build\textbackslash{}jupyter\textbackslash{}runtime}}
+\para{Open the newest file starting with \idcode{jpserver-file-to-run-} in Edge. Windows may hide the \idcode{.html} ending. This file grants access to the running server. Keep it private.}
 \para{Open \idcode{lesson.ipynb} from the file list if it did not open automatically. This session starts inside the generated \idcode{build} folder. Skip \idcode{input.ipynb} and \idcode{fresh.ipynb}, which the publisher used while preparing the lesson.}
 \para{The heading should end in \idcode{05-warming-climate}. Its opening instructions describe the original Rust project. For this copy keep using the WolframScript commands printed here.}
 \topic{13. Confirm the calculation language}
@@ -7295,7 +7324,9 @@ Get-Item "$project\build\lesson.ipynb"
 \begin{Verbatim}
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
 \end{Verbatim}
-\para{Wait for a browser tab. If necessary, copy the complete address starting with \idcode{http://localhost:} or \idcode{http://127.0.0.1:} from PowerShell to Edge. Keep the login token, the private text after \idcode{token=}, to yourself.}
+\para{Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.}
+\para{\idcode{\%USERPROFILE\%\textbackslash{}KelvinC06\textbackslash{}c3-06-fjords-lakes\textbackslash{}build\textbackslash{}jupyter\textbackslash{}runtime}}
+\para{Open the newest file starting with \idcode{jpserver-file-to-run-} in Edge. Windows may hide the \idcode{.html} ending. This file grants access to the running server. Keep it private.}
 \para{Open \idcode{lesson.ipynb} from the file list if it did not open automatically. This session starts inside the generated \idcode{build} folder. Skip \idcode{input.ipynb} and \idcode{fresh.ipynb}, which the publisher used while preparing the lesson.}
 \para{The heading should end in \idcode{06-fjords-lakes}. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.}
 \topic{13. Confirm the calculation language}
@@ -7478,7 +7509,9 @@ Get-Item "$project\build\lesson.ipynb"
 \begin{Verbatim}
 & $ws -script "$project\main.wls" lab
 \end{Verbatim}
-\para{Wait for a browser tab. If necessary, copy the complete address starting with \idcode{http://localhost:} or \idcode{http://127.0.0.1:} from PowerShell to Edge. Keep the login token, the private text after \idcode{token=}, to yourself.}
+\para{Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.}
+\para{\idcode{\%USERPROFILE\%\textbackslash{}KelvinW06\textbackslash{}wolfram-06-fjords-lakes\textbackslash{}build\textbackslash{}jupyter\textbackslash{}runtime}}
+\para{Open the newest file starting with \idcode{jpserver-file-to-run-} in Edge. Windows may hide the \idcode{.html} ending. This file grants access to the running server. Keep it private.}
 \para{Open \idcode{lesson.ipynb} from the file list if it did not open automatically. This session starts inside the generated \idcode{build} folder. Skip \idcode{input.ipynb} and \idcode{fresh.ipynb}, which the publisher used while preparing the lesson.}
 \para{The heading should end in \idcode{06-fjords-lakes}. Its opening instructions describe the original Rust project. For this copy keep using the WolframScript commands printed here.}
 \topic{13. Confirm the calculation language}
