@@ -1,0 +1,7 @@
+project,rust_physics_tests,rust_profile_tests,code_cells,matched_displays,numeric_checks,math_expressions,math_errors,decoded_images,graph_a_hits_of_481,graph_b_hits_of_481,map_frames,worst_map_mean_absolute_channel_error_of_255,comparison_frames,upper_minimum_hits_of_480,lower_minimum_hits_of_480,browser_map_seconds,browser_comparison_seconds,browser_map_drops,browser_comparison_drops
+01-shallow-water,3,1,3,14,6,134,0,5,481,481,96,1.3143,96,480,480,8,8,1,0
+02-baroclinic-ocean,3,1,3,19,9,76,0,5,481,480,96,1.3610,96,480,480,8,8,0,0
+03-rotating-channel,4,1,3,21,9,114,0,5,481,481,96,1.3011,96,480,480,8,8,0,0
+04-equatorial-topology,3,1,4,14,9,141,0,5,481,481,96,1.3787,96,480,480,8,8,0,0
+05-warming-climate,3,1,3,21,10,90,0,5,479,480,96,1.4411,96,480,480,8,8,0,0
+06-fjords-lakes,3,1,4,33,16,107,0,5,481,480,96,1.2981,96,480,480,8,8,0,0

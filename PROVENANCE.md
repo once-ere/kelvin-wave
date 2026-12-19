@@ -1,5 +1,7 @@
 # Provenance and reproduction
 
+The [verification record for the two treatments](support/verification/two-treatments.md) covers the six rewritten notebooks, their mathematical sources, the twelve explanatory diagrams and both videos in each lesson. The [test table](support/verification/two-treatments.csv) contains the results by lesson. The dated installation and browser records below describe the editions tested on those dates.
+
 ## What was used
 
 - The base of this repository was `3ae33dc962201eb54ab355d2578eef466a132905`. Its [license](LICENSE) is retained.
@@ -58,8 +60,8 @@ cargo run --release --locked -- lab
 ### Run the lesson
 
 1. **posim** is rustSolveIt's calculation engine. Its **kernel**, the program connecting cells to the engine, should appear as **posim (physical_object)** in the browser. Open `lesson.ipynb` from the file list if needed. Wait for **Idle** at the bottom. If the Run menu stays grey, click inside the notebook. Choose **Run → Run All Cells**, or select the first cell and press **Shift+Enter** repeatedly. Wait for the numbers beside the code to appear. If the kernel is missing, close the server and restart with the last command from this project folder. A missing executable usually means the build in `.upstream` failed.
-2. A line beginning with `let` stores a value. A line beginning with `def` defines a function, a rule for calculating a value from inputs. A bare expression prints its value. The messages “set” and “defined” confirm setup. In code, `*` means multiply, `/` means divide, `sqrt` takes the positive square root, and `1e-4` means 0.0001. Read the predictions before each calculation. The last sections explain the graph, the colour figure and the eight-second video. If the page jumps to the last answer, scroll up to find the graph. The first two pictures are still images. Scroll past them to **Video** and press the triangle inside the player. The playback clock should advance from 0:00 to 0:08. The clock inside the picture shows time in the model. If the player is blank, open the project's `videos` folder in Windows File Explorer and drag `wave.webm` onto a new browser tab. Opening that file from JupyterLab's file list can give a text encoding error.
-3. To experiment, use **File → Save Notebook As** and choose a new name. Change one input and run all cells in order. The images, tables and video show the published inputs. Cell edits affect printed results only. Use **Kernel → Restart Kernel and Run All Cells** on the original to start over. When finished, save any work you want to keep with **Ctrl+S**. In JupyterLab choose **File → Shut Down** and confirm **Shut Down**. The tab may close automatically. If it stays open and shows **Server stopped**, close it. Check the PowerShell window that started this lesson. Wait until you can type a command again. If you closed the tab yourself without using **Shut Down** and the server is still running, press **Ctrl+C** in that window and confirm if prompted.
+2. A line beginning with `let` stores a value. A line beginning with `def` defines a function. An expression on its own prints its value. “set” and “defined” confirm setup. In code, `*` means multiply, `/` means divide, `sqrt` takes the nonnegative square root and `1e-4` means 0.0001. Read the expected results above each calculation. Scroll up to the expert derivation and its two diagrams, then read the independent high-school treatment. A graph and a colour map precede the first video. The second graph and video compare two solutions. Press the triangle in each player. Both clocks run for eight seconds. The label inside each picture measures time in the model. If a player is blank, drag `videos/wave.webm` or `videos/profiles.webm` from Windows File Explorer onto a new Chrome or Firefox tab. Opening a movie from JupyterLab’s file list can give a text encoding error.
+3. To experiment, use **File → Save Notebook As** and choose a new name. Change one input and run all cells in order. The images, tables and videos show the published inputs. Cell edits affect printed results only. Use **Kernel → Restart Kernel and Run All Cells** on the original to start over. When finished, save any work you want to keep with **Ctrl+S**. In JupyterLab choose **File → Shut Down** and confirm **Shut Down**. The tab may close automatically. If it stays open and shows **Server stopped**, close it. Check the PowerShell window that started this lesson. Wait until you can type a command again. If you closed the tab yourself without using **Shut Down** and the server is still running, press **Ctrl+C** in that window and confirm if prompted.
 4. After stopping the server, `cargo run --release --locked -- execute` runs the published cell sources through Jupyter and compares them with the saved lesson. `cargo run --release --locked -- build` regenerates the published files from `chapter.md` and `src/lib.rs`, replacing the notebook and media. Use a spare copy for that command. For a terminal-only run use `..\.upstream\target\release\posim.exe --script lesson.posim`. A successful Cargo check ends with **PASS**. To start another lesson in the same PowerShell window, use `Set-Location ..` to return to `kelvin-wave`.
 
 ## Reproduce another project
@@ -80,8 +82,13 @@ cargo run --release --locked -- lab
 To recreate all outputs **in the current project**, run `cargo run --release --locked -- build` followed by `cargo run --release --locked -- check`. This rewrites the published artifacts. Use the included lockfile and Windows Arial Regular. If the font is elsewhere, set `$env:KELVIN_FONT` to the full path of that font. Font versions, processor math and encoders can affect regenerated bytes. Review `git diff` before accepting changes. For an independent video check install FFmpeg and run
 
 ```powershell
-ffprobe -v error -count_frames -show_entries stream=codec_name,width,height,nb_read_frames:format=duration videos/wave.webm
-ffmpeg -v error -xerror -i videos/wave.webm -f null -
+foreach ($movie in 'videos/wave.webm', 'videos/profiles.webm') {
+    ffprobe -v error -count_frames -show_entries stream=codec_name,width,height,nb_read_frames:format=duration $movie
+    if ($LASTEXITCODE) { throw "Could not inspect $movie" }
+    ffmpeg -v error -xerror -i $movie -f null -
+    if ($LASTEXITCODE) { throw "Could not decode $movie" }
+}
+cargo run --release --locked -- media
 ```
 
 Expect AV1, 1000 by 560 pixels, 96 decoded frames and eight seconds, with no decoder errors. FFmpeg is used only for inspection.
@@ -92,6 +99,7 @@ Expect AV1, 1000 by 560 pixels, 96 decoded frames and eight seconds, with no dec
 2. Every displayed reply must match the script. Every numerical result must match the separate Rust calculation within $10^{-15}+10^{-10}|r|$ where $r$ is the Rust result. The first term handles rounding near zero. The second permits small floating-point differences at larger scales. See `verification/comparisons.csv` and `calculations/scalars.csv`. A shared algebra error can survive agreement, so `tests/physics.rs` also checks physical identities or convergence. The study-specific experiment is in `calculations/experiment.csv`.
 3. [Rendering](support/src/draw.rs) draws two curves at 481 points and evaluates the field at each of 832 by 328 positions per frame. `calculations/graph.csv` stores the plotted values in the units on the axes. `calculations/field.csv` samples every eighth pixel and both far edges at initial time. `figures/field.png` and `graphs/comparison.png` use those same functions. [Video encoding](support/src/video.rs) uses 12 frames per second. Frame index $j$ from 0 through 95 represents $j/95$ of the stated model interval. The colour range stays fixed. The neutral colour means zero.
 4. `claims/README.md` and `hypotheses/README.md` extract the chapter's statements for review. `verification/SHA256SUMS` records SHA-256, a file fingerprint, for project source, tests, inputs and published results. `check` reruns the script, reconstructs the notebook using saved displays and checks the files. `execute` repeats the calculation in a fresh Jupyter kernel too. Both stop on discrepancies. Git records shared source and documentation separately.
+5. The [comparison renderer](support/src/draw/profiles.rs) converts the two original vector drawings in each lesson's `src` folder to `figures/geometry.png` and `figures/balance.png`. Each lesson supplies its own two functions of position and time through `src/profiles.rs`. They drive `graphs/profiles.png`, `videos/profiles.webm` and `calculations/profiles.csv`. The still shows frame 38, counting from zero. The test checks both curves against their equations throughout the movie. Details and physical units are in the [new verification record](support/verification/two-treatments.md).
 
 ## Theory and test index
 
@@ -120,7 +128,7 @@ The display count includes confirmations for variables and functions. All 114 pu
 
 ### Check the collection
 
-After the setup above, start in the repository root. The following commands rerun all physics tests and live notebook comparisons. The last command runs two unit tests for saving and recovery folders and three [publication tests](support/tests/publication.rs) that check file fingerprints, notebook structure and replies, local links, decoded images and numerical tables. These five tests also work independently of the upstream engine and Python.
+After installing the prerequisites and FFmpeg, start in the repository root. These commands verify all six saved notebooks, repeat every calculation and check both movies per project. The shared package runs five unit tests and three [publication tests](support/tests/publication.rs) independently of the upstream engine and Python.
 
 ```powershell
 $projects = Get-ChildItem -Directory | Where-Object { $_.Name -match '^0[1-6]-' }
@@ -129,8 +137,10 @@ foreach ($project in $projects) {
     try {
         cargo test --release --locked
         if ($LASTEXITCODE -ne 0) { throw "Physics tests failed in $project" }
-        cargo run --release --locked -- execute
-        if ($LASTEXITCODE -ne 0) { throw "Notebook execution failed in $project" }
+        foreach ($action in 'check', 'execute', 'media') {
+            cargo run --release --locked -- $action
+            if ($LASTEXITCODE -ne 0) { throw "$action failed in $project" }
+        }
     } finally {
         Pop-Location
     }

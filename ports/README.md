@@ -2,7 +2,7 @@
 
 Start here with an **Apple silicon Mac** or an **Intel or AMD computer running 64-bit Ubuntu Linux**. You will download two projects, build seven programs, check the answers, and open your first lesson. You can stop after one lesson or work through all six.
 
-A **notebook** is a page containing explanations, calculations, pictures and a video. Each block on the page is a **cell**. JupyterLab is the program that shows the notebook in your browser. A **kernel** connects a code cell to the program that evaluates it. Here that program is **posim**, the calculator in rustSolveIt. Python runs JupyterLab and the connection to posim. Rust runs the calculations.
+A **notebook** is a page containing explanations, calculations, pictures and two videos. Each block on the page is a **cell**. JupyterLab is the program that shows the notebook in your browser. A **kernel** connects a code cell to the program that evaluates it. Here that program is **posim**, the calculator in rustSolveIt. Python runs JupyterLab and the connection to posim. Rust runs the calculations.
 
 A **port** makes a project work on another operating system. Both ports use the same six lesson folders. Each has its own Rust source in `src`, tests in `tests` and compiled files in `target`. A **compiler** translates source code into instructions for your processor. A **linker** joins those instructions and the libraries they need into a program. **Cargo** is the Rust tool that runs these steps and the tests.
 
@@ -127,7 +127,7 @@ The first script chooses the repository in step 1. It downloads the necessary fi
 
 * `check` compares the calculator's terminal output with the saved lesson and the independent Rust model. It also checks the project files.
 * `execute` runs the cells through a new Jupyter kernel and checks the answers.
-* `media` checks both curves on each graph, the initial colour picture and sampled values in every movie frame. The movie is compressed, so small colour differences are expected.
+* `media` checks the original graph and map, the comparison graph and samples from both movies in every frame. The movie is compressed, so small colour differences are expected.
 
 The checks run locally. You can repeat both commands. Neither script replaces your lessons with newly generated answers.
 
@@ -145,13 +145,13 @@ cargo run --release --locked -- lab
 1. Leave Terminal running. A browser tab should open. If it does not, copy the full local address printed by JupyterLab into the browser on this computer. It begins with `http://localhost:` or `http://127.0.0.1:`. The long login code in it is private.
 2. Open **lesson.ipynb** in the file list if needed. The ending `.ipynb` identifies a Jupyter notebook. At the bottom wait for **posim (physical_object)** and **Idle**, meaning the kernel is ready. The setup block for Windows can be skipped.
 3. Click inside the notebook. Choose **Run → Run All Cells**. Wait for **Idle** again. Each code cell should have a number. A red error or a permanent star in place of a number needs attention. The last answer and number of code cells appear in the table below.
-4. Scroll up if the page jumps to the last answer. Inspect the graph with two curves. Scroll down to the still colour figure. Compare it with the first picture in the video, then press the triangle **inside the player**. Move the pointer away to see all the labels. The player should advance from **0:00 to 0:08**. The time printed in the picture measures the simulated wave.
+4. Scroll up if the page jumps to the last answer. The expert derivation includes two diagrams. The next section explains the same problem with high-school mathematics. After the calculations locate the first graph, the colour map and the first video. Check the second graph against its comparison video. Click the triangle inside each player. Move the pointer away from it to see the axis labels. Both players should advance from **0:00 to 0:08**. The clock inside each picture gives simulated time.
 5. Use **File → Save Notebook**. To change an input, first use **File → Save Notebook As** and choose a different name. An edit changes the calculated answers. The saved pictures display the original inputs.
 6. Choose **File → Shut Down** and confirm. The tab may close by itself. Wait until Terminal accepts another command. If you closed only the browser tab, press **Ctrl+C** in the Terminal running this server and confirm if prompted.
 
 ### Expected results for all six lessons
 
-Numbers in the last answer column are rounded. Each row describes a feature to look for in both the still figure and the movie. The lesson explains the axes and units.
+Numbers in the last answer column are rounded. Each row describes the original graph and map video. See the [second comparison in each lesson](../support/verification/two-treatments.md) for the new graphs and videos. The lesson explains the axes and units.
 
 | Folder | Code cells | Last answer | Graph | Picture and motion |
 |---|---:|---:|---|---|
@@ -195,7 +195,7 @@ cargo run --release --locked -- lab
 | `python3` points outside the project or JupyterLab is missing | From the project root repeat the activation and package checks in step 4. If installation says the environment is externally managed, check the path again. Install packages inside `.venv`. |
 | Cargo uses a different output directory | In this window run `unset CARGO_TARGET_DIR CARGO_BUILD_TARGET`, then repeat step 5. If you configured a different directory in Cargo's own settings, use the default layout for this checkout. |
 | No posim kernel or no calculator | Stop the server. Repeat step 5 and launch from the numbered folder with `lab`. Starting a separate JupyterLab directly can miss the project settings. |
-| A picture is missing or the player is blank | Keep the lesson beside its `graphs`, `figures` and `videos` folders. Use a current Chrome or Firefox browser. Drag `videos/wave.webm` from Finder or Files to a new browser tab. Run `cargo run --release --locked -- media` from the numbered folder to check the actual file. |
+| A picture is missing or the player is blank | Keep the lesson beside its `graphs`, `figures` and `videos` folders. Use a current Chrome or Firefox browser. Drag `videos/wave.webm` or `videos/profiles.webm` from Finder or Files to a new browser tab. Run `cargo run --release --locked -- media` from the numbered folder to check the actual file. |
 | A check fails after editing | Save your work under another name. Compare with a separate fresh clone. Running the publishing command would replace your reference files. |
 | A test reports a missing font | Viewing and testing the supplied pictures do not need a drawing font. For new pictures see the [port notes](PORTING.md). |
 
