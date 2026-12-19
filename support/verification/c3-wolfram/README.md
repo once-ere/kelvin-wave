@@ -1,5 +1,23 @@
 # Local verification of the C3 and Wolfram Language ports
 
+## Checking a copy saved in JupyterLab
+
+After **File → Save Notebook** and **File → Shut Down**, check just the project you ran from PowerShell in the repository root. Replace the project folder in this example with the one you launched.
+
+```powershell
+& 'C:\Program Files\CMake\bin\cmake.exe' '-DPROJECT=c3-01-shallow-water' -P .\support\verification\c3-wolfram\Verify.cmake
+```
+
+The verifier first checks the file bytes. If the notebook differs, it asks that project's language implementation to normalize a copy in memory and compares the resulting digest with both publication records. Alternate line storage, indentation, session timing, execution numbers and Jupyter's extra language media type can change. The code, text, kernel and results must match. The other 17 files still require exact byte matches. Running without `-DPROJECT` checks all twelve builds and both guides.
+
+To test the readers themselves, use the next command on a clean copy of the published Lesson 01 with both local toolchains. [TestSaves.cmake](TestSaves.cmake) makes isolated examples under `support/target`. It checks for ten passes, five per language. A harmless reformat must compare equal. An edited number, missing answer and changed instruction must compare unequal. A Python kernel must be rejected. The script also checks that neither reader rewrites a test file.
+
+```powershell
+& 'C:\Program Files\CMake\bin\cmake.exe' -P .\support\verification\c3-wolfram\TestSaves.cmake
+```
+
+## Original publication test
+
 The test ran on 19 December 2026 on the local Windows development computer. The [project index](../../../C3-WOLFRAM.md) lists all 16 original programs and both implementations for each. The original input revision was [1b6c13a](https://github.com/once-ere/kelvin-wave/tree/1b6c13a9cc53fcdf98fc8cb761e1a0879f103e68). The local rustSolveIt revision was `266393f94aeae2f2bdc30c1062e0d3b69052a5ae`.
 
 ## What was tested

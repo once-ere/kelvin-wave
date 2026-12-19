@@ -11,10 +11,34 @@ set(expected
   graphs/profiles.png hypotheses/README.md lesson.ipynb lesson.posim
   verification/comparisons.csv verification/transcript.txt videos/profiles.webm videos/wave.webm)
 list(SORT expected)
+set(selected 0)
+set(compiled FALSE)
+# A browser save may change line arrays, execution numbers, indentation and
+# timing metadata. Use the publisher's own normalizer only for that file.
+# A changed cell, kernel or answer must still disagree with the original.
+macro(saved_digest book)
+  if(language STREQUAL "c3")
+    if(NOT compiled)
+      execute_process(COMMAND "${CMAKE_COMMAND}" -P "${root}/c3-support/CMakeLists.txt"
+        WORKING_DIRECTORY "${root}" COMMAND_ERROR_IS_FATAL ANY)
+      set(compiled TRUE)
+    endif()
+    set(reader "${root}/c3-support/build/kelvin.exe")
+  else()
+    set(reader "C:/Program Files/Wolfram Research/WolframScript/wolframscript.exe"
+        -script "${root}/wolfram-support/main.wls")
+  endif()
+  execute_process(COMMAND ${reader} --saved-digest "${book}" WORKING_DIRECTORY "${root}"
+    OUTPUT_VARIABLE actual OUTPUT_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL ANY)
+endmacro()
 foreach(study IN ITEMS 01-shallow-water 02-baroclinic-ocean 03-rotating-channel
     04-equatorial-topology 05-warming-climate 06-fjords-lakes)
   file(STRINGS "${root}/${study}/verification/SHA256SUMS" original)
   foreach(language IN ITEMS c3 wolfram)
+    if(DEFINED PROJECT AND NOT PROJECT STREQUAL "${language}-${study}")
+      continue()
+    endif()
+    math(EXPR selected "${selected} + 1")
     set(work "${root}/${language}-${study}/build")
     file(STRINGS "${work}/verification/SHA256SUMS" inventory)
     set(seen "")
@@ -29,6 +53,9 @@ foreach(study IN ITEMS 01-shallow-water 02-baroclinic-ocean 03-rotating-channel
       endif()
       list(APPEND seen "${name}")
       file(SHA256 "${work}/${name}" actual)
+      if(name STREQUAL "lesson.ipynb" AND NOT actual STREQUAL hash)
+        saved_digest("${work}/${name}")
+      endif()
       if(NOT actual STREQUAL hash)
         message(FATAL_ERROR "Changed after publication: ${work}/${name}")
       endif()
@@ -61,6 +88,12 @@ foreach(study IN ITEMS 01-shallow-water 02-baroclinic-ocean 03-rotating-channel
     message(STATUS "PASS ${language} ${study} including the canonical notebook and 192 frames")
   endforeach()
 endforeach()
+if(DEFINED PROJECT)
+  if(NOT selected EQUAL 1)
+    message(FATAL_ERROR "Use a project folder name such as c3-01-shallow-water")
+  endif()
+  return()
+endif()
 file(SHA256 "${root}/windows-build-lab/Guide.tex" source)
 foreach(lang IN ITEMS c3 wolfram)
   file(SHA256 "${root}/${lang}-windows-build-lab-typeset/build/Guide.tex" converted)

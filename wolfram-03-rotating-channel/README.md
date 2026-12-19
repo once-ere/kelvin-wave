@@ -29,6 +29,24 @@ Set-Location -LiteralPath 'D:\Developer\github\kelvin-wave'
 4. `media` checks the original plots and every frame of both movies.
 5. `build` publishes under `wolfram-03-rotating-channel/build`. It replaces generated files there. Save your own edits elsewhere first. Expect a notebook, script, five tables, claims, hypothesis, three figures, two graphs, two eight-second videos and verification files.
 6. `media-built` checks the generated plots and movies. Each video has 96 frames. A mean absolute error of 5 colour levels or more in any map frame fails.
-7. `lab` starts JupyterLab on the local build directory. Open `lesson.ipynb` if needed. Confirm the kernel says `posim`, choose **Run → Run All Cells** and wait for the execution numbers. Inspect both movies and the plots. Select **File → Shut Down** to stop the server.
+7. `lab` starts a local JupyterLab server. Leave PowerShell open. Finish the following steps in the browser before entering another command.
 
-The command writes only generated files in this project's `build` directory. The original source remains in its own folder.
+## Run and check this copy in JupyterLab
+
+The published notebook includes instructions for the original Rust project. In this WolframScript project, use the procedure here for launching, saving and checking. The calculation language inside the notebook is still **posim**. A kernel is the program that receives each calculation and returns its answer.
+
+1. In JupyterLab, open `lesson.ipynb` if it did not open automatically. The files `input.ipynb` and `fresh.ipynb` are intermediate files used by the publisher. Confirm the first heading ends with `03-rotating-channel`.
+2. Check the kernel name at the upper right. It should say **posim (physical_object)**. If it says Python, select the kernel name and choose **posim (physical_object)**. Wait for **Idle** in the status bar. If posim is missing, stop the server and launch it with this project's `lab` command.
+3. The published file already contains answers. To prove a fresh run on a disposable copy, click the notebook, select **Edit → Clear Outputs of All Cells** and then **File → Save Notebook**. The numbered results should disappear. Skip this clearing step when preserving your own work.
+4. Select **Run → Run All Cells**. Wait for **Idle**. On the first run, the 3 code cells should be numbered from 1 to 3. Multiple replies can appear under one number. Expect 21 replies in total. Select **File → Save Notebook** and wait for **Saving completed**. Use **File → Save Notebook As** before changing an input.
+5. Scroll back to the top. Find both explanatory drawings, the comparison graph, the colour map and the graph with two panels. Start each of the two video players and let each clock advance to **0:08**. The times printed inside the movie are model times. The artwork represents the published inputs and stays fixed when you edit a calculation.
+6. Choose **File → Shut Down**, confirm **Shut Down** and wait for the PowerShell prompt. Closing only the tab leaves the server running.
+7. In the same PowerShell window, from the repository root, enter this command to check the copy you actually saved.
+
+```powershell
+& 'C:\Program Files\CMake\bin\cmake.exe' '-DPROJECT=wolfram-03-rotating-channel' -P .\support\verification\c3-wolfram\Verify.cmake
+```
+
+Expect `PASS wolfram 03-rotating-channel including the canonical notebook and 192 frames`. Here **canonical** means that the checker converts Jupyter's alternate ways of saving the same text and its session counters to one consistent representation in memory. It checks the lesson text, code, answers and kernel against the published record. The other 17 files must still match the generated file list. Use `media-built` for the additional pixel and motion checks.
+
+The earlier `check` command uses the original published inputs. The command above checks `wolfram-03-rotating-channel/build/lesson.ipynb`. Keep your saved work before repeating `build` because that command replaces the generated lesson. If the checker reports a difference, inspect the saved copy first.
