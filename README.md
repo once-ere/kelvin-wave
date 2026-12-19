@@ -1,8 +1,10 @@
 # Kelvin waves in rustSolveIt
 
+**Start here before opening a notebook.** Read the [installation manual](instructions.md) in your browser or [download the printable PDF](https://github.com/once-ere/kelvin-wave/raw/refs/heads/main/instructions.pdf). Choose your lesson and operating system in the first table. Each choice gives a complete procedure from installing the tools to checking your saved answers. The [LaTeX source](instructions.tex) is also available.
+
 A Kelvin wave is a travelling disturbance confined near a coast or the equator by rotation and a pressure difference. These experiments follow what changes when the water has layers, the wave becomes large, or the surrounding fluid exchanges energy with the wave.
 
-Each notebook opens with setup and expected results. The **expert treatment** states the assumptions and derives the equations. The **high-school treatment** develops the same physical problem with measurements and arithmetic. The worked calculations that follow serve both readers. Each numbered folder contains its own Rust project. Cargo is the program that builds and tests it.
+The **expert treatment** states the assumptions and derives the equations. The **high-school treatment** develops the same physical problem with measurements and arithmetic. The worked calculations that follow serve both readers. Each numbered folder contains its own Rust project. Cargo is the program that builds and tests it.
 
 The **map video** shows motion over an area. The **comparison video** shows two solutions on matching scales. Use a local copy to run the cells and play both videos. [Build, verification and sources](PROVENANCE.md) explain how to reproduce the results.
 
