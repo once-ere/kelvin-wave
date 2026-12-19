@@ -1,0 +1,145 @@
+2026-12-18T20:00:31.3178650-08:00
+Caption        : Microsoft Windows 11 Enterprise
+Version        : 10.0.26100
+BuildNumber    : 26100
+OSArchitecture : 64-bit
+LastBootUpTime : 12/18/2026 7:58:59 PM
+Name : C
+Free : 82911612928
+git present = False
+rustc present = False
+cargo present = False
+link present = False
+cl present = False
+python present = False
+jupyter present = False
+ffmpeg present = False
+ffprobe present = False
+py present = False
+msedge present = False
+C:\Program Files (x86)\Microsoft Visual Studio\Installer present = False
+C:\Program Files (x86)\Windows Kits\10 present = False
+C:\Users\WDAGUtilityAccount\.cargo present = False
+C:\Users\WDAGUtilityAccount\.rustup present = False
+C:\Windows\System32\vcruntime140.dll present = False
+C:\kw present = False
+Name     StartTime
+----     ---------
+explorer 12/18/2026 7:59:51 PM
+Done
+2026-12-18T20:00:58.1647000-08:00 Download https://download.visualstudio.microsoft.com/download/pr/9c7f87fc-cb71-46b9-8031-d25fdb20ff5a/dea6ceb162acfebec31d8e3b64f9e6b03dd7383cc43352061ea8d55217a71129/vs_BuildTools.exe
+2026-12-18T20:00:59.6756519-08:00 vs_BuildTools.exe SHA256 DEA6CEB162ACFEBEC31D8E3B64F9E6B03DD7383CC43352061EA8D55217A71129
+2026-12-18T20:01:00.3085131-08:00 vs_BuildTools.exe Valid CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+2026-12-18T20:01:00.3637526-08:00 vstools start C:\tools\vs_BuildTools.exe --quiet --wait --norestart --installPath C:\VS --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64
+2026-12-18T20:23:50.4118440-08:00 vstools exit 0
+2026-12-18T20:23:50.4871409-08:00 FINISHED
+2026-12-18T20:01:32.0644884-08:00 Download https://dist.nuget.org/win-x86-commandline/latest/nuget.exe
+2026-12-18T20:01:32.8939140-08:00 nuget.exe SHA256 9D5477E6945035F9200391F20E42446590F8EAB173A0FEF5DD34C00E6F2E67B7
+2026-12-18T20:01:32.9831718-08:00 nuget.exe Valid CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+2026-12-18T20:01:33.0223595-08:00 winsdk start C:\tools\nuget.exe install Microsoft.Windows.SDK.CPP.x64 -Version 10.0.26100.9457 -Source https://api.nuget.org/v3/index.json -OutputDirectory sdk -NonInteractive -DirectDownload -NoHttpCache
+2026-12-18T20:01:49.5153076-08:00 winsdk exit 0
+2026-12-18T20:01:49.7252135-08:00 Microsoft.Windows.SDK.CPP.10.0.26100.9457.nupkg SHA256 1C8B332ABBA402808880DDBA4D70E663F834DED44CF4771A2C191E9485E7CDCD
+2026-12-18T20:01:49.7431926-08:00 Microsoft.Windows.SDK.CPP.10.0.26100.9457 start C:\tools\nuget.exe verify -Signatures C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\Microsoft.Windows.SDK.CPP.10.0.26100.9457.nupkg
+2026-12-18T20:01:51.5619898-08:00 Microsoft.Windows.SDK.CPP.10.0.26100.9457 exit 0
+2026-12-18T20:01:51.6213041-08:00 Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457.nupkg SHA256 52BD17C63D3B6D268F385C358F34D0EB595B9C1DEB3273855ABD2EC5C095D132
+2026-12-18T20:01:51.6233680-08:00 Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457 start C:\tools\nuget.exe verify -Signatures C:\tools\sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457.nupkg
+2026-12-18T20:01:53.0966092-08:00 Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457 exit 0
+2026-12-18T20:01:53.0966092-08:00 FINISHED
+2026-12-18T20:02:13.0451718-08:00 Download https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/Git-2.56.1.2-64-bit.exe
+2026-12-18T20:02:14.3345161-08:00 gitsetup.exe SHA256 4666C08263A3D9E2B2631CC27A4B4B4FAC67CE9815470B8FE10219DC09BD8B1F
+2026-12-18T20:02:14.6595708-08:00 gitsetup.exe Valid CN=Johannes Schindelin, O=Johannes Schindelin, L=Bruehl, C=DE
+2026-12-18T20:02:14.7015541-08:00 gitsetup start C:\tools\gitsetup.exe /VERYSILENT /NORESTART /SP- /SUPPRESSMSGBOXES
+2026-12-18T20:02:26.3582235-08:00 gitsetup exit 0
+2026-12-18T20:02:26.4005222-08:00 git version 2.56.1.windows.2
+2026-12-18T20:02:26.4030505-08:00 clone start C:\Program Files\Git\cmd\git.exe clone --branch main --single-branch --depth=1 https://github.com/once-ere/kelvin-wave.git C:\kw
+2026-12-18T20:02:27.6816546-08:00 clone exit 0
+2026-12-18T20:02:27.7081036-08:00 Project 148eab798c4f27cbfec160773acab6f47b64e817
+2026-12-18T20:02:27.7137752-08:00 engineclone start C:\Program Files\Git\cmd\git.exe clone --filter=blob:none --no-checkout https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git .upstream
+2026-12-18T20:02:28.3989766-08:00 engineclone exit 0
+2026-12-18T20:02:28.4153162-08:00 enginesparse start C:\Program Files\Git\cmd\git.exe sparse-checkout set .cargo posim quantum physical_object special_functions sundials_rs vendor jupyter
+2026-12-18T20:02:28.4623603-08:00 enginesparse exit 0
+2026-12-18T20:02:28.4623603-08:00 enginepin start C:\Program Files\Git\cmd\git.exe checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+2026-12-18T20:02:30.0805060-08:00 enginepin exit 0
+2026-12-18T20:02:30.1120062-08:00 Engine 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+2026-12-18T20:02:30.1537970-08:00 .upstream has no target directory
+2026-12-18T20:02:30.1537970-08:00 support has no target directory
+2026-12-18T20:02:30.1537970-08:00 support\windows has no target directory
+2026-12-18T20:02:30.1594813-08:00 01-shallow-water has no target directory
+2026-12-18T20:02:30.1594813-08:00 02-baroclinic-ocean has no target directory
+2026-12-18T20:02:30.1594813-08:00 03-rotating-channel has no target directory
+2026-12-18T20:02:30.1594813-08:00 04-equatorial-topology has no target directory
+2026-12-18T20:02:30.1594813-08:00 05-warming-climate has no target directory
+2026-12-18T20:02:30.1594813-08:00 06-fjords-lakes has no target directory
+2026-12-18T20:02:30.1594813-08:00 FINISHED
+2026-12-18T20:01:32.0644884-08:00 Download https://static.rust-lang.org/rustup/dist/x86_64-pc-windows-msvc/rustup-init.exe
+2026-12-18T20:01:33.1913542-08:00 rustup-init.exe SHA256 0DC87B5146CAE6CC2F7DD73BA0C44D5937CDBB50B3937D6A5BB3B9A8F303876B
+2026-12-18T20:01:33.2330904-08:00 rustsetup start C:\tools\rustup-init.exe -y --default-host x86_64-pc-windows-msvc --default-toolchain stable-msvc --profile default
+2026-12-18T20:01:50.0592860-08:00 rustsetup exit 0
+2026-12-18T20:01:50.2334731-08:00 rustc 1.100.1 (20ddd0171 2026-11-25) binary: rustc commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf commit-date: 2026-11-25 host: x86_64-pc-windows-msvc release: 1.100.1 LLVM version: 23.1.5
+2026-12-18T20:01:50.4810976-08:00 cargo 1.100.1 (3acc79c0c 2026-11-05)
+2026-12-18T20:01:50.4950351-08:00 FINISHED
+2026-12-18T20:01:50.2829100-08:00 Download https://www.python.org/ftp/python/pymanager/python-manager-26.5.msix
+2026-12-18T20:01:54.3420043-08:00 python-manager.msix SHA256 D2C237955A362FE6176680F577D0E8BC11FCA75D55CF7905DA6BEA2393139418
+2026-12-18T20:01:55.9359154-08:00 pyinstall start C:\Users\WDAGUtilityAccount\AppData\Local\Microsoft\WindowsApps\py.exe install 3.14
+2026-12-18T20:01:57.3365884-08:00 pyinstall exit 0
+2026-12-18T20:01:57.3799878-08:00 Python 3.14.11
+2026-12-18T20:01:57.3799878-08:00 pythondeps start C:\Users\WDAGUtilityAccount\AppData\Local\Python\pythoncore-3.14-64\python.exe -m pip install --disable-pip-version-check jupyterlab ipykernel nbconvert
+2026-12-18T20:02:18.5609190-08:00 pythondeps exit 0
+2026-12-18T20:02:18.5609190-08:00 pipcheck start C:\Users\WDAGUtilityAccount\AppData\Local\Python\pythoncore-3.14-64\python.exe -m pip check
+2026-12-18T20:02:18.8475518-08:00 pipcheck exit 0
+2026-12-18T20:02:19.0695233-08:00 FINISHED
+2026-12-18T20:01:50.9987496-08:00 Download https://github.com/GyanD/codexffmpeg/releases/download/8.1.1/ffmpeg-8.1.1-essentials_build.zip
+2026-12-18T20:01:55.8545706-08:00 ffmpeg.zip SHA256 6F58CE889F59C311410F7D2B18895B33C03456463486F3B1EBC93D97A0F54541
+2026-12-18T20:01:57.6050332-08:00 ffprobe version 8.1.1-essentials_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers
+2026-12-18T20:01:57.6070365-08:00 FINISHED
+2026-12-18T20:03:14.2234184-08:00 Rust host: host: x86_64-pc-windows-msvc
+2026-12-18T20:03:14.2553449-08:00 Python: Python 3.14.11
+2026-12-18T20:03:15.4724090-08:00 JupyterLab: 4.7.0
+2026-12-18T20:03:15.5041719-08:00 Git: git version 2.56.1.windows.2
+2026-12-18T20:03:15.5357665-08:00 revision: 148eab798c4f27cbfec160773acab6f47b64e817
+2026-12-18T20:03:15.5678229-08:00 windows-engine: 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+2026-12-18T20:03:15.5678229-08:00 processors: 24
+2026-12-18T20:03:15.7893347-08:00 162 files recorded
+2026-12-18T20:03:15.8389619-08:00 fetchengine start C:\Users\WDAGUtilityAccount\.cargo\bin\cargo.exe fetch --locked --target x86_64-pc-windows-msvc
+2026-12-18T20:03:15.9804873-08:00 fetchengine exit 0
+2026-12-18T20:03:15.9804873-08:00 fetchlessons start C:\Users\WDAGUtilityAccount\.cargo\bin\cargo.exe fetch --locked --target x86_64-pc-windows-msvc
+2026-12-18T20:03:17.8341467-08:00 fetchlessons exit 0
+2026-12-18T20:03:17.8498134-08:00 FINISHED
+2026-12-18T20:24:45.7086190-08:00 Complete=True launchable=True restartRequired=False version 18.13.12514.329
+2026-12-18T20:24:45.7601476-08:00 rustc rustc 1.100.1 (20ddd0171 2026-11-25) binary: rustc commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf commit-date: 2026-11-25 host: x86_64-pc-windows-msvc release: 1.100.1 LLVM version: 23.1.5
+2026-12-18T20:24:45.7837223-08:00 cargo cargo 1.100.1 (3acc79c0c 2026-11-05)
+2026-12-18T20:24:45.7837223-08:00 CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER=C:\VS\VC\Tools\MSVC\14.52.37025\bin\Hostx64\x64\link.exe
+2026-12-18T20:24:45.7837223-08:00 LIB=C:\VS\VC\Tools\MSVC\14.52.37025\lib\x64;C:\tools\sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c\ucrt\x64;C:\tools\sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c\um\x64
+2026-12-18T20:24:45.7995320-08:00 INCLUDE=C:\VS\VC\Tools\MSVC\14.52.37025\include;C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0\ucrt;C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0\shared;C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0\um;C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0\winrt
+2026-12-18T20:24:46.4321870-08:00 C:\VS\VC\Tools\MSVC\14.52.37025\bin\Hostx64\x64\link.exe 14.52.37032.0 SHA256 5AAF9365FABD86EB2A7F3FCCD85C835E1453C462A93D44270058BA583414C276 Valid CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+2026-12-18T20:24:46.4582464-08:00 C:\VS\VC\Tools\MSVC\14.52.37025\bin\Hostx64\x64\cl.exe 19.52.37032.0 SHA256 D8C46A127D398EBA987CAECDA686EC54F8563774535D364A784AAFFAC7DAADEE Valid CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+2026-12-18T20:24:46.4661652-08:00 C:\VS\VC\Tools\MSVC\14.52.37025\bin\Hostx64\x64\lib.exe 14.52.37032.0 SHA256 F465886EC9054770085E19CC6240C3A25C44E91E8BE229AF98D74B6B8C443C54 Valid CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+2026-12-18T20:24:46.4739087-08:00 C:\Windows\System32\vcruntime140.dll 14.52.37029.0 SHA256 EB1EE979BF02324712346E5BDBFC59C785388BC50D18CC2688AAE4B0734915A0 Valid CN=Microsoft Windows Software Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+2026-12-18T20:23:57.3943176-08:00 00 C:\kw\.upstream clean target before build
+2026-12-18T20:23:57.4238936-08:00 00-build start C:\Users\WDAGUtilityAccount\.cargo\bin\cargo.exe build --release --locked -vv -p posim
+2026-12-18T20:24:09.0655195-08:00 00-build exit 0
+2026-12-18T20:24:46.5771341-08:00 link trace line 54  INFO rustc_codegen_ssa::back::link "C:\\VS\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe" "/NOLOGO" "C:\\kw\\.upstream\\target\\release\\build\\posim/1885d3
+2026-12-18T20:24:46.5911233-08:00 01 C:\kw\01-shallow-water clean target before build
+2026-12-18T20:24:46.5911233-08:00 01-build start C:\Users\WDAGUtilityAccount\.cargo\bin\cargo.exe build --release --locked -vv
+2026-12-18T20:24:57.4631256-08:00 01-build exit 0
+2026-12-18T20:24:57.5531162-08:00 link trace line 10033  INFO rustc_codegen_ssa::back::link invoking linker "C:\\VS\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe" "@C:\\kw\\01-shallow-water\\target\\release\\build
+2026-12-18T20:24:57.5612168-08:00 02 C:\kw\02-baroclinic-ocean clean target before build
+2026-12-18T20:24:57.5612168-08:00 02-build start C:\Users\WDAGUtilityAccount\.cargo\bin\cargo.exe build --release --locked -vv
+2026-12-18T20:25:08.8647903-08:00 02-build exit 0
+2026-12-18T20:25:08.9436976-08:00 link trace line 10033  INFO rustc_codegen_ssa::back::link invoking linker "C:\\VS\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe" "@C:\\kw\\02-baroclinic-ocean\\target\\release\\bu
+2026-12-18T20:25:08.9657038-08:00 03 C:\kw\03-rotating-channel clean target before build
+2026-12-18T20:25:08.9666294-08:00 03-build start C:\Users\WDAGUtilityAccount\.cargo\bin\cargo.exe build --release --locked -vv
+2026-12-18T20:25:20.3704197-08:00 03-build exit 0
+2026-12-18T20:25:20.4403210-08:00 link trace line 10033  INFO rustc_codegen_ssa::back::link invoking linker "C:\\VS\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe" "@C:\\kw\\03-rotating-channel\\target\\release\\bu
+2026-12-18T20:25:20.4499074-08:00 04 C:\kw\04-equatorial-topology clean target before build
+2026-12-18T20:25:20.4499074-08:00 04-build start C:\Users\WDAGUtilityAccount\.cargo\bin\cargo.exe build --release --locked -vv
+2026-12-18T20:25:31.9353429-08:00 04-build exit 0
+2026-12-18T20:25:32.0215960-08:00 link trace line 10033  INFO rustc_codegen_ssa::back::link invoking linker "C:\\VS\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe" "@C:\\kw\\04-equatorial-topology\\target\\release\
+2026-12-18T20:25:32.0330025-08:00 05 C:\kw\05-warming-climate clean target before build
+2026-12-18T20:25:32.0330025-08:00 05-build start C:\Users\WDAGUtilityAccount\.cargo\bin\cargo.exe build --release --locked -vv
+2026-12-18T20:25:44.0761391-08:00 05-build exit 0
+2026-12-18T20:25:44.1717473-08:00 link trace line 10033  INFO rustc_codegen_ssa::back::link invoking linker "C:\\VS\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe" "@C:\\kw\\05-warming-climate\\target\\release\\bui
+2026-12-18T20:25:44.1717473-08:00 06 C:\kw\06-fjords-lakes clean target before build
+2026-12-18T20:25:44.1717473-08:00 06-build start C:\Users\WDAGUtilityAccount\.cargo\bin\cargo.exe build --release --locked -vv
+2026-12-18T20:25:55.5476737-08:00 06-build exit 0
+2026-12-18T20:25:55.6238355-08:00 link trace line 10033  INFO rustc_codegen_ssa::back::link invoking linker "C:\\VS\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe" "@C:\\kw\\06-fjords-lakes\\target\\release\\build\

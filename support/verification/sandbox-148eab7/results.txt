@@ -1,0 +1,219 @@
+shared.stdout
+test notebook::reject_shutdown_failures_even_after_the_last_answer ... ok
+test only_jupyter_backup_directories_are_exempt ... ok
+test notebook::windows_wraps_only_the_pinned_module_and_selects_signal ... ok
+test notebook::saved_lines_and_repeated_execution_keep_the_same_display ... ok
+test notebook::never_redirect_an_unrecognized_kernel - should panic ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test published_files_match_their_fingerprints ... ok
+test plots_decode_and_sample_tables_are_finite ... ok
+test instructions_precede_executed_cells_and_all_displays_are_saved ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+packaging.stdout
+test only_one_read_only_input_and_no_automatic_command ... ok
+test each_lesson_has_its_own_executable ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+01-test.stdout
+test profiles::quarter_depth_halves_speed_and_radius ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test refinement_quarters_all_three_errors ... ok
+test energy_flux_equals_speed_times_total_energy ... ok
+test translation_and_offshore_trapping ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+02-test.stdout
+test profiles::larger_effective_depth_shortens_the_period ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test fixed_total_depth_maximum_and_deep_limit ... ok
+test meridional_balance_on_both_sides ... ok
+test layer_transport_cancels_and_shear_satisfies_momentum ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+03-test.stdout
+test profiles::half_amplitude_doubles_the_squared_length_and_halves_the_speed_increment ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test predicted_slope_matches_characteristics ... ok
+test narrow_and_wide_channel_limits ... ok
+test rejects_multiple_characteristic_values - should panic ... ok
+test pulse_residual_is_second_order ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+04-test.stdout
+test profiles::crests_separate_despite_two_positive_group_velocities ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test polarization_solves_the_matrix_equation ... ok
+test positive_branch_and_eastward_group_velocity ... ok
+test phase_and_mesh_independence ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+05-test.stdout
+test profiles::same_initial_maximum_but_different_arrival_times ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test one_cycle_has_zero_anomaly_and_the_expected_variance ... ok
+test rain_tracks_wind_convergence ... ok
+test saturation_slope_and_sign_change ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+06-test.stdout
+test profiles::return_phase_and_energy_fraction_at_the_lake_source ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test power_closes_for_every_partition ... ok
+test decay_changes_mean_quadratically_and_vanishes_without_damping ... ok
+test integrated_loss_equals_incoming_minus_outgoing_flux ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+sharedagain.stdout
+test only_jupyter_backup_directories_are_exempt ... ok
+test notebook::never_redirect_an_unrecognized_kernel - should panic ... ok
+test notebook::saved_lines_and_repeated_execution_keep_the_same_display ... ok
+test notebook::windows_wraps_only_the_pinned_module_and_selects_signal ... ok
+test notebook::reject_shutdown_failures_even_after_the_last_answer ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test published_files_match_their_fingerprints ... ok
+test plots_decode_and_sample_tables_are_finite ... ok
+test instructions_precede_executed_cells_and_all_displays_are_saved ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+01-check.stdout
+14 posim outputs match the saved notebook
+PASS  6 numerical comparisons and project file checks
+01-media.stdout
+Graph samples near the correct line colours: [481, 481] out of 481 per curve
+Exact initial figure, 96 frames, 16767 sites per frame, worst mean absolute channel error 1.3143 / 255
+Profile samples out of 480 per curve: still [480, 480], minima across 96 frames [480, 480]
+01-rebuild.stdout
+14 posim outputs match the freshly executed notebook
+PASS  6 numerical comparisons and project file checks
+01-recheck.stdout
+14 posim outputs match the saved notebook
+PASS  6 numerical comparisons and project file checks
+01-remedia.stdout
+Graph samples near the correct line colours: [481, 481] out of 481 per curve
+Exact initial figure, 96 frames, 16767 sites per frame, worst mean absolute channel error 1.3143 / 255
+Profile samples out of 480 per curve: still [480, 480], minima across 96 frames [480, 480]
+01-saved.stdout
+Checking normalized Jupyter text and results. The saved notebook differs in file representation.
+14 posim outputs match the saved notebook
+PASS  6 numerical comparisons and project file checks
+01-execute.stdout
+Checking normalized Jupyter text and results. The saved notebook differs in file representation.
+14 posim outputs match the freshly executed notebook
+PASS  6 numerical comparisons and project file checks
+02-check.stdout
+19 posim outputs match the saved notebook
+PASS  9 numerical comparisons and project file checks
+02-media.stdout
+Graph samples near the correct line colours: [481, 480] out of 481 per curve
+Exact initial figure, 96 frames, 16767 sites per frame, worst mean absolute channel error 1.3610 / 255
+Profile samples out of 480 per curve: still [480, 480], minima across 96 frames [480, 480]
+02-rebuild.stdout
+19 posim outputs match the freshly executed notebook
+PASS  9 numerical comparisons and project file checks
+02-recheck.stdout
+19 posim outputs match the saved notebook
+PASS  9 numerical comparisons and project file checks
+02-remedia.stdout
+Graph samples near the correct line colours: [481, 480] out of 481 per curve
+Exact initial figure, 96 frames, 16767 sites per frame, worst mean absolute channel error 1.3610 / 255
+Profile samples out of 480 per curve: still [480, 480], minima across 96 frames [480, 480]
+02-saved.stdout
+Checking normalized Jupyter text and results. The saved notebook differs in file representation.
+19 posim outputs match the saved notebook
+PASS  9 numerical comparisons and project file checks
+02-execute.stdout
+Checking normalized Jupyter text and results. The saved notebook differs in file representation.
+19 posim outputs match the freshly executed notebook
+PASS  9 numerical comparisons and project file checks
+03-check.stdout
+21 posim outputs match the saved notebook
+PASS  9 numerical comparisons and project file checks
+03-media.stdout
+Graph samples near the correct line colours: [481, 481] out of 481 per curve
+Exact initial figure, 96 frames, 16767 sites per frame, worst mean absolute channel error 1.3011 / 255
+Profile samples out of 480 per curve: still [480, 480], minima across 96 frames [480, 480]
+03-rebuild.stdout
+21 posim outputs match the freshly executed notebook
+PASS  9 numerical comparisons and project file checks
+03-recheck.stdout
+21 posim outputs match the saved notebook
+PASS  9 numerical comparisons and project file checks
+03-remedia.stdout
+Graph samples near the correct line colours: [481, 481] out of 481 per curve
+Exact initial figure, 96 frames, 16767 sites per frame, worst mean absolute channel error 1.3011 / 255
+Profile samples out of 480 per curve: still [480, 480], minima across 96 frames [480, 480]
+03-saved.stdout
+Checking normalized Jupyter text and results. The saved notebook differs in file representation.
+21 posim outputs match the saved notebook
+PASS  9 numerical comparisons and project file checks
+03-execute.stdout
+Checking normalized Jupyter text and results. The saved notebook differs in file representation.
+21 posim outputs match the freshly executed notebook
+PASS  9 numerical comparisons and project file checks
+04-check.stdout
+14 posim outputs match the saved notebook
+PASS  9 numerical comparisons and project file checks
+04-media.stdout
+Graph samples near the correct line colours: [481, 481] out of 481 per curve
+Exact initial figure, 96 frames, 16767 sites per frame, worst mean absolute channel error 1.3787 / 255
+Profile samples out of 480 per curve: still [480, 480], minima across 96 frames [480, 480]
+04-rebuild.stdout
+14 posim outputs match the freshly executed notebook
+PASS  9 numerical comparisons and project file checks
+04-recheck.stdout
+14 posim outputs match the saved notebook
+PASS  9 numerical comparisons and project file checks
+04-remedia.stdout
+Graph samples near the correct line colours: [481, 481] out of 481 per curve
+Exact initial figure, 96 frames, 16767 sites per frame, worst mean absolute channel error 1.3787 / 255
+Profile samples out of 480 per curve: still [480, 480], minima across 96 frames [480, 480]
+04-saved.stdout
+Checking normalized Jupyter text and results. The saved notebook differs in file representation.
+14 posim outputs match the saved notebook
+PASS  9 numerical comparisons and project file checks
+04-execute.stdout
+Checking normalized Jupyter text and results. The saved notebook differs in file representation.
+14 posim outputs match the freshly executed notebook
+PASS  9 numerical comparisons and project file checks
+05-check.stdout
+21 posim outputs match the saved notebook
+PASS  10 numerical comparisons and project file checks
+05-media.stdout
+Graph samples near the correct line colours: [479, 480] out of 481 per curve
+Exact initial figure, 96 frames, 16767 sites per frame, worst mean absolute channel error 1.4411 / 255
+Profile samples out of 480 per curve: still [480, 480], minima across 96 frames [480, 480]
+05-rebuild.stdout
+21 posim outputs match the freshly executed notebook
+PASS  10 numerical comparisons and project file checks
+05-recheck.stdout
+21 posim outputs match the saved notebook
+PASS  10 numerical comparisons and project file checks
+05-remedia.stdout
+Graph samples near the correct line colours: [479, 480] out of 481 per curve
+Exact initial figure, 96 frames, 16767 sites per frame, worst mean absolute channel error 1.4411 / 255
+Profile samples out of 480 per curve: still [480, 480], minima across 96 frames [480, 480]
+05-saved.stdout
+Checking normalized Jupyter text and results. The saved notebook differs in file representation.
+21 posim outputs match the saved notebook
+PASS  10 numerical comparisons and project file checks
+05-execute.stdout
+Checking normalized Jupyter text and results. The saved notebook differs in file representation.
+21 posim outputs match the freshly executed notebook
+PASS  10 numerical comparisons and project file checks
+06-check.stdout
+33 posim outputs match the saved notebook
+PASS  16 numerical comparisons and project file checks
+06-media.stdout
+Graph samples near the correct line colours: [481, 480] out of 481 per curve
+Exact initial figure, 96 frames, 16767 sites per frame, worst mean absolute channel error 1.2981 / 255
+Profile samples out of 480 per curve: still [480, 480], minima across 96 frames [480, 480]
+06-rebuild.stdout
+33 posim outputs match the freshly executed notebook
+PASS  16 numerical comparisons and project file checks
+06-recheck.stdout
+33 posim outputs match the saved notebook
+PASS  16 numerical comparisons and project file checks
+06-remedia.stdout
+Graph samples near the correct line colours: [481, 480] out of 481 per curve
+Exact initial figure, 96 frames, 16767 sites per frame, worst mean absolute channel error 1.2981 / 255
+Profile samples out of 480 per curve: still [480, 480], minima across 96 frames [480, 480]
+06-saved.stdout
+Checking normalized Jupyter text and results. The saved notebook differs in file representation.
+33 posim outputs match the saved notebook
+PASS  16 numerical comparisons and project file checks
+06-execute.stdout
+Checking normalized Jupyter text and results. The saved notebook differs in file representation.
+33 posim outputs match the freshly executed notebook
+PASS  16 numerical comparisons and project file checks

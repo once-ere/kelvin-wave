@@ -1,5 +1,11 @@
 # Provenance and reproduction
 
+## Clean Windows 11 Sandbox test of the rewritten notebooks
+
+On 18 December 2026 the [repeat test of main at `148eab7`](support/verification/sandbox-148eab7/README.md) passed. In a new Windows 11 guest the Visual Studio Build Tools installer completed the Microsoft C++ x64/x86 component. Microsoft’s two NuGet packages supplied the Windows development kit headers and libraries. Rust compiled the calculator and six lesson programs in the guest. The installed Microsoft linker produced all seven executables.
+
+In Edge, all six JupyterLab notebooks ran from cleared outputs. All 122 results matched, as did 59 numerical comparisons. All 12 diagrams, 12 graphs and six maps displayed, and all 12 videos played. The server shutdown checks and fresh executions passed. The [build instructions and evidence](support/verification/sandbox-148eab7/README.md#repeat-the-test) distinguish this installation from the host package and earlier Sandbox runs.
+
 The [verification record for the two treatments](support/verification/two-treatments.md) covers the six rewritten notebooks, their mathematical sources, the twelve explanatory diagrams and both videos in each lesson. The [test table](support/verification/two-treatments.csv) contains the results by lesson. The dated installation and browser records below describe the editions tested on those dates.
 
 ## What was used
@@ -582,7 +588,7 @@ In the separate local Ubuntu checkout I inspected all six regenerated graphs and
 
 ## Windows Sandbox installer delay on 18 December 2026
 
-**The follow-up using the fully installed Build Tools was skipped.** This entry records an installation diagnosis only. The [earlier interactive run](#clean-windows-11-sandbox-build-and-interactive-test) used the tools extracted in that guest. The revised notebooks have not been tested interactively with a completed installation in this Sandbox.
+**Historical record of the morning attempt.** The follow-up was skipped in that guest. The [earlier interactive run](#clean-windows-11-sandbox-build-and-interactive-test) used tools extracted in that guest. A [separate evening test in a new guest](support/verification/sandbox-148eab7/README.md) completed the selected Build Tools installation and ran the rewritten notebooks interactively.
 
 In the same Windows 11 build 26100 guest, the Visual Studio installer was waiting for Windows Software Development Kit (SDK) packages. The main setup log stayed on one line while the individual Windows Installer logs advanced. At 07:11:49 Pacific time, [36 completed SDK packages](support/verification/windows-sandbox-sdk-timing-2026-12-18.csv) each showed a delay of 120.151 to 120.247 seconds between **Verifying package** and **has a digital signature** in the software restriction policy check. Together these intervals accounted for 72 minutes and 7.206 seconds. Each selected package subsequently reported success code zero.
 

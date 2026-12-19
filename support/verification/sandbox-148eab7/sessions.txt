@@ -1,0 +1,163 @@
+2026-12-18T20:26:32.4281880-08:00 01-clear start C:\Users\WDAGUtilityAccount\AppData\Local\Python\pythoncore-3.14-64\python.exe -m nbconvert --ClearOutputPreprocessor.enabled=True --inplace --to notebook lesson.ipynb
+2026-12-18T20:26:33.6836862-08:00 01-clear exit 0
+2026-12-18T20:26:33.7585982-08:00 01 3 cells cleared, kernel posim
+2026-12-18T20:26:33.7903384-08:00 01 launcher 6308
+2026-12-18T20:26:38.8055446-08:00 02-clear start C:\Users\WDAGUtilityAccount\AppData\Local\Python\pythoncore-3.14-64\python.exe -m nbconvert --ClearOutputPreprocessor.enabled=True --inplace --to notebook lesson.ipynb
+2026-12-18T20:26:40.2706249-08:00 02-clear exit 0
+2026-12-18T20:26:40.2706249-08:00 02 3 cells cleared, kernel posim
+2026-12-18T20:26:40.2863688-08:00 02 launcher 8392
+2026-12-18T20:26:45.2931323-08:00 03-clear start C:\Users\WDAGUtilityAccount\AppData\Local\Python\pythoncore-3.14-64\python.exe -m nbconvert --ClearOutputPreprocessor.enabled=True --inplace --to notebook lesson.ipynb
+2026-12-18T20:26:46.7319432-08:00 03-clear exit 0
+2026-12-18T20:26:46.7349383-08:00 03 3 cells cleared, kernel posim
+2026-12-18T20:26:46.7415115-08:00 03 launcher 7356
+2026-12-18T20:26:51.7491699-08:00 04-clear start C:\Users\WDAGUtilityAccount\AppData\Local\Python\pythoncore-3.14-64\python.exe -m nbconvert --ClearOutputPreprocessor.enabled=True --inplace --to notebook lesson.ipynb
+2026-12-18T20:26:53.1280504-08:00 04-clear exit 0
+2026-12-18T20:26:53.1320549-08:00 04 4 cells cleared, kernel posim
+2026-12-18T20:26:53.1381990-08:00 04 launcher 3432
+2026-12-18T20:26:58.1508066-08:00 05-clear start C:\Users\WDAGUtilityAccount\AppData\Local\Python\pythoncore-3.14-64\python.exe -m nbconvert --ClearOutputPreprocessor.enabled=True --inplace --to notebook lesson.ipynb
+2026-12-18T20:26:59.5595881-08:00 05-clear exit 0
+2026-12-18T20:26:59.5626299-08:00 05 3 cells cleared, kernel posim
+2026-12-18T20:26:59.5796103-08:00 05 launcher 10348
+2026-12-18T20:27:04.5878747-08:00 06-clear start C:\Users\WDAGUtilityAccount\AppData\Local\Python\pythoncore-3.14-64\python.exe -m nbconvert --ClearOutputPreprocessor.enabled=True --inplace --to notebook lesson.ipynb
+2026-12-18T20:27:05.9992284-08:00 06-clear exit 0
+2026-12-18T20:27:06.0032287-08:00 06 4 cells cleared, kernel posim
+2026-12-18T20:27:06.0112383-08:00 06 launcher 11116
+2026-12-18T20:27:11.0183923-08:00 Launched six servers
+2026-12-18T20:40:36.9960167-08:00
+01 port=8888 saved=2026-12-18T20:38:59.8045033-08:00 counts=1,2,3 replies=14
+02 port=8889 saved=2026-12-18T20:37:15.7844980-08:00 counts=1,2,3 replies=19
+03 port=8890 saved=2026-12-18T20:35:23.0037283-08:00 counts=1,2,3 replies=21
+04 port=8891 saved=2026-12-18T20:33:41.8419981-08:00 counts=1,2,3,4 replies=14
+05 port=8892 saved=2026-12-18T20:31:58.0469787-08:00 counts=1,2,3 replies=21
+06 port=8894 saved=2026-12-18T20:29:18.2225543-08:00 counts=1,2,3,4 replies=33
+8392 C:\kw\02-baroclinic-ocean\target\release\baroclinic-ocean.exe 98254D7F0F03D0A25BC9E9D67C7C07B94D4F5EB771F7DF7D504447818B36AE47 runtime=C:\Windows\SYSTEM32\VCRUNTIME140.dll
+3432 C:\kw\04-equatorial-topology\target\release\equatorial-topology.exe 49B5184FF8168786879B0E7D1DEF2CC21DDFE18133A76A3EBE3C5356F5A04F09 runtime=C:\Windows\SYSTEM32\VCRUNTIME140.dll
+11116 C:\kw\06-fjords-lakes\target\release\fjords-lakes.exe 84BA734F564C3D9C1FD23BF2BFD91830D7635C6F8A1FA23EFBBF211971A21B6D runtime=C:\Windows\SYSTEM32\VCRUNTIME140.dll
+1096 C:\kw\.upstream\target\release\posim.exe D8FC3B8713C5A26F974D692205B2A995A0655EA2B0FC60C171B60810CF23F8B4 runtime=C:\Windows\SYSTEM32\VCRUNTIME140.dll
+2360 C:\kw\.upstream\target\release\posim.exe D8FC3B8713C5A26F974D692205B2A995A0655EA2B0FC60C171B60810CF23F8B4 runtime=C:\Windows\SYSTEM32\VCRUNTIME140.dll
+2860 C:\kw\.upstream\target\release\posim.exe D8FC3B8713C5A26F974D692205B2A995A0655EA2B0FC60C171B60810CF23F8B4 runtime=C:\Windows\SYSTEM32\VCRUNTIME140.dll
+10284 C:\kw\.upstream\target\release\posim.exe D8FC3B8713C5A26F974D692205B2A995A0655EA2B0FC60C171B60810CF23F8B4 runtime=C:\Windows\SYSTEM32\VCRUNTIME140.dll
+10860 C:\kw\.upstream\target\release\posim.exe D8FC3B8713C5A26F974D692205B2A995A0655EA2B0FC60C171B60810CF23F8B4 runtime=C:\Windows\SYSTEM32\VCRUNTIME140.dll
+11048 C:\kw\.upstream\target\release\posim.exe D8FC3B8713C5A26F974D692205B2A995A0655EA2B0FC60C171B60810CF23F8B4 runtime=C:\Windows\SYSTEM32\VCRUNTIME140.dll
+7356 C:\kw\03-rotating-channel\target\release\rotating-channel.exe 453E88471189AA70D3073E60992B338B7F713944C01C0AD502302F157DCAD453 runtime=C:\Windows\SYSTEM32\VCRUNTIME140.dll
+6308 C:\kw\01-shallow-water\target\release\shallow-water.exe A7A24FB98635E376E618B67C54CD1A3E0F00CCDAFE4F1FF79BBB914BEE93A222 runtime=C:\Windows\SYSTEM32\VCRUNTIME140.dll
+10348 C:\kw\05-warming-climate\target\release\warming-climate.exe 5C7A97B07A6883A9638D3EB9EA8F7A9BF43B22754AD8A48F7C8D168F757EB63C runtime=C:\Windows\SYSTEM32\VCRUNTIME140.dll
+2308 C:\Users\WDAGUtilityAccount\AppData\Local\Python\pythoncore-3.14-64\python.exe FC50E7DA042C5AFDF66DE615DDEB8AEEA12BBFE098EDD81B82340DBD9D8D0DA6 runtime=C:\Users\WDAGUtilityAccount\AppData\Local\Python\pythoncore-3.14-64\VCRUNTIME140.dll
+Server 01
+[W 2026-12-18 20:26:38.280 LabApp] Could not determine jupyterlab build status without nodejs
+[W 2026-12-18 20:26:39.496 ServerApp] Notebook lesson.ipynb is not trusted
+[W 2026-12-18 20:26:40.718 ServerApp] The websocket_ping_timeout (90000) cannot be longer than the websocket_ping_interval (30000).
+[I 2026-12-18 20:26:40.082 ServerApp] Kernel started: [identifier removed]
+[I 2026-12-18 20:28:40.171 ServerApp] Saving file at /lesson.ipynb
+[I 2026-12-18 20:38:59.809 ServerApp] Saving file at /lesson.ipynb
+[I 2026-12-18 20:41:08.658 ServerApp] Kernel shutdown: [identifier removed]
+[I 2026-12-18 20:41:08.796 ServerApp] Shutting down on /api/shutdown request.
+[I 2026-12-18 20:41:08.798 ServerApp] Shutting down 4 extensions
+Server 02
+[W 2026-12-18 20:26:43.093 LabApp] Could not determine jupyterlab build status without nodejs
+[W 2026-12-18 20:26:44.305 ServerApp] Notebook lesson.ipynb is not trusted
+[W 2026-12-18 20:26:45.485 ServerApp] The websocket_ping_timeout (90000) cannot be longer than the websocket_ping_interval (30000).
+[I 2026-12-18 20:26:44.806 ServerApp] Kernel started: [identifier removed]
+[I 2026-12-18 20:28:45.170 ServerApp] Saving file at /lesson.ipynb
+[I 2026-12-18 20:37:15.778 ServerApp] Saving file at /lesson.ipynb
+[I 2026-12-18 20:41:26.814 ServerApp] Kernel shutdown: [identifier removed]
+[I 2026-12-18 20:41:26.952 ServerApp] Shutting down on /api/shutdown request.
+[I 2026-12-18 20:41:26.954 ServerApp] Shutting down 4 extensions
+Server 03
+[W 2026-12-18 20:26:49.518 LabApp] Could not determine jupyterlab build status without nodejs
+[W 2026-12-18 20:26:50.839 ServerApp] Notebook lesson.ipynb is not trusted
+[W 2026-12-18 20:26:52.119 ServerApp] The websocket_ping_timeout (90000) cannot be longer than the websocket_ping_interval (30000).
+[I 2026-12-18 20:26:51.460 ServerApp] Kernel started: [identifier removed]
+[I 2026-12-18 20:28:51.158 ServerApp] Saving file at /lesson.ipynb
+[I 2026-12-18 20:35:22.996 ServerApp] Saving file at /lesson.ipynb
+[I 2026-12-18 20:41:45.533 ServerApp] Kernel shutdown: [identifier removed]
+[I 2026-12-18 20:41:45.668 ServerApp] Shutting down on /api/shutdown request.
+[I 2026-12-18 20:41:45.671 ServerApp] Shutting down 4 extensions
+Server 04
+[W 2026-12-18 20:26:56.233 LabApp] Could not determine jupyterlab build status without nodejs
+[W 2026-12-18 20:26:57.468 ServerApp] Notebook lesson.ipynb is not trusted
+[W 2026-12-18 20:26:58.754 ServerApp] The websocket_ping_timeout (90000) cannot be longer than the websocket_ping_interval (30000).
+[I 2026-12-18 20:26:58.098 ServerApp] Kernel started: [identifier removed]
+[I 2026-12-18 20:28:58.158 ServerApp] Saving file at /lesson.ipynb
+[I 2026-12-18 20:33:41.839 ServerApp] Saving file at /lesson.ipynb
+[I 2026-12-18 20:42:03.627 ServerApp] Kernel shutdown: [identifier removed]
+[I 2026-12-18 20:42:03.763 ServerApp] Shutting down on /api/shutdown request.
+[I 2026-12-18 20:42:03.765 ServerApp] Shutting down 4 extensions
+Server 05
+[W 2026-12-18 20:27:02.610 LabApp] Could not determine jupyterlab build status without nodejs
+[W 2026-12-18 20:27:03.846 ServerApp] Notebook lesson.ipynb is not trusted
+[W 2026-12-18 20:27:05.072 ServerApp] The websocket_ping_timeout (90000) cannot be longer than the websocket_ping_interval (30000).
+[I 2026-12-18 20:27:04.393 ServerApp] Kernel started: [identifier removed]
+[I 2026-12-18 20:29:04.168 ServerApp] Saving file at /lesson.ipynb
+[I 2026-12-18 20:31:58.027 ServerApp] Saving file at /lesson.ipynb
+[I 2026-12-18 20:42:24.125 ServerApp] Kernel shutdown: [identifier removed]
+[I 2026-12-18 20:42:24.264 ServerApp] Shutting down on /api/shutdown request.
+[I 2026-12-18 20:42:24.266 ServerApp] Shutting down 4 extensions
+Server 06
+[W 2026-12-18 20:27:08.842 LabApp] Could not determine jupyterlab build status without nodejs
+[W 2026-12-18 20:27:10.075 ServerApp] Notebook lesson.ipynb is not trusted
+[W 2026-12-18 20:27:11.257 ServerApp] The websocket_ping_timeout (90000) cannot be longer than the websocket_ping_interval (30000).
+[I 2026-12-18 20:27:10.602 ServerApp] Kernel started: [identifier removed]
+[I 2026-12-18 20:29:10.101 ServerApp] Saving file at /lesson.ipynb
+[I 2026-12-18 20:29:18.216 ServerApp] Saving file at /lesson.ipynb
+[I 2026-12-18 20:43:35.843 ServerApp] Kernel shutdown: [identifier removed]
+[I 2026-12-18 20:43:35.981 ServerApp] Shutting down on /api/shutdown request.
+[I 2026-12-18 20:43:35.983 ServerApp] Shutting down 4 extensions
+2026-12-18T20:43:50.9972689-08:00 01 server shutdown records=2 error lines=0
+2026-12-18T20:43:51.1495570-08:00 01 saved AF073DED28680A929713A5E84ADD48F57ACF7FF280E5C8B4D48FD3A530448B85 program A7A24FB98635E376E618B67C54CD1A3E0F00CCDAFE4F1FF79BBB914BEE93A222
+2026-12-18T20:43:51.1851507-08:00 01-saved start C:\kw\01-shallow-water\target\release\shallow-water.exe check
+2026-12-18T20:43:51.2367906-08:00 01-saved exit 0
+2026-12-18T20:43:51.2385576-08:00 01-execute start C:\kw\01-shallow-water\target\release\shallow-water.exe execute
+2026-12-18T20:43:54.0187282-08:00 01-execute exit 0
+2026-12-18T20:43:54.0187282-08:00 02 server shutdown records=2 error lines=0
+2026-12-18T20:43:54.0344008-08:00 02 saved F6BAF095347240D09128EB1A25ACA3FCC9F65210D131C35F0334B46398976EAD program 98254D7F0F03D0A25BC9E9D67C7C07B94D4F5EB771F7DF7D504447818B36AE47
+2026-12-18T20:43:54.0464656-08:00 02-saved start C:\kw\02-baroclinic-ocean\target\release\baroclinic-ocean.exe check
+2026-12-18T20:43:54.0797393-08:00 02-saved exit 0
+2026-12-18T20:43:54.0797393-08:00 02-execute start C:\kw\02-baroclinic-ocean\target\release\baroclinic-ocean.exe execute
+2026-12-18T20:43:56.5833595-08:00 02-execute exit 0
+2026-12-18T20:43:56.5991583-08:00 03 server shutdown records=2 error lines=0
+2026-12-18T20:43:56.6071003-08:00 03 saved F3CAC222304CFFC9E5D6DAD04873C540F9157523C560207DF46B56F565E621A2 program 453E88471189AA70D3073E60992B338B7F713944C01C0AD502302F157DCAD453
+2026-12-18T20:43:56.6071003-08:00 03-saved start C:\kw\03-rotating-channel\target\release\rotating-channel.exe check
+2026-12-18T20:43:56.6311541-08:00 03-saved exit 0
+2026-12-18T20:43:56.6311541-08:00 03-execute start C:\kw\03-rotating-channel\target\release\rotating-channel.exe execute
+2026-12-18T20:43:59.1505700-08:00 03-execute exit 0
+2026-12-18T20:43:59.1505700-08:00 04 server shutdown records=2 error lines=0
+2026-12-18T20:43:59.1759114-08:00 04 saved 7FE4E8F3BD2E96EEBD923042D403E46F2EEA15C35EB4AE22434A46CA45768F56 program 49B5184FF8168786879B0E7D1DEF2CC21DDFE18133A76A3EBE3C5356F5A04F09
+2026-12-18T20:43:59.1759114-08:00 04-saved start C:\kw\04-equatorial-topology\target\release\equatorial-topology.exe check
+2026-12-18T20:43:59.2140737-08:00 04-saved exit 0
+2026-12-18T20:43:59.2140737-08:00 04-execute start C:\kw\04-equatorial-topology\target\release\equatorial-topology.exe execute
+2026-12-18T20:44:01.6657771-08:00 04-execute exit 0
+2026-12-18T20:44:01.6657771-08:00 05 server shutdown records=2 error lines=0
+2026-12-18T20:44:01.6789319-08:00 05 saved 935CDF6756731E18D327B26ADF4D1D23D7C0CCA8AD159558AF15D00DB030BC93 program 5C7A97B07A6883A9638D3EB9EA8F7A9BF43B22754AD8A48F7C8D168F757EB63C
+2026-12-18T20:44:01.6818780-08:00 05-saved start C:\kw\05-warming-climate\target\release\warming-climate.exe check
+2026-12-18T20:44:01.7135331-08:00 05-saved exit 0
+2026-12-18T20:44:01.7135331-08:00 05-execute start C:\kw\05-warming-climate\target\release\warming-climate.exe execute
+2026-12-18T20:44:04.2199978-08:00 05-execute exit 0
+2026-12-18T20:44:04.2199978-08:00 06 server shutdown records=2 error lines=0
+2026-12-18T20:44:04.2577823-08:00 06 saved FA1A27180C890BB17F641862FD9469EBD6390C079D8C0FD1FE49E9268C65AA28 program 84BA734F564C3D9C1FD23BF2BFD91830D7635C6F8A1FA23EFBBF211971A21B6D
+2026-12-18T20:44:04.2577823-08:00 06-saved start C:\kw\06-fjords-lakes\target\release\fjords-lakes.exe check
+2026-12-18T20:44:04.2834975-08:00 06-saved exit 0
+2026-12-18T20:44:04.2834975-08:00 06-execute start C:\kw\06-fjords-lakes\target\release\fjords-lakes.exe execute
+2026-12-18T20:44:06.8175087-08:00 06-execute exit 0
+2026-12-18T20:44:06.8175087-08:00 sharedagain start C:\Users\WDAGUtilityAccount\.cargo\bin\cargo.exe test --release --locked --manifest-path support\Cargo.toml
+2026-12-18T20:44:07.2207931-08:00 sharedagain exit 0
+2026-12-18T20:44:11.2560437-08:00 python/posim remaining: 0
+2026-12-18T20:44:11.2738022-08:00 jupyter runtime records: 0
+2026-12-18T20:44:11.6434991-08:00 Application fault events: 0
+2026-12-18T20:44:11.6455044-08:00 FINISHED
+2026-12-18T20:44:57.6314391-08:00
+Windows application log enabled: True, records: 126
+Relevant application fault events = 0
+Listeners remaining on six original ports = 0
+Remaining kernel, Python or lesson processes = 0
+01 runtime records=0 errors=0 warnings=3
+02 runtime records=0 errors=0 warnings=3
+03 runtime records=0 errors=0 warnings=3
+04 runtime records=0 errors=0 warnings=3
+05 runtime records=0 errors=0 warnings=3
+06 runtime records=0 errors=0 warnings=3
+C:\Windows\System32\vcruntime140.dll version=14.52.37029.0 signature=Valid publisher=CN=Microsoft Windows Software Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US SHA256=EB1EE979BF02324712346E5BDBFC59C785388BC50D18CC2688AAE4B0734915A0
+C:\Users\WDAGUtilityAccount\AppData\Local\Python\pythoncore-3.14-64\vcruntime140.dll version=14.51.36247.0 signature=Valid publisher=CN=Microsoft Windows Software Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US SHA256=D1F4225DF2CD877DBF130D5668A021DCE3F94118455FF5EC952061C30AFC9CE7
+C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe version=159.0.4402.55 signature=Valid publisher=CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US SHA256=16A60FD58DC3AF1437ACD28130F0B14E5BDEFFB270AB2BEBF2BE5B40CDF7FF43
+2026-12-18T20:44:58.3211592-08:00
+Finished
