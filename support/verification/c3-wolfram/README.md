@@ -1,5 +1,7 @@
 # Local verification of the C3 and Wolfram Language ports
 
+The [CMake build checks](../cmake-windows/README.md) include the two build modes, the four Windows lab examples and the fix for WolframScript paths in checkout folders containing a space.
+
 The [subsequent interactive test](../interactive-4847bf0/README.md) covers the twelve generated notebooks in JupyterLab. It records the menu actions, the test of the saved copies, browser screenshots and the playback times of all 24 videos.
 
 ## Checking a copy saved in JupyterLab

@@ -1,5 +1,7 @@
 # Running the Kelvin-wave projects in C3 and Wolfram Language
 
+For a first installation, select a language and lesson in the [Windows 11 table](instructions.md#windows-11-lessons-built-with-c3-or-wolframscript) or open page 176 of the [printable instructions](instructions.pdf). Each procedure includes the Rust calculator, the Python environment, the publisher, execution in JupyterLab and the expected answers. The original lessons use Rust and Python on pages 2–175.
+
 The [interactive JupyterLab results](support/verification/interactive-4847bf0/README.md) include screenshots from both versions of each lesson. Open the project instructions in the table before launching JupyterLab. Each publisher creates `build/lesson.ipynb` and the posim kernel runs its calculations. Follow the selected project's instructions for saving and checking that copy.
 
 For example, after saving the WolframScript version of Lesson 01 and shutting down JupyterLab, enter this command in PowerShell at the repository root.
@@ -43,8 +45,9 @@ Both commands print a speed close to 19.8091 metres per second. For a depth of 4
 
 ## Local tools and file locations
 
-* **CMake** reads the build instructions in a project's `CMakeLists.txt`. Here `-P` runs the file directly. No generator, make utility or separate C compiler is used for the C3 ports. The compiler at `C:\Users\nsh\.c3\c3c.exe` uses its own standard library at `C:\Users\nsh\.c3\lib`, its installed runtime and built-in linker. The linker combines compiled code with the Windows libraries to produce `build\kelvin.exe`. This configuration uses the dynamic Microsoft runtime and the local Windows SDK libraries.
+* **CMake** reads the build instructions in a project's `CMakeLists.txt`. The `-P` command uses script mode. It needs no generator or separate C compiler. CMake uses the complete C3 installation in the current user's `.c3` folder. On the tested computer the compiler was `C:\Users\nsh\.c3\c3c.exe`. Its built-in linker combines compiled code with Windows libraries to create `build\kelvin.exe`. This uses the dynamic Microsoft runtime and the Windows software development kit.
 * **WolframScript** runs the Wolfram Language code in the local activated installation. Use `-script` to pass the arguments after `main.wls`. The numeric loops compiled by the Wolfram media code run on the Wolfram virtual machine. The diagram renderer uses the local Wolfram graphics system.
+* **Folders with spaces.** Run WolframScript from the repository root. Keep the script path relative, as shown in the commands. The local program can report `Get::noopen` and return zero when a full script path includes a space. Check the printed results.
 * Each project owns its `build` folder. Rebuilding replaces generated files in that folder. Save your own work elsewhere first. Git ignores these files. The six original chapters, drawings, tables, notebooks and videos remain in their existing folders. Both ports share the fixed axis captions in `support/plot-labels`. The captions contain text and placement information. Data marks are calculated from the model.
 * **Runtime dependencies** are programs needed for specific operations. The lesson action `tables` uses neither Jupyter nor the Rust executable. Lesson verification uses the original posim calculator. Notebook execution and the JupyterLab launcher also use the existing Python environment and the posim adapter. For a working installation use the Windows 11 procedure for the chosen lesson in [instructions.pdf](instructions.pdf). Media work uses local FFmpeg and FFprobe. The full Gyan 8.1.1 build tested here provides the font renderer, the rav1e AV1 encoder, the WebM container and the decoder. The compiler never downloads another toolchain.
 * The Sandbox packagers invoke Git, tar and Cargo because the requested guest payload contains the seven original Windows executables. They leave the guest closed. The Gemini verification programs run the two original calculators and posim for the comparison. The Windows fitting examples load the original test library. The remaining programs carry out their own calculations.
@@ -73,6 +76,26 @@ if ($LASTEXITCODE) { throw 'Publication check failed' }
 ```
 
 Expect a final `PASS 216 lesson files and both guides`. Each lesson has 18 entries in its generated file register. Finish every build before running the check. An in-progress build may have new drawings and an old file register. To read a generated notebook in JupyterLab, use the `lab` command in its project instructions above.
+
+## Compile all 16 C3 ports without running them
+
+In PowerShell at the repository root, use the following CMake command. Each build replaces only the compiled program and intermediate build files. It leaves saved notebooks alone. An error stops the check at the affected project.
+
+```powershell
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+& $cm -P .\support\verification\c3-wolfram\CheckBuilds.cmake
+if ($LASTEXITCODE) { throw 'CMake script build failed' }
+```
+
+Each project also has a CMake target named `kelvin`. A target is a named build operation. If you have installed Ninja, the program that runs CMake's generated build rules, check the configuration and build stages separately using the same window.
+
+```powershell
+ninja --version
+& $cm '-DCHECK_NINJA=ON' -P .\support\verification\c3-wolfram\CheckBuilds.cmake
+if ($LASTEXITCODE) { throw 'CMake and Ninja build failed' }
+```
+
+Both checks end with `PASS 16 C3 ports compiled and linked`. The four additional C3 examples in the [Windows laboratory](windows-build-lab/README.md) use CMake, Ninja, the Microsoft linker and CTest. Run them in x64 Developer PowerShell. The [build report](support/verification/cmake-windows/README.md) records both groups.
 
 ## How to interpret agreement
 

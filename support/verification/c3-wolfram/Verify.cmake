@@ -26,9 +26,11 @@ macro(saved_digest book)
     set(reader "${root}/c3-support/build/kelvin.exe")
   else()
     set(reader "C:/Program Files/Wolfram Research/WolframScript/wolframscript.exe"
-        -script "${root}/wolfram-support/main.wls")
+        -script "./wolfram-support/main.wls")
   endif()
-  execute_process(COMMAND ${reader} --saved-digest "${book}" WORKING_DIRECTORY "${root}"
+  # Keep spaces in the checkout path out of WolframScript's argument list.
+  file(RELATIVE_PATH relative_book "${root}" "${book}")
+  execute_process(COMMAND ${reader} --saved-digest "${relative_book}" WORKING_DIRECTORY "${root}"
     OUTPUT_VARIABLE actual OUTPUT_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL ANY)
 endmacro()
 foreach(study IN ITEMS 01-shallow-water 02-baroclinic-ocean 03-rotating-channel

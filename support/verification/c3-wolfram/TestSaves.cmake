@@ -17,6 +17,9 @@ execute_process(COMMAND "${CMAKE_COMMAND}" -P "${root}/c3-support/CMakeLists.txt
 
 function(test_save label data expected)
   set(input "${trial}/${label}.ipynb")
+  # WolframScript splits absolute paths containing spaces on this host.
+  # The working directory below is the checkout for both notebook readers.
+  file(RELATIVE_PATH relative_input "${root}" "${input}")
   file(WRITE "${input}" "${data}\n")
   file(SHA256 "${input}" before)
   foreach(lang IN ITEMS c3 wolfram)
@@ -24,9 +27,9 @@ function(test_save label data expected)
       set(reader "${root}/c3-support/build/kelvin.exe")
     else()
       set(reader "C:/Program Files/Wolfram Research/WolframScript/wolframscript.exe"
-          -script "${root}/wolfram-support/main.wls")
+          -script "./wolfram-support/main.wls")
     endif()
-    execute_process(COMMAND ${reader} --saved-digest "${input}"
+    execute_process(COMMAND ${reader} --saved-digest "${relative_input}"
       WORKING_DIRECTORY "${root}" OUTPUT_VARIABLE digest ERROR_VARIABLE diagnostic
       RESULT_VARIABLE status OUTPUT_STRIP_TRAILING_WHITESPACE TIMEOUT 60)
     file(SHA256 "${input}" after)

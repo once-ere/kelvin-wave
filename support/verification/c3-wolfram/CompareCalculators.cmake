@@ -24,7 +24,10 @@ foreach(source IN ITEMS rust python)
       if(language STREQUAL "c3")
         set(command "${root}/${c3}/build/kelvin.exe")
       else()
-        set(command "${wolfram}" -script "${root}/${wl}/main.wls")
+        # With a space in an absolute script path, local WolframScript can
+        # print Get::noopen and still return zero. Keep the script path
+        # relative to the working directory and check every output byte.
+        set(command "${wolfram}" -script "./${wl}/main.wls")
       endif()
       execute_process(COMMAND ${command} ${flags} WORKING_DIRECTORY "${root}"
         OUTPUT_VARIABLE actual COMMAND_ERROR_IS_FATAL ANY)

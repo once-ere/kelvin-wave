@@ -1,5 +1,11 @@
 # Provenance and reproduction
 
+## CMake builds and language instructions on Windows
+
+On 19 December 2026 I tested all 16 C3 ports through CMake script mode and separate CMake configuration and Ninja builds. All four additional Windows lab programs now use CMake and passed CTest. The [build report](support/verification/cmake-windows/README.md) records the two local test copies, 104 C3 and WolframScript command results, both Sandbox packages, twelve JupyterLab launcher checks, the correction for spaces in WolframScript paths and the independent check of the local Notebook 01 kernel.
+
+Page 176 of the [updated manual](instructions.pdf) indexes twelve new procedures. I checked the 678 new command lines against the Markdown and LaTeX sources and tested the project commands using the installed tools. The [Windows lab guide](windows-build-lab/Guide.pdf) now preserves straight quotes in PowerShell commands. Its Python, C3 and Wolfram Language converters produced identical LaTeX.
+
 ## Twelve interactive JupyterLab runs on Windows
 
 On 19 December 2026 I followed the instructions for all six C3 and six WolframScript lessons at `4847bf0` in a separate local checkout. I used the installed Windows tools. The publishers generate notebooks that run calculations with the posim kernel. A browser test operated the JupyterLab menus and video players in visible Chrome. After clearing and saving all the old outputs, I ran all 40 code cells. The 244 new replies matched the references. All twelve servers shut down cleanly.

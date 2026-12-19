@@ -9,6 +9,7 @@ PREAMBLE = r"""% !TeX program = pdflatex
 \documentclass[11pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
+\usepackage{textcomp,upquote}
 \usepackage{xcolor}
 \usepackage{amsmath}
 \definecolor{ink}{HTML}{142D44}

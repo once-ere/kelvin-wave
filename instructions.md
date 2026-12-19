@@ -2,6 +2,8 @@
 
 **Six lessons in rustSolveIt and JupyterLab**
 
+**Choose the project language.** The original lessons use Rust with Python for JupyterLab. For the other twelve projects, open the [C3 and WolframScript table](#windows-11-lessons-built-with-c3-or-wolframscript). All three versions use the posim kernel for notebook calculations.
+
 Start with a web browser and this manual. You can read it before installing anything. Choose one lesson and one operating system. Each procedure includes its own installation, build commands, browser steps, expected results, verification and instructions for returning later.
 
 | Lesson | Windows 11 | Apple silicon macOS | Ubuntu Linux | Windows Sandbox |
@@ -7784,3 +7786,3516 @@ In Edge open the local address printed by the server if necessary. Open `lesson.
 Confirm you have recorded everything you need outside the guest. Close the Windows Sandbox window and confirm that you wish to discard its contents. The launch file on the host can start another empty guest.
 
 > **cargo build** compiles the program. Passing **build** after a separate `--` instead regenerates the notebook and its media. Avoid regenerating files when checking the published lesson.
+
+---
+
+## Windows 11 lessons built with C3 or WolframScript
+
+Choose one column and one lesson. Each seven-page procedure starts from installation, uses a separate project folder and ends with the expected answers, media checks and instructions for reopening. Use the Rust and Python procedures in the first table for the original projects.
+
+| Lesson | C3 with CMake | WolframScript |
+|---|---|---|
+| 01 Shallow water | [C3 01](#01-shallow-water-with-c3) | [WolframScript 01](#01-shallow-water-with-wolframscript) |
+| 02 Two ocean layers | [C3 02](#02-two-ocean-layers-with-c3) | [WolframScript 02](#02-two-ocean-layers-with-wolframscript) |
+| 03 A rotating channel | [C3 03](#03-a-rotating-channel-with-c3) | [WolframScript 03](#03-a-rotating-channel-with-wolframscript) |
+| 04 Equatorial waves | [C3 04](#04-equatorial-waves-with-c3) | [WolframScript 04](#04-equatorial-waves-with-wolframscript) |
+| 05 Warming and rainfall | [C3 05](#05-warming-and-rainfall-with-c3) | [WolframScript 05](#05-warming-and-rainfall-with-wolframscript) |
+| 06 Fjords and lakes | [C3 06](#06-fjords-and-lakes-with-c3) | [WolframScript 06](#06-fjords-and-lakes-with-wolframscript) |
+
+A publisher creates the notebook and its media. C3 and Wolfram Language are alternative ways to create them. Both versions send the calculations to the posim kernel. A kernel is the program that receives an instruction from a notebook cell and returns its result. Keep the generated notebook with its own figures, graphs and videos.
+
+---
+
+## 01 Shallow water with C3
+
+### 1 of 7 | Install the required programs
+
+**Pressure, mass conservation and a coastal Kelvin wave.**  How do water depth and distance from shore affect the speed and height of a coastal wave?
+
+**Your file**  `c3-01-shallow-water/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+
+#### 1. Check the computer
+
+Use an internet connection and an account allowed to install software. Open **Start > Settings > System > About**. Under **System type** require 64-bit Windows 11 on an x64 processor from Intel or AMD. Keep Microsoft Edge available to play the videos.
+
+#### 2. Install Git and the Microsoft build tools
+
+Git downloads projects and their revision history. Open the address below in Edge. Download Git for Windows, x64 Setup. Run the installer. Confirm the publisher and keep the defaults, including Git from the command line. Wait for Finish before closing it.
+
+<https://git-scm.com/download/win>
+
+A **compiler** translates program text into machine instructions. A **linker** combines the compiled parts into a runnable program. Use the address below, select **Download Build Tools**, open the installer and allow it to start. Choose **Desktop development with C++**. Keep the recommended components, including Microsoft Visual C++ (MSVC) tools for x64/x86 and a Windows software development kit (SDK). These supply the linker and files needed to build Windows programs. Select **Install**, wait for completion and restart if requested.
+
+<https://visualstudio.microsoft.com/visual-cpp-build-tools/>
+
+#### 3. Install Rust and Python
+
+Rust builds the posim calculator. C3 prepares this lesson. From the first address below download the x64 Windows installer **rustup-init.exe**. Run it as your ordinary user. Choose the default installation. If it reports missing Microsoft tools, finish their installation before continuing. **rustup** manages Rust versions. **Cargo** builds and tests Rust programs.
+
+<https://rustup.rs/>
+
+At the next address choose **Python install manager** for Windows. Open the downloaded installer file ending in `.msix`, choose **Install** and finish the prompts. If Windows cannot open the package, install or update Microsoft's **App Installer** in Microsoft Store and try again.
+
+<https://www.python.org/downloads/windows/>
+
+> If an installer says a product is installed, keep it and check its version below. You do not need to remove a working installation.
+
+### 2 of 7 | Prepare a private project copy
+
+#### 4. Open PowerShell and check the tools
+
+Open **Start**, type **PowerShell** and open Windows PowerShell as your regular user. Paste one complete line at a time, press Enter and wait for the prompt to return. Stop on errors. If Python 3.14 is already available to `py -3.14`, omit only the installation line.
+
+```powershell
+git --version
+py install 3.14
+py -3.14 --version
+```
+
+If an older Python launcher rejects `py install`, use `pymanager install 3.14` from the Python install manager. **WinGet** is the Windows package installer supplied by App Installer. It installs FFmpeg to decode the movies and ffprobe to inspect the files. If both are present, omit this installation command.
+
+```powershell
+winget install --id Gyan.FFmpeg --exact --source winget
+```
+
+Review any prompts. After installation, close PowerShell and open a new ordinary PowerShell. The Rust target identifies the processor, system and build tools. The next settings select the Microsoft target for this window.
+
+```powershell
+ffmpeg -version
+ffprobe -version
+rustup toolchain install stable-x86_64-pc-windows-msvc
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+rustc -vV
+cargo --version
+```
+
+Require `host: x86_64-pc-windows-msvc`. If a program is missing, finish its installer and reopen PowerShell. Repeat the tool selection after reopening.
+
+#### 5. Download the project
+
+`$HOME` is your personal folder. Use a new folder named `KelvinC01` so that your other notebooks stay separate. If it already exists, choose a fresh name and substitute it everywhere in this procedure. Git calls this download a **clone**.
+
+```powershell
+Set-Location "$HOME"
+git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinC01
+Set-Location KelvinC01
+git rev-parse HEAD
+```
+
+Record the long identifier. It identifies the exact project revision for your experiment. Keep all numbered folders and the shared `support` folder together.
+
+#### 6. Check the processor before using the calculator
+
+The Windows calculator needs fused multiply-add, a processor operation that multiplies and adds with one rounding. The first line compiles a small Rust test. The second runs it. Stop if it prints `false`. Use a processor that prints `true`.
+
+```powershell
+'fn main(){println!("{}",std::is_x86_feature_detected!("fma"))}' | rustc - -o fma.exe
+.\fma.exe
+```
+
+### 3 of 7 | Prepare JupyterLab and the calculator
+
+#### 7. Install JupyterLab for this copy
+
+A **virtual environment** keeps Python packages in a private folder named `.venv`. The second command selects it for this window. Keep it open until shutdown. Check that the printed Python location includes `KelvinC01\.venv`. The package installer, pip, adds JupyterLab, the kernel support package and the notebook execution tool.
+
+```powershell
+py -3.14 -m venv .venv
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+python -c "import sys; print(sys.executable)"
+python -m pip install jupyterlab ipykernel nbconvert
+python -m pip check
+python -m jupyterlab --version
+```
+
+Expect **No broken requirements found** and a version number. Python runs these packages directly. There is no separate Python compilation step.
+
+#### 8. Build the correct rustSolveIt version
+
+The first two lines download this computer's calculator source into `.upstream`, a separate folder inside your project. Git selects the required folders and the exact tested revision. Run Cargo inside that directory so it reads the required Windows processor settings.
+
+```powershell
+$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+git clone --filter=blob:none --no-checkout "$repo" .upstream
+Set-Location .upstream
+git sparse-checkout set .cargo posim quantum physical_object
+git sparse-checkout add special_functions sundials_rs vendor jupyter
+git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+git rev-parse HEAD
+cargo build --release --locked -p posim
+Set-Location ..
+```
+
+Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+
+#### 9. Install the project tools
+
+Install the Windows x64 edition of **CMake** in `C:\Program Files\CMake`. CMake follows written rules to build or check files. This procedure used version 4.1.2.
+
+<https://cmake.org/download/>
+
+Use the Windows x64 release of **C3**, the programming language for this project. Extract the complete compiler package into `.c3` under your Windows home folder. The tested version is 0.8.7. Keep `c3c.exe`, `lib` and `c3c_rt` directly inside `.c3`.
+
+<https://github.com/c3lang/c3c/releases>
+
+### 4 of 7 | Compile and link the C3 project
+
+#### 10. Confirm the working folder and the tools
+
+Stay in PowerShell. A variable starting with `$` stores a value for this window. The `&` sign starts the program named by the following path. Run one line at a time. Stop if a command reports an error.
+
+```powershell
+Set-Location "$HOME\KelvinC01"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\c3-01-shallow-water'
+& $cm --version
+& "$HOME\.c3\c3c.exe" --version
+Get-Item "$HOME\.c3\lib","$HOME\.c3\c3c_rt"
+Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe
+```
+
+Expect the CMake and C3 versions and the listed files or directories. Here `-P` runs a CMake script. The compiler uses its installed library and built-in linker. The following command only builds the program. It requires no Ninja installation.
+
+```powershell
+& $cm -P "$project\CMakeLists.txt"
+if ($LASTEXITCODE) { throw 'CMake build failed' }
+Get-Item "$project\build\kelvin.exe"
+```
+
+Expect `kelvin.exe`. The option `-DRUN=` followed by an action instructs CMake to run that action after linking. Put the option before `-P`. A missing option builds only. An empty value starts the program with no arguments.
+
+#### 11. Check the model and create the notebook
+
+`tables` compares five calculated tables. `check` verifies the original saved results. `execute` runs new calculations. `media` checks the original artwork and movies. Require 14 replies and 6 numerical comparisons in the execution report.
+
+```powershell
+& $cm '-DRUN=tables' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=check' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=execute' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=media' -P "$project\CMakeLists.txt"
+```
+
+The `build` action replaces the generated notebook and media. Save any existing work separately first. `media-built` checks the new plots and every frame in the new movies.
+
+```powershell
+& $cm '-DRUN=build' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=media-built' -P "$project\CMakeLists.txt"
+Get-Item "$project\build\lesson.ipynb"
+```
+
+> Expect two 96-frame reports and a notebook in this project’s `build` folder. A failed comparison or a missing file must be resolved before opening JupyterLab.
+
+### 5 of 7 | Open JupyterLab and run every cell
+
+#### 12. Start the server
+
+A **server** sends the notebook to your browser. Start it from the same PowerShell window and keep the window open. The launcher connects the local calculator to this particular JupyterLab session.
+
+```powershell
+& $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
+```
+
+Wait for a browser tab. If necessary, copy the complete address starting with `http://localhost:` or `http://127.0.0.1:` from PowerShell to Edge. Keep the login token, the private text after `token=`, to yourself.
+
+Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
+
+The heading should end in `01-shallow-water`. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.
+
+#### 13. Confirm the calculation language
+
+Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though C3 produced the document.
+
+> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+
+#### 14. Produce new answers
+
+Use the fresh copy just built for this test. Click inside the notebook. Select **Edit > Clear Outputs of All Cells** and then **File > Save Notebook**. Confirm the old answers disappear. Preserve your own work separately before clearing any results.
+
+Choose **Run > Run All Cells**. A star indicates pending work. Wait until the status returns to **Idle**. On the first run, look for 3 code cells numbered 1 through 3 and 14 replies. Select **File > Save Notebook** and wait for saving to finish.
+
+To run one cell at a time, select it and press **Shift+Enter**. Work in order. To recover from an interruption, choose **Kernel > Restart Kernel and Run All Cells**. Save again.
+
+### 6 of 7 | Check the answers and the illustrations
+
+#### 15. Read the results in order
+
+Look for **14 replies** across 3 code cells. `let` stores a value and `def` defines a function. Messages ending in `set` or containing `defined` confirm these operations. They count as replies. The 6 numbers below omit those messages and are rounded to six significant digits. For example, the ending `e-05` means multiply by 0.00001.
+
+**Cell 1 / 9 replies**  Speed in metres per second, offshore decay distance in kilometres and period in hours.
+
+`19.8091     198.091     5.6091`
+
+**Cell 2 / 4 replies**  Crest height one decay distance offshore in metres, then alongshore velocity at the coastal crest in metres per second.
+
+`0.0735759     0.0990454`
+
+**Cell 3 / 1 reply**  Fraction of the energy inside one decay distance from shore. Multiply by 100 for a percentage.
+
+`0.864665`
+
+> One decay distance is where crest height has fallen to about 37 percent of its coastal value. About 86.47 percent of the total energy lies between the coast and that distance.
+
+#### 16. Inspect five pictures and play two videos
+
+**Diagrams**  Compare two water columns at the same elevation. Then identify the pressure forces on a small volume of water and its weight.
+
+**First graph and colour map**  Energy per unit area decreases more rapidly offshore than crest height when both are divided by their coastal values. In the map, locate the crest 400 kilometres along the coast.
+
+**Map video**  Follow the crest towards 800 kilometres over 5.609 simulated hours.
+
+**Second graph and comparison video**  Compare heights 100 kilometres offshore. A depth of 40 metres gives twice the speed obtained at 10 metres.
+
+Press the triangle on each player. Let each run from 0:00 to 0:08. The time printed inside each picture belongs to the model. If a player is blank, open the two files below directly in Edge from File Explorer. The paths start in the generated build folder.
+
+```text
+videos/wave.webm
+videos/profiles.webm
+```
+
+For a missing image, look in `figures` for `geometry.png`, `balance.png` and `field.png` and in `graphs` for `comparison.png` and `profiles.png`. Moving just the notebook breaks the paths to these files.
+
+Students can start with **High-school treatment**. For the mathematical assumptions, derivations and limits, read **Expert treatment**. Both lead to the same **Worked calculations**.
+
+### 7 of 7 | Check the saved file and return later
+
+#### 17. Save and shut down
+
+Choose **File > Save Notebook**. Wait for the unsaved indicator to disappear. Select **File > Shut Down** and confirm. Wait for the PowerShell prompt. Closing the browser tab alone leaves the server running.
+
+#### 18. Verify your saved notebook
+
+Run this command at the repository root in the same window. It checks the file you saved, the other 17 generated files and the properties of both videos. It leaves the saved copy unchanged.
+
+```powershell
+$check = '.\support\verification\c3-wolfram\Verify.cmake'
+& $cm "-DPROJECT=c3-01-shallow-water" -P $check
+if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+```
+
+Expect **PASS c3 01-shallow-water including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
+
+Repeat the scientific checks on the generated media if necessary. They test both curves and decode every frame in each eight-second video.
+
+```powershell
+& $cm '-DRUN=media-built' -P "$project\CMakeLists.txt"
+```
+
+#### 19. Open this same saved copy again
+
+In a new ordinary PowerShell window, enter each line. This starts the existing lesson. Repeating the `build` action would replace it.
+
+```powershell
+Set-Location "$HOME\KelvinC01"
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\c3-01-shallow-water'
+& $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
+```
+
+#### If a check fails
+
+Confirm the current folder contains the whole repository. If linking fails, use Visual Studio Installer to check the C++ tools and Windows SDK. If a video is missing, verify that `ffmpeg -version` and `ffprobe -version` work. Keep figures, graphs and videos beside the notebook in their folders.
+
+> If answers differ, preserve a copy with **File > Save Notebook As**. Check the kernel, run all cells in order with the original inputs and save. For a research record keep the two Git revisions, program versions, inputs, outputs and the comparison report. Edited inputs do not redraw the published illustrations.
+
+---
+
+## 01 Shallow water with WolframScript
+
+### 1 of 7 | Install the required programs
+
+**Pressure, mass conservation and a coastal Kelvin wave.**  How do water depth and distance from shore affect the speed and height of a coastal wave?
+
+**Your file**  `wolfram-01-shallow-water/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+
+#### 1. Check the computer
+
+Use an internet connection and an account allowed to install software. Open **Start > Settings > System > About**. Under **System type** require 64-bit Windows 11 on an x64 processor from Intel or AMD. Keep Microsoft Edge available to play the videos.
+
+#### 2. Install Git and the Microsoft build tools
+
+Git downloads projects and their revision history. Open the address below in Edge. Download Git for Windows, x64 Setup. Run the installer. Confirm the publisher and keep the defaults, including Git from the command line. Wait for Finish before closing it.
+
+<https://git-scm.com/download/win>
+
+A **compiler** translates program text into machine instructions. A **linker** combines the compiled parts into a runnable program. Use the address below, select **Download Build Tools**, open the installer and allow it to start. Choose **Desktop development with C++**. Keep the recommended components, including Microsoft Visual C++ (MSVC) tools for x64/x86 and a Windows software development kit (SDK). These supply the linker and files needed to build Windows programs. Select **Install**, wait for completion and restart if requested.
+
+<https://visualstudio.microsoft.com/visual-cpp-build-tools/>
+
+#### 3. Install Rust and Python
+
+Rust builds the posim calculator. WolframScript prepares this lesson. From the first address below download the x64 Windows installer **rustup-init.exe**. Run it as your ordinary user. Choose the default installation. If it reports missing Microsoft tools, finish their installation before continuing. **rustup** manages Rust versions. **Cargo** builds and tests Rust programs.
+
+<https://rustup.rs/>
+
+At the next address choose **Python install manager** for Windows. Open the downloaded installer file ending in `.msix`, choose **Install** and finish the prompts. If Windows cannot open the package, install or update Microsoft's **App Installer** in Microsoft Store and try again.
+
+<https://www.python.org/downloads/windows/>
+
+> If an installer says a product is installed, keep it and check its version below. You do not need to remove a working installation.
+
+### 2 of 7 | Prepare a private project copy
+
+#### 4. Open PowerShell and check the tools
+
+Open **Start**, type **PowerShell** and open Windows PowerShell as your regular user. Paste one complete line at a time, press Enter and wait for the prompt to return. Stop on errors. If Python 3.14 is already available to `py -3.14`, omit only the installation line.
+
+```powershell
+git --version
+py install 3.14
+py -3.14 --version
+```
+
+If an older Python launcher rejects `py install`, use `pymanager install 3.14` from the Python install manager. **WinGet** is the Windows package installer supplied by App Installer. It installs FFmpeg to decode the movies and ffprobe to inspect the files. If both are present, omit this installation command.
+
+```powershell
+winget install --id Gyan.FFmpeg --exact --source winget
+```
+
+Review any prompts. After installation, close PowerShell and open a new ordinary PowerShell. The Rust target identifies the processor, system and build tools. The next settings select the Microsoft target for this window.
+
+```powershell
+ffmpeg -version
+ffprobe -version
+rustup toolchain install stable-x86_64-pc-windows-msvc
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+rustc -vV
+cargo --version
+```
+
+Require `host: x86_64-pc-windows-msvc`. If a program is missing, finish its installer and reopen PowerShell. Repeat the tool selection after reopening.
+
+#### 5. Download the project
+
+`$HOME` is your personal folder. Use a new folder named `KelvinW01` so that your other notebooks stay separate. If it already exists, choose a fresh name and substitute it everywhere in this procedure. Git calls this download a **clone**.
+
+```powershell
+Set-Location "$HOME"
+git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinW01
+Set-Location KelvinW01
+git rev-parse HEAD
+```
+
+Record the long identifier. It identifies the exact project revision for your experiment. Keep all numbered folders and the shared `support` folder together.
+
+#### 6. Check the processor before using the calculator
+
+The Windows calculator needs fused multiply-add, a processor operation that multiplies and adds with one rounding. The first line compiles a small Rust test. The second runs it. Stop if it prints `false`. Use a processor that prints `true`.
+
+```powershell
+'fn main(){println!("{}",std::is_x86_feature_detected!("fma"))}' | rustc - -o fma.exe
+.\fma.exe
+```
+
+### 3 of 7 | Prepare JupyterLab and the calculator
+
+#### 7. Install JupyterLab for this copy
+
+A **virtual environment** keeps Python packages in a private folder named `.venv`. The second command selects it for this window. Keep it open until shutdown. Check that the printed Python location includes `KelvinW01\.venv`. The package installer, pip, adds JupyterLab, the kernel support package and the notebook execution tool.
+
+```powershell
+py -3.14 -m venv .venv
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+python -c "import sys; print(sys.executable)"
+python -m pip install jupyterlab ipykernel nbconvert
+python -m pip check
+python -m jupyterlab --version
+```
+
+Expect **No broken requirements found** and a version number. Python runs these packages directly. There is no separate Python compilation step.
+
+#### 8. Build the correct rustSolveIt version
+
+The first two lines download this computer's calculator source into `.upstream`, a separate folder inside your project. Git selects the required folders and the exact tested revision. Run Cargo inside that directory so it reads the required Windows processor settings.
+
+```powershell
+$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+git clone --filter=blob:none --no-checkout "$repo" .upstream
+Set-Location .upstream
+git sparse-checkout set .cargo posim quantum physical_object
+git sparse-checkout add special_functions sundials_rs vendor jupyter
+git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+git rev-parse HEAD
+cargo build --release --locked -p posim
+Set-Location ..
+```
+
+Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+
+#### 9. Install the project tools
+
+Install the Windows x64 edition of **CMake** in `C:\Program Files\CMake`. CMake follows written rules to build or check files. This procedure used version 4.1.2.
+
+<https://cmake.org/download/>
+
+Install **Wolfram** for Windows with the local engine and WolframScript. Use the installer from your licensed Wolfram account. Start the desktop program and complete activation. This procedure used version 15.0.1. WolframScript runs the project locally.
+
+<https://account.wolfram.com/>
+
+### 4 of 7 | Run the Wolfram Language project
+
+#### 10. Confirm the working folder and the tools
+
+Stay in PowerShell. A variable starting with `$` stores a value for this window. The `&` sign starts the program named by the following path. Run one line at a time. Stop if a command reports an error.
+
+```powershell
+Set-Location "$HOME\KelvinW01"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\wolfram-01-shallow-water'
+& $cm --version
+$ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
+& $ws -local -code '$Version'
+Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe
+```
+
+Expect the CMake and Windows Wolfram versions and both files. If Wolfram requests activation, finish it before continuing. The `-script` option starts the local program in `main.wls`. Its next argument selects the action. Keep the relative script path shown below. An absolute script path containing a space can make WolframScript print Get::noopen and still return zero. Stop if that message appears. The script needs no separate compilation. CMake checks the saved notebook.
+
+#### 11. Check the model and create the notebook
+
+`tables` compares five calculated tables. `check` verifies the original saved results. `execute` runs new calculations. `media` checks the original artwork and movies. Require 14 replies and 6 numerical comparisons in the execution report.
+
+```powershell
+& $ws -script "$project\main.wls" tables
+& $ws -script "$project\main.wls" check
+& $ws -script "$project\main.wls" execute
+& $ws -script "$project\main.wls" media
+```
+
+The `build` action replaces the generated notebook and media. Save any existing work separately first. `media-built` checks the new plots and every frame in the new movies.
+
+```powershell
+& $ws -script "$project\main.wls" build
+& $ws -script "$project\main.wls" media-built
+Get-Item "$project\build\lesson.ipynb"
+```
+
+> Expect two 96-frame reports and a notebook in this project’s `build` folder. A failed comparison or a missing file must be resolved before opening JupyterLab.
+
+### 5 of 7 | Open JupyterLab and run every cell
+
+#### 12. Start the server
+
+A **server** sends the notebook to your browser. Start it from the same PowerShell window and keep the window open. The launcher connects the local calculator to this particular JupyterLab session.
+
+```powershell
+& $ws -script "$project\main.wls" lab
+```
+
+Wait for a browser tab. If necessary, copy the complete address starting with `http://localhost:` or `http://127.0.0.1:` from PowerShell to Edge. Keep the login token, the private text after `token=`, to yourself.
+
+Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
+
+The heading should end in `01-shallow-water`. Its opening instructions describe the original Rust project. For this copy keep using the WolframScript commands printed here.
+
+#### 13. Confirm the calculation language
+
+Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though WolframScript produced the document.
+
+> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+
+#### 14. Produce new answers
+
+Use the fresh copy just built for this test. Click inside the notebook. Select **Edit > Clear Outputs of All Cells** and then **File > Save Notebook**. Confirm the old answers disappear. Preserve your own work separately before clearing any results.
+
+Choose **Run > Run All Cells**. A star indicates pending work. Wait until the status returns to **Idle**. On the first run, look for 3 code cells numbered 1 through 3 and 14 replies. Select **File > Save Notebook** and wait for saving to finish.
+
+To run one cell at a time, select it and press **Shift+Enter**. Work in order. To recover from an interruption, choose **Kernel > Restart Kernel and Run All Cells**. Save again.
+
+### 6 of 7 | Check the answers and the illustrations
+
+#### 15. Read the results in order
+
+Look for **14 replies** across 3 code cells. `let` stores a value and `def` defines a function. Messages ending in `set` or containing `defined` confirm these operations. They count as replies. The 6 numbers below omit those messages and are rounded to six significant digits. For example, the ending `e-05` means multiply by 0.00001.
+
+**Cell 1 / 9 replies**  Speed in metres per second, offshore decay distance in kilometres and period in hours.
+
+`19.8091     198.091     5.6091`
+
+**Cell 2 / 4 replies**  Crest height one decay distance offshore in metres, then alongshore velocity at the coastal crest in metres per second.
+
+`0.0735759     0.0990454`
+
+**Cell 3 / 1 reply**  Fraction of the energy inside one decay distance from shore. Multiply by 100 for a percentage.
+
+`0.864665`
+
+> One decay distance is where crest height has fallen to about 37 percent of its coastal value. About 86.47 percent of the total energy lies between the coast and that distance.
+
+#### 16. Inspect five pictures and play two videos
+
+**Diagrams**  Compare two water columns at the same elevation. Then identify the pressure forces on a small volume of water and its weight.
+
+**First graph and colour map**  Energy per unit area decreases more rapidly offshore than crest height when both are divided by their coastal values. In the map, locate the crest 400 kilometres along the coast.
+
+**Map video**  Follow the crest towards 800 kilometres over 5.609 simulated hours.
+
+**Second graph and comparison video**  Compare heights 100 kilometres offshore. A depth of 40 metres gives twice the speed obtained at 10 metres.
+
+Press the triangle on each player. Let each run from 0:00 to 0:08. The time printed inside each picture belongs to the model. If a player is blank, open the two files below directly in Edge from File Explorer. The paths start in the generated build folder.
+
+```text
+videos/wave.webm
+videos/profiles.webm
+```
+
+For a missing image, look in `figures` for `geometry.png`, `balance.png` and `field.png` and in `graphs` for `comparison.png` and `profiles.png`. Moving just the notebook breaks the paths to these files.
+
+Students can start with **High-school treatment**. For the mathematical assumptions, derivations and limits, read **Expert treatment**. Both lead to the same **Worked calculations**.
+
+### 7 of 7 | Check the saved file and return later
+
+#### 17. Save and shut down
+
+Choose **File > Save Notebook**. Wait for the unsaved indicator to disappear. Select **File > Shut Down** and confirm. Wait for the PowerShell prompt. Closing the browser tab alone leaves the server running.
+
+#### 18. Verify your saved notebook
+
+Run this command at the repository root in the same window. It checks the file you saved, the other 17 generated files and the properties of both videos. It leaves the saved copy unchanged.
+
+```powershell
+$check = '.\support\verification\c3-wolfram\Verify.cmake'
+& $cm "-DPROJECT=wolfram-01-shallow-water" -P $check
+if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+```
+
+Expect **PASS wolfram 01-shallow-water including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
+
+Repeat the scientific checks on the generated media if necessary. They test both curves and decode every frame in each eight-second video.
+
+```powershell
+& $ws -script "$project\main.wls" media-built
+```
+
+#### 19. Open this same saved copy again
+
+In a new ordinary PowerShell window, enter each line. This starts the existing lesson. Repeating the `build` action would replace it.
+
+```powershell
+Set-Location "$HOME\KelvinW01"
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+$ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
+$project = '.\wolfram-01-shallow-water'
+& $ws -script "$project\main.wls" lab
+```
+
+#### If a check fails
+
+Confirm the current folder contains the whole repository. If linking fails, use Visual Studio Installer to check the C++ tools and Windows SDK. If a video is missing, verify that `ffmpeg -version` and `ffprobe -version` work. Keep figures, graphs and videos beside the notebook in their folders.
+
+> If answers differ, preserve a copy with **File > Save Notebook As**. Check the kernel, run all cells in order with the original inputs and save. For a research record keep the two Git revisions, program versions, inputs, outputs and the comparison report. Edited inputs do not redraw the published illustrations.
+
+---
+
+## 02 Two ocean layers with C3
+
+### 1 of 7 | Install the required programs
+
+**An internal Kelvin wave in a two-layer ocean.**  Why do the upper and lower layers of the ocean move in opposite directions as an internal wave passes?
+
+**Your file**  `c3-02-baroclinic-ocean/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+
+#### 1. Check the computer
+
+Use an internet connection and an account allowed to install software. Open **Start > Settings > System > About**. Under **System type** require 64-bit Windows 11 on an x64 processor from Intel or AMD. Keep Microsoft Edge available to play the videos.
+
+#### 2. Install Git and the Microsoft build tools
+
+Git downloads projects and their revision history. Open the address below in Edge. Download Git for Windows, x64 Setup. Run the installer. Confirm the publisher and keep the defaults, including Git from the command line. Wait for Finish before closing it.
+
+<https://git-scm.com/download/win>
+
+A **compiler** translates program text into machine instructions. A **linker** combines the compiled parts into a runnable program. Use the address below, select **Download Build Tools**, open the installer and allow it to start. Choose **Desktop development with C++**. Keep the recommended components, including Microsoft Visual C++ (MSVC) tools for x64/x86 and a Windows software development kit (SDK). These supply the linker and files needed to build Windows programs. Select **Install**, wait for completion and restart if requested.
+
+<https://visualstudio.microsoft.com/visual-cpp-build-tools/>
+
+#### 3. Install Rust and Python
+
+Rust builds the posim calculator. C3 prepares this lesson. From the first address below download the x64 Windows installer **rustup-init.exe**. Run it as your ordinary user. Choose the default installation. If it reports missing Microsoft tools, finish their installation before continuing. **rustup** manages Rust versions. **Cargo** builds and tests Rust programs.
+
+<https://rustup.rs/>
+
+At the next address choose **Python install manager** for Windows. Open the downloaded installer file ending in `.msix`, choose **Install** and finish the prompts. If Windows cannot open the package, install or update Microsoft's **App Installer** in Microsoft Store and try again.
+
+<https://www.python.org/downloads/windows/>
+
+> If an installer says a product is installed, keep it and check its version below. You do not need to remove a working installation.
+
+### 2 of 7 | Prepare a private project copy
+
+#### 4. Open PowerShell and check the tools
+
+Open **Start**, type **PowerShell** and open Windows PowerShell as your regular user. Paste one complete line at a time, press Enter and wait for the prompt to return. Stop on errors. If Python 3.14 is already available to `py -3.14`, omit only the installation line.
+
+```powershell
+git --version
+py install 3.14
+py -3.14 --version
+```
+
+If an older Python launcher rejects `py install`, use `pymanager install 3.14` from the Python install manager. **WinGet** is the Windows package installer supplied by App Installer. It installs FFmpeg to decode the movies and ffprobe to inspect the files. If both are present, omit this installation command.
+
+```powershell
+winget install --id Gyan.FFmpeg --exact --source winget
+```
+
+Review any prompts. After installation, close PowerShell and open a new ordinary PowerShell. The Rust target identifies the processor, system and build tools. The next settings select the Microsoft target for this window.
+
+```powershell
+ffmpeg -version
+ffprobe -version
+rustup toolchain install stable-x86_64-pc-windows-msvc
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+rustc -vV
+cargo --version
+```
+
+Require `host: x86_64-pc-windows-msvc`. If a program is missing, finish its installer and reopen PowerShell. Repeat the tool selection after reopening.
+
+#### 5. Download the project
+
+`$HOME` is your personal folder. Use a new folder named `KelvinC02` so that your other notebooks stay separate. If it already exists, choose a fresh name and substitute it everywhere in this procedure. Git calls this download a **clone**.
+
+```powershell
+Set-Location "$HOME"
+git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinC02
+Set-Location KelvinC02
+git rev-parse HEAD
+```
+
+Record the long identifier. It identifies the exact project revision for your experiment. Keep all numbered folders and the shared `support` folder together.
+
+#### 6. Check the processor before using the calculator
+
+The Windows calculator needs fused multiply-add, a processor operation that multiplies and adds with one rounding. The first line compiles a small Rust test. The second runs it. Stop if it prints `false`. Use a processor that prints `true`.
+
+```powershell
+'fn main(){println!("{}",std::is_x86_feature_detected!("fma"))}' | rustc - -o fma.exe
+.\fma.exe
+```
+
+### 3 of 7 | Prepare JupyterLab and the calculator
+
+#### 7. Install JupyterLab for this copy
+
+A **virtual environment** keeps Python packages in a private folder named `.venv`. The second command selects it for this window. Keep it open until shutdown. Check that the printed Python location includes `KelvinC02\.venv`. The package installer, pip, adds JupyterLab, the kernel support package and the notebook execution tool.
+
+```powershell
+py -3.14 -m venv .venv
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+python -c "import sys; print(sys.executable)"
+python -m pip install jupyterlab ipykernel nbconvert
+python -m pip check
+python -m jupyterlab --version
+```
+
+Expect **No broken requirements found** and a version number. Python runs these packages directly. There is no separate Python compilation step.
+
+#### 8. Build the correct rustSolveIt version
+
+The first two lines download this computer's calculator source into `.upstream`, a separate folder inside your project. Git selects the required folders and the exact tested revision. Run Cargo inside that directory so it reads the required Windows processor settings.
+
+```powershell
+$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+git clone --filter=blob:none --no-checkout "$repo" .upstream
+Set-Location .upstream
+git sparse-checkout set .cargo posim quantum physical_object
+git sparse-checkout add special_functions sundials_rs vendor jupyter
+git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+git rev-parse HEAD
+cargo build --release --locked -p posim
+Set-Location ..
+```
+
+Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+
+#### 9. Install the project tools
+
+Install the Windows x64 edition of **CMake** in `C:\Program Files\CMake`. CMake follows written rules to build or check files. This procedure used version 4.1.2.
+
+<https://cmake.org/download/>
+
+Use the Windows x64 release of **C3**, the programming language for this project. Extract the complete compiler package into `.c3` under your Windows home folder. The tested version is 0.8.7. Keep `c3c.exe`, `lib` and `c3c_rt` directly inside `.c3`.
+
+<https://github.com/c3lang/c3c/releases>
+
+### 4 of 7 | Compile and link the C3 project
+
+#### 10. Confirm the working folder and the tools
+
+Stay in PowerShell. A variable starting with `$` stores a value for this window. The `&` sign starts the program named by the following path. Run one line at a time. Stop if a command reports an error.
+
+```powershell
+Set-Location "$HOME\KelvinC02"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\c3-02-baroclinic-ocean'
+& $cm --version
+& "$HOME\.c3\c3c.exe" --version
+Get-Item "$HOME\.c3\lib","$HOME\.c3\c3c_rt"
+Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe
+```
+
+Expect the CMake and C3 versions and the listed files or directories. Here `-P` runs a CMake script. The compiler uses its installed library and built-in linker. The following command only builds the program. It requires no Ninja installation.
+
+```powershell
+& $cm -P "$project\CMakeLists.txt"
+if ($LASTEXITCODE) { throw 'CMake build failed' }
+Get-Item "$project\build\kelvin.exe"
+```
+
+Expect `kelvin.exe`. The option `-DRUN=` followed by an action instructs CMake to run that action after linking. Put the option before `-P`. A missing option builds only. An empty value starts the program with no arguments.
+
+#### 11. Check the model and create the notebook
+
+`tables` compares five calculated tables. `check` verifies the original saved results. `execute` runs new calculations. `media` checks the original artwork and movies. Require 19 replies and 9 numerical comparisons in the execution report.
+
+```powershell
+& $cm '-DRUN=tables' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=check' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=execute' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=media' -P "$project\CMakeLists.txt"
+```
+
+The `build` action replaces the generated notebook and media. Save any existing work separately first. `media-built` checks the new plots and every frame in the new movies.
+
+```powershell
+& $cm '-DRUN=build' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=media-built' -P "$project\CMakeLists.txt"
+Get-Item "$project\build\lesson.ipynb"
+```
+
+> Expect two 96-frame reports and a notebook in this project’s `build` folder. A failed comparison or a missing file must be resolved before opening JupyterLab.
+
+### 5 of 7 | Open JupyterLab and run every cell
+
+#### 12. Start the server
+
+A **server** sends the notebook to your browser. Start it from the same PowerShell window and keep the window open. The launcher connects the local calculator to this particular JupyterLab session.
+
+```powershell
+& $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
+```
+
+Wait for a browser tab. If necessary, copy the complete address starting with `http://localhost:` or `http://127.0.0.1:` from PowerShell to Edge. Keep the login token, the private text after `token=`, to yourself.
+
+Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
+
+The heading should end in `02-baroclinic-ocean`. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.
+
+#### 13. Confirm the calculation language
+
+Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though C3 produced the document.
+
+> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+
+#### 14. Produce new answers
+
+Use the fresh copy just built for this test. Click inside the notebook. Select **Edit > Clear Outputs of All Cells** and then **File > Save Notebook**. Confirm the old answers disappear. Preserve your own work separately before clearing any results.
+
+Choose **Run > Run All Cells**. A star indicates pending work. Wait until the status returns to **Idle**. On the first run, look for 3 code cells numbered 1 through 3 and 19 replies. Select **File > Save Notebook** and wait for saving to finish.
+
+To run one cell at a time, select it and press **Shift+Enter**. Work in order. To recover from an interruption, choose **Kernel > Restart Kernel and Run All Cells**. Save again.
+
+### 6 of 7 | Check the answers and the illustrations
+
+#### 15. Read the results in order
+
+Look for **19 replies** across 3 code cells. `let` stores a value and `def` defines a function. Messages ending in `set` or containing `defined` confirm these operations. They count as replies. The 9 numbers below omit those messages and are rounded to six significant digits. For example, the ending `e-05` means multiply by 0.00001.
+
+**Cell 1 / 7 replies**  Reduced gravity in metres per second squared, then speeds in metres per second for a finite and an infinitely deep lower layer.
+
+`0.0287122     2.33566     2.39634`
+
+**Cell 2 / 6 replies**  Upper and lower velocities in metres per second. Adding the velocities weighted by their layer depths gives zero net volume flow per unit width.
+
+`0.0934265     -0.00491718     0`
+
+**Cell 3 / 6 replies**  Equatorial width in kilometres, displacement at that width in metres and travel time across 10,000 kilometres in days.
+
+`318.67     4.85225     49.5537`
+
+> The zero in cell 2 describes a cancellation between two moving layers. Neither layer is at rest.
+
+#### 16. Inspect five pictures and play two videos
+
+**Diagrams**  Locate the interface separating the layers. Compare the arrows showing the effects of rotation north and south of the equator.
+
+**First graph and colour map**  Look for velocities of opposite signs above and below the interface. Locate the blue centre in the map.
+
+**Map video**  The centre changes from blue to red and back to blue over about 49.554 simulated days.
+
+**Second graph and comparison video**  Compare the downward displacement of the interface for upper layers 200 and 2,000 metres thick. The total depth stays fixed.
+
+Press the triangle on each player. Let each run from 0:00 to 0:08. The time printed inside each picture belongs to the model. If a player is blank, open the two files below directly in Edge from File Explorer. The paths start in the generated build folder.
+
+```text
+videos/wave.webm
+videos/profiles.webm
+```
+
+For a missing image, look in `figures` for `geometry.png`, `balance.png` and `field.png` and in `graphs` for `comparison.png` and `profiles.png`. Moving just the notebook breaks the paths to these files.
+
+Students can start with **High-school treatment**. For the mathematical assumptions, derivations and limits, read **Expert treatment**. Both lead to the same **Worked calculations**.
+
+### 7 of 7 | Check the saved file and return later
+
+#### 17. Save and shut down
+
+Choose **File > Save Notebook**. Wait for the unsaved indicator to disappear. Select **File > Shut Down** and confirm. Wait for the PowerShell prompt. Closing the browser tab alone leaves the server running.
+
+#### 18. Verify your saved notebook
+
+Run this command at the repository root in the same window. It checks the file you saved, the other 17 generated files and the properties of both videos. It leaves the saved copy unchanged.
+
+```powershell
+$check = '.\support\verification\c3-wolfram\Verify.cmake'
+& $cm "-DPROJECT=c3-02-baroclinic-ocean" -P $check
+if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+```
+
+Expect **PASS c3 02-baroclinic-ocean including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
+
+Repeat the scientific checks on the generated media if necessary. They test both curves and decode every frame in each eight-second video.
+
+```powershell
+& $cm '-DRUN=media-built' -P "$project\CMakeLists.txt"
+```
+
+#### 19. Open this same saved copy again
+
+In a new ordinary PowerShell window, enter each line. This starts the existing lesson. Repeating the `build` action would replace it.
+
+```powershell
+Set-Location "$HOME\KelvinC02"
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\c3-02-baroclinic-ocean'
+& $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
+```
+
+#### If a check fails
+
+Confirm the current folder contains the whole repository. If linking fails, use Visual Studio Installer to check the C++ tools and Windows SDK. If a video is missing, verify that `ffmpeg -version` and `ffprobe -version` work. Keep figures, graphs and videos beside the notebook in their folders.
+
+> If answers differ, preserve a copy with **File > Save Notebook As**. Check the kernel, run all cells in order with the original inputs and save. For a research record keep the two Git revisions, program versions, inputs, outputs and the comparison report. Edited inputs do not redraw the published illustrations.
+
+---
+
+## 02 Two ocean layers with WolframScript
+
+### 1 of 7 | Install the required programs
+
+**An internal Kelvin wave in a two-layer ocean.**  Why do the upper and lower layers of the ocean move in opposite directions as an internal wave passes?
+
+**Your file**  `wolfram-02-baroclinic-ocean/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+
+#### 1. Check the computer
+
+Use an internet connection and an account allowed to install software. Open **Start > Settings > System > About**. Under **System type** require 64-bit Windows 11 on an x64 processor from Intel or AMD. Keep Microsoft Edge available to play the videos.
+
+#### 2. Install Git and the Microsoft build tools
+
+Git downloads projects and their revision history. Open the address below in Edge. Download Git for Windows, x64 Setup. Run the installer. Confirm the publisher and keep the defaults, including Git from the command line. Wait for Finish before closing it.
+
+<https://git-scm.com/download/win>
+
+A **compiler** translates program text into machine instructions. A **linker** combines the compiled parts into a runnable program. Use the address below, select **Download Build Tools**, open the installer and allow it to start. Choose **Desktop development with C++**. Keep the recommended components, including Microsoft Visual C++ (MSVC) tools for x64/x86 and a Windows software development kit (SDK). These supply the linker and files needed to build Windows programs. Select **Install**, wait for completion and restart if requested.
+
+<https://visualstudio.microsoft.com/visual-cpp-build-tools/>
+
+#### 3. Install Rust and Python
+
+Rust builds the posim calculator. WolframScript prepares this lesson. From the first address below download the x64 Windows installer **rustup-init.exe**. Run it as your ordinary user. Choose the default installation. If it reports missing Microsoft tools, finish their installation before continuing. **rustup** manages Rust versions. **Cargo** builds and tests Rust programs.
+
+<https://rustup.rs/>
+
+At the next address choose **Python install manager** for Windows. Open the downloaded installer file ending in `.msix`, choose **Install** and finish the prompts. If Windows cannot open the package, install or update Microsoft's **App Installer** in Microsoft Store and try again.
+
+<https://www.python.org/downloads/windows/>
+
+> If an installer says a product is installed, keep it and check its version below. You do not need to remove a working installation.
+
+### 2 of 7 | Prepare a private project copy
+
+#### 4. Open PowerShell and check the tools
+
+Open **Start**, type **PowerShell** and open Windows PowerShell as your regular user. Paste one complete line at a time, press Enter and wait for the prompt to return. Stop on errors. If Python 3.14 is already available to `py -3.14`, omit only the installation line.
+
+```powershell
+git --version
+py install 3.14
+py -3.14 --version
+```
+
+If an older Python launcher rejects `py install`, use `pymanager install 3.14` from the Python install manager. **WinGet** is the Windows package installer supplied by App Installer. It installs FFmpeg to decode the movies and ffprobe to inspect the files. If both are present, omit this installation command.
+
+```powershell
+winget install --id Gyan.FFmpeg --exact --source winget
+```
+
+Review any prompts. After installation, close PowerShell and open a new ordinary PowerShell. The Rust target identifies the processor, system and build tools. The next settings select the Microsoft target for this window.
+
+```powershell
+ffmpeg -version
+ffprobe -version
+rustup toolchain install stable-x86_64-pc-windows-msvc
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+rustc -vV
+cargo --version
+```
+
+Require `host: x86_64-pc-windows-msvc`. If a program is missing, finish its installer and reopen PowerShell. Repeat the tool selection after reopening.
+
+#### 5. Download the project
+
+`$HOME` is your personal folder. Use a new folder named `KelvinW02` so that your other notebooks stay separate. If it already exists, choose a fresh name and substitute it everywhere in this procedure. Git calls this download a **clone**.
+
+```powershell
+Set-Location "$HOME"
+git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinW02
+Set-Location KelvinW02
+git rev-parse HEAD
+```
+
+Record the long identifier. It identifies the exact project revision for your experiment. Keep all numbered folders and the shared `support` folder together.
+
+#### 6. Check the processor before using the calculator
+
+The Windows calculator needs fused multiply-add, a processor operation that multiplies and adds with one rounding. The first line compiles a small Rust test. The second runs it. Stop if it prints `false`. Use a processor that prints `true`.
+
+```powershell
+'fn main(){println!("{}",std::is_x86_feature_detected!("fma"))}' | rustc - -o fma.exe
+.\fma.exe
+```
+
+### 3 of 7 | Prepare JupyterLab and the calculator
+
+#### 7. Install JupyterLab for this copy
+
+A **virtual environment** keeps Python packages in a private folder named `.venv`. The second command selects it for this window. Keep it open until shutdown. Check that the printed Python location includes `KelvinW02\.venv`. The package installer, pip, adds JupyterLab, the kernel support package and the notebook execution tool.
+
+```powershell
+py -3.14 -m venv .venv
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+python -c "import sys; print(sys.executable)"
+python -m pip install jupyterlab ipykernel nbconvert
+python -m pip check
+python -m jupyterlab --version
+```
+
+Expect **No broken requirements found** and a version number. Python runs these packages directly. There is no separate Python compilation step.
+
+#### 8. Build the correct rustSolveIt version
+
+The first two lines download this computer's calculator source into `.upstream`, a separate folder inside your project. Git selects the required folders and the exact tested revision. Run Cargo inside that directory so it reads the required Windows processor settings.
+
+```powershell
+$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+git clone --filter=blob:none --no-checkout "$repo" .upstream
+Set-Location .upstream
+git sparse-checkout set .cargo posim quantum physical_object
+git sparse-checkout add special_functions sundials_rs vendor jupyter
+git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+git rev-parse HEAD
+cargo build --release --locked -p posim
+Set-Location ..
+```
+
+Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+
+#### 9. Install the project tools
+
+Install the Windows x64 edition of **CMake** in `C:\Program Files\CMake`. CMake follows written rules to build or check files. This procedure used version 4.1.2.
+
+<https://cmake.org/download/>
+
+Install **Wolfram** for Windows with the local engine and WolframScript. Use the installer from your licensed Wolfram account. Start the desktop program and complete activation. This procedure used version 15.0.1. WolframScript runs the project locally.
+
+<https://account.wolfram.com/>
+
+### 4 of 7 | Run the Wolfram Language project
+
+#### 10. Confirm the working folder and the tools
+
+Stay in PowerShell. A variable starting with `$` stores a value for this window. The `&` sign starts the program named by the following path. Run one line at a time. Stop if a command reports an error.
+
+```powershell
+Set-Location "$HOME\KelvinW02"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\wolfram-02-baroclinic-ocean'
+& $cm --version
+$ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
+& $ws -local -code '$Version'
+Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe
+```
+
+Expect the CMake and Windows Wolfram versions and both files. If Wolfram requests activation, finish it before continuing. The `-script` option starts the local program in `main.wls`. Its next argument selects the action. Keep the relative script path shown below. An absolute script path containing a space can make WolframScript print Get::noopen and still return zero. Stop if that message appears. The script needs no separate compilation. CMake checks the saved notebook.
+
+#### 11. Check the model and create the notebook
+
+`tables` compares five calculated tables. `check` verifies the original saved results. `execute` runs new calculations. `media` checks the original artwork and movies. Require 19 replies and 9 numerical comparisons in the execution report.
+
+```powershell
+& $ws -script "$project\main.wls" tables
+& $ws -script "$project\main.wls" check
+& $ws -script "$project\main.wls" execute
+& $ws -script "$project\main.wls" media
+```
+
+The `build` action replaces the generated notebook and media. Save any existing work separately first. `media-built` checks the new plots and every frame in the new movies.
+
+```powershell
+& $ws -script "$project\main.wls" build
+& $ws -script "$project\main.wls" media-built
+Get-Item "$project\build\lesson.ipynb"
+```
+
+> Expect two 96-frame reports and a notebook in this project’s `build` folder. A failed comparison or a missing file must be resolved before opening JupyterLab.
+
+### 5 of 7 | Open JupyterLab and run every cell
+
+#### 12. Start the server
+
+A **server** sends the notebook to your browser. Start it from the same PowerShell window and keep the window open. The launcher connects the local calculator to this particular JupyterLab session.
+
+```powershell
+& $ws -script "$project\main.wls" lab
+```
+
+Wait for a browser tab. If necessary, copy the complete address starting with `http://localhost:` or `http://127.0.0.1:` from PowerShell to Edge. Keep the login token, the private text after `token=`, to yourself.
+
+Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
+
+The heading should end in `02-baroclinic-ocean`. Its opening instructions describe the original Rust project. For this copy keep using the WolframScript commands printed here.
+
+#### 13. Confirm the calculation language
+
+Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though WolframScript produced the document.
+
+> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+
+#### 14. Produce new answers
+
+Use the fresh copy just built for this test. Click inside the notebook. Select **Edit > Clear Outputs of All Cells** and then **File > Save Notebook**. Confirm the old answers disappear. Preserve your own work separately before clearing any results.
+
+Choose **Run > Run All Cells**. A star indicates pending work. Wait until the status returns to **Idle**. On the first run, look for 3 code cells numbered 1 through 3 and 19 replies. Select **File > Save Notebook** and wait for saving to finish.
+
+To run one cell at a time, select it and press **Shift+Enter**. Work in order. To recover from an interruption, choose **Kernel > Restart Kernel and Run All Cells**. Save again.
+
+### 6 of 7 | Check the answers and the illustrations
+
+#### 15. Read the results in order
+
+Look for **19 replies** across 3 code cells. `let` stores a value and `def` defines a function. Messages ending in `set` or containing `defined` confirm these operations. They count as replies. The 9 numbers below omit those messages and are rounded to six significant digits. For example, the ending `e-05` means multiply by 0.00001.
+
+**Cell 1 / 7 replies**  Reduced gravity in metres per second squared, then speeds in metres per second for a finite and an infinitely deep lower layer.
+
+`0.0287122     2.33566     2.39634`
+
+**Cell 2 / 6 replies**  Upper and lower velocities in metres per second. Adding the velocities weighted by their layer depths gives zero net volume flow per unit width.
+
+`0.0934265     -0.00491718     0`
+
+**Cell 3 / 6 replies**  Equatorial width in kilometres, displacement at that width in metres and travel time across 10,000 kilometres in days.
+
+`318.67     4.85225     49.5537`
+
+> The zero in cell 2 describes a cancellation between two moving layers. Neither layer is at rest.
+
+#### 16. Inspect five pictures and play two videos
+
+**Diagrams**  Locate the interface separating the layers. Compare the arrows showing the effects of rotation north and south of the equator.
+
+**First graph and colour map**  Look for velocities of opposite signs above and below the interface. Locate the blue centre in the map.
+
+**Map video**  The centre changes from blue to red and back to blue over about 49.554 simulated days.
+
+**Second graph and comparison video**  Compare the downward displacement of the interface for upper layers 200 and 2,000 metres thick. The total depth stays fixed.
+
+Press the triangle on each player. Let each run from 0:00 to 0:08. The time printed inside each picture belongs to the model. If a player is blank, open the two files below directly in Edge from File Explorer. The paths start in the generated build folder.
+
+```text
+videos/wave.webm
+videos/profiles.webm
+```
+
+For a missing image, look in `figures` for `geometry.png`, `balance.png` and `field.png` and in `graphs` for `comparison.png` and `profiles.png`. Moving just the notebook breaks the paths to these files.
+
+Students can start with **High-school treatment**. For the mathematical assumptions, derivations and limits, read **Expert treatment**. Both lead to the same **Worked calculations**.
+
+### 7 of 7 | Check the saved file and return later
+
+#### 17. Save and shut down
+
+Choose **File > Save Notebook**. Wait for the unsaved indicator to disappear. Select **File > Shut Down** and confirm. Wait for the PowerShell prompt. Closing the browser tab alone leaves the server running.
+
+#### 18. Verify your saved notebook
+
+Run this command at the repository root in the same window. It checks the file you saved, the other 17 generated files and the properties of both videos. It leaves the saved copy unchanged.
+
+```powershell
+$check = '.\support\verification\c3-wolfram\Verify.cmake'
+& $cm "-DPROJECT=wolfram-02-baroclinic-ocean" -P $check
+if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+```
+
+Expect **PASS wolfram 02-baroclinic-ocean including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
+
+Repeat the scientific checks on the generated media if necessary. They test both curves and decode every frame in each eight-second video.
+
+```powershell
+& $ws -script "$project\main.wls" media-built
+```
+
+#### 19. Open this same saved copy again
+
+In a new ordinary PowerShell window, enter each line. This starts the existing lesson. Repeating the `build` action would replace it.
+
+```powershell
+Set-Location "$HOME\KelvinW02"
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+$ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
+$project = '.\wolfram-02-baroclinic-ocean'
+& $ws -script "$project\main.wls" lab
+```
+
+#### If a check fails
+
+Confirm the current folder contains the whole repository. If linking fails, use Visual Studio Installer to check the C++ tools and Windows SDK. If a video is missing, verify that `ffmpeg -version` and `ffprobe -version` work. Keep figures, graphs and videos beside the notebook in their folders.
+
+> If answers differ, preserve a copy with **File > Save Notebook As**. Check the kernel, run all cells in order with the original inputs and save. For a research record keep the two Git revisions, program versions, inputs, outputs and the comparison report. Edited inputs do not redraw the published illustrations.
+
+---
+
+## 03 A rotating channel with C3
+
+### 1 of 7 | Install the required programs
+
+**Nonlinear steepening and solitary Kelvin waves in a rotating channel.**  When does the front of a channel wave steepen, and how fast does a solitary crest travel?
+
+**Your file**  `c3-03-rotating-channel/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+
+#### 1. Check the computer
+
+Use an internet connection and an account allowed to install software. Open **Start > Settings > System > About**. Under **System type** require 64-bit Windows 11 on an x64 processor from Intel or AMD. Keep Microsoft Edge available to play the videos.
+
+#### 2. Install Git and the Microsoft build tools
+
+Git downloads projects and their revision history. Open the address below in Edge. Download Git for Windows, x64 Setup. Run the installer. Confirm the publisher and keep the defaults, including Git from the command line. Wait for Finish before closing it.
+
+<https://git-scm.com/download/win>
+
+A **compiler** translates program text into machine instructions. A **linker** combines the compiled parts into a runnable program. Use the address below, select **Download Build Tools**, open the installer and allow it to start. Choose **Desktop development with C++**. Keep the recommended components, including Microsoft Visual C++ (MSVC) tools for x64/x86 and a Windows software development kit (SDK). These supply the linker and files needed to build Windows programs. Select **Install**, wait for completion and restart if requested.
+
+<https://visualstudio.microsoft.com/visual-cpp-build-tools/>
+
+#### 3. Install Rust and Python
+
+Rust builds the posim calculator. C3 prepares this lesson. From the first address below download the x64 Windows installer **rustup-init.exe**. Run it as your ordinary user. Choose the default installation. If it reports missing Microsoft tools, finish their installation before continuing. **rustup** manages Rust versions. **Cargo** builds and tests Rust programs.
+
+<https://rustup.rs/>
+
+At the next address choose **Python install manager** for Windows. Open the downloaded installer file ending in `.msix`, choose **Install** and finish the prompts. If Windows cannot open the package, install or update Microsoft's **App Installer** in Microsoft Store and try again.
+
+<https://www.python.org/downloads/windows/>
+
+> If an installer says a product is installed, keep it and check its version below. You do not need to remove a working installation.
+
+### 2 of 7 | Prepare a private project copy
+
+#### 4. Open PowerShell and check the tools
+
+Open **Start**, type **PowerShell** and open Windows PowerShell as your regular user. Paste one complete line at a time, press Enter and wait for the prompt to return. Stop on errors. If Python 3.14 is already available to `py -3.14`, omit only the installation line.
+
+```powershell
+git --version
+py install 3.14
+py -3.14 --version
+```
+
+If an older Python launcher rejects `py install`, use `pymanager install 3.14` from the Python install manager. **WinGet** is the Windows package installer supplied by App Installer. It installs FFmpeg to decode the movies and ffprobe to inspect the files. If both are present, omit this installation command.
+
+```powershell
+winget install --id Gyan.FFmpeg --exact --source winget
+```
+
+Review any prompts. After installation, close PowerShell and open a new ordinary PowerShell. The Rust target identifies the processor, system and build tools. The next settings select the Microsoft target for this window.
+
+```powershell
+ffmpeg -version
+ffprobe -version
+rustup toolchain install stable-x86_64-pc-windows-msvc
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+rustc -vV
+cargo --version
+```
+
+Require `host: x86_64-pc-windows-msvc`. If a program is missing, finish its installer and reopen PowerShell. Repeat the tool selection after reopening.
+
+#### 5. Download the project
+
+`$HOME` is your personal folder. Use a new folder named `KelvinC03` so that your other notebooks stay separate. If it already exists, choose a fresh name and substitute it everywhere in this procedure. Git calls this download a **clone**.
+
+```powershell
+Set-Location "$HOME"
+git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinC03
+Set-Location KelvinC03
+git rev-parse HEAD
+```
+
+Record the long identifier. It identifies the exact project revision for your experiment. Keep all numbered folders and the shared `support` folder together.
+
+#### 6. Check the processor before using the calculator
+
+The Windows calculator needs fused multiply-add, a processor operation that multiplies and adds with one rounding. The first line compiles a small Rust test. The second runs it. Stop if it prints `false`. Use a processor that prints `true`.
+
+```powershell
+'fn main(){println!("{}",std::is_x86_feature_detected!("fma"))}' | rustc - -o fma.exe
+.\fma.exe
+```
+
+### 3 of 7 | Prepare JupyterLab and the calculator
+
+#### 7. Install JupyterLab for this copy
+
+A **virtual environment** keeps Python packages in a private folder named `.venv`. The second command selects it for this window. Keep it open until shutdown. Check that the printed Python location includes `KelvinC03\.venv`. The package installer, pip, adds JupyterLab, the kernel support package and the notebook execution tool.
+
+```powershell
+py -3.14 -m venv .venv
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+python -c "import sys; print(sys.executable)"
+python -m pip install jupyterlab ipykernel nbconvert
+python -m pip check
+python -m jupyterlab --version
+```
+
+Expect **No broken requirements found** and a version number. Python runs these packages directly. There is no separate Python compilation step.
+
+#### 8. Build the correct rustSolveIt version
+
+The first two lines download this computer's calculator source into `.upstream`, a separate folder inside your project. Git selects the required folders and the exact tested revision. Run Cargo inside that directory so it reads the required Windows processor settings.
+
+```powershell
+$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+git clone --filter=blob:none --no-checkout "$repo" .upstream
+Set-Location .upstream
+git sparse-checkout set .cargo posim quantum physical_object
+git sparse-checkout add special_functions sundials_rs vendor jupyter
+git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+git rev-parse HEAD
+cargo build --release --locked -p posim
+Set-Location ..
+```
+
+Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+
+#### 9. Install the project tools
+
+Install the Windows x64 edition of **CMake** in `C:\Program Files\CMake`. CMake follows written rules to build or check files. This procedure used version 4.1.2.
+
+<https://cmake.org/download/>
+
+Use the Windows x64 release of **C3**, the programming language for this project. Extract the complete compiler package into `.c3` under your Windows home folder. The tested version is 0.8.7. Keep `c3c.exe`, `lib` and `c3c_rt` directly inside `.c3`.
+
+<https://github.com/c3lang/c3c/releases>
+
+### 4 of 7 | Compile and link the C3 project
+
+#### 10. Confirm the working folder and the tools
+
+Stay in PowerShell. A variable starting with `$` stores a value for this window. The `&` sign starts the program named by the following path. Run one line at a time. Stop if a command reports an error.
+
+```powershell
+Set-Location "$HOME\KelvinC03"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\c3-03-rotating-channel'
+& $cm --version
+& "$HOME\.c3\c3c.exe" --version
+Get-Item "$HOME\.c3\lib","$HOME\.c3\c3c_rt"
+Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe
+```
+
+Expect the CMake and C3 versions and the listed files or directories. Here `-P` runs a CMake script. The compiler uses its installed library and built-in linker. The following command only builds the program. It requires no Ninja installation.
+
+```powershell
+& $cm -P "$project\CMakeLists.txt"
+if ($LASTEXITCODE) { throw 'CMake build failed' }
+Get-Item "$project\build\kelvin.exe"
+```
+
+Expect `kelvin.exe`. The option `-DRUN=` followed by an action instructs CMake to run that action after linking. Put the option before `-P`. A missing option builds only. An empty value starts the program with no arguments.
+
+#### 11. Check the model and create the notebook
+
+`tables` compares five calculated tables. `check` verifies the original saved results. `execute` runs new calculations. `media` checks the original artwork and movies. Require 21 replies and 9 numerical comparisons in the execution report.
+
+```powershell
+& $cm '-DRUN=tables' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=check' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=execute' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=media' -P "$project\CMakeLists.txt"
+```
+
+The `build` action replaces the generated notebook and media. Save any existing work separately first. `media-built` checks the new plots and every frame in the new movies.
+
+```powershell
+& $cm '-DRUN=build' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=media-built' -P "$project\CMakeLists.txt"
+Get-Item "$project\build\lesson.ipynb"
+```
+
+> Expect two 96-frame reports and a notebook in this project’s `build` folder. A failed comparison or a missing file must be resolved before opening JupyterLab.
+
+### 5 of 7 | Open JupyterLab and run every cell
+
+#### 12. Start the server
+
+A **server** sends the notebook to your browser. Start it from the same PowerShell window and keep the window open. The launcher connects the local calculator to this particular JupyterLab session.
+
+```powershell
+& $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
+```
+
+Wait for a browser tab. If necessary, copy the complete address starting with `http://localhost:` or `http://127.0.0.1:` from PowerShell to Edge. Keep the login token, the private text after `token=`, to yourself.
+
+Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
+
+The heading should end in `03-rotating-channel`. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.
+
+#### 13. Confirm the calculation language
+
+Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though C3 produced the document.
+
+> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+
+#### 14. Produce new answers
+
+Use the fresh copy just built for this test. Click inside the notebook. Select **Edit > Clear Outputs of All Cells** and then **File > Save Notebook**. Confirm the old answers disappear. Preserve your own work separately before clearing any results.
+
+Choose **Run > Run All Cells**. A star indicates pending work. Wait until the status returns to **Idle**. On the first run, look for 3 code cells numbered 1 through 3 and 21 replies. Select **File > Save Notebook** and wait for saving to finish.
+
+To run one cell at a time, select it and press **Shift+Enter**. Work in order. To recover from an interruption, choose **Kernel > Restart Kernel and Run All Cells**. Save again.
+
+### 6 of 7 | Check the answers and the illustrations
+
+#### 15. Read the results in order
+
+Look for **21 replies** across 3 code cells. `let` stores a value and `def` defines a function. Messages ending in `set` or containing `defined` confirm these operations. They count as replies. The 9 numbers below omit those messages and are rounded to six significant digits. For example, the ending `e-05` means multiply by 0.00001.
+
+**Cell 1 / 9 replies**  Small-wave speed in metres per second, decay distance in metres and the coefficient of nonlinear steepening per second.
+
+`0.990454     3.96182     12.1549`
+
+**Cell 2 / 5 replies**  Predicted time in seconds until the idealized slope becomes infinite, then the factor by which the slope has grown at 85 percent of that time.
+
+`26.1877     6.66667`
+
+**Cell 3 / 7 replies**  Dispersion coefficient in cubic metres per second, pulse speed in metres per second, length scale in metres and far-wall height in millimetres.
+
+`0.00165076     1.00666     0.638302     2.41446`
+
+> The predicted slope singularity belongs to the steepening calculation. The movie of a solitary pulse includes dispersion.
+
+#### 16. Inspect five pictures and play two videos
+
+**Diagrams**  Identify the two channel walls. Then follow the paths of points with equal surface elevation and see where their spacing narrows.
+
+**First graph and colour map**  Compare the dashed, steeper front with the original curve. Locate the solitary crest in the map.
+
+**Map video**  The solitary crest moves from 2 to 10 metres over 7.947 simulated seconds.
+
+**Second graph and comparison video**  Compare wall heights for initial peaks of 4 and 2 millimetres. The position axis moves with a very small wave.
+
+Press the triangle on each player. Let each run from 0:00 to 0:08. The time printed inside each picture belongs to the model. If a player is blank, open the two files below directly in Edge from File Explorer. The paths start in the generated build folder.
+
+```text
+videos/wave.webm
+videos/profiles.webm
+```
+
+For a missing image, look in `figures` for `geometry.png`, `balance.png` and `field.png` and in `graphs` for `comparison.png` and `profiles.png`. Moving just the notebook breaks the paths to these files.
+
+Students can start with **High-school treatment**. For the mathematical assumptions, derivations and limits, read **Expert treatment**. Both lead to the same **Worked calculations**.
+
+### 7 of 7 | Check the saved file and return later
+
+#### 17. Save and shut down
+
+Choose **File > Save Notebook**. Wait for the unsaved indicator to disappear. Select **File > Shut Down** and confirm. Wait for the PowerShell prompt. Closing the browser tab alone leaves the server running.
+
+#### 18. Verify your saved notebook
+
+Run this command at the repository root in the same window. It checks the file you saved, the other 17 generated files and the properties of both videos. It leaves the saved copy unchanged.
+
+```powershell
+$check = '.\support\verification\c3-wolfram\Verify.cmake'
+& $cm "-DPROJECT=c3-03-rotating-channel" -P $check
+if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+```
+
+Expect **PASS c3 03-rotating-channel including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
+
+Repeat the scientific checks on the generated media if necessary. They test both curves and decode every frame in each eight-second video.
+
+```powershell
+& $cm '-DRUN=media-built' -P "$project\CMakeLists.txt"
+```
+
+#### 19. Open this same saved copy again
+
+In a new ordinary PowerShell window, enter each line. This starts the existing lesson. Repeating the `build` action would replace it.
+
+```powershell
+Set-Location "$HOME\KelvinC03"
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\c3-03-rotating-channel'
+& $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
+```
+
+#### If a check fails
+
+Confirm the current folder contains the whole repository. If linking fails, use Visual Studio Installer to check the C++ tools and Windows SDK. If a video is missing, verify that `ffmpeg -version` and `ffprobe -version` work. Keep figures, graphs and videos beside the notebook in their folders.
+
+> If answers differ, preserve a copy with **File > Save Notebook As**. Check the kernel, run all cells in order with the original inputs and save. For a research record keep the two Git revisions, program versions, inputs, outputs and the comparison report. Edited inputs do not redraw the published illustrations.
+
+---
+
+## 03 A rotating channel with WolframScript
+
+### 1 of 7 | Install the required programs
+
+**Nonlinear steepening and solitary Kelvin waves in a rotating channel.**  When does the front of a channel wave steepen, and how fast does a solitary crest travel?
+
+**Your file**  `wolfram-03-rotating-channel/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+
+#### 1. Check the computer
+
+Use an internet connection and an account allowed to install software. Open **Start > Settings > System > About**. Under **System type** require 64-bit Windows 11 on an x64 processor from Intel or AMD. Keep Microsoft Edge available to play the videos.
+
+#### 2. Install Git and the Microsoft build tools
+
+Git downloads projects and their revision history. Open the address below in Edge. Download Git for Windows, x64 Setup. Run the installer. Confirm the publisher and keep the defaults, including Git from the command line. Wait for Finish before closing it.
+
+<https://git-scm.com/download/win>
+
+A **compiler** translates program text into machine instructions. A **linker** combines the compiled parts into a runnable program. Use the address below, select **Download Build Tools**, open the installer and allow it to start. Choose **Desktop development with C++**. Keep the recommended components, including Microsoft Visual C++ (MSVC) tools for x64/x86 and a Windows software development kit (SDK). These supply the linker and files needed to build Windows programs. Select **Install**, wait for completion and restart if requested.
+
+<https://visualstudio.microsoft.com/visual-cpp-build-tools/>
+
+#### 3. Install Rust and Python
+
+Rust builds the posim calculator. WolframScript prepares this lesson. From the first address below download the x64 Windows installer **rustup-init.exe**. Run it as your ordinary user. Choose the default installation. If it reports missing Microsoft tools, finish their installation before continuing. **rustup** manages Rust versions. **Cargo** builds and tests Rust programs.
+
+<https://rustup.rs/>
+
+At the next address choose **Python install manager** for Windows. Open the downloaded installer file ending in `.msix`, choose **Install** and finish the prompts. If Windows cannot open the package, install or update Microsoft's **App Installer** in Microsoft Store and try again.
+
+<https://www.python.org/downloads/windows/>
+
+> If an installer says a product is installed, keep it and check its version below. You do not need to remove a working installation.
+
+### 2 of 7 | Prepare a private project copy
+
+#### 4. Open PowerShell and check the tools
+
+Open **Start**, type **PowerShell** and open Windows PowerShell as your regular user. Paste one complete line at a time, press Enter and wait for the prompt to return. Stop on errors. If Python 3.14 is already available to `py -3.14`, omit only the installation line.
+
+```powershell
+git --version
+py install 3.14
+py -3.14 --version
+```
+
+If an older Python launcher rejects `py install`, use `pymanager install 3.14` from the Python install manager. **WinGet** is the Windows package installer supplied by App Installer. It installs FFmpeg to decode the movies and ffprobe to inspect the files. If both are present, omit this installation command.
+
+```powershell
+winget install --id Gyan.FFmpeg --exact --source winget
+```
+
+Review any prompts. After installation, close PowerShell and open a new ordinary PowerShell. The Rust target identifies the processor, system and build tools. The next settings select the Microsoft target for this window.
+
+```powershell
+ffmpeg -version
+ffprobe -version
+rustup toolchain install stable-x86_64-pc-windows-msvc
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+rustc -vV
+cargo --version
+```
+
+Require `host: x86_64-pc-windows-msvc`. If a program is missing, finish its installer and reopen PowerShell. Repeat the tool selection after reopening.
+
+#### 5. Download the project
+
+`$HOME` is your personal folder. Use a new folder named `KelvinW03` so that your other notebooks stay separate. If it already exists, choose a fresh name and substitute it everywhere in this procedure. Git calls this download a **clone**.
+
+```powershell
+Set-Location "$HOME"
+git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinW03
+Set-Location KelvinW03
+git rev-parse HEAD
+```
+
+Record the long identifier. It identifies the exact project revision for your experiment. Keep all numbered folders and the shared `support` folder together.
+
+#### 6. Check the processor before using the calculator
+
+The Windows calculator needs fused multiply-add, a processor operation that multiplies and adds with one rounding. The first line compiles a small Rust test. The second runs it. Stop if it prints `false`. Use a processor that prints `true`.
+
+```powershell
+'fn main(){println!("{}",std::is_x86_feature_detected!("fma"))}' | rustc - -o fma.exe
+.\fma.exe
+```
+
+### 3 of 7 | Prepare JupyterLab and the calculator
+
+#### 7. Install JupyterLab for this copy
+
+A **virtual environment** keeps Python packages in a private folder named `.venv`. The second command selects it for this window. Keep it open until shutdown. Check that the printed Python location includes `KelvinW03\.venv`. The package installer, pip, adds JupyterLab, the kernel support package and the notebook execution tool.
+
+```powershell
+py -3.14 -m venv .venv
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+python -c "import sys; print(sys.executable)"
+python -m pip install jupyterlab ipykernel nbconvert
+python -m pip check
+python -m jupyterlab --version
+```
+
+Expect **No broken requirements found** and a version number. Python runs these packages directly. There is no separate Python compilation step.
+
+#### 8. Build the correct rustSolveIt version
+
+The first two lines download this computer's calculator source into `.upstream`, a separate folder inside your project. Git selects the required folders and the exact tested revision. Run Cargo inside that directory so it reads the required Windows processor settings.
+
+```powershell
+$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+git clone --filter=blob:none --no-checkout "$repo" .upstream
+Set-Location .upstream
+git sparse-checkout set .cargo posim quantum physical_object
+git sparse-checkout add special_functions sundials_rs vendor jupyter
+git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+git rev-parse HEAD
+cargo build --release --locked -p posim
+Set-Location ..
+```
+
+Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+
+#### 9. Install the project tools
+
+Install the Windows x64 edition of **CMake** in `C:\Program Files\CMake`. CMake follows written rules to build or check files. This procedure used version 4.1.2.
+
+<https://cmake.org/download/>
+
+Install **Wolfram** for Windows with the local engine and WolframScript. Use the installer from your licensed Wolfram account. Start the desktop program and complete activation. This procedure used version 15.0.1. WolframScript runs the project locally.
+
+<https://account.wolfram.com/>
+
+### 4 of 7 | Run the Wolfram Language project
+
+#### 10. Confirm the working folder and the tools
+
+Stay in PowerShell. A variable starting with `$` stores a value for this window. The `&` sign starts the program named by the following path. Run one line at a time. Stop if a command reports an error.
+
+```powershell
+Set-Location "$HOME\KelvinW03"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\wolfram-03-rotating-channel'
+& $cm --version
+$ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
+& $ws -local -code '$Version'
+Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe
+```
+
+Expect the CMake and Windows Wolfram versions and both files. If Wolfram requests activation, finish it before continuing. The `-script` option starts the local program in `main.wls`. Its next argument selects the action. Keep the relative script path shown below. An absolute script path containing a space can make WolframScript print Get::noopen and still return zero. Stop if that message appears. The script needs no separate compilation. CMake checks the saved notebook.
+
+#### 11. Check the model and create the notebook
+
+`tables` compares five calculated tables. `check` verifies the original saved results. `execute` runs new calculations. `media` checks the original artwork and movies. Require 21 replies and 9 numerical comparisons in the execution report.
+
+```powershell
+& $ws -script "$project\main.wls" tables
+& $ws -script "$project\main.wls" check
+& $ws -script "$project\main.wls" execute
+& $ws -script "$project\main.wls" media
+```
+
+The `build` action replaces the generated notebook and media. Save any existing work separately first. `media-built` checks the new plots and every frame in the new movies.
+
+```powershell
+& $ws -script "$project\main.wls" build
+& $ws -script "$project\main.wls" media-built
+Get-Item "$project\build\lesson.ipynb"
+```
+
+> Expect two 96-frame reports and a notebook in this project’s `build` folder. A failed comparison or a missing file must be resolved before opening JupyterLab.
+
+### 5 of 7 | Open JupyterLab and run every cell
+
+#### 12. Start the server
+
+A **server** sends the notebook to your browser. Start it from the same PowerShell window and keep the window open. The launcher connects the local calculator to this particular JupyterLab session.
+
+```powershell
+& $ws -script "$project\main.wls" lab
+```
+
+Wait for a browser tab. If necessary, copy the complete address starting with `http://localhost:` or `http://127.0.0.1:` from PowerShell to Edge. Keep the login token, the private text after `token=`, to yourself.
+
+Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
+
+The heading should end in `03-rotating-channel`. Its opening instructions describe the original Rust project. For this copy keep using the WolframScript commands printed here.
+
+#### 13. Confirm the calculation language
+
+Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though WolframScript produced the document.
+
+> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+
+#### 14. Produce new answers
+
+Use the fresh copy just built for this test. Click inside the notebook. Select **Edit > Clear Outputs of All Cells** and then **File > Save Notebook**. Confirm the old answers disappear. Preserve your own work separately before clearing any results.
+
+Choose **Run > Run All Cells**. A star indicates pending work. Wait until the status returns to **Idle**. On the first run, look for 3 code cells numbered 1 through 3 and 21 replies. Select **File > Save Notebook** and wait for saving to finish.
+
+To run one cell at a time, select it and press **Shift+Enter**. Work in order. To recover from an interruption, choose **Kernel > Restart Kernel and Run All Cells**. Save again.
+
+### 6 of 7 | Check the answers and the illustrations
+
+#### 15. Read the results in order
+
+Look for **21 replies** across 3 code cells. `let` stores a value and `def` defines a function. Messages ending in `set` or containing `defined` confirm these operations. They count as replies. The 9 numbers below omit those messages and are rounded to six significant digits. For example, the ending `e-05` means multiply by 0.00001.
+
+**Cell 1 / 9 replies**  Small-wave speed in metres per second, decay distance in metres and the coefficient of nonlinear steepening per second.
+
+`0.990454     3.96182     12.1549`
+
+**Cell 2 / 5 replies**  Predicted time in seconds until the idealized slope becomes infinite, then the factor by which the slope has grown at 85 percent of that time.
+
+`26.1877     6.66667`
+
+**Cell 3 / 7 replies**  Dispersion coefficient in cubic metres per second, pulse speed in metres per second, length scale in metres and far-wall height in millimetres.
+
+`0.00165076     1.00666     0.638302     2.41446`
+
+> The predicted slope singularity belongs to the steepening calculation. The movie of a solitary pulse includes dispersion.
+
+#### 16. Inspect five pictures and play two videos
+
+**Diagrams**  Identify the two channel walls. Then follow the paths of points with equal surface elevation and see where their spacing narrows.
+
+**First graph and colour map**  Compare the dashed, steeper front with the original curve. Locate the solitary crest in the map.
+
+**Map video**  The solitary crest moves from 2 to 10 metres over 7.947 simulated seconds.
+
+**Second graph and comparison video**  Compare wall heights for initial peaks of 4 and 2 millimetres. The position axis moves with a very small wave.
+
+Press the triangle on each player. Let each run from 0:00 to 0:08. The time printed inside each picture belongs to the model. If a player is blank, open the two files below directly in Edge from File Explorer. The paths start in the generated build folder.
+
+```text
+videos/wave.webm
+videos/profiles.webm
+```
+
+For a missing image, look in `figures` for `geometry.png`, `balance.png` and `field.png` and in `graphs` for `comparison.png` and `profiles.png`. Moving just the notebook breaks the paths to these files.
+
+Students can start with **High-school treatment**. For the mathematical assumptions, derivations and limits, read **Expert treatment**. Both lead to the same **Worked calculations**.
+
+### 7 of 7 | Check the saved file and return later
+
+#### 17. Save and shut down
+
+Choose **File > Save Notebook**. Wait for the unsaved indicator to disappear. Select **File > Shut Down** and confirm. Wait for the PowerShell prompt. Closing the browser tab alone leaves the server running.
+
+#### 18. Verify your saved notebook
+
+Run this command at the repository root in the same window. It checks the file you saved, the other 17 generated files and the properties of both videos. It leaves the saved copy unchanged.
+
+```powershell
+$check = '.\support\verification\c3-wolfram\Verify.cmake'
+& $cm "-DPROJECT=wolfram-03-rotating-channel" -P $check
+if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+```
+
+Expect **PASS wolfram 03-rotating-channel including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
+
+Repeat the scientific checks on the generated media if necessary. They test both curves and decode every frame in each eight-second video.
+
+```powershell
+& $ws -script "$project\main.wls" media-built
+```
+
+#### 19. Open this same saved copy again
+
+In a new ordinary PowerShell window, enter each line. This starts the existing lesson. Repeating the `build` action would replace it.
+
+```powershell
+Set-Location "$HOME\KelvinW03"
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+$ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
+$project = '.\wolfram-03-rotating-channel'
+& $ws -script "$project\main.wls" lab
+```
+
+#### If a check fails
+
+Confirm the current folder contains the whole repository. If linking fails, use Visual Studio Installer to check the C++ tools and Windows SDK. If a video is missing, verify that `ffmpeg -version` and `ffprobe -version` work. Keep figures, graphs and videos beside the notebook in their folders.
+
+> If answers differ, preserve a copy with **File > Save Notebook As**. Check the kernel, run all cells in order with the original inputs and save. For a research record keep the two Git revisions, program versions, inputs, outputs and the comparison report. Edited inputs do not redraw the published illustrations.
+
+---
+
+## 04 Equatorial waves with C3
+
+### 1 of 7 | Install the required programs
+
+**Topologically protected equatorial waves.**  How can the crests of a wave move west while a group of waves travels east?
+
+**Your file**  `c3-04-equatorial-topology/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+
+#### 1. Check the computer
+
+Use an internet connection and an account allowed to install software. Open **Start > Settings > System > About**. Under **System type** require 64-bit Windows 11 on an x64 processor from Intel or AMD. Keep Microsoft Edge available to play the videos.
+
+#### 2. Install Git and the Microsoft build tools
+
+Git downloads projects and their revision history. Open the address below in Edge. Download Git for Windows, x64 Setup. Run the installer. Confirm the publisher and keep the defaults, including Git from the command line. Wait for Finish before closing it.
+
+<https://git-scm.com/download/win>
+
+A **compiler** translates program text into machine instructions. A **linker** combines the compiled parts into a runnable program. Use the address below, select **Download Build Tools**, open the installer and allow it to start. Choose **Desktop development with C++**. Keep the recommended components, including Microsoft Visual C++ (MSVC) tools for x64/x86 and a Windows software development kit (SDK). These supply the linker and files needed to build Windows programs. Select **Install**, wait for completion and restart if requested.
+
+<https://visualstudio.microsoft.com/visual-cpp-build-tools/>
+
+#### 3. Install Rust and Python
+
+Rust builds the posim calculator. C3 prepares this lesson. From the first address below download the x64 Windows installer **rustup-init.exe**. Run it as your ordinary user. Choose the default installation. If it reports missing Microsoft tools, finish their installation before continuing. **rustup** manages Rust versions. **Cargo** builds and tests Rust programs.
+
+<https://rustup.rs/>
+
+At the next address choose **Python install manager** for Windows. Open the downloaded installer file ending in `.msix`, choose **Install** and finish the prompts. If Windows cannot open the package, install or update Microsoft's **App Installer** in Microsoft Store and try again.
+
+<https://www.python.org/downloads/windows/>
+
+> If an installer says a product is installed, keep it and check its version below. You do not need to remove a working installation.
+
+### 2 of 7 | Prepare a private project copy
+
+#### 4. Open PowerShell and check the tools
+
+Open **Start**, type **PowerShell** and open Windows PowerShell as your regular user. Paste one complete line at a time, press Enter and wait for the prompt to return. Stop on errors. If Python 3.14 is already available to `py -3.14`, omit only the installation line.
+
+```powershell
+git --version
+py install 3.14
+py -3.14 --version
+```
+
+If an older Python launcher rejects `py install`, use `pymanager install 3.14` from the Python install manager. **WinGet** is the Windows package installer supplied by App Installer. It installs FFmpeg to decode the movies and ffprobe to inspect the files. If both are present, omit this installation command.
+
+```powershell
+winget install --id Gyan.FFmpeg --exact --source winget
+```
+
+Review any prompts. After installation, close PowerShell and open a new ordinary PowerShell. The Rust target identifies the processor, system and build tools. The next settings select the Microsoft target for this window.
+
+```powershell
+ffmpeg -version
+ffprobe -version
+rustup toolchain install stable-x86_64-pc-windows-msvc
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+rustc -vV
+cargo --version
+```
+
+Require `host: x86_64-pc-windows-msvc`. If a program is missing, finish its installer and reopen PowerShell. Repeat the tool selection after reopening.
+
+#### 5. Download the project
+
+`$HOME` is your personal folder. Use a new folder named `KelvinC04` so that your other notebooks stay separate. If it already exists, choose a fresh name and substitute it everywhere in this procedure. Git calls this download a **clone**.
+
+```powershell
+Set-Location "$HOME"
+git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinC04
+Set-Location KelvinC04
+git rev-parse HEAD
+```
+
+Record the long identifier. It identifies the exact project revision for your experiment. Keep all numbered folders and the shared `support` folder together.
+
+#### 6. Check the processor before using the calculator
+
+The Windows calculator needs fused multiply-add, a processor operation that multiplies and adds with one rounding. The first line compiles a small Rust test. The second runs it. Stop if it prints `false`. Use a processor that prints `true`.
+
+```powershell
+'fn main(){println!("{}",std::is_x86_feature_detected!("fma"))}' | rustc - -o fma.exe
+.\fma.exe
+```
+
+### 3 of 7 | Prepare JupyterLab and the calculator
+
+#### 7. Install JupyterLab for this copy
+
+A **virtual environment** keeps Python packages in a private folder named `.venv`. The second command selects it for this window. Keep it open until shutdown. Check that the printed Python location includes `KelvinC04\.venv`. The package installer, pip, adds JupyterLab, the kernel support package and the notebook execution tool.
+
+```powershell
+py -3.14 -m venv .venv
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+python -c "import sys; print(sys.executable)"
+python -m pip install jupyterlab ipykernel nbconvert
+python -m pip check
+python -m jupyterlab --version
+```
+
+Expect **No broken requirements found** and a version number. Python runs these packages directly. There is no separate Python compilation step.
+
+#### 8. Build the correct rustSolveIt version
+
+The first two lines download this computer's calculator source into `.upstream`, a separate folder inside your project. Git selects the required folders and the exact tested revision. Run Cargo inside that directory so it reads the required Windows processor settings.
+
+```powershell
+$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+git clone --filter=blob:none --no-checkout "$repo" .upstream
+Set-Location .upstream
+git sparse-checkout set .cargo posim quantum physical_object
+git sparse-checkout add special_functions sundials_rs vendor jupyter
+git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+git rev-parse HEAD
+cargo build --release --locked -p posim
+Set-Location ..
+```
+
+Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+
+#### 9. Install the project tools
+
+Install the Windows x64 edition of **CMake** in `C:\Program Files\CMake`. CMake follows written rules to build or check files. This procedure used version 4.1.2.
+
+<https://cmake.org/download/>
+
+Use the Windows x64 release of **C3**, the programming language for this project. Extract the complete compiler package into `.c3` under your Windows home folder. The tested version is 0.8.7. Keep `c3c.exe`, `lib` and `c3c_rt` directly inside `.c3`.
+
+<https://github.com/c3lang/c3c/releases>
+
+### 4 of 7 | Compile and link the C3 project
+
+#### 10. Confirm the working folder and the tools
+
+Stay in PowerShell. A variable starting with `$` stores a value for this window. The `&` sign starts the program named by the following path. Run one line at a time. Stop if a command reports an error.
+
+```powershell
+Set-Location "$HOME\KelvinC04"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\c3-04-equatorial-topology'
+& $cm --version
+& "$HOME\.c3\c3c.exe" --version
+Get-Item "$HOME\.c3\lib","$HOME\.c3\c3c_rt"
+Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe
+```
+
+Expect the CMake and C3 versions and the listed files or directories. Here `-P` runs a CMake script. The compiler uses its installed library and built-in linker. The following command only builds the program. It requires no Ninja installation.
+
+```powershell
+& $cm -P "$project\CMakeLists.txt"
+if ($LASTEXITCODE) { throw 'CMake build failed' }
+Get-Item "$project\build\kelvin.exe"
+```
+
+Expect `kelvin.exe`. The option `-DRUN=` followed by an action instructs CMake to run that action after linking. Put the option before `-P`. A missing option builds only. An empty value starts the program with no arguments.
+
+#### 11. Check the model and create the notebook
+
+`tables` compares five calculated tables. `check` verifies the original saved results. `execute` runs new calculations. `media` checks the original artwork and movies. Require 14 replies and 9 numerical comparisons in the execution report.
+
+```powershell
+& $cm '-DRUN=tables' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=check' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=execute' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=media' -P "$project\CMakeLists.txt"
+```
+
+The `build` action replaces the generated notebook and media. Save any existing work separately first. `media-built` checks the new plots and every frame in the new movies.
+
+```powershell
+& $cm '-DRUN=build' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=media-built' -P "$project\CMakeLists.txt"
+Get-Item "$project\build\lesson.ipynb"
+```
+
+> Expect two 96-frame reports and a notebook in this project’s `build` folder. A failed comparison or a missing file must be resolved before opening JupyterLab.
+
+### 5 of 7 | Open JupyterLab and run every cell
+
+#### 12. Start the server
+
+A **server** sends the notebook to your browser. Start it from the same PowerShell window and keep the window open. The launcher connects the local calculator to this particular JupyterLab session.
+
+```powershell
+& $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
+```
+
+Wait for a browser tab. If necessary, copy the complete address starting with `http://localhost:` or `http://127.0.0.1:` from PowerShell to Edge. Keep the login token, the private text after `token=`, to yourself.
+
+Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
+
+The heading should end in `04-equatorial-topology`. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.
+
+#### 13. Confirm the calculation language
+
+Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though C3 produced the document.
+
+> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+
+#### 14. Produce new answers
+
+Use the fresh copy just built for this test. Click inside the notebook. Select **Edit > Clear Outputs of All Cells** and then **File > Save Notebook**. Confirm the old answers disappear. Preserve your own work separately before clearing any results.
+
+Choose **Run > Run All Cells**. A star indicates pending work. Wait until the status returns to **Idle**. On the first run, look for 4 code cells numbered 1 through 4 and 14 replies. Select **File > Save Notebook** and wait for saving to finish.
+
+To run one cell at a time, select it and press **Shift+Enter**. Work in order. To recover from an interruption, choose **Kernel > Restart Kernel and Run All Cells**. Save again.
+
+### 6 of 7 | Check the answers and the illustrations
+
+#### 15. Read the results in order
+
+Look for **14 replies** across 4 code cells. `let` stores a value and `def` defines a function. Messages ending in `set` or containing `defined` confirm these operations. They count as replies. The 9 numbers below omit those messages and are rounded to six significant digits. For example, the ending `e-05` means multiply by 0.00001.
+
+**Cell 1 / 2 replies**  Positive frequency at the specified point in parameter space, in the chosen frequency units.
+
+`1.73205`
+
+**Cell 2 / 3 replies**  Normalized curvature integral over one hemisphere, then over the entire sphere. The results are approximately one and two.
+
+`1     2`
+
+**Cell 3 / 5 replies**  Kelvin and Yanai angular frequencies, then the Yanai group velocity. The chapter uses scaled quantities without units.
+
+`1     1.61803     0.723607`
+
+**Cell 4 / 4 replies**  Two signed wave numbers at frequency 0.5, then the fraction of Kelvin height remaining one length unit north.
+
+`0.5     -1.5     0.606531`
+
+> The negative second wave number in cell 4 is intentional. It describes westward phase motion at a positive frequency.
+
+#### 16. Inspect five pictures and play two videos
+
+**Diagrams**  Find the sphere of parameters and its poles. In the second diagram locate both crossings of the horizontal frequency line.
+
+**First graph and colour map**  Find the straight Kelvin branch and the curved Yanai branch. In the map locate the central crest at position 4.
+
+**Map video**  The central Kelvin crest travels east from 4 to 8 in four model time units.
+
+**Second graph and comparison video**  The panels compare Kelvin and Yanai crests at the same frequency. Follow individual crests and compare their directions.
+
+Press the triangle on each player. Let each run from 0:00 to 0:08. The time printed inside each picture belongs to the model. If a player is blank, open the two files below directly in Edge from File Explorer. The paths start in the generated build folder.
+
+```text
+videos/wave.webm
+videos/profiles.webm
+```
+
+For a missing image, look in `figures` for `geometry.png`, `balance.png` and `field.png` and in `graphs` for `comparison.png` and `profiles.png`. Moving just the notebook breaks the paths to these files.
+
+Students can start with **High-school treatment**. For the mathematical assumptions, derivations and limits, read **Expert treatment**. Both lead to the same **Worked calculations**.
+
+### 7 of 7 | Check the saved file and return later
+
+#### 17. Save and shut down
+
+Choose **File > Save Notebook**. Wait for the unsaved indicator to disappear. Select **File > Shut Down** and confirm. Wait for the PowerShell prompt. Closing the browser tab alone leaves the server running.
+
+#### 18. Verify your saved notebook
+
+Run this command at the repository root in the same window. It checks the file you saved, the other 17 generated files and the properties of both videos. It leaves the saved copy unchanged.
+
+```powershell
+$check = '.\support\verification\c3-wolfram\Verify.cmake'
+& $cm "-DPROJECT=c3-04-equatorial-topology" -P $check
+if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+```
+
+Expect **PASS c3 04-equatorial-topology including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
+
+Repeat the scientific checks on the generated media if necessary. They test both curves and decode every frame in each eight-second video.
+
+```powershell
+& $cm '-DRUN=media-built' -P "$project\CMakeLists.txt"
+```
+
+#### 19. Open this same saved copy again
+
+In a new ordinary PowerShell window, enter each line. This starts the existing lesson. Repeating the `build` action would replace it.
+
+```powershell
+Set-Location "$HOME\KelvinC04"
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\c3-04-equatorial-topology'
+& $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
+```
+
+#### If a check fails
+
+Confirm the current folder contains the whole repository. If linking fails, use Visual Studio Installer to check the C++ tools and Windows SDK. If a video is missing, verify that `ffmpeg -version` and `ffprobe -version` work. Keep figures, graphs and videos beside the notebook in their folders.
+
+> If answers differ, preserve a copy with **File > Save Notebook As**. Check the kernel, run all cells in order with the original inputs and save. For a research record keep the two Git revisions, program versions, inputs, outputs and the comparison report. Edited inputs do not redraw the published illustrations.
+
+---
+
+## 04 Equatorial waves with WolframScript
+
+### 1 of 7 | Install the required programs
+
+**Topologically protected equatorial waves.**  How can the crests of a wave move west while a group of waves travels east?
+
+**Your file**  `wolfram-04-equatorial-topology/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+
+#### 1. Check the computer
+
+Use an internet connection and an account allowed to install software. Open **Start > Settings > System > About**. Under **System type** require 64-bit Windows 11 on an x64 processor from Intel or AMD. Keep Microsoft Edge available to play the videos.
+
+#### 2. Install Git and the Microsoft build tools
+
+Git downloads projects and their revision history. Open the address below in Edge. Download Git for Windows, x64 Setup. Run the installer. Confirm the publisher and keep the defaults, including Git from the command line. Wait for Finish before closing it.
+
+<https://git-scm.com/download/win>
+
+A **compiler** translates program text into machine instructions. A **linker** combines the compiled parts into a runnable program. Use the address below, select **Download Build Tools**, open the installer and allow it to start. Choose **Desktop development with C++**. Keep the recommended components, including Microsoft Visual C++ (MSVC) tools for x64/x86 and a Windows software development kit (SDK). These supply the linker and files needed to build Windows programs. Select **Install**, wait for completion and restart if requested.
+
+<https://visualstudio.microsoft.com/visual-cpp-build-tools/>
+
+#### 3. Install Rust and Python
+
+Rust builds the posim calculator. WolframScript prepares this lesson. From the first address below download the x64 Windows installer **rustup-init.exe**. Run it as your ordinary user. Choose the default installation. If it reports missing Microsoft tools, finish their installation before continuing. **rustup** manages Rust versions. **Cargo** builds and tests Rust programs.
+
+<https://rustup.rs/>
+
+At the next address choose **Python install manager** for Windows. Open the downloaded installer file ending in `.msix`, choose **Install** and finish the prompts. If Windows cannot open the package, install or update Microsoft's **App Installer** in Microsoft Store and try again.
+
+<https://www.python.org/downloads/windows/>
+
+> If an installer says a product is installed, keep it and check its version below. You do not need to remove a working installation.
+
+### 2 of 7 | Prepare a private project copy
+
+#### 4. Open PowerShell and check the tools
+
+Open **Start**, type **PowerShell** and open Windows PowerShell as your regular user. Paste one complete line at a time, press Enter and wait for the prompt to return. Stop on errors. If Python 3.14 is already available to `py -3.14`, omit only the installation line.
+
+```powershell
+git --version
+py install 3.14
+py -3.14 --version
+```
+
+If an older Python launcher rejects `py install`, use `pymanager install 3.14` from the Python install manager. **WinGet** is the Windows package installer supplied by App Installer. It installs FFmpeg to decode the movies and ffprobe to inspect the files. If both are present, omit this installation command.
+
+```powershell
+winget install --id Gyan.FFmpeg --exact --source winget
+```
+
+Review any prompts. After installation, close PowerShell and open a new ordinary PowerShell. The Rust target identifies the processor, system and build tools. The next settings select the Microsoft target for this window.
+
+```powershell
+ffmpeg -version
+ffprobe -version
+rustup toolchain install stable-x86_64-pc-windows-msvc
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+rustc -vV
+cargo --version
+```
+
+Require `host: x86_64-pc-windows-msvc`. If a program is missing, finish its installer and reopen PowerShell. Repeat the tool selection after reopening.
+
+#### 5. Download the project
+
+`$HOME` is your personal folder. Use a new folder named `KelvinW04` so that your other notebooks stay separate. If it already exists, choose a fresh name and substitute it everywhere in this procedure. Git calls this download a **clone**.
+
+```powershell
+Set-Location "$HOME"
+git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinW04
+Set-Location KelvinW04
+git rev-parse HEAD
+```
+
+Record the long identifier. It identifies the exact project revision for your experiment. Keep all numbered folders and the shared `support` folder together.
+
+#### 6. Check the processor before using the calculator
+
+The Windows calculator needs fused multiply-add, a processor operation that multiplies and adds with one rounding. The first line compiles a small Rust test. The second runs it. Stop if it prints `false`. Use a processor that prints `true`.
+
+```powershell
+'fn main(){println!("{}",std::is_x86_feature_detected!("fma"))}' | rustc - -o fma.exe
+.\fma.exe
+```
+
+### 3 of 7 | Prepare JupyterLab and the calculator
+
+#### 7. Install JupyterLab for this copy
+
+A **virtual environment** keeps Python packages in a private folder named `.venv`. The second command selects it for this window. Keep it open until shutdown. Check that the printed Python location includes `KelvinW04\.venv`. The package installer, pip, adds JupyterLab, the kernel support package and the notebook execution tool.
+
+```powershell
+py -3.14 -m venv .venv
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+python -c "import sys; print(sys.executable)"
+python -m pip install jupyterlab ipykernel nbconvert
+python -m pip check
+python -m jupyterlab --version
+```
+
+Expect **No broken requirements found** and a version number. Python runs these packages directly. There is no separate Python compilation step.
+
+#### 8. Build the correct rustSolveIt version
+
+The first two lines download this computer's calculator source into `.upstream`, a separate folder inside your project. Git selects the required folders and the exact tested revision. Run Cargo inside that directory so it reads the required Windows processor settings.
+
+```powershell
+$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+git clone --filter=blob:none --no-checkout "$repo" .upstream
+Set-Location .upstream
+git sparse-checkout set .cargo posim quantum physical_object
+git sparse-checkout add special_functions sundials_rs vendor jupyter
+git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+git rev-parse HEAD
+cargo build --release --locked -p posim
+Set-Location ..
+```
+
+Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+
+#### 9. Install the project tools
+
+Install the Windows x64 edition of **CMake** in `C:\Program Files\CMake`. CMake follows written rules to build or check files. This procedure used version 4.1.2.
+
+<https://cmake.org/download/>
+
+Install **Wolfram** for Windows with the local engine and WolframScript. Use the installer from your licensed Wolfram account. Start the desktop program and complete activation. This procedure used version 15.0.1. WolframScript runs the project locally.
+
+<https://account.wolfram.com/>
+
+### 4 of 7 | Run the Wolfram Language project
+
+#### 10. Confirm the working folder and the tools
+
+Stay in PowerShell. A variable starting with `$` stores a value for this window. The `&` sign starts the program named by the following path. Run one line at a time. Stop if a command reports an error.
+
+```powershell
+Set-Location "$HOME\KelvinW04"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\wolfram-04-equatorial-topology'
+& $cm --version
+$ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
+& $ws -local -code '$Version'
+Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe
+```
+
+Expect the CMake and Windows Wolfram versions and both files. If Wolfram requests activation, finish it before continuing. The `-script` option starts the local program in `main.wls`. Its next argument selects the action. Keep the relative script path shown below. An absolute script path containing a space can make WolframScript print Get::noopen and still return zero. Stop if that message appears. The script needs no separate compilation. CMake checks the saved notebook.
+
+#### 11. Check the model and create the notebook
+
+`tables` compares five calculated tables. `check` verifies the original saved results. `execute` runs new calculations. `media` checks the original artwork and movies. Require 14 replies and 9 numerical comparisons in the execution report.
+
+```powershell
+& $ws -script "$project\main.wls" tables
+& $ws -script "$project\main.wls" check
+& $ws -script "$project\main.wls" execute
+& $ws -script "$project\main.wls" media
+```
+
+The `build` action replaces the generated notebook and media. Save any existing work separately first. `media-built` checks the new plots and every frame in the new movies.
+
+```powershell
+& $ws -script "$project\main.wls" build
+& $ws -script "$project\main.wls" media-built
+Get-Item "$project\build\lesson.ipynb"
+```
+
+> Expect two 96-frame reports and a notebook in this project’s `build` folder. A failed comparison or a missing file must be resolved before opening JupyterLab.
+
+### 5 of 7 | Open JupyterLab and run every cell
+
+#### 12. Start the server
+
+A **server** sends the notebook to your browser. Start it from the same PowerShell window and keep the window open. The launcher connects the local calculator to this particular JupyterLab session.
+
+```powershell
+& $ws -script "$project\main.wls" lab
+```
+
+Wait for a browser tab. If necessary, copy the complete address starting with `http://localhost:` or `http://127.0.0.1:` from PowerShell to Edge. Keep the login token, the private text after `token=`, to yourself.
+
+Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
+
+The heading should end in `04-equatorial-topology`. Its opening instructions describe the original Rust project. For this copy keep using the WolframScript commands printed here.
+
+#### 13. Confirm the calculation language
+
+Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though WolframScript produced the document.
+
+> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+
+#### 14. Produce new answers
+
+Use the fresh copy just built for this test. Click inside the notebook. Select **Edit > Clear Outputs of All Cells** and then **File > Save Notebook**. Confirm the old answers disappear. Preserve your own work separately before clearing any results.
+
+Choose **Run > Run All Cells**. A star indicates pending work. Wait until the status returns to **Idle**. On the first run, look for 4 code cells numbered 1 through 4 and 14 replies. Select **File > Save Notebook** and wait for saving to finish.
+
+To run one cell at a time, select it and press **Shift+Enter**. Work in order. To recover from an interruption, choose **Kernel > Restart Kernel and Run All Cells**. Save again.
+
+### 6 of 7 | Check the answers and the illustrations
+
+#### 15. Read the results in order
+
+Look for **14 replies** across 4 code cells. `let` stores a value and `def` defines a function. Messages ending in `set` or containing `defined` confirm these operations. They count as replies. The 9 numbers below omit those messages and are rounded to six significant digits. For example, the ending `e-05` means multiply by 0.00001.
+
+**Cell 1 / 2 replies**  Positive frequency at the specified point in parameter space, in the chosen frequency units.
+
+`1.73205`
+
+**Cell 2 / 3 replies**  Normalized curvature integral over one hemisphere, then over the entire sphere. The results are approximately one and two.
+
+`1     2`
+
+**Cell 3 / 5 replies**  Kelvin and Yanai angular frequencies, then the Yanai group velocity. The chapter uses scaled quantities without units.
+
+`1     1.61803     0.723607`
+
+**Cell 4 / 4 replies**  Two signed wave numbers at frequency 0.5, then the fraction of Kelvin height remaining one length unit north.
+
+`0.5     -1.5     0.606531`
+
+> The negative second wave number in cell 4 is intentional. It describes westward phase motion at a positive frequency.
+
+#### 16. Inspect five pictures and play two videos
+
+**Diagrams**  Find the sphere of parameters and its poles. In the second diagram locate both crossings of the horizontal frequency line.
+
+**First graph and colour map**  Find the straight Kelvin branch and the curved Yanai branch. In the map locate the central crest at position 4.
+
+**Map video**  The central Kelvin crest travels east from 4 to 8 in four model time units.
+
+**Second graph and comparison video**  The panels compare Kelvin and Yanai crests at the same frequency. Follow individual crests and compare their directions.
+
+Press the triangle on each player. Let each run from 0:00 to 0:08. The time printed inside each picture belongs to the model. If a player is blank, open the two files below directly in Edge from File Explorer. The paths start in the generated build folder.
+
+```text
+videos/wave.webm
+videos/profiles.webm
+```
+
+For a missing image, look in `figures` for `geometry.png`, `balance.png` and `field.png` and in `graphs` for `comparison.png` and `profiles.png`. Moving just the notebook breaks the paths to these files.
+
+Students can start with **High-school treatment**. For the mathematical assumptions, derivations and limits, read **Expert treatment**. Both lead to the same **Worked calculations**.
+
+### 7 of 7 | Check the saved file and return later
+
+#### 17. Save and shut down
+
+Choose **File > Save Notebook**. Wait for the unsaved indicator to disappear. Select **File > Shut Down** and confirm. Wait for the PowerShell prompt. Closing the browser tab alone leaves the server running.
+
+#### 18. Verify your saved notebook
+
+Run this command at the repository root in the same window. It checks the file you saved, the other 17 generated files and the properties of both videos. It leaves the saved copy unchanged.
+
+```powershell
+$check = '.\support\verification\c3-wolfram\Verify.cmake'
+& $cm "-DPROJECT=wolfram-04-equatorial-topology" -P $check
+if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+```
+
+Expect **PASS wolfram 04-equatorial-topology including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
+
+Repeat the scientific checks on the generated media if necessary. They test both curves and decode every frame in each eight-second video.
+
+```powershell
+& $ws -script "$project\main.wls" media-built
+```
+
+#### 19. Open this same saved copy again
+
+In a new ordinary PowerShell window, enter each line. This starts the existing lesson. Repeating the `build` action would replace it.
+
+```powershell
+Set-Location "$HOME\KelvinW04"
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+$ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
+$project = '.\wolfram-04-equatorial-topology'
+& $ws -script "$project\main.wls" lab
+```
+
+#### If a check fails
+
+Confirm the current folder contains the whole repository. If linking fails, use Visual Studio Installer to check the C++ tools and Windows SDK. If a video is missing, verify that `ffmpeg -version` and `ffprobe -version` work. Keep figures, graphs and videos beside the notebook in their folders.
+
+> If answers differ, preserve a copy with **File > Save Notebook As**. Check the kernel, run all cells in order with the original inputs and save. For a research record keep the two Git revisions, program versions, inputs, outputs and the comparison report. Edited inputs do not redraw the published illustrations.
+
+---
+
+## 05 Warming and rainfall with C3
+
+### 1 of 7 | Install the required programs
+
+**Convectively coupled equatorial Kelvin waves in a warming climate.**  How do different assumptions about atmospheric warming change wave speed and rainfall?
+
+**Your file**  `c3-05-warming-climate/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+
+#### 1. Check the computer
+
+Use an internet connection and an account allowed to install software. Open **Start > Settings > System > About**. Under **System type** require 64-bit Windows 11 on an x64 processor from Intel or AMD. Keep Microsoft Edge available to play the videos.
+
+#### 2. Install Git and the Microsoft build tools
+
+Git downloads projects and their revision history. Open the address below in Edge. Download Git for Windows, x64 Setup. Run the installer. Confirm the publisher and keep the defaults, including Git from the command line. Wait for Finish before closing it.
+
+<https://git-scm.com/download/win>
+
+A **compiler** translates program text into machine instructions. A **linker** combines the compiled parts into a runnable program. Use the address below, select **Download Build Tools**, open the installer and allow it to start. Choose **Desktop development with C++**. Keep the recommended components, including Microsoft Visual C++ (MSVC) tools for x64/x86 and a Windows software development kit (SDK). These supply the linker and files needed to build Windows programs. Select **Install**, wait for completion and restart if requested.
+
+<https://visualstudio.microsoft.com/visual-cpp-build-tools/>
+
+#### 3. Install Rust and Python
+
+Rust builds the posim calculator. C3 prepares this lesson. From the first address below download the x64 Windows installer **rustup-init.exe**. Run it as your ordinary user. Choose the default installation. If it reports missing Microsoft tools, finish their installation before continuing. **rustup** manages Rust versions. **Cargo** builds and tests Rust programs.
+
+<https://rustup.rs/>
+
+At the next address choose **Python install manager** for Windows. Open the downloaded installer file ending in `.msix`, choose **Install** and finish the prompts. If Windows cannot open the package, install or update Microsoft's **App Installer** in Microsoft Store and try again.
+
+<https://www.python.org/downloads/windows/>
+
+> If an installer says a product is installed, keep it and check its version below. You do not need to remove a working installation.
+
+### 2 of 7 | Prepare a private project copy
+
+#### 4. Open PowerShell and check the tools
+
+Open **Start**, type **PowerShell** and open Windows PowerShell as your regular user. Paste one complete line at a time, press Enter and wait for the prompt to return. Stop on errors. If Python 3.14 is already available to `py -3.14`, omit only the installation line.
+
+```powershell
+git --version
+py install 3.14
+py -3.14 --version
+```
+
+If an older Python launcher rejects `py install`, use `pymanager install 3.14` from the Python install manager. **WinGet** is the Windows package installer supplied by App Installer. It installs FFmpeg to decode the movies and ffprobe to inspect the files. If both are present, omit this installation command.
+
+```powershell
+winget install --id Gyan.FFmpeg --exact --source winget
+```
+
+Review any prompts. After installation, close PowerShell and open a new ordinary PowerShell. The Rust target identifies the processor, system and build tools. The next settings select the Microsoft target for this window.
+
+```powershell
+ffmpeg -version
+ffprobe -version
+rustup toolchain install stable-x86_64-pc-windows-msvc
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+rustc -vV
+cargo --version
+```
+
+Require `host: x86_64-pc-windows-msvc`. If a program is missing, finish its installer and reopen PowerShell. Repeat the tool selection after reopening.
+
+#### 5. Download the project
+
+`$HOME` is your personal folder. Use a new folder named `KelvinC05` so that your other notebooks stay separate. If it already exists, choose a fresh name and substitute it everywhere in this procedure. Git calls this download a **clone**.
+
+```powershell
+Set-Location "$HOME"
+git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinC05
+Set-Location KelvinC05
+git rev-parse HEAD
+```
+
+Record the long identifier. It identifies the exact project revision for your experiment. Keep all numbered folders and the shared `support` folder together.
+
+#### 6. Check the processor before using the calculator
+
+The Windows calculator needs fused multiply-add, a processor operation that multiplies and adds with one rounding. The first line compiles a small Rust test. The second runs it. Stop if it prints `false`. Use a processor that prints `true`.
+
+```powershell
+'fn main(){println!("{}",std::is_x86_feature_detected!("fma"))}' | rustc - -o fma.exe
+.\fma.exe
+```
+
+### 3 of 7 | Prepare JupyterLab and the calculator
+
+#### 7. Install JupyterLab for this copy
+
+A **virtual environment** keeps Python packages in a private folder named `.venv`. The second command selects it for this window. Keep it open until shutdown. Check that the printed Python location includes `KelvinC05\.venv`. The package installer, pip, adds JupyterLab, the kernel support package and the notebook execution tool.
+
+```powershell
+py -3.14 -m venv .venv
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+python -c "import sys; print(sys.executable)"
+python -m pip install jupyterlab ipykernel nbconvert
+python -m pip check
+python -m jupyterlab --version
+```
+
+Expect **No broken requirements found** and a version number. Python runs these packages directly. There is no separate Python compilation step.
+
+#### 8. Build the correct rustSolveIt version
+
+The first two lines download this computer's calculator source into `.upstream`, a separate folder inside your project. Git selects the required folders and the exact tested revision. Run Cargo inside that directory so it reads the required Windows processor settings.
+
+```powershell
+$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+git clone --filter=blob:none --no-checkout "$repo" .upstream
+Set-Location .upstream
+git sparse-checkout set .cargo posim quantum physical_object
+git sparse-checkout add special_functions sundials_rs vendor jupyter
+git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+git rev-parse HEAD
+cargo build --release --locked -p posim
+Set-Location ..
+```
+
+Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+
+#### 9. Install the project tools
+
+Install the Windows x64 edition of **CMake** in `C:\Program Files\CMake`. CMake follows written rules to build or check files. This procedure used version 4.1.2.
+
+<https://cmake.org/download/>
+
+Use the Windows x64 release of **C3**, the programming language for this project. Extract the complete compiler package into `.c3` under your Windows home folder. The tested version is 0.8.7. Keep `c3c.exe`, `lib` and `c3c_rt` directly inside `.c3`.
+
+<https://github.com/c3lang/c3c/releases>
+
+### 4 of 7 | Compile and link the C3 project
+
+#### 10. Confirm the working folder and the tools
+
+Stay in PowerShell. A variable starting with `$` stores a value for this window. The `&` sign starts the program named by the following path. Run one line at a time. Stop if a command reports an error.
+
+```powershell
+Set-Location "$HOME\KelvinC05"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\c3-05-warming-climate'
+& $cm --version
+& "$HOME\.c3\c3c.exe" --version
+Get-Item "$HOME\.c3\lib","$HOME\.c3\c3c_rt"
+Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe
+```
+
+Expect the CMake and C3 versions and the listed files or directories. Here `-P` runs a CMake script. The compiler uses its installed library and built-in linker. The following command only builds the program. It requires no Ninja installation.
+
+```powershell
+& $cm -P "$project\CMakeLists.txt"
+if ($LASTEXITCODE) { throw 'CMake build failed' }
+Get-Item "$project\build\kelvin.exe"
+```
+
+Expect `kelvin.exe`. The option `-DRUN=` followed by an action instructs CMake to run that action after linking. Put the option before `-P`. A missing option builds only. An empty value starts the program with no arguments.
+
+#### 11. Check the model and create the notebook
+
+`tables` compares five calculated tables. `check` verifies the original saved results. `execute` runs new calculations. `media` checks the original artwork and movies. Require 21 replies and 10 numerical comparisons in the execution report.
+
+```powershell
+& $cm '-DRUN=tables' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=check' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=execute' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=media' -P "$project\CMakeLists.txt"
+```
+
+The `build` action replaces the generated notebook and media. Save any existing work separately first. `media-built` checks the new plots and every frame in the new movies.
+
+```powershell
+& $cm '-DRUN=build' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=media-built' -P "$project\CMakeLists.txt"
+Get-Item "$project\build\lesson.ipynb"
+```
+
+> Expect two 96-frame reports and a notebook in this project’s `build` folder. A failed comparison or a missing file must be resolved before opening JupyterLab.
+
+### 5 of 7 | Open JupyterLab and run every cell
+
+#### 12. Start the server
+
+A **server** sends the notebook to your browser. Start it from the same PowerShell window and keep the window open. The launcher connects the local calculator to this particular JupyterLab session.
+
+```powershell
+& $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
+```
+
+Wait for a browser tab. If necessary, copy the complete address starting with `http://localhost:` or `http://127.0.0.1:` from PowerShell to Edge. Keep the login token, the private text after `token=`, to yourself.
+
+Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
+
+The heading should end in `05-warming-climate`. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.
+
+#### 13. Confirm the calculation language
+
+Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though C3 produced the document.
+
+> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+
+#### 14. Produce new answers
+
+Use the fresh copy just built for this test. Click inside the notebook. Select **Edit > Clear Outputs of All Cells** and then **File > Save Notebook**. Confirm the old answers disappear. Preserve your own work separately before clearing any results.
+
+Choose **Run > Run All Cells**. A star indicates pending work. Wait until the status returns to **Idle**. On the first run, look for 3 code cells numbered 1 through 3 and 21 replies. Select **File > Save Notebook** and wait for saving to finish.
+
+To run one cell at a time, select it and press **Shift+Enter**. Work in order. To recover from an interruption, choose **Kernel > Restart Kernel and Run All Cells**. Save again.
+
+### 6 of 7 | Check the answers and the illustrations
+
+#### 15. Read the results in order
+
+Look for **21 replies** across 3 code cells. `let` stores a value and `def` defines a function. Messages ending in `set` or containing `defined` confirm these operations. They count as replies. The 10 numbers below omit those messages and are rounded to six significant digits. For example, the ending `e-05` means multiply by 0.00001.
+
+**Cell 1 / 5 replies**  Ratio of warm to initial water content under the assumed moisture relation.
+
+`1.26852`
+
+**Cell 2 / 9 replies**  Initial speed and two warm-case speeds in metres per second, then the threshold fractional change in squared dry speed per kelvin.
+
+`15     6.61432     16.1167     0.0503474`
+
+**Cell 3 / 7 replies**  Three peak rainfall departures in millimetres per day, the faster warm-case period in days and the equatorial width in kilometres.
+
+`3.61911     4.59092     3.21364     4.30884     837.095`
+
+> The two warm speeds describe alternative assumptions. Neither is a forecast for a particular year.
+
+#### 16. Inspect five pictures and play two videos
+
+**Diagrams**  Locate winds converging into a region. Then follow the subtraction of the heating contribution from the squared dry speed.
+
+**First graph and colour map**  Two calculated speeds begin together and separate as warming increases. Identify the wetter regions on the map.
+
+**Map video**  The two wet regions travel east. The pattern repeats after 4.309 simulated days.
+
+**Second graph and comparison video**  Compare rainfall departures for two dry-speed assumptions, with wind amplitude and moisture held equal between panels.
+
+Press the triangle on each player. Let each run from 0:00 to 0:08. The time printed inside each picture belongs to the model. If a player is blank, open the two files below directly in Edge from File Explorer. The paths start in the generated build folder.
+
+```text
+videos/wave.webm
+videos/profiles.webm
+```
+
+For a missing image, look in `figures` for `geometry.png`, `balance.png` and `field.png` and in `graphs` for `comparison.png` and `profiles.png`. Moving just the notebook breaks the paths to these files.
+
+Students can start with **High-school treatment**. For the mathematical assumptions, derivations and limits, read **Expert treatment**. Both lead to the same **Worked calculations**.
+
+### 7 of 7 | Check the saved file and return later
+
+#### 17. Save and shut down
+
+Choose **File > Save Notebook**. Wait for the unsaved indicator to disappear. Select **File > Shut Down** and confirm. Wait for the PowerShell prompt. Closing the browser tab alone leaves the server running.
+
+#### 18. Verify your saved notebook
+
+Run this command at the repository root in the same window. It checks the file you saved, the other 17 generated files and the properties of both videos. It leaves the saved copy unchanged.
+
+```powershell
+$check = '.\support\verification\c3-wolfram\Verify.cmake'
+& $cm "-DPROJECT=c3-05-warming-climate" -P $check
+if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+```
+
+Expect **PASS c3 05-warming-climate including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
+
+Repeat the scientific checks on the generated media if necessary. They test both curves and decode every frame in each eight-second video.
+
+```powershell
+& $cm '-DRUN=media-built' -P "$project\CMakeLists.txt"
+```
+
+#### 19. Open this same saved copy again
+
+In a new ordinary PowerShell window, enter each line. This starts the existing lesson. Repeating the `build` action would replace it.
+
+```powershell
+Set-Location "$HOME\KelvinC05"
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\c3-05-warming-climate'
+& $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
+```
+
+#### If a check fails
+
+Confirm the current folder contains the whole repository. If linking fails, use Visual Studio Installer to check the C++ tools and Windows SDK. If a video is missing, verify that `ffmpeg -version` and `ffprobe -version` work. Keep figures, graphs and videos beside the notebook in their folders.
+
+> If answers differ, preserve a copy with **File > Save Notebook As**. Check the kernel, run all cells in order with the original inputs and save. For a research record keep the two Git revisions, program versions, inputs, outputs and the comparison report. Edited inputs do not redraw the published illustrations.
+
+---
+
+## 05 Warming and rainfall with WolframScript
+
+### 1 of 7 | Install the required programs
+
+**Convectively coupled equatorial Kelvin waves in a warming climate.**  How do different assumptions about atmospheric warming change wave speed and rainfall?
+
+**Your file**  `wolfram-05-warming-climate/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+
+#### 1. Check the computer
+
+Use an internet connection and an account allowed to install software. Open **Start > Settings > System > About**. Under **System type** require 64-bit Windows 11 on an x64 processor from Intel or AMD. Keep Microsoft Edge available to play the videos.
+
+#### 2. Install Git and the Microsoft build tools
+
+Git downloads projects and their revision history. Open the address below in Edge. Download Git for Windows, x64 Setup. Run the installer. Confirm the publisher and keep the defaults, including Git from the command line. Wait for Finish before closing it.
+
+<https://git-scm.com/download/win>
+
+A **compiler** translates program text into machine instructions. A **linker** combines the compiled parts into a runnable program. Use the address below, select **Download Build Tools**, open the installer and allow it to start. Choose **Desktop development with C++**. Keep the recommended components, including Microsoft Visual C++ (MSVC) tools for x64/x86 and a Windows software development kit (SDK). These supply the linker and files needed to build Windows programs. Select **Install**, wait for completion and restart if requested.
+
+<https://visualstudio.microsoft.com/visual-cpp-build-tools/>
+
+#### 3. Install Rust and Python
+
+Rust builds the posim calculator. WolframScript prepares this lesson. From the first address below download the x64 Windows installer **rustup-init.exe**. Run it as your ordinary user. Choose the default installation. If it reports missing Microsoft tools, finish their installation before continuing. **rustup** manages Rust versions. **Cargo** builds and tests Rust programs.
+
+<https://rustup.rs/>
+
+At the next address choose **Python install manager** for Windows. Open the downloaded installer file ending in `.msix`, choose **Install** and finish the prompts. If Windows cannot open the package, install or update Microsoft's **App Installer** in Microsoft Store and try again.
+
+<https://www.python.org/downloads/windows/>
+
+> If an installer says a product is installed, keep it and check its version below. You do not need to remove a working installation.
+
+### 2 of 7 | Prepare a private project copy
+
+#### 4. Open PowerShell and check the tools
+
+Open **Start**, type **PowerShell** and open Windows PowerShell as your regular user. Paste one complete line at a time, press Enter and wait for the prompt to return. Stop on errors. If Python 3.14 is already available to `py -3.14`, omit only the installation line.
+
+```powershell
+git --version
+py install 3.14
+py -3.14 --version
+```
+
+If an older Python launcher rejects `py install`, use `pymanager install 3.14` from the Python install manager. **WinGet** is the Windows package installer supplied by App Installer. It installs FFmpeg to decode the movies and ffprobe to inspect the files. If both are present, omit this installation command.
+
+```powershell
+winget install --id Gyan.FFmpeg --exact --source winget
+```
+
+Review any prompts. After installation, close PowerShell and open a new ordinary PowerShell. The Rust target identifies the processor, system and build tools. The next settings select the Microsoft target for this window.
+
+```powershell
+ffmpeg -version
+ffprobe -version
+rustup toolchain install stable-x86_64-pc-windows-msvc
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+rustc -vV
+cargo --version
+```
+
+Require `host: x86_64-pc-windows-msvc`. If a program is missing, finish its installer and reopen PowerShell. Repeat the tool selection after reopening.
+
+#### 5. Download the project
+
+`$HOME` is your personal folder. Use a new folder named `KelvinW05` so that your other notebooks stay separate. If it already exists, choose a fresh name and substitute it everywhere in this procedure. Git calls this download a **clone**.
+
+```powershell
+Set-Location "$HOME"
+git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinW05
+Set-Location KelvinW05
+git rev-parse HEAD
+```
+
+Record the long identifier. It identifies the exact project revision for your experiment. Keep all numbered folders and the shared `support` folder together.
+
+#### 6. Check the processor before using the calculator
+
+The Windows calculator needs fused multiply-add, a processor operation that multiplies and adds with one rounding. The first line compiles a small Rust test. The second runs it. Stop if it prints `false`. Use a processor that prints `true`.
+
+```powershell
+'fn main(){println!("{}",std::is_x86_feature_detected!("fma"))}' | rustc - -o fma.exe
+.\fma.exe
+```
+
+### 3 of 7 | Prepare JupyterLab and the calculator
+
+#### 7. Install JupyterLab for this copy
+
+A **virtual environment** keeps Python packages in a private folder named `.venv`. The second command selects it for this window. Keep it open until shutdown. Check that the printed Python location includes `KelvinW05\.venv`. The package installer, pip, adds JupyterLab, the kernel support package and the notebook execution tool.
+
+```powershell
+py -3.14 -m venv .venv
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+python -c "import sys; print(sys.executable)"
+python -m pip install jupyterlab ipykernel nbconvert
+python -m pip check
+python -m jupyterlab --version
+```
+
+Expect **No broken requirements found** and a version number. Python runs these packages directly. There is no separate Python compilation step.
+
+#### 8. Build the correct rustSolveIt version
+
+The first two lines download this computer's calculator source into `.upstream`, a separate folder inside your project. Git selects the required folders and the exact tested revision. Run Cargo inside that directory so it reads the required Windows processor settings.
+
+```powershell
+$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+git clone --filter=blob:none --no-checkout "$repo" .upstream
+Set-Location .upstream
+git sparse-checkout set .cargo posim quantum physical_object
+git sparse-checkout add special_functions sundials_rs vendor jupyter
+git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+git rev-parse HEAD
+cargo build --release --locked -p posim
+Set-Location ..
+```
+
+Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+
+#### 9. Install the project tools
+
+Install the Windows x64 edition of **CMake** in `C:\Program Files\CMake`. CMake follows written rules to build or check files. This procedure used version 4.1.2.
+
+<https://cmake.org/download/>
+
+Install **Wolfram** for Windows with the local engine and WolframScript. Use the installer from your licensed Wolfram account. Start the desktop program and complete activation. This procedure used version 15.0.1. WolframScript runs the project locally.
+
+<https://account.wolfram.com/>
+
+### 4 of 7 | Run the Wolfram Language project
+
+#### 10. Confirm the working folder and the tools
+
+Stay in PowerShell. A variable starting with `$` stores a value for this window. The `&` sign starts the program named by the following path. Run one line at a time. Stop if a command reports an error.
+
+```powershell
+Set-Location "$HOME\KelvinW05"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\wolfram-05-warming-climate'
+& $cm --version
+$ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
+& $ws -local -code '$Version'
+Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe
+```
+
+Expect the CMake and Windows Wolfram versions and both files. If Wolfram requests activation, finish it before continuing. The `-script` option starts the local program in `main.wls`. Its next argument selects the action. Keep the relative script path shown below. An absolute script path containing a space can make WolframScript print Get::noopen and still return zero. Stop if that message appears. The script needs no separate compilation. CMake checks the saved notebook.
+
+#### 11. Check the model and create the notebook
+
+`tables` compares five calculated tables. `check` verifies the original saved results. `execute` runs new calculations. `media` checks the original artwork and movies. Require 21 replies and 10 numerical comparisons in the execution report.
+
+```powershell
+& $ws -script "$project\main.wls" tables
+& $ws -script "$project\main.wls" check
+& $ws -script "$project\main.wls" execute
+& $ws -script "$project\main.wls" media
+```
+
+The `build` action replaces the generated notebook and media. Save any existing work separately first. `media-built` checks the new plots and every frame in the new movies.
+
+```powershell
+& $ws -script "$project\main.wls" build
+& $ws -script "$project\main.wls" media-built
+Get-Item "$project\build\lesson.ipynb"
+```
+
+> Expect two 96-frame reports and a notebook in this project’s `build` folder. A failed comparison or a missing file must be resolved before opening JupyterLab.
+
+### 5 of 7 | Open JupyterLab and run every cell
+
+#### 12. Start the server
+
+A **server** sends the notebook to your browser. Start it from the same PowerShell window and keep the window open. The launcher connects the local calculator to this particular JupyterLab session.
+
+```powershell
+& $ws -script "$project\main.wls" lab
+```
+
+Wait for a browser tab. If necessary, copy the complete address starting with `http://localhost:` or `http://127.0.0.1:` from PowerShell to Edge. Keep the login token, the private text after `token=`, to yourself.
+
+Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
+
+The heading should end in `05-warming-climate`. Its opening instructions describe the original Rust project. For this copy keep using the WolframScript commands printed here.
+
+#### 13. Confirm the calculation language
+
+Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though WolframScript produced the document.
+
+> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+
+#### 14. Produce new answers
+
+Use the fresh copy just built for this test. Click inside the notebook. Select **Edit > Clear Outputs of All Cells** and then **File > Save Notebook**. Confirm the old answers disappear. Preserve your own work separately before clearing any results.
+
+Choose **Run > Run All Cells**. A star indicates pending work. Wait until the status returns to **Idle**. On the first run, look for 3 code cells numbered 1 through 3 and 21 replies. Select **File > Save Notebook** and wait for saving to finish.
+
+To run one cell at a time, select it and press **Shift+Enter**. Work in order. To recover from an interruption, choose **Kernel > Restart Kernel and Run All Cells**. Save again.
+
+### 6 of 7 | Check the answers and the illustrations
+
+#### 15. Read the results in order
+
+Look for **21 replies** across 3 code cells. `let` stores a value and `def` defines a function. Messages ending in `set` or containing `defined` confirm these operations. They count as replies. The 10 numbers below omit those messages and are rounded to six significant digits. For example, the ending `e-05` means multiply by 0.00001.
+
+**Cell 1 / 5 replies**  Ratio of warm to initial water content under the assumed moisture relation.
+
+`1.26852`
+
+**Cell 2 / 9 replies**  Initial speed and two warm-case speeds in metres per second, then the threshold fractional change in squared dry speed per kelvin.
+
+`15     6.61432     16.1167     0.0503474`
+
+**Cell 3 / 7 replies**  Three peak rainfall departures in millimetres per day, the faster warm-case period in days and the equatorial width in kilometres.
+
+`3.61911     4.59092     3.21364     4.30884     837.095`
+
+> The two warm speeds describe alternative assumptions. Neither is a forecast for a particular year.
+
+#### 16. Inspect five pictures and play two videos
+
+**Diagrams**  Locate winds converging into a region. Then follow the subtraction of the heating contribution from the squared dry speed.
+
+**First graph and colour map**  Two calculated speeds begin together and separate as warming increases. Identify the wetter regions on the map.
+
+**Map video**  The two wet regions travel east. The pattern repeats after 4.309 simulated days.
+
+**Second graph and comparison video**  Compare rainfall departures for two dry-speed assumptions, with wind amplitude and moisture held equal between panels.
+
+Press the triangle on each player. Let each run from 0:00 to 0:08. The time printed inside each picture belongs to the model. If a player is blank, open the two files below directly in Edge from File Explorer. The paths start in the generated build folder.
+
+```text
+videos/wave.webm
+videos/profiles.webm
+```
+
+For a missing image, look in `figures` for `geometry.png`, `balance.png` and `field.png` and in `graphs` for `comparison.png` and `profiles.png`. Moving just the notebook breaks the paths to these files.
+
+Students can start with **High-school treatment**. For the mathematical assumptions, derivations and limits, read **Expert treatment**. Both lead to the same **Worked calculations**.
+
+### 7 of 7 | Check the saved file and return later
+
+#### 17. Save and shut down
+
+Choose **File > Save Notebook**. Wait for the unsaved indicator to disappear. Select **File > Shut Down** and confirm. Wait for the PowerShell prompt. Closing the browser tab alone leaves the server running.
+
+#### 18. Verify your saved notebook
+
+Run this command at the repository root in the same window. It checks the file you saved, the other 17 generated files and the properties of both videos. It leaves the saved copy unchanged.
+
+```powershell
+$check = '.\support\verification\c3-wolfram\Verify.cmake'
+& $cm "-DPROJECT=wolfram-05-warming-climate" -P $check
+if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+```
+
+Expect **PASS wolfram 05-warming-climate including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
+
+Repeat the scientific checks on the generated media if necessary. They test both curves and decode every frame in each eight-second video.
+
+```powershell
+& $ws -script "$project\main.wls" media-built
+```
+
+#### 19. Open this same saved copy again
+
+In a new ordinary PowerShell window, enter each line. This starts the existing lesson. Repeating the `build` action would replace it.
+
+```powershell
+Set-Location "$HOME\KelvinW05"
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+$ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
+$project = '.\wolfram-05-warming-climate'
+& $ws -script "$project\main.wls" lab
+```
+
+#### If a check fails
+
+Confirm the current folder contains the whole repository. If linking fails, use Visual Studio Installer to check the C++ tools and Windows SDK. If a video is missing, verify that `ffmpeg -version` and `ffprobe -version` work. Keep figures, graphs and videos beside the notebook in their folders.
+
+> If answers differ, preserve a copy with **File > Save Notebook As**. Check the kernel, run all cells in order with the original inputs and save. For a research record keep the two Git revisions, program versions, inputs, outputs and the comparison report. Edited inputs do not redraw the published illustrations.
+
+---
+
+## 06 Fjords and lakes with C3
+
+### 1 of 7 | Install the required programs
+
+**Internal Kelvin waves, mean currents and mixing in fjords and lakes.**  How much of a wave's energy is lost along a shore, and what can that imply for currents and mixing?
+
+**Your file**  `c3-06-fjords-lakes/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+
+#### 1. Check the computer
+
+Use an internet connection and an account allowed to install software. Open **Start > Settings > System > About**. Under **System type** require 64-bit Windows 11 on an x64 processor from Intel or AMD. Keep Microsoft Edge available to play the videos.
+
+#### 2. Install Git and the Microsoft build tools
+
+Git downloads projects and their revision history. Open the address below in Edge. Download Git for Windows, x64 Setup. Run the installer. Confirm the publisher and keep the defaults, including Git from the command line. Wait for Finish before closing it.
+
+<https://git-scm.com/download/win>
+
+A **compiler** translates program text into machine instructions. A **linker** combines the compiled parts into a runnable program. Use the address below, select **Download Build Tools**, open the installer and allow it to start. Choose **Desktop development with C++**. Keep the recommended components, including Microsoft Visual C++ (MSVC) tools for x64/x86 and a Windows software development kit (SDK). These supply the linker and files needed to build Windows programs. Select **Install**, wait for completion and restart if requested.
+
+<https://visualstudio.microsoft.com/visual-cpp-build-tools/>
+
+#### 3. Install Rust and Python
+
+Rust builds the posim calculator. C3 prepares this lesson. From the first address below download the x64 Windows installer **rustup-init.exe**. Run it as your ordinary user. Choose the default installation. If it reports missing Microsoft tools, finish their installation before continuing. **rustup** manages Rust versions. **Cargo** builds and tests Rust programs.
+
+<https://rustup.rs/>
+
+At the next address choose **Python install manager** for Windows. Open the downloaded installer file ending in `.msix`, choose **Install** and finish the prompts. If Windows cannot open the package, install or update Microsoft's **App Installer** in Microsoft Store and try again.
+
+<https://www.python.org/downloads/windows/>
+
+> If an installer says a product is installed, keep it and check its version below. You do not need to remove a working installation.
+
+### 2 of 7 | Prepare a private project copy
+
+#### 4. Open PowerShell and check the tools
+
+Open **Start**, type **PowerShell** and open Windows PowerShell as your regular user. Paste one complete line at a time, press Enter and wait for the prompt to return. Stop on errors. If Python 3.14 is already available to `py -3.14`, omit only the installation line.
+
+```powershell
+git --version
+py install 3.14
+py -3.14 --version
+```
+
+If an older Python launcher rejects `py install`, use `pymanager install 3.14` from the Python install manager. **WinGet** is the Windows package installer supplied by App Installer. It installs FFmpeg to decode the movies and ffprobe to inspect the files. If both are present, omit this installation command.
+
+```powershell
+winget install --id Gyan.FFmpeg --exact --source winget
+```
+
+Review any prompts. After installation, close PowerShell and open a new ordinary PowerShell. The Rust target identifies the processor, system and build tools. The next settings select the Microsoft target for this window.
+
+```powershell
+ffmpeg -version
+ffprobe -version
+rustup toolchain install stable-x86_64-pc-windows-msvc
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+rustc -vV
+cargo --version
+```
+
+Require `host: x86_64-pc-windows-msvc`. If a program is missing, finish its installer and reopen PowerShell. Repeat the tool selection after reopening.
+
+#### 5. Download the project
+
+`$HOME` is your personal folder. Use a new folder named `KelvinC06` so that your other notebooks stay separate. If it already exists, choose a fresh name and substitute it everywhere in this procedure. Git calls this download a **clone**.
+
+```powershell
+Set-Location "$HOME"
+git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinC06
+Set-Location KelvinC06
+git rev-parse HEAD
+```
+
+Record the long identifier. It identifies the exact project revision for your experiment. Keep all numbered folders and the shared `support` folder together.
+
+#### 6. Check the processor before using the calculator
+
+The Windows calculator needs fused multiply-add, a processor operation that multiplies and adds with one rounding. The first line compiles a small Rust test. The second runs it. Stop if it prints `false`. Use a processor that prints `true`.
+
+```powershell
+'fn main(){println!("{}",std::is_x86_feature_detected!("fma"))}' | rustc - -o fma.exe
+.\fma.exe
+```
+
+### 3 of 7 | Prepare JupyterLab and the calculator
+
+#### 7. Install JupyterLab for this copy
+
+A **virtual environment** keeps Python packages in a private folder named `.venv`. The second command selects it for this window. Keep it open until shutdown. Check that the printed Python location includes `KelvinC06\.venv`. The package installer, pip, adds JupyterLab, the kernel support package and the notebook execution tool.
+
+```powershell
+py -3.14 -m venv .venv
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+python -c "import sys; print(sys.executable)"
+python -m pip install jupyterlab ipykernel nbconvert
+python -m pip check
+python -m jupyterlab --version
+```
+
+Expect **No broken requirements found** and a version number. Python runs these packages directly. There is no separate Python compilation step.
+
+#### 8. Build the correct rustSolveIt version
+
+The first two lines download this computer's calculator source into `.upstream`, a separate folder inside your project. Git selects the required folders and the exact tested revision. Run Cargo inside that directory so it reads the required Windows processor settings.
+
+```powershell
+$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+git clone --filter=blob:none --no-checkout "$repo" .upstream
+Set-Location .upstream
+git sparse-checkout set .cargo posim quantum physical_object
+git sparse-checkout add special_functions sundials_rs vendor jupyter
+git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+git rev-parse HEAD
+cargo build --release --locked -p posim
+Set-Location ..
+```
+
+Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+
+#### 9. Install the project tools
+
+Install the Windows x64 edition of **CMake** in `C:\Program Files\CMake`. CMake follows written rules to build or check files. This procedure used version 4.1.2.
+
+<https://cmake.org/download/>
+
+Use the Windows x64 release of **C3**, the programming language for this project. Extract the complete compiler package into `.c3` under your Windows home folder. The tested version is 0.8.7. Keep `c3c.exe`, `lib` and `c3c_rt` directly inside `.c3`.
+
+<https://github.com/c3lang/c3c/releases>
+
+### 4 of 7 | Compile and link the C3 project
+
+#### 10. Confirm the working folder and the tools
+
+Stay in PowerShell. A variable starting with `$` stores a value for this window. The `&` sign starts the program named by the following path. Run one line at a time. Stop if a command reports an error.
+
+```powershell
+Set-Location "$HOME\KelvinC06"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\c3-06-fjords-lakes'
+& $cm --version
+& "$HOME\.c3\c3c.exe" --version
+Get-Item "$HOME\.c3\lib","$HOME\.c3\c3c_rt"
+Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe
+```
+
+Expect the CMake and C3 versions and the listed files or directories. Here `-P` runs a CMake script. The compiler uses its installed library and built-in linker. The following command only builds the program. It requires no Ninja installation.
+
+```powershell
+& $cm -P "$project\CMakeLists.txt"
+if ($LASTEXITCODE) { throw 'CMake build failed' }
+Get-Item "$project\build\kelvin.exe"
+```
+
+Expect `kelvin.exe`. The option `-DRUN=` followed by an action instructs CMake to run that action after linking. Put the option before `-P`. A missing option builds only. An empty value starts the program with no arguments.
+
+#### 11. Check the model and create the notebook
+
+`tables` compares five calculated tables. `check` verifies the original saved results. `execute` runs new calculations. `media` checks the original artwork and movies. Require 33 replies and 16 numerical comparisons in the execution report.
+
+```powershell
+& $cm '-DRUN=tables' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=check' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=execute' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=media' -P "$project\CMakeLists.txt"
+```
+
+The `build` action replaces the generated notebook and media. Save any existing work separately first. `media-built` checks the new plots and every frame in the new movies.
+
+```powershell
+& $cm '-DRUN=build' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=media-built' -P "$project\CMakeLists.txt"
+Get-Item "$project\build\lesson.ipynb"
+```
+
+> Expect two 96-frame reports and a notebook in this project’s `build` folder. A failed comparison or a missing file must be resolved before opening JupyterLab.
+
+### 5 of 7 | Open JupyterLab and run every cell
+
+#### 12. Start the server
+
+A **server** sends the notebook to your browser. Start it from the same PowerShell window and keep the window open. The launcher connects the local calculator to this particular JupyterLab session.
+
+```powershell
+& $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
+```
+
+Wait for a browser tab. If necessary, copy the complete address starting with `http://localhost:` or `http://127.0.0.1:` from PowerShell to Edge. Keep the login token, the private text after `token=`, to yourself.
+
+Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
+
+The heading should end in `06-fjords-lakes`. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.
+
+#### 13. Confirm the calculation language
+
+Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though C3 produced the document.
+
+> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+
+#### 14. Produce new answers
+
+Use the fresh copy just built for this test. Click inside the notebook. Select **Edit > Clear Outputs of All Cells** and then **File > Save Notebook**. Confirm the old answers disappear. Preserve your own work separately before clearing any results.
+
+Choose **Run > Run All Cells**. A star indicates pending work. Wait until the status returns to **Idle**. On the first run, look for 4 code cells numbered 1 through 4 and 33 replies. Select **File > Save Notebook** and wait for saving to finish.
+
+To run one cell at a time, select it and press **Shift+Enter**. Work in order. To recover from an interruption, choose **Kernel > Restart Kernel and Run All Cells**. Save again.
+
+### 6 of 7 | Check the answers and the illustrations
+
+#### 15. Read the results in order
+
+Look for **33 replies** across 4 code cells. `let` stores a value and `def` defines a function. Messages ending in `set` or containing `defined` confirm these operations. They count as replies. The 16 numbers below omit those messages and are rounded to six significant digits. For example, the ending `e-05` means multiply by 0.00001.
+
+**Cell 1 / 7 replies**  Fjord and lake speeds in metres per second, then their respective offshore decay distances in kilometres.
+
+`0.6     0.282843     5     2.82843`
+
+**Cell 2 / 9 replies**  Two source energies in joules per square metre followed by two local loss rates in watts per square metre.
+
+`23.0625     1.8     0.000691875     1.69706e-05`
+
+**Cell 3 / 8 replies**  Mean source currents in millimetres per second, first in the fjord and then in the lake.
+
+`6.075     0.648`
+
+**Cell 4 / 9 replies**  Two dissipation rates in watts per kilogram, two diffusivities in square metres per second and two fractions of energy flux lost over 40 kilometres.
+
+`6.99565e-08     3.53148e-09     5.59652e-06     2.82519e-07     0.864665     0.736403`
+
+> The last two numbers are the fractions lost in the fjord and lake, respectively. The final value is about 73.64 percent.
+
+#### 16. Inspect five pictures and play two videos
+
+**Diagrams**  Identify the shorelines in both basins. Trace the division of incoming wave power between the current and other losses.
+
+**First graph and colour map**  Both currents decrease along the shore. Identify the stronger fjord current and the red band in the map.
+
+**Map video**  The red band travels inland and weakens over a simulated 12-hour cycle.
+
+**Second graph and comparison video**  Compare the downward displacement relative to its source value. Watch the lake wave approach the source again.
+
+Press the triangle on each player. Let each run from 0:00 to 0:08. The time printed inside each picture belongs to the model. If a player is blank, open the two files below directly in Edge from File Explorer. The paths start in the generated build folder.
+
+```text
+videos/wave.webm
+videos/profiles.webm
+```
+
+For a missing image, look in `figures` for `geometry.png`, `balance.png` and `field.png` and in `graphs` for `comparison.png` and `profiles.png`. Moving just the notebook breaks the paths to these files.
+
+Students can start with **High-school treatment**. For the mathematical assumptions, derivations and limits, read **Expert treatment**. Both lead to the same **Worked calculations**.
+
+### 7 of 7 | Check the saved file and return later
+
+#### 17. Save and shut down
+
+Choose **File > Save Notebook**. Wait for the unsaved indicator to disappear. Select **File > Shut Down** and confirm. Wait for the PowerShell prompt. Closing the browser tab alone leaves the server running.
+
+#### 18. Verify your saved notebook
+
+Run this command at the repository root in the same window. It checks the file you saved, the other 17 generated files and the properties of both videos. It leaves the saved copy unchanged.
+
+```powershell
+$check = '.\support\verification\c3-wolfram\Verify.cmake'
+& $cm "-DPROJECT=c3-06-fjords-lakes" -P $check
+if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+```
+
+Expect **PASS c3 06-fjords-lakes including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
+
+Repeat the scientific checks on the generated media if necessary. They test both curves and decode every frame in each eight-second video.
+
+```powershell
+& $cm '-DRUN=media-built' -P "$project\CMakeLists.txt"
+```
+
+#### 19. Open this same saved copy again
+
+In a new ordinary PowerShell window, enter each line. This starts the existing lesson. Repeating the `build` action would replace it.
+
+```powershell
+Set-Location "$HOME\KelvinC06"
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\c3-06-fjords-lakes'
+& $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
+```
+
+#### If a check fails
+
+Confirm the current folder contains the whole repository. If linking fails, use Visual Studio Installer to check the C++ tools and Windows SDK. If a video is missing, verify that `ffmpeg -version` and `ffprobe -version` work. Keep figures, graphs and videos beside the notebook in their folders.
+
+> If answers differ, preserve a copy with **File > Save Notebook As**. Check the kernel, run all cells in order with the original inputs and save. For a research record keep the two Git revisions, program versions, inputs, outputs and the comparison report. Edited inputs do not redraw the published illustrations.
+
+---
+
+## 06 Fjords and lakes with WolframScript
+
+### 1 of 7 | Install the required programs
+
+**Internal Kelvin waves, mean currents and mixing in fjords and lakes.**  How much of a wave's energy is lost along a shore, and what can that imply for currents and mixing?
+
+**Your file**  `wolfram-06-fjords-lakes/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+
+#### 1. Check the computer
+
+Use an internet connection and an account allowed to install software. Open **Start > Settings > System > About**. Under **System type** require 64-bit Windows 11 on an x64 processor from Intel or AMD. Keep Microsoft Edge available to play the videos.
+
+#### 2. Install Git and the Microsoft build tools
+
+Git downloads projects and their revision history. Open the address below in Edge. Download Git for Windows, x64 Setup. Run the installer. Confirm the publisher and keep the defaults, including Git from the command line. Wait for Finish before closing it.
+
+<https://git-scm.com/download/win>
+
+A **compiler** translates program text into machine instructions. A **linker** combines the compiled parts into a runnable program. Use the address below, select **Download Build Tools**, open the installer and allow it to start. Choose **Desktop development with C++**. Keep the recommended components, including Microsoft Visual C++ (MSVC) tools for x64/x86 and a Windows software development kit (SDK). These supply the linker and files needed to build Windows programs. Select **Install**, wait for completion and restart if requested.
+
+<https://visualstudio.microsoft.com/visual-cpp-build-tools/>
+
+#### 3. Install Rust and Python
+
+Rust builds the posim calculator. WolframScript prepares this lesson. From the first address below download the x64 Windows installer **rustup-init.exe**. Run it as your ordinary user. Choose the default installation. If it reports missing Microsoft tools, finish their installation before continuing. **rustup** manages Rust versions. **Cargo** builds and tests Rust programs.
+
+<https://rustup.rs/>
+
+At the next address choose **Python install manager** for Windows. Open the downloaded installer file ending in `.msix`, choose **Install** and finish the prompts. If Windows cannot open the package, install or update Microsoft's **App Installer** in Microsoft Store and try again.
+
+<https://www.python.org/downloads/windows/>
+
+> If an installer says a product is installed, keep it and check its version below. You do not need to remove a working installation.
+
+### 2 of 7 | Prepare a private project copy
+
+#### 4. Open PowerShell and check the tools
+
+Open **Start**, type **PowerShell** and open Windows PowerShell as your regular user. Paste one complete line at a time, press Enter and wait for the prompt to return. Stop on errors. If Python 3.14 is already available to `py -3.14`, omit only the installation line.
+
+```powershell
+git --version
+py install 3.14
+py -3.14 --version
+```
+
+If an older Python launcher rejects `py install`, use `pymanager install 3.14` from the Python install manager. **WinGet** is the Windows package installer supplied by App Installer. It installs FFmpeg to decode the movies and ffprobe to inspect the files. If both are present, omit this installation command.
+
+```powershell
+winget install --id Gyan.FFmpeg --exact --source winget
+```
+
+Review any prompts. After installation, close PowerShell and open a new ordinary PowerShell. The Rust target identifies the processor, system and build tools. The next settings select the Microsoft target for this window.
+
+```powershell
+ffmpeg -version
+ffprobe -version
+rustup toolchain install stable-x86_64-pc-windows-msvc
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+rustc -vV
+cargo --version
+```
+
+Require `host: x86_64-pc-windows-msvc`. If a program is missing, finish its installer and reopen PowerShell. Repeat the tool selection after reopening.
+
+#### 5. Download the project
+
+`$HOME` is your personal folder. Use a new folder named `KelvinW06` so that your other notebooks stay separate. If it already exists, choose a fresh name and substitute it everywhere in this procedure. Git calls this download a **clone**.
+
+```powershell
+Set-Location "$HOME"
+git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinW06
+Set-Location KelvinW06
+git rev-parse HEAD
+```
+
+Record the long identifier. It identifies the exact project revision for your experiment. Keep all numbered folders and the shared `support` folder together.
+
+#### 6. Check the processor before using the calculator
+
+The Windows calculator needs fused multiply-add, a processor operation that multiplies and adds with one rounding. The first line compiles a small Rust test. The second runs it. Stop if it prints `false`. Use a processor that prints `true`.
+
+```powershell
+'fn main(){println!("{}",std::is_x86_feature_detected!("fma"))}' | rustc - -o fma.exe
+.\fma.exe
+```
+
+### 3 of 7 | Prepare JupyterLab and the calculator
+
+#### 7. Install JupyterLab for this copy
+
+A **virtual environment** keeps Python packages in a private folder named `.venv`. The second command selects it for this window. Keep it open until shutdown. Check that the printed Python location includes `KelvinW06\.venv`. The package installer, pip, adds JupyterLab, the kernel support package and the notebook execution tool.
+
+```powershell
+py -3.14 -m venv .venv
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+python -c "import sys; print(sys.executable)"
+python -m pip install jupyterlab ipykernel nbconvert
+python -m pip check
+python -m jupyterlab --version
+```
+
+Expect **No broken requirements found** and a version number. Python runs these packages directly. There is no separate Python compilation step.
+
+#### 8. Build the correct rustSolveIt version
+
+The first two lines download this computer's calculator source into `.upstream`, a separate folder inside your project. Git selects the required folders and the exact tested revision. Run Cargo inside that directory so it reads the required Windows processor settings.
+
+```powershell
+$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+git clone --filter=blob:none --no-checkout "$repo" .upstream
+Set-Location .upstream
+git sparse-checkout set .cargo posim quantum physical_object
+git sparse-checkout add special_functions sundials_rs vendor jupyter
+git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+git rev-parse HEAD
+cargo build --release --locked -p posim
+Set-Location ..
+```
+
+Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+
+#### 9. Install the project tools
+
+Install the Windows x64 edition of **CMake** in `C:\Program Files\CMake`. CMake follows written rules to build or check files. This procedure used version 4.1.2.
+
+<https://cmake.org/download/>
+
+Install **Wolfram** for Windows with the local engine and WolframScript. Use the installer from your licensed Wolfram account. Start the desktop program and complete activation. This procedure used version 15.0.1. WolframScript runs the project locally.
+
+<https://account.wolfram.com/>
+
+### 4 of 7 | Run the Wolfram Language project
+
+#### 10. Confirm the working folder and the tools
+
+Stay in PowerShell. A variable starting with `$` stores a value for this window. The `&` sign starts the program named by the following path. Run one line at a time. Stop if a command reports an error.
+
+```powershell
+Set-Location "$HOME\KelvinW06"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\wolfram-06-fjords-lakes'
+& $cm --version
+$ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
+& $ws -local -code '$Version'
+Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe
+```
+
+Expect the CMake and Windows Wolfram versions and both files. If Wolfram requests activation, finish it before continuing. The `-script` option starts the local program in `main.wls`. Its next argument selects the action. Keep the relative script path shown below. An absolute script path containing a space can make WolframScript print Get::noopen and still return zero. Stop if that message appears. The script needs no separate compilation. CMake checks the saved notebook.
+
+#### 11. Check the model and create the notebook
+
+`tables` compares five calculated tables. `check` verifies the original saved results. `execute` runs new calculations. `media` checks the original artwork and movies. Require 33 replies and 16 numerical comparisons in the execution report.
+
+```powershell
+& $ws -script "$project\main.wls" tables
+& $ws -script "$project\main.wls" check
+& $ws -script "$project\main.wls" execute
+& $ws -script "$project\main.wls" media
+```
+
+The `build` action replaces the generated notebook and media. Save any existing work separately first. `media-built` checks the new plots and every frame in the new movies.
+
+```powershell
+& $ws -script "$project\main.wls" build
+& $ws -script "$project\main.wls" media-built
+Get-Item "$project\build\lesson.ipynb"
+```
+
+> Expect two 96-frame reports and a notebook in this project’s `build` folder. A failed comparison or a missing file must be resolved before opening JupyterLab.
+
+### 5 of 7 | Open JupyterLab and run every cell
+
+#### 12. Start the server
+
+A **server** sends the notebook to your browser. Start it from the same PowerShell window and keep the window open. The launcher connects the local calculator to this particular JupyterLab session.
+
+```powershell
+& $ws -script "$project\main.wls" lab
+```
+
+Wait for a browser tab. If necessary, copy the complete address starting with `http://localhost:` or `http://127.0.0.1:` from PowerShell to Edge. Keep the login token, the private text after `token=`, to yourself.
+
+Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
+
+The heading should end in `06-fjords-lakes`. Its opening instructions describe the original Rust project. For this copy keep using the WolframScript commands printed here.
+
+#### 13. Confirm the calculation language
+
+Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though WolframScript produced the document.
+
+> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+
+#### 14. Produce new answers
+
+Use the fresh copy just built for this test. Click inside the notebook. Select **Edit > Clear Outputs of All Cells** and then **File > Save Notebook**. Confirm the old answers disappear. Preserve your own work separately before clearing any results.
+
+Choose **Run > Run All Cells**. A star indicates pending work. Wait until the status returns to **Idle**. On the first run, look for 4 code cells numbered 1 through 4 and 33 replies. Select **File > Save Notebook** and wait for saving to finish.
+
+To run one cell at a time, select it and press **Shift+Enter**. Work in order. To recover from an interruption, choose **Kernel > Restart Kernel and Run All Cells**. Save again.
+
+### 6 of 7 | Check the answers and the illustrations
+
+#### 15. Read the results in order
+
+Look for **33 replies** across 4 code cells. `let` stores a value and `def` defines a function. Messages ending in `set` or containing `defined` confirm these operations. They count as replies. The 16 numbers below omit those messages and are rounded to six significant digits. For example, the ending `e-05` means multiply by 0.00001.
+
+**Cell 1 / 7 replies**  Fjord and lake speeds in metres per second, then their respective offshore decay distances in kilometres.
+
+`0.6     0.282843     5     2.82843`
+
+**Cell 2 / 9 replies**  Two source energies in joules per square metre followed by two local loss rates in watts per square metre.
+
+`23.0625     1.8     0.000691875     1.69706e-05`
+
+**Cell 3 / 8 replies**  Mean source currents in millimetres per second, first in the fjord and then in the lake.
+
+`6.075     0.648`
+
+**Cell 4 / 9 replies**  Two dissipation rates in watts per kilogram, two diffusivities in square metres per second and two fractions of energy flux lost over 40 kilometres.
+
+`6.99565e-08     3.53148e-09     5.59652e-06     2.82519e-07     0.864665     0.736403`
+
+> The last two numbers are the fractions lost in the fjord and lake, respectively. The final value is about 73.64 percent.
+
+#### 16. Inspect five pictures and play two videos
+
+**Diagrams**  Identify the shorelines in both basins. Trace the division of incoming wave power between the current and other losses.
+
+**First graph and colour map**  Both currents decrease along the shore. Identify the stronger fjord current and the red band in the map.
+
+**Map video**  The red band travels inland and weakens over a simulated 12-hour cycle.
+
+**Second graph and comparison video**  Compare the downward displacement relative to its source value. Watch the lake wave approach the source again.
+
+Press the triangle on each player. Let each run from 0:00 to 0:08. The time printed inside each picture belongs to the model. If a player is blank, open the two files below directly in Edge from File Explorer. The paths start in the generated build folder.
+
+```text
+videos/wave.webm
+videos/profiles.webm
+```
+
+For a missing image, look in `figures` for `geometry.png`, `balance.png` and `field.png` and in `graphs` for `comparison.png` and `profiles.png`. Moving just the notebook breaks the paths to these files.
+
+Students can start with **High-school treatment**. For the mathematical assumptions, derivations and limits, read **Expert treatment**. Both lead to the same **Worked calculations**.
+
+### 7 of 7 | Check the saved file and return later
+
+#### 17. Save and shut down
+
+Choose **File > Save Notebook**. Wait for the unsaved indicator to disappear. Select **File > Shut Down** and confirm. Wait for the PowerShell prompt. Closing the browser tab alone leaves the server running.
+
+#### 18. Verify your saved notebook
+
+Run this command at the repository root in the same window. It checks the file you saved, the other 17 generated files and the properties of both videos. It leaves the saved copy unchanged.
+
+```powershell
+$check = '.\support\verification\c3-wolfram\Verify.cmake'
+& $cm "-DPROJECT=wolfram-06-fjords-lakes" -P $check
+if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+```
+
+Expect **PASS wolfram 06-fjords-lakes including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
+
+Repeat the scientific checks on the generated media if necessary. They test both curves and decode every frame in each eight-second video.
+
+```powershell
+& $ws -script "$project\main.wls" media-built
+```
+
+#### 19. Open this same saved copy again
+
+In a new ordinary PowerShell window, enter each line. This starts the existing lesson. Repeating the `build` action would replace it.
+
+```powershell
+Set-Location "$HOME\KelvinW06"
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+$ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
+$project = '.\wolfram-06-fjords-lakes'
+& $ws -script "$project\main.wls" lab
+```
+
+#### If a check fails
+
+Confirm the current folder contains the whole repository. If linking fails, use Visual Studio Installer to check the C++ tools and Windows SDK. If a video is missing, verify that `ffmpeg -version` and `ffprobe -version` work. Keep figures, graphs and videos beside the notebook in their folders.
+
+> If answers differ, preserve a copy with **File > Save Notebook As**. Check the kernel, run all cells in order with the original inputs and save. For a research record keep the two Git revisions, program versions, inputs, outputs and the comparison report. Edited inputs do not redraw the published illustrations.

@@ -1,0 +1,13 @@
+project,http_status,kernel,cells,saved_replies,shutdown
+c3-01-shallow-water,200,posim,18,14,clean
+wolfram-01-shallow-water,200,posim,18,14,clean
+c3-02-baroclinic-ocean,200,posim,15,19,clean
+wolfram-02-baroclinic-ocean,200,posim,15,19,clean
+c3-03-rotating-channel,200,posim,15,21,clean
+wolfram-03-rotating-channel,200,posim,15,21,clean
+c3-04-equatorial-topology,200,posim,17,14,clean
+wolfram-04-equatorial-topology,200,posim,17,14,clean
+c3-05-warming-climate,200,posim,16,21,clean
+wolfram-05-warming-climate,200,posim,16,21,clean
+c3-06-fjords-lakes,200,posim,17,33,clean
+wolfram-06-fjords-lakes,200,posim,17,33,clean
