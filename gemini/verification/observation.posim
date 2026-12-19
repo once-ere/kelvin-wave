@@ -1,0 +1,11 @@
+let density = 1025
+let eastward = 100000
+let offshore = 50000
+let elapsed = 3600
+height(eastward,offshore,elapsed)
+density*gravity*height(eastward,offshore,elapsed)
+speed*height(eastward,offshore,elapsed)/depth
+0
+2*pi*speed*height(eastward-wavelength/4,offshore,elapsed)/wavelength
+-depth*sqrt(gravity/depth)*2*pi*height(eastward-wavelength/4,offshore,elapsed)/wavelength
+0

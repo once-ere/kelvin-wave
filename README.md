@@ -17,6 +17,8 @@ The **map video** shows motion over an area. The **comparison video** shows two 
 
 ## Run a lesson
 
+**Companion to lesson 01** · [Run the Gemini Rust and Python calculators](gemini/README.md) with the notebook inputs or the original 100-metre example. See the [measured differences](gemini/verification/comparison.csv) and [attribution and verification record](PROVENANCE.md#gemini-calculators-and-notebook-01).
+
 **M5 Mac with existing development tools** · [Create a separate macOS virtual machine and test all six notebooks](ports/m5-mac/README.md). The [blank test record](ports/m5-mac/RECORD.md) keeps the first installation and the notebook results separate.
 
 For evidence about starting without developer tools, see the [first installation checklist](ports/clean-install/README.md) and [installation and browser results](ports/verification/clean-install-2026-12-19/README.md).

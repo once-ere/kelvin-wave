@@ -1,124 +1,141 @@
-//! Coastal Kelvin Wave Calculator
-//! Pure Rust implementation using Cargo.
-//! Each physical quantity is computed by a pure function and returned to `main`.
+//! Command-line interface for the Google Gemini coastal Kelvin wave calculator.
+//! Run without options for the supplied example. Use --notebook-01 for lesson 01.
+use coastal_kelvin_wave::{GEMINI, NOTEBOOK_01};
+use std::{env, process::ExitCode};
 
-use std::f64::consts::PI;
+fn run() -> Result<(), &'static str> {
+    let mut wave = GEMINI;
+    let mut csv = false;
+    for argument in env::args().skip(1) {
+        match argument.as_str() {
+            "--notebook-01" => wave = NOTEBOOK_01,
+            "--csv" => csv = true,
+            "--help" | "-h" => {
+                println!("coastal_kelvin_wave [--notebook-01] [--csv]");
+                return Ok(());
+            }
+            _ => return Err("expected --notebook-01, --csv or --help"),
+        }
+    }
 
-/// 1. Computes the non-dispersive shallow-water wave phase speed: c = sqrt(g * H)
-pub fn wave_phase_speed(gravity: f64, mean_depth: f64) -> f64 {
-    (gravity * mean_depth).sqrt()
+    // Both calculators evaluate the same extra point, away from a crest.
+    // The notebook itself samples two other points at time zero.
+    let (east, north, time) = (100_000.0, 50_000.0, 3600.0);
+    let point = wave.sample(east, north, time)?;
+    let crest = wave.sample(0.0, point.radius, 0.0)?;
+    let wall = wave.sample(0.0, 0.0, 0.0)?;
+
+    // Print the actual inputs alongside the results. The comparison checks
+    // metres versus kilometres and seconds versus hours at these boundaries.
+    let rows = [
+        (
+            "gravity_m_s2",
+            "Gravitational acceleration (m/s^2)",
+            wave.gravity,
+        ),
+        ("depth_m", "Mean depth (m)", wave.mean_depth),
+        (
+            "rotation_per_s",
+            "Coriolis parameter (1/s)",
+            wave.coriolis_param,
+        ),
+        ("amplitude_m", "Coastal amplitude (m)", wave.amplitude),
+        ("wavelength_m", "Wavelength (m)", wave.wavelength),
+        ("density_kg_m3", "Density (kg/m^3)", wave.density),
+        ("east_m", "Distance east (m)", east),
+        ("north_m", "Distance offshore (m)", north),
+        ("time_s", "Elapsed time (s)", time),
+        ("speed_m_s", "Wave speed (m/s)", point.speed),
+        (
+            "radius_km",
+            "Deformation radius (km)",
+            point.radius / 1000.0,
+        ),
+        (
+            "period_hours",
+            "Period (h)",
+            wave.wavelength / point.speed / 3600.0,
+        ),
+        (
+            "crest_at_radius_m",
+            "Crest elevation one radius offshore (m)",
+            crest.elevation,
+        ),
+        (
+            "wall_velocity_m_s",
+            "Velocity at the coastal crest (m/s)",
+            wall.alongshore_velocity,
+        ),
+        (
+            "energy_fraction_inside_radius",
+            "Energy fraction within one radius",
+            point.energy_fraction(point.radius)?,
+        ),
+        (
+            "sea_surface_elevation_m",
+            "Surface elevation (m)",
+            point.elevation,
+        ),
+        (
+            "pressure_anomaly_pa",
+            "Pressure anomaly (Pa)",
+            point.pressure_anomaly,
+        ),
+        (
+            "u_alongshore_m_s",
+            "Alongshore velocity (m/s)",
+            point.alongshore_velocity,
+        ),
+        (
+            "v_cross_shore_m_s",
+            "Cross-shore velocity (m/s)",
+            point.cross_shore_velocity,
+        ),
+        (
+            "d_eta_dt_m_s",
+            "Surface rise rate (m/s)",
+            point.elevation_rate,
+        ),
+        (
+            "H_du_dx_m_s",
+            "Depth times alongshore velocity gradient (m/s)",
+            point.depth_times_velocity_gradient,
+        ),
+        (
+            "mass_conservation_residual",
+            "Mass conservation residual (m/s)",
+            point.mass_conservation_residual(),
+        ),
+    ];
+    if csv {
+        println!("quantity,value");
+        for (name, _, value) in rows {
+            println!("{name},{value:.17e}");
+        }
+    } else {
+        println!("Coastal Kelvin wave inputs");
+        for (name, label, value) in rows {
+            match name {
+                "speed_m_s" => println!("\nWave properties"),
+                "sea_surface_elevation_m" => println!("\nAt the observation point and time"),
+                _ => {}
+            }
+            if value != 0.0 && value.abs() < 0.001 {
+                println!("{label:46} {value:>20.10e}");
+            } else {
+                println!("{label:46} {value:>20.10}");
+            }
+        }
+    }
+    Ok(())
 }
 
-/// 2a. Computes the Rossby radius of deformation: R = c / |f|
-pub fn rossby_radius(phase_speed: f64, coriolis_param: f64) -> f64 {
-    phase_speed / coriolis_param.abs()
-}
-
-/// 2b. Computes the sea surface elevation eta(x, y, t) = eta_0 * exp(-y / R) * cos(k*x - omega*t)
-pub fn sea_surface_elevation(
-    amplitude: f64,
-    y_offshore: f64,
-    rossby_r: f64,
-    wavenumber: f64,
-    x_alongshore: f64,
-    angular_freq: f64,
-    time: f64,
-) -> f64 {
-    let offshore_decay = (-y_offshore / rossby_r).exp();
-    let phase = wavenumber * x_alongshore - angular_freq * time;
-    amplitude * offshore_decay * phase.cos()
-}
-
-/// 3. Computes the hydrostatic pressure anomaly: p'(x, y, t) = rho * g * eta(x, y, t)
-pub fn hydrostatic_pressure_anomaly(density: f64, gravity: f64, eta: f64) -> f64 {
-    density * gravity * eta
-}
-
-/// 4a. Computes the alongshore velocity: u(x, y, t) = sqrt(g / H) * eta(x, y, t)
-pub fn alongshore_velocity(gravity: f64, mean_depth: f64, eta: f64) -> f64 {
-    (gravity / mean_depth).sqrt() * eta
-}
-
-/// 4b. Computes the cross-shore velocity: v = 0 everywhere due to the solid coastal wall
-pub fn cross_shore_velocity() -> f64 {
-    0.0
-}
-
-/// 4c. Computes the mass conservation residual: d(eta)/dt + H * (du/dx + dv/dy)
-/// For an exact coastal Kelvin wave solution, this residual equals 0.0.
-pub fn mass_conservation_residual(
-    amplitude: f64,
-    y_offshore: f64,
-    rossby_r: f64,
-    wavenumber: f64,
-    x_alongshore: f64,
-    angular_freq: f64,
-    time: f64,
-    gravity: f64,
-    mean_depth: f64,
-) -> f64 {
-    let offshore_decay = (-y_offshore / rossby_r).exp();
-    let phase = wavenumber * x_alongshore - angular_freq * time;
-
-    let d_eta_dt = amplitude * offshore_decay * angular_freq * phase.sin();
-    let du_dx = -(gravity / mean_depth).sqrt()
-        * amplitude
-        * offshore_decay
-        * wavenumber
-        * phase.sin();
-    let dv_dy = 0.0;
-
-    d_eta_dt + mean_depth * (du_dx + dv_dy)
-}
-
-fn main() {
-    // Physical parameters (Northern Hemisphere mid-latitude coastal ocean)
-    let gravity: f64 = 9.81;          // m/s^2
-    let mean_depth: f64 = 100.0;      // m
-    let density: f64 = 1025.0;        // kg/m^3
-    let coriolis_param: f64 = 1.0e-4; // rad/s
-    let amplitude: f64 = 0.5;         // m (wave height at coast y = 0)
-    let wavelength: f64 = 500_000.0;  // m (500 km)
-    let x_alongshore: f64 = 100_000.0;// m (100 km along coast)
-    let y_offshore: f64 = 50_000.0;   // m (50 km offshore)
-    let time: f64 = 3600.0;           // s (1 hour)
-
-    let wavenumber: f64 = 2.0 * PI / wavelength;
-
-    // Call pure functions to compute each wave quantity
-    let c = wave_phase_speed(gravity, mean_depth);
-    let angular_freq = c * wavenumber;
-    let r = rossby_radius(c, coriolis_param);
-    let eta = sea_surface_elevation(
-        amplitude,
-        y_offshore,
-        r,
-        wavenumber,
-        x_alongshore,
-        angular_freq,
-        time,
-    );
-    let p_prime = hydrostatic_pressure_anomaly(density, gravity, eta);
-    let u = alongshore_velocity(gravity, mean_depth, eta);
-    let v = cross_shore_velocity();
-    let residual = mass_conservation_residual(
-        amplitude,
-        y_offshore,
-        r,
-        wavenumber,
-        x_alongshore,
-        angular_freq,
-        time,
-        gravity,
-        mean_depth,
-    );
-
-    println!("=== Coastal Kelvin Wave Pure Rust Calculator ===\n");
-    println!("1. Wave Phase Speed (c):             {:.4} m/s", c);
-    println!("2. Rossby Radius of Deformation (R): {:.2} km", r / 1000.0);
-    println!("3. Sea Surface Elevation (eta):      {:.4} m", eta);
-    println!("4. Hydrostatic Pressure Anomaly (p'): {:.2} Pa", p_prime);
-    println!("5. Alongshore Velocity (u):          {:.4} m/s", u);
-    println!("6. Cross-Shore Velocity (v):         {:.4} m/s", v);
-    println!("7. Mass Conservation Residual:       {:.6e} m/s", residual);
+fn main() -> ExitCode {
+    match run() {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(message) => {
+            eprintln!("{message}");
+            ExitCode::FAILURE
+        }
+    }
 }
