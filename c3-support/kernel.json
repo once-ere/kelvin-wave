@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python",
+    "-c",
+    "import atexit, runpy\nfrom ipykernel.kernelapp import IPKernelApp\nrunpy.run_module('posim_kernel', run_name='__main__')\napp = IPKernelApp.instance()\natexit.unregister(app.close)\napp.close()",
+    "-f",
+    "{connection_file}"
+  ],
+  "display_name": "posim (physical_object)",
+  "language": "posim",
+  "interrupt_mode": "signal"
+}
