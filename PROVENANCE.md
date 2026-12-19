@@ -2,6 +2,12 @@
 
 ## Gemini calculators and Notebook 01
 
+### First installations on Ubuntu and reinstallation on Apple silicon
+
+On 19 December 2026 I tested [revision `6af8cfa`](https://github.com/once-ere/kelvin-wave/tree/6af8cfaba005b4419d7969a8a0032644a70a681b) including the two PDFs and updated ZIP. [Ubuntu 24.04.5 and 26.04.1](https://github.com/once-ere/kelvin-wave/actions/runs/50498816535) each passed 34 absence checks on a new Minimal installation before any development tools were installed. The [Apple silicon machine](https://github.com/once-ere/kelvin-wave/actions/runs/50498814487) began with Xcode 16.4. It passed after reinstalling the tools. **A first installation on macOS remains unverified.** The [M5 guest procedure](ports/m5-mac/TEST.md#optional-comparison-with-geminis-rust-and-python-calculators) now includes this comparison.
+
+All three machines reproduced all 14 Notebook 01 replies in a new `posim` kernel. Rust and Python each matched the six numerical answers exactly, and all 20 supplementary checks passed. The [installation record](gemini/verification/installation-50498816535/README.md) links the original inventories, compiler versions, tests and checks of every downloaded report. The [comparison program](gemini/verify.py) now supports saving a new table separately from the published one. No calculator formulas or notebook files required changes.
+
 ### Supplied PDFs and current Rust download
 
 On 19 December 2026 the contributor requested publication of both original files, including the email header. They are background material. The tests below use the notebook and executable programs. A SHA-256 fingerprint identifies the exact bytes of a file.

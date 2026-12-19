@@ -99,7 +99,32 @@ kelvin_guest && cd "$HOME/kelvin-wave" && bash ports/engine.sh &&
 git -C .upstream rev-parse HEAD && file .upstream/target/release/posim
 ```
 
-Expect **Engine ready in .upstream/target/release/posim**, revision `f656982a9eed262f5d99a7dba1753f3f19171f87` and an executable described as `arm64`. Now run the [project checks](../verify.sh) **before clearing any results**.
+Expect **Engine ready in .upstream/target/release/posim**, revision `f656982a9eed262f5d99a7dba1753f3f19171f87` and an executable described as `arm64`.
+
+### Optional comparison with Gemini’s Rust and Python calculators
+
+For a **first installation**, keep the [initial inspection](README.md#inspect-the-starting-state-once) from this same guest. Its history matters. An existing installation can reproduce the numbers but cannot supply that evidence. Use the same guest Terminal window with the project’s Python environment active.
+
+The [comparison script](../../gemini/check-install.sh) checks the two PDFs and the other files in the Rust download, builds both copies of the Rust calculator, tests the Python calculator and runs Notebook 01 in a new kernel. The two examples use different water depths. Within each example, all three programs must use the [same inputs](../../gemini/README.md#what-stays-fixed-and-what-changes).
+
+```bash
+kelvin_guest && cd "$HOME/kelvin-wave" && bash gemini/check-install.sh
+```
+
+Expect five tests to pass for each Rust copy, four for Python and four for Notebook 01. Look for **14 posim outputs match the freshly executed notebook** and these two lines.
+
+```text
+PASS notebook_01: 9 identical inputs and 13 quantities
+PASS gemini_default: 9 identical inputs and 13 quantities
+```
+
+Keep the folder `support/target/calculator-evidence` inside the guest. The script refuses to overwrite it. In guest Finder use **Go → Go to Folder** and enter `~/kelvin-wave/support/target/calculator-evidence`. Record the software versions in `system.txt`, the test counts and any differences from the published table. In `comparison.csv` the six rows marked `notebook` are the lesson’s numerical answers. The other rows test additional calculations. A message about a difference between files requires inspection even if all numerical checks passed.
+
+For a calculator-only test, finish with the [shutdown instructions](README.md#shut-down-the-guest) after saving the results. To test all six notebooks, continue below.
+
+### Check all six lessons
+
+Run the [project checks](../verify.sh) **before clearing any results**.
 
 ```bash
 kelvin_guest && cd "$HOME/kelvin-wave" && bash ports/verify.sh

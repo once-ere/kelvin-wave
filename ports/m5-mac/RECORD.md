@@ -31,6 +31,9 @@ The **host** is the physical Mac. The **guest** is the new macOS desktop inside 
 | Full Kelvin wave revision from Git | |
 | Python path, package check and JupyterLab version | |
 | Full rustSolveIt revision and calculator architecture | |
+| Optional Gemini comparison, if run. Give the counts for both Rust builds, Python and Notebook 01. | |
+| Did the notebook reproduce 14 replies? Did each example match all nine inputs and pass all 13 comparisons? | |
+| Did the files in the ZIP and both calculator reports match their respective references? Record any differences. | |
 | Final line of the six-lesson verification | |
 
 Use **Chrome → About Google Chrome** inside the guest for its version. Use the versions printed in Terminal for the other programs.

@@ -1,0 +1,33 @@
+6af8cfaba005b4419d7969a8a0032644a70a681b
+Darwin arm64
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+/Library/Developer/CommandLineTools
+package-id: com.apple.pkg.CLTools_Executables
+version: 16.4.0.0.1.1747106510
+volume: /
+location: /
+install-time: 1797690529
+/Library/Developer/CommandLineTools/usr/bin/clang
+/Library/Developer/CommandLineTools/usr/bin/ld
+Apple clang version 17.0.0 (clang-1700.0.13.5)
+git version 2.39.5 (Apple Git-154)
+rustc 1.100.1 (20ddd0171 2026-11-25)
+binary: rustc
+commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+commit-date: 2026-11-25
+host: aarch64-apple-darwin
+release: 1.100.1
+LLVM version: 23.1.5
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+Python 3.13.18
+ipykernel                 7.4.0
+jupyterlab                4.7.0
+nbconvert                 7.18.0
+pyzmq                     27.3.0
+f656982a9eed262f5d99a7dba1753f3f19171f87
+.upstream/target/release/posim:                                                                                         Mach-O 64-bit executable arm64
+01-shallow-water/target/release/shallow-water:                                                                          Mach-O 64-bit executable arm64
+gemini/coastal_kelvin_wave/target/release/coastal_kelvin_wave:                                                          Mach-O 64-bit executable arm64
+/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.MmpYTFuuvj/coastal_kelvin_wave/target/release/coastal_kelvin_wave: Mach-O 64-bit executable arm64

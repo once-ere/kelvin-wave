@@ -1,0 +1,31 @@
+   Compiling coastal_kelvin_wave v0.1.0 (/home/ubuntu/kelvin-wave/gemini/coastal_kelvin_wave)
+    Finished `release` profile [optimized] target(s) in 0.17s
+     Running unittests src/lib.rs (target/release/build/coastal_kelvin_wave/8447168a2844ae4d/out/coastal_kelvin_wave-8447168a2844ae4d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/release/build/coastal_kelvin_wave/c3439f84f2433c05/out/coastal_kelvin_wave-c3439f84f2433c05)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/physics.rs (target/release/build/coastal_kelvin_wave/add4860c5b8757f0/out/physics-add4860c5b8757f0)
+
+running 5 tests
+test measured_slopes_satisfy_both_momentum_equations_and_continuity ... ok
+test reject_inputs_outside_this_geometry_or_number_range ... ok
+test six_numerical_outputs_of_notebook_01 ... ok
+test translation_decay_and_trough_pressure ... ok
+test original_gemini_example_is_preserved ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests coastal_kelvin_wave
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

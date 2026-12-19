@@ -1,0 +1,48 @@
+2026-12-19T14:26:54.0024390Z Setting aside /Applications/Xcode_16.0.0.app
+2026-12-19T14:26:54.0145030Z Setting aside /Applications/Xcode_16.0.app
+2026-12-19T14:26:54.0256190Z Setting aside /Applications/Xcode_16.1.0.app
+2026-12-19T14:26:54.0367240Z Setting aside /Applications/Xcode_16.1.app
+2026-12-19T14:26:54.0478720Z Setting aside /Applications/Xcode_16.2.0.app
+2026-12-19T14:26:54.0591960Z Setting aside /Applications/Xcode_16.2.app
+2026-12-19T14:26:54.0712060Z Setting aside /Applications/Xcode_16.3.0.app
+2026-12-19T14:26:54.0827310Z Setting aside /Applications/Xcode_16.3.app
+2026-12-19T14:26:54.0939150Z Setting aside /Applications/Xcode_16.4.0.app
+2026-12-19T14:26:54.1054600Z Setting aside /Applications/Xcode_16.4.app
+2026-12-19T14:26:54.1167100Z Setting aside /Applications/Xcode_16.app
+2026-12-19T14:26:54.1282990Z Setting aside /Applications/Xcode_26.0.1.app
+2026-12-19T14:26:54.1393950Z Setting aside /Applications/Xcode_26.0.app
+2026-12-19T14:26:54.1507000Z Setting aside /Applications/Xcode_26.1.1.app
+2026-12-19T14:26:54.1618700Z Setting aside /Applications/Xcode_26.1.app
+2026-12-19T14:26:54.1732390Z Setting aside /Applications/Xcode_26.2.0.app
+2026-12-19T14:26:54.1844120Z Setting aside /Applications/Xcode_26.2.app
+2026-12-19T14:26:54.1955440Z Setting aside /Applications/Xcode_26.3.0.app
+2026-12-19T14:26:54.2068060Z Setting aside /Applications/Xcode_26.3.app
+2026-12-19T14:26:54.2179330Z Setting aside /Applications/Xcode.app
+2026-12-19T14:26:54.2295700Z Setting aside /Library/Developer/CommandLineTools
+2026-12-19T14:26:54.2406410Z Setting aside /opt/homebrew
+2026-12-19T14:26:54.2520370Z Setting aside /Library/Frameworks/Python.framework
+2026-12-19T14:26:54.2637000Z Setting aside /Users/runner/.rustup
+2026-12-19T14:26:54.2757700Z Setting aside /Users/runner/Library/Caches/Homebrew
+2026-12-19T14:26:54.3148830Z ABSENT brew
+2026-12-19T14:26:54.3149590Z ABSENT rustup
+2026-12-19T14:26:54.3150480Z ABSENT cargo
+2026-12-19T14:26:54.3151900Z ABSENT rustc
+2026-12-19T14:26:54.3152760Z ABSENT python3.13
+2026-12-19T14:26:54.3154470Z ABSENT ffmpeg
+2026-12-19T14:26:54.3155280Z ABSENT node
+2026-12-19T14:26:54.3156030Z ABSENT npm
+2026-12-19T14:26:54.3156770Z ABSENT jupyter
+2026-12-19T14:26:54.3157880Z ABSENT jupyter-lab
+2026-12-19T14:26:54.3158870Z PASS no selected Xcode or Command Line Tools
+2026-12-19T14:27:14.7442830Z Downloading Command Line Tools for Xcode
+2026-12-19T14:29:10.5285630Z Installing Command Line Tools for Xcode
+2026-12-19T14:29:10.5395670Z Done with Command Line Tools for Xcode
+2026-12-19T14:29:23.2557620Z /Library/Developer/CommandLineTools
+2026-12-19T14:29:23.2851770Z /Library/Developer/CommandLineTools/usr/bin/clang
+2026-12-19T14:29:23.2949150Z /Library/Developer/CommandLineTools/usr/bin/ld
+2026-12-19T14:29:23.3089800Z Apple clang version 17.0.0 (clang-1700.0.13.5)
+2026-12-19T14:29:23.3787610Z Homebrew 7.0.21
+2026-12-19T14:31:03.8749470Z /Library/Developer/CommandLineTools
+2026-12-19T14:31:03.8933720Z /Library/Developer/CommandLineTools/usr/bin/clang
+2026-12-19T14:31:03.9019200Z /Library/Developer/CommandLineTools/usr/bin/ld
+2026-12-19T14:31:03.9162730Z Apple clang version 17.0.0 (clang-1700.0.13.5)

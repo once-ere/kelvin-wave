@@ -4,7 +4,9 @@
 
 **Result on 19 December 2026.** Both programs matched all six numerical results from the notebook. Seven further checks used the equations in the [lesson](../01-shallow-water/chapter.md). The [comparison table](verification/comparison.csv) records the values before rounding them for display. The [verification record](../PROVENANCE.md#gemini-calculators-and-notebook-01) explains the corrections, software versions and tests.
 
-**Apple silicon and Linux.** The [macOS and Ubuntu verification record](verification/native-50496104822/README.md) includes both calculators’ original output, the fresh Notebook 01 runs and the tests of the extracted Rust ZIP. All three systems produced the same comparison table as Windows.
+**Installation tests.** [Two first installations on Ubuntu and one reinstallation on Apple silicon](verification/installation-50498816535/README.md) reproduced all six answers. A first installation on macOS remains unverified. The [earlier tests](verification/native-50496104822/README.md) used machines with developer tools already installed.
+
+**Supplied documents.** The [Gmail printout](coastal_kelvin_wave/Gmail%20-%20gemini_%20kelvin%20wave.pdf) and [Kelvin wave printout](coastal_kelvin_wave/Kelvin%20wave.pdf) are also included unchanged in the [Rust ZIP](coastal_kelvin_wave.zip).
 
 ## Run the two examples
 
@@ -54,7 +56,9 @@
 
    Expect 14 matching notebook outputs, including eight confirmations and six numbers. The verification program should print **PASS** for `notebook_01` and `gemini_default`, each with nine identical inputs and 13 checked quantities. If `posim` is missing, return to the calculator build in the setup guide. The comparison leaves the notebook and its stored answers unchanged.
 
-5. To inspect the full numbers use `--csv` after `--notebook-01` with either calculator. **CSV** means a table of comma-separated values. The default verification command leaves the [recorded table](verification/comparison.csv) in place. To replace that file after a successful repeat, use `python gemini/verify.py --write`.
+   If you see **wrong notebook kernel**, the notebook file selects a different program. The code cells require **posim (physical_object)**. To make it available, open a terminal with the project environment active in `01-shallow-water` and run `cargo run --release --locked -- lab`. Open `lesson.ipynb` in that JupyterLab window, choose **Kernel → Change Kernel → posim (physical_object)**, save and shut down JupyterLab. Repeat step 4. Previously displayed numbers alone cannot confirm the kernel selection.
+
+5. To inspect the full numbers use `--csv` after `--notebook-01` with either calculator. **CSV** means a table of comma-separated values. Run `python gemini/verify.py --output my-comparison.csv` to save your results in a new file. Choose another name if the file already exists. The default verification command leaves the [published table](verification/comparison.csv) in place. Only `python gemini/verify.py --write` replaces that table after a successful comparison.
 
 ## What stays fixed and what changes
 

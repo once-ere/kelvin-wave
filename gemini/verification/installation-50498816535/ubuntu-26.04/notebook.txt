@@ -1,0 +1,253 @@
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded aligned-vec v0.6.4
+  Downloaded as-slice v0.2.1
+  Downloaded adler2 v2.0.1
+  Downloaded aligned v0.4.3
+  Downloaded arg_enum_proc_macro v0.3.4
+  Downloaded arrayref v0.3.9
+  Downloaded arrayvec v0.7.9
+  Downloaded autocfg v1.5.2
+  Downloaded anyhow v1.0.105
+  Downloaded av1-grain v0.2.5
+  Downloaded xmlwriter v0.1.0
+  Downloaded version_check v0.9.5
+  Downloaded av-scenechange v0.14.1
+  Downloaded core_maths v0.1.1
+  Downloaded cpufeatures v0.2.17
+  Downloaded crypto-common v0.1.7
+  Downloaded crossbeam-epoch v0.9.21
+  Downloaded euclid v0.22.14
+  Downloaded generic-array v0.14.7
+  Downloaded base64 v0.22.1
+  Downloaded cfg-if v1.0.5
+  Downloaded crossbeam-deque v0.8.8
+  Downloaded float-cmp v0.9.0
+  Downloaded crossbeam-utils v0.8.23
+  Downloaded equator-macro v0.4.2
+  Downloaded fdeflate v0.3.7
+  Downloaded smallvec v1.16.6
+  Downloaded block-buffer v0.10.4
+  Downloaded crc32fast v1.5.6
+  Downloaded data-url v0.3.2
+  Downloaded digest v0.10.7
+  Downloaded imagesize v0.13.0
+  Downloaded itoa v1.0.19
+  Downloaded quote v1.0.47
+  Downloaded bitstream-io v4.10.0
+  Downloaded num-bigint v0.4.8
+  Downloaded profiling-procmacros v1.0.18
+  Downloaded tiny-skia-path v0.11.4
+  Downloaded bitflags v2.13.2
+  Downloaded usvg v0.45.1
+  Downloaded simd_helpers v0.1.1
+  Downloaded siphasher v1.0.5
+  Downloaded slotmap v1.1.1
+  Downloaded unicode-properties v0.1.5
+  Downloaded equator v0.4.2
+  Downloaded fontdb v0.23.0
+  Downloaded zmij v1.0.23
+  Downloaded log v0.4.35
+  Downloaded rgb v0.8.53
+  Downloaded bitflags v1.3.2
+  Downloaded simplecss v0.2.2
+  Downloaded unicode-vo v0.1.0
+  Downloaded maybe-rayon v0.1.1
+  Downloaded num-rational v0.4.2
+  Downloaded paste v1.0.15
+  Downloaded thiserror v2.0.21
+  Downloaded pico-args v0.5.0
+  Downloaded svgtypes v0.15.3
+  Downloaded new_debug_unreachable v1.0.6
+  Downloaded built v0.8.1
+  Downloaded pastey v0.1.1
+  Downloaded unicode-ccc v0.4.0
+  Downloaded num-derive v0.4.2
+  Downloaded profiling v1.0.18
+  Downloaded noop_proc_macro v0.3.0
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded strict-num v0.1.1
+  Downloaded unicode-bidi-mirroring v0.4.0
+  Downloaded y4m v0.8.0
+  Downloaded sha2 v0.10.9
+  Downloaded tinyvec v1.13.3
+  Downloaded either v1.19.0
+  Downloaded thiserror-impl v2.0.21
+  Downloaded v_frame v0.3.9
+  Downloaded bytemuck v1.25.2
+  Downloaded resvg v0.45.1
+  Downloaded simd-adler32 v0.3.10
+  Downloaded unicode-ident v1.0.27
+  Downloaded miniz_oxide v0.9.1
+  Downloaded no_std_io2 v0.9.4
+  Downloaded unicode-script v0.5.9
+  Downloaded proc-macro2 v1.0.107
+  Downloaded roxmltree v0.20.0
+  Downloaded flate2 v1.1.11
+  Downloaded num-integer v0.1.47
+  Downloaded rayon-core v1.13.0
+  Downloaded serde_core v1.0.230
+  Downloaded miniz_oxide v0.8.9
+  Downloaded num-traits v0.2.19
+  Downloaded unicode-bidi v0.3.18
+  Downloaded memchr v2.8.4
+  Downloaded tiny-skia v0.11.4
+  Downloaded typenum v1.20.1
+  Downloaded png v0.17.16
+  Downloaded nom v8.0.0
+  Downloaded kurbo v0.11.3
+  Downloaded itertools v0.14.0
+  Downloaded libm v0.2.16
+  Downloaded serde_json v1.0.157
+  Downloaded rayon v1.12.0
+  Downloaded ttf-parser v0.25.1
+  Downloaded zlib-rs v0.6.10
+  Downloaded rustybuzz v0.20.1
+  Downloaded syn v3.0.10
+  Downloaded syn v2.0.119
+  Downloaded libc v0.2.191
+  Downloaded rav1e v0.8.1
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling version_check v0.9.5
+   Compiling autocfg v1.5.2
+   Compiling log v0.4.35
+   Compiling cfg-if v1.0.5
+   Compiling crossbeam-utils v0.8.23
+   Compiling simd-adler32 v0.3.10
+   Compiling num-traits v0.2.19
+   Compiling arrayvec v0.7.9
+   Compiling libm v0.2.16
+   Compiling crossbeam-epoch v0.9.21
+   Compiling crc32fast v1.5.6
+   Compiling syn v2.0.119
+   Compiling adler2 v2.0.1
+   Compiling generic-array v0.14.7
+   Compiling memchr v2.8.4
+   Compiling bytemuck v1.25.2
+   Compiling crossbeam-deque v0.8.8
+   Compiling core_maths v0.1.1
+   Compiling num-integer v0.1.47
+   Compiling miniz_oxide v0.9.1
+   Compiling slotmap v1.1.1
+   Compiling anyhow v1.0.105
+   Compiling rayon-core v1.13.0
+   Compiling typenum v1.20.1
+   Compiling smallvec v1.16.6
+   Compiling float-cmp v0.9.0
+   Compiling strict-num v0.1.1
+   Compiling flate2 v1.1.11
+   Compiling num-bigint v0.4.8
+   Compiling ttf-parser v0.25.1
+   Compiling syn v3.0.10
+   Compiling equator-macro v0.4.2
+   Compiling equator v0.4.2
+   Compiling aligned-vec v0.6.4
+   Compiling thiserror v2.0.21
+   Compiling stable_deref_trait v1.2.1
+   Compiling arrayref v0.3.9
+   Compiling either v1.19.0
+   Compiling tiny-skia-path v0.11.4
+   Compiling thiserror-impl v2.0.21
+   Compiling as-slice v0.2.1
+   Compiling v_frame v0.3.9
+   Compiling num-rational v0.4.2
+   Compiling kurbo v0.11.3
+   Compiling miniz_oxide v0.8.9
+   Compiling fdeflate v0.3.7
+   Compiling zmij v1.0.23
+   Compiling built v0.8.1
+   Compiling unicode-properties v0.1.5
+   Compiling serde_core v1.0.230
+   Compiling bitflags v2.13.2
+   Compiling av-scenechange v0.14.1
+   Compiling siphasher v1.0.5
+   Compiling paste v1.0.15
+   Compiling tinyvec v1.13.3
+   Compiling bitflags v1.3.2
+   Compiling unicode-bidi-mirroring v0.4.0
+   Compiling libc v0.2.191
+   Compiling unicode-script v0.5.9
+   Compiling unicode-ccc v0.4.0
+   Compiling fontdb v0.23.0
+   Compiling rustybuzz v0.20.1
+   Compiling png v0.17.16
+   Compiling svgtypes v0.15.3
+   Compiling rav1e v0.8.1
+   Compiling rayon v1.12.0
+   Compiling aligned v0.4.3
+   Compiling arg_enum_proc_macro v0.3.4
+   Compiling profiling-procmacros v1.0.18
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling no_std_io2 v0.9.4
+   Compiling nom v8.0.0
+   Compiling simplecss v0.2.2
+   Compiling unicode-bidi v0.3.18
+   Compiling xmlwriter v0.1.0
+   Compiling pastey v0.1.1
+   Compiling roxmltree v0.20.0
+   Compiling serde_json v1.0.157
+   Compiling base64 v0.22.1
+   Compiling imagesize v0.13.0
+   Compiling data-url v0.3.2
+   Compiling pico-args v0.5.0
+   Compiling unicode-vo v0.1.0
+   Compiling y4m v0.8.0
+   Compiling usvg v0.45.1
+   Compiling av1-grain v0.2.5
+   Compiling bitstream-io v4.10.0
+   Compiling digest v0.10.7
+   Compiling profiling v1.0.18
+   Compiling tiny-skia v0.11.4
+   Compiling itertools v0.14.0
+   Compiling num-derive v0.4.2
+   Compiling rgb v0.8.53
+   Compiling maybe-rayon v0.1.1
+   Compiling noop_proc_macro v0.3.0
+   Compiling cpufeatures v0.2.17
+   Compiling new_debug_unreachable v1.0.6
+   Compiling simd_helpers v0.1.1
+   Compiling itoa v1.0.19
+   Compiling sha2 v0.10.9
+   Compiling resvg v0.45.1
+   Compiling kelvin-support v0.1.0 (/home/ubuntu/kelvin-wave/support)
+   Compiling shallow-water v0.1.0 (/home/ubuntu/kelvin-wave/01-shallow-water)
+    Finished `release` profile [optimized] target(s) in 43.03s
+     Running unittests src/lib.rs (target/release/build/shallow-water/819b3cc437c505b1/out/shallow_water-819b3cc437c505b1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/release/build/shallow-water/477f9b0e5bb90e65/out/shallow_water-477f9b0e5bb90e65)
+
+running 1 test
+test profiles::quarter_depth_halves_speed_and_radius ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/physics.rs (target/release/build/shallow-water/1ae62a58d6cca161/out/physics-1ae62a58d6cca161)
+
+running 3 tests
+test energy_flux_equals_speed_times_total_energy ... ok
+test translation_and_offshore_trapping ... ok
+test refinement_quarters_all_three_errors ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests shallow_water
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running `target/release/shallow-water check`
+14 posim outputs match the saved notebook
+PASS  6 numerical comparisons and project file checks
+    Finished `release` profile [optimized] target(s) in 0.06s
+     Running `target/release/shallow-water execute`
+14 posim outputs match the freshly executed notebook
+PASS  6 numerical comparisons and project file checks

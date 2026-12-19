@@ -1,0 +1,9 @@
+test_continuity_away_from_a_crest (test_kelvin_wave_calculator.KelvinWaveTests.test_continuity_away_from_a_crest) ... ok
+test_default_point_and_translation (test_kelvin_wave_calculator.KelvinWaveTests.test_default_point_and_translation) ... ok
+test_notebook_numbers (test_kelvin_wave_calculator.KelvinWaveTests.test_notebook_numbers) ... ok
+test_reject_invalid_inputs (test_kelvin_wave_calculator.KelvinWaveTests.test_reject_invalid_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
