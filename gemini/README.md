@@ -4,6 +4,8 @@
 
 **Result on 19 December 2026.** Both programs matched all six numerical results from the notebook. Seven further checks used the equations in the [lesson](../01-shallow-water/chapter.md). The [comparison table](verification/comparison.csv) records the values before rounding them for display. The [verification record](../PROVENANCE.md#gemini-calculators-and-notebook-01) explains the corrections, software versions and tests.
 
+**Apple silicon and Linux.** The [macOS and Ubuntu verification record](verification/native-50496104822/README.md) includes both calculators’ original output, the fresh Notebook 01 runs and the tests of the extracted Rust ZIP. All three systems produced the same comparison table as Windows.
+
 ## Run the two examples
 
 **Cargo** is the program that compiles and tests Rust code. **Python** runs the other calculator. For just the Rust version, extract [the Rust ZIP](coastal_kelvin_wave.zip) and follow [its instructions](coastal_kelvin_wave/README.md). For the complete comparison use the whole repository. The commands below assume you have finished [Windows setup](../PROVENANCE.md#first-build-and-execution-on-windows) or [Mac or Ubuntu setup through step 5](../ports/README.md). You need the project’s Python environment, Cargo and the rustSolveIt calculator called `posim`.

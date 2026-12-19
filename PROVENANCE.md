@@ -2,6 +2,14 @@
 
 ## Gemini calculators and Notebook 01
 
+### Verification on Apple silicon and Linux
+
+On 19 December 2026, [three native jobs](https://github.com/once-ere/kelvin-wave/actions/runs/50496104822) tested revision [`1bd419c`](https://github.com/once-ere/kelvin-wave/tree/1bd419c26476872b1fc9612ab741c0bd7a425413) on macOS 15.8.3 with Apple silicon and Ubuntu 24.04.5 and 26.04.1 on x86-64. On each system a fresh `posim` kernel reproduced all 14 replies from Notebook 01. Both calculators matched its six numerical answers exactly. All nine inputs agreed in each example. All 26 rows passed the existing comparison limits and the complete table matched the Windows record byte for byte. The Rust ZIP also passed a separate build, test and output comparison on each system. No calculator or notebook corrections were needed.
+
+The [native verification record](gemini/verification/native-50496104822/README.md) links the job logs, retained reports, file fingerprints, independent numerical check and repeat instructions. The [manual workflow](.github/workflows/gemini-calculators.yml) can repeat the tests on a later revision of main.
+
+### Original Windows verification
+
 **19 December 2026, Windows 11 on x86-64.** Both the [Rust](gemini/coastal_kelvin_wave/src/lib.rs) and [Python](gemini/kelvin_wave_calculator.py) calculators matched all six numerical answers from [Notebook 01](01-shallow-water/lesson.ipynb) with identical inputs. The [instructions and equations](gemini/README.md) give the build, execution and test commands. The [26-row record](gemini/verification/comparison.csv) separates published numbers from supplementary calculations and gives the absolute differences for each pair of programs.
 
 ### Origin and corrections
