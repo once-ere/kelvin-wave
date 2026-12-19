@@ -1,6 +1,14 @@
 # Provenance and reproduction
 
-## Standalone installation manuals and notebook tests
+## Clean Windows 11 Sandbox test of the PDF
+
+On 19 December 2026 I tested the [Windows procedures at `a611084`](https://github.com/once-ere/kelvin-wave/tree/a61108432de23ba0766674b247f8486e17f66236) in Windows Sandbox. The first guest exposed missing Microsoft Store, App Installer, WinGet and Python support. The second empty guest completed the corrected installation with Microsoft Build Tools and separately installed Windows SDK libraries. The [test report](support/verification/sandbox-a611084/README.md) distinguishes the two guests, command execution, automation, installation order and checks that were limited to syntax or layout.
+
+The [PDF](instructions.pdf) now has a **Sandbox** column on page 1. Pages 110–175 contain six independent procedures including the Python package registration, both tested FFmpeg installation options, compiler and linker configuration, expected outputs and reopening inside the guest. The [Markdown](instructions.md) and [LaTeX](instructions.tex) contain the same commands. The original Windows, Apple silicon and Ubuntu page ranges are unchanged.
+
+[All 25 Cargo tests](support/verification/sandbox-a611084/builds.csv) passed. [All six notebooks](support/verification/sandbox-a611084/notebooks.csv) ran in JupyterLab with the live posim kernel in Microsoft Edge, reproduced 122 replies, passed 59 distinct numerical comparisons and reopened successfully. The [media record](support/verification/sandbox-a611084/media.csv) covers 30 still images and 12 complete eight-second playbacks. The [model checks](support/verification/sandbox-a611084/samples.csv) cover all 1,152 decoded video frames. The [command record](support/verification/sandbox-a611084/commands.csv) maps each of the original 276 printed Windows command lines to the corresponding pages and records the shared installation separately. No tracked lesson files were changed for this test.
+
+## Earlier standalone installation manuals and notebook tests
 
 On 19 December 2026 [revision `5b13d40`](https://github.com/once-ere/kelvin-wave/commit/5b13d40f541c33c83bab2f071f38346abd2cc318) added the [Markdown manual](instructions.md), [LaTeX source](instructions.tex) and [printable manual](instructions.pdf). The six tracked notebooks each have a complete six-page procedure for Windows 11, Apple silicon macOS and Ubuntu Linux. The manuals contain all 18 procedures in full. The repository's Rust calculator ZIP contains no other notebooks. No lesson, notebook, calculator or media file changed.
 

@@ -1,0 +1,35 @@
+test,guest_1,guest_2
+tool git,absent,absent
+tool rustc,absent,absent
+tool rustup,absent,absent
+tool cargo,absent,absent
+tool link,absent,absent
+tool cl,absent,absent
+tool msbuild,absent,absent
+tool python,absent,absent
+tool python3,absent,absent
+tool py,absent,absent
+tool pip,absent,absent
+tool jupyter,absent,absent
+tool jupyter-lab,absent,absent
+tool ffmpeg,absent,absent
+tool ffprobe,absent,absent
+tool posim,absent,absent
+tool node,absent,absent
+tool npm,absent,absent
+C:\Program Files (x86)\Microsoft Visual Studio\Installer,absent,absent
+C:\Program Files (x86)\Windows Kits\10,absent,absent
+C:\Users\WDAGUtilityAccount\.cargo,absent,absent
+C:\Users\WDAGUtilityAccount\.rustup,absent,absent
+C:\Users\WDAGUtilityAccount\.jupyter,absent,absent
+C:\Users\WDAGUtilityAccount\.cache\pip,absent,absent
+C:\Users\WDAGUtilityAccount\.venv,absent,absent
+C:\Users\WDAGUtilityAccount\Kelvin*,absent,absent
+C:\Users\WDAGUtilityAccount\kelvin-wave,absent,absent
+C:\Users\WDAGUtilityAccount\AppData\Local\pip\cache,absent,absent
+app Microsoft.DesktopAppInstaller,absent,absent
+app Microsoft.WindowsStore,absent,absent
+app PythonSoftwareFoundation.PythonManager,absent,absent
+WinGet,absent,absent
+Edge,present,present
+MSIX association,absent,absent

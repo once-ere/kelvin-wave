@@ -1,0 +1,277 @@
+lesson,line,desktop_page,sandbox_page,phase,desktop_command,execution,result
+01,1,3,111,guest installation,git --version,shared setup,pass
+01,2,3,113,guest installation,py install 3.14,shared setup,pass
+01,3,3,113,guest installation,py -3.14 --version,shared setup,pass
+01,4,3,114,guest installation,winget install --id Gyan.FFmpeg --exact --source winget,shared setup,pass
+01,5,3,115,download,ffmpeg -version,PowerShell,pass
+01,6,3,115,download,ffprobe -version,PowerShell,pass
+01,7,3,115,download,rustup toolchain install stable-x86_64-pc-windows-msvc,PowerShell,pass
+01,8,3,115,download,$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc',PowerShell,pass
+01,9,3,115,download,rustc -vV,PowerShell,pass
+01,10,3,115,download,cargo --version,PowerShell,pass
+01,11,3,115,download,"Set-Location ""$HOME""",PowerShell,pass
+01,12,3,115,download,git clone --branch main https://github.com/once-ere/kelvin-wave.git Kelvin01,PowerShell,pass
+01,13,3,115,download,Set-Location Kelvin01,PowerShell,pass
+01,14,3,115,download,git rev-parse HEAD,PowerShell,pass
+01,15,3,115,build and test,"'fn main(){println!(""{}"",std::is_x86_feature_detected!(""fma""))}' | rustc - -o fma.exe",PowerShell,pass
+01,16,3,115,build and test,.\fma.exe,PowerShell,pass
+01,17,4,116,build and test,py -3.14 -m venv .venv,PowerShell,pass
+01,18,4,116,build and test,"$env:Path = ""$PWD\.venv\Scripts;$env:Path""",PowerShell,pass
+01,19,4,116,build and test,"python -c ""import sys; print(sys.executable)""",PowerShell,pass
+01,20,4,116,build and test,python -m pip install jupyterlab ipykernel nbconvert,PowerShell,pass
+01,21,4,116,build and test,python -m pip check,PowerShell,pass
+01,22,4,116,build and test,python -m jupyterlab --version,PowerShell,pass
+01,23,4,116,build and test,$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git',PowerShell,pass
+01,24,4,116,build and test,"git clone --filter=blob:none --no-checkout ""$repo"" .upstream",PowerShell,pass
+01,25,4,116,build and test,Set-Location .upstream,PowerShell,pass
+01,26,4,116,build and test,git sparse-checkout set .cargo posim quantum physical_object,PowerShell,pass
+01,27,4,116,build and test,git sparse-checkout add special_functions sundials_rs vendor jupyter,PowerShell,pass
+01,28,4,116,build and test,git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae,PowerShell,pass
+01,29,4,116,build and test,git rev-parse HEAD,PowerShell,pass
+01,30,4,116,build and test,cargo build --release --locked -p posim,PowerShell,pass
+01,31,4,116,build and test,Set-Location ..,PowerShell,pass
+01,32,4,116,build and test,Set-Location 01-shallow-water,PowerShell,pass
+01,33,4,116,build and test,cargo build --release --locked,PowerShell,pass
+01,34,4,116,build and test,cargo test --release --locked,PowerShell,pass
+01,35,4,116,build and test,cargo run --release --locked -- check,PowerShell,pass
+01,36,4,116,build and test,cargo run --release --locked -- execute,PowerShell,pass
+01,37,5,117,JupyterLab run,cargo run --release --locked -- lab,Cargo and Edge,pass
+01,38,7,119,saved results and media,cargo run --release --locked -- check,PowerShell,pass
+01,39,7,119,saved results and media,cargo run --release --locked -- execute,PowerShell,pass
+01,40,7,119,saved results and media,cargo run --release --locked -- media,PowerShell,pass
+01,41,7,119,saved results and media,..\.upstream\target\release\posim.exe --script lesson.posim,PowerShell,pass
+01,42,7,120,reopen,$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc',PowerShell,pass
+01,43,7,120,reopen,"Set-Location ""$HOME\Kelvin01""",PowerShell,pass
+01,44,7,120,reopen,"$env:Path = ""$PWD\.venv\Scripts;$env:Path""",PowerShell,pass
+01,45,7,120,reopen,Set-Location 01-shallow-water,PowerShell,pass
+01,46,7,120,reopen,cargo run --release --locked -- lab,Cargo and Edge,pass
+02,1,21,122,guest installation,git --version,shared setup,pass
+02,2,21,124,guest installation,py install 3.14,shared setup,pass
+02,3,21,124,guest installation,py -3.14 --version,shared setup,pass
+02,4,21,125,guest installation,winget install --id Gyan.FFmpeg --exact --source winget,shared setup,pass
+02,5,21,126,download,ffmpeg -version,PowerShell,pass
+02,6,21,126,download,ffprobe -version,PowerShell,pass
+02,7,21,126,download,rustup toolchain install stable-x86_64-pc-windows-msvc,PowerShell,pass
+02,8,21,126,download,$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc',PowerShell,pass
+02,9,21,126,download,rustc -vV,PowerShell,pass
+02,10,21,126,download,cargo --version,PowerShell,pass
+02,11,21,126,download,"Set-Location ""$HOME""",PowerShell,pass
+02,12,21,126,download,git clone --branch main https://github.com/once-ere/kelvin-wave.git Kelvin02,PowerShell,pass
+02,13,21,126,download,Set-Location Kelvin02,PowerShell,pass
+02,14,21,126,download,git rev-parse HEAD,PowerShell,pass
+02,15,21,126,build and test,"'fn main(){println!(""{}"",std::is_x86_feature_detected!(""fma""))}' | rustc - -o fma.exe",PowerShell,pass
+02,16,21,126,build and test,.\fma.exe,PowerShell,pass
+02,17,22,127,build and test,py -3.14 -m venv .venv,PowerShell,pass
+02,18,22,127,build and test,"$env:Path = ""$PWD\.venv\Scripts;$env:Path""",PowerShell,pass
+02,19,22,127,build and test,"python -c ""import sys; print(sys.executable)""",PowerShell,pass
+02,20,22,127,build and test,python -m pip install jupyterlab ipykernel nbconvert,PowerShell,pass
+02,21,22,127,build and test,python -m pip check,PowerShell,pass
+02,22,22,127,build and test,python -m jupyterlab --version,PowerShell,pass
+02,23,22,127,build and test,$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git',PowerShell,pass
+02,24,22,127,build and test,"git clone --filter=blob:none --no-checkout ""$repo"" .upstream",PowerShell,pass
+02,25,22,127,build and test,Set-Location .upstream,PowerShell,pass
+02,26,22,127,build and test,git sparse-checkout set .cargo posim quantum physical_object,PowerShell,pass
+02,27,22,127,build and test,git sparse-checkout add special_functions sundials_rs vendor jupyter,PowerShell,pass
+02,28,22,127,build and test,git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae,PowerShell,pass
+02,29,22,127,build and test,git rev-parse HEAD,PowerShell,pass
+02,30,22,127,build and test,cargo build --release --locked -p posim,PowerShell,pass
+02,31,22,127,build and test,Set-Location ..,PowerShell,pass
+02,32,22,127,build and test,Set-Location 02-baroclinic-ocean,PowerShell,pass
+02,33,22,127,build and test,cargo build --release --locked,PowerShell,pass
+02,34,22,127,build and test,cargo test --release --locked,PowerShell,pass
+02,35,22,127,build and test,cargo run --release --locked -- check,PowerShell,pass
+02,36,22,127,build and test,cargo run --release --locked -- execute,PowerShell,pass
+02,37,23,128,JupyterLab run,cargo run --release --locked -- lab,Cargo and Edge,pass
+02,38,25,130,saved results and media,cargo run --release --locked -- check,PowerShell,pass
+02,39,25,130,saved results and media,cargo run --release --locked -- execute,PowerShell,pass
+02,40,25,130,saved results and media,cargo run --release --locked -- media,PowerShell,pass
+02,41,25,130,saved results and media,..\.upstream\target\release\posim.exe --script lesson.posim,PowerShell,pass
+02,42,25,131,reopen,$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc',PowerShell,pass
+02,43,25,131,reopen,"Set-Location ""$HOME\Kelvin02""",PowerShell,pass
+02,44,25,131,reopen,"$env:Path = ""$PWD\.venv\Scripts;$env:Path""",PowerShell,pass
+02,45,25,131,reopen,Set-Location 02-baroclinic-ocean,PowerShell,pass
+02,46,25,131,reopen,cargo run --release --locked -- lab,Cargo and Edge,pass
+03,1,39,133,guest installation,git --version,shared setup,pass
+03,2,39,135,guest installation,py install 3.14,shared setup,pass
+03,3,39,135,guest installation,py -3.14 --version,shared setup,pass
+03,4,39,136,guest installation,winget install --id Gyan.FFmpeg --exact --source winget,shared setup,pass
+03,5,39,137,download,ffmpeg -version,PowerShell,pass
+03,6,39,137,download,ffprobe -version,PowerShell,pass
+03,7,39,137,download,rustup toolchain install stable-x86_64-pc-windows-msvc,PowerShell,pass
+03,8,39,137,download,$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc',PowerShell,pass
+03,9,39,137,download,rustc -vV,PowerShell,pass
+03,10,39,137,download,cargo --version,PowerShell,pass
+03,11,39,137,download,"Set-Location ""$HOME""",PowerShell,pass
+03,12,39,137,download,git clone --branch main https://github.com/once-ere/kelvin-wave.git Kelvin03,PowerShell,pass
+03,13,39,137,download,Set-Location Kelvin03,PowerShell,pass
+03,14,39,137,download,git rev-parse HEAD,PowerShell,pass
+03,15,39,137,build and test,"'fn main(){println!(""{}"",std::is_x86_feature_detected!(""fma""))}' | rustc - -o fma.exe",PowerShell,pass
+03,16,39,137,build and test,.\fma.exe,PowerShell,pass
+03,17,40,138,build and test,py -3.14 -m venv .venv,PowerShell,pass
+03,18,40,138,build and test,"$env:Path = ""$PWD\.venv\Scripts;$env:Path""",PowerShell,pass
+03,19,40,138,build and test,"python -c ""import sys; print(sys.executable)""",PowerShell,pass
+03,20,40,138,build and test,python -m pip install jupyterlab ipykernel nbconvert,PowerShell,pass
+03,21,40,138,build and test,python -m pip check,PowerShell,pass
+03,22,40,138,build and test,python -m jupyterlab --version,PowerShell,pass
+03,23,40,138,build and test,$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git',PowerShell,pass
+03,24,40,138,build and test,"git clone --filter=blob:none --no-checkout ""$repo"" .upstream",PowerShell,pass
+03,25,40,138,build and test,Set-Location .upstream,PowerShell,pass
+03,26,40,138,build and test,git sparse-checkout set .cargo posim quantum physical_object,PowerShell,pass
+03,27,40,138,build and test,git sparse-checkout add special_functions sundials_rs vendor jupyter,PowerShell,pass
+03,28,40,138,build and test,git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae,PowerShell,pass
+03,29,40,138,build and test,git rev-parse HEAD,PowerShell,pass
+03,30,40,138,build and test,cargo build --release --locked -p posim,PowerShell,pass
+03,31,40,138,build and test,Set-Location ..,PowerShell,pass
+03,32,40,138,build and test,Set-Location 03-rotating-channel,PowerShell,pass
+03,33,40,138,build and test,cargo build --release --locked,PowerShell,pass
+03,34,40,138,build and test,cargo test --release --locked,PowerShell,pass
+03,35,40,138,build and test,cargo run --release --locked -- check,PowerShell,pass
+03,36,40,138,build and test,cargo run --release --locked -- execute,PowerShell,pass
+03,37,41,139,JupyterLab run,cargo run --release --locked -- lab,Cargo and Edge,pass
+03,38,43,141,saved results and media,cargo run --release --locked -- check,PowerShell,pass
+03,39,43,141,saved results and media,cargo run --release --locked -- execute,PowerShell,pass
+03,40,43,141,saved results and media,cargo run --release --locked -- media,PowerShell,pass
+03,41,43,141,saved results and media,..\.upstream\target\release\posim.exe --script lesson.posim,PowerShell,pass
+03,42,43,142,reopen,$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc',PowerShell,pass
+03,43,43,142,reopen,"Set-Location ""$HOME\Kelvin03""",PowerShell,pass
+03,44,43,142,reopen,"$env:Path = ""$PWD\.venv\Scripts;$env:Path""",PowerShell,pass
+03,45,43,142,reopen,Set-Location 03-rotating-channel,PowerShell,pass
+03,46,43,142,reopen,cargo run --release --locked -- lab,Cargo and Edge,pass
+04,1,57,144,guest installation,git --version,shared setup,pass
+04,2,57,146,guest installation,py install 3.14,shared setup,pass
+04,3,57,146,guest installation,py -3.14 --version,shared setup,pass
+04,4,57,147,guest installation,winget install --id Gyan.FFmpeg --exact --source winget,shared setup,pass
+04,5,57,148,download,ffmpeg -version,PowerShell,pass
+04,6,57,148,download,ffprobe -version,PowerShell,pass
+04,7,57,148,download,rustup toolchain install stable-x86_64-pc-windows-msvc,PowerShell,pass
+04,8,57,148,download,$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc',PowerShell,pass
+04,9,57,148,download,rustc -vV,PowerShell,pass
+04,10,57,148,download,cargo --version,PowerShell,pass
+04,11,57,148,download,"Set-Location ""$HOME""",PowerShell,pass
+04,12,57,148,download,git clone --branch main https://github.com/once-ere/kelvin-wave.git Kelvin04,PowerShell,pass
+04,13,57,148,download,Set-Location Kelvin04,PowerShell,pass
+04,14,57,148,download,git rev-parse HEAD,PowerShell,pass
+04,15,57,148,build and test,"'fn main(){println!(""{}"",std::is_x86_feature_detected!(""fma""))}' | rustc - -o fma.exe",PowerShell,pass
+04,16,57,148,build and test,.\fma.exe,PowerShell,pass
+04,17,58,149,build and test,py -3.14 -m venv .venv,PowerShell,pass
+04,18,58,149,build and test,"$env:Path = ""$PWD\.venv\Scripts;$env:Path""",PowerShell,pass
+04,19,58,149,build and test,"python -c ""import sys; print(sys.executable)""",PowerShell,pass
+04,20,58,149,build and test,python -m pip install jupyterlab ipykernel nbconvert,PowerShell,pass
+04,21,58,149,build and test,python -m pip check,PowerShell,pass
+04,22,58,149,build and test,python -m jupyterlab --version,PowerShell,pass
+04,23,58,149,build and test,$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git',PowerShell,pass
+04,24,58,149,build and test,"git clone --filter=blob:none --no-checkout ""$repo"" .upstream",PowerShell,pass
+04,25,58,149,build and test,Set-Location .upstream,PowerShell,pass
+04,26,58,149,build and test,git sparse-checkout set .cargo posim quantum physical_object,PowerShell,pass
+04,27,58,149,build and test,git sparse-checkout add special_functions sundials_rs vendor jupyter,PowerShell,pass
+04,28,58,149,build and test,git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae,PowerShell,pass
+04,29,58,149,build and test,git rev-parse HEAD,PowerShell,pass
+04,30,58,149,build and test,cargo build --release --locked -p posim,PowerShell,pass
+04,31,58,149,build and test,Set-Location ..,PowerShell,pass
+04,32,58,149,build and test,Set-Location 04-equatorial-topology,PowerShell,pass
+04,33,58,149,build and test,cargo build --release --locked,PowerShell,pass
+04,34,58,149,build and test,cargo test --release --locked,PowerShell,pass
+04,35,58,149,build and test,cargo run --release --locked -- check,PowerShell,pass
+04,36,58,149,build and test,cargo run --release --locked -- execute,PowerShell,pass
+04,37,59,150,JupyterLab run,cargo run --release --locked -- lab,Cargo and Edge,pass
+04,38,61,152,saved results and media,cargo run --release --locked -- check,PowerShell,pass
+04,39,61,152,saved results and media,cargo run --release --locked -- execute,PowerShell,pass
+04,40,61,152,saved results and media,cargo run --release --locked -- media,PowerShell,pass
+04,41,61,152,saved results and media,..\.upstream\target\release\posim.exe --script lesson.posim,PowerShell,pass
+04,42,61,153,reopen,$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc',PowerShell,pass
+04,43,61,153,reopen,"Set-Location ""$HOME\Kelvin04""",PowerShell,pass
+04,44,61,153,reopen,"$env:Path = ""$PWD\.venv\Scripts;$env:Path""",PowerShell,pass
+04,45,61,153,reopen,Set-Location 04-equatorial-topology,PowerShell,pass
+04,46,61,153,reopen,cargo run --release --locked -- lab,Cargo and Edge,pass
+05,1,75,155,guest installation,git --version,shared setup,pass
+05,2,75,157,guest installation,py install 3.14,shared setup,pass
+05,3,75,157,guest installation,py -3.14 --version,shared setup,pass
+05,4,75,158,guest installation,winget install --id Gyan.FFmpeg --exact --source winget,shared setup,pass
+05,5,75,159,download,ffmpeg -version,PowerShell,pass
+05,6,75,159,download,ffprobe -version,PowerShell,pass
+05,7,75,159,download,rustup toolchain install stable-x86_64-pc-windows-msvc,PowerShell,pass
+05,8,75,159,download,$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc',PowerShell,pass
+05,9,75,159,download,rustc -vV,PowerShell,pass
+05,10,75,159,download,cargo --version,PowerShell,pass
+05,11,75,159,download,"Set-Location ""$HOME""",PowerShell,pass
+05,12,75,159,download,git clone --branch main https://github.com/once-ere/kelvin-wave.git Kelvin05,PowerShell,pass
+05,13,75,159,download,Set-Location Kelvin05,PowerShell,pass
+05,14,75,159,download,git rev-parse HEAD,PowerShell,pass
+05,15,75,159,build and test,"'fn main(){println!(""{}"",std::is_x86_feature_detected!(""fma""))}' | rustc - -o fma.exe",PowerShell,pass
+05,16,75,159,build and test,.\fma.exe,PowerShell,pass
+05,17,76,160,build and test,py -3.14 -m venv .venv,PowerShell,pass
+05,18,76,160,build and test,"$env:Path = ""$PWD\.venv\Scripts;$env:Path""",PowerShell,pass
+05,19,76,160,build and test,"python -c ""import sys; print(sys.executable)""",PowerShell,pass
+05,20,76,160,build and test,python -m pip install jupyterlab ipykernel nbconvert,PowerShell,pass
+05,21,76,160,build and test,python -m pip check,PowerShell,pass
+05,22,76,160,build and test,python -m jupyterlab --version,PowerShell,pass
+05,23,76,160,build and test,$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git',PowerShell,pass
+05,24,76,160,build and test,"git clone --filter=blob:none --no-checkout ""$repo"" .upstream",PowerShell,pass
+05,25,76,160,build and test,Set-Location .upstream,PowerShell,pass
+05,26,76,160,build and test,git sparse-checkout set .cargo posim quantum physical_object,PowerShell,pass
+05,27,76,160,build and test,git sparse-checkout add special_functions sundials_rs vendor jupyter,PowerShell,pass
+05,28,76,160,build and test,git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae,PowerShell,pass
+05,29,76,160,build and test,git rev-parse HEAD,PowerShell,pass
+05,30,76,160,build and test,cargo build --release --locked -p posim,PowerShell,pass
+05,31,76,160,build and test,Set-Location ..,PowerShell,pass
+05,32,76,160,build and test,Set-Location 05-warming-climate,PowerShell,pass
+05,33,76,160,build and test,cargo build --release --locked,PowerShell,pass
+05,34,76,160,build and test,cargo test --release --locked,PowerShell,pass
+05,35,76,160,build and test,cargo run --release --locked -- check,PowerShell,pass
+05,36,76,160,build and test,cargo run --release --locked -- execute,PowerShell,pass
+05,37,77,161,JupyterLab run,cargo run --release --locked -- lab,Cargo and Edge,pass
+05,38,79,163,saved results and media,cargo run --release --locked -- check,PowerShell,pass
+05,39,79,163,saved results and media,cargo run --release --locked -- execute,PowerShell,pass
+05,40,79,163,saved results and media,cargo run --release --locked -- media,PowerShell,pass
+05,41,79,163,saved results and media,..\.upstream\target\release\posim.exe --script lesson.posim,PowerShell,pass
+05,42,79,164,reopen,$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc',PowerShell,pass
+05,43,79,164,reopen,"Set-Location ""$HOME\Kelvin05""",PowerShell,pass
+05,44,79,164,reopen,"$env:Path = ""$PWD\.venv\Scripts;$env:Path""",PowerShell,pass
+05,45,79,164,reopen,Set-Location 05-warming-climate,PowerShell,pass
+05,46,79,164,reopen,cargo run --release --locked -- lab,Cargo and Edge,pass
+06,1,93,166,guest installation,git --version,shared setup,pass
+06,2,93,168,guest installation,py install 3.14,shared setup,pass
+06,3,93,168,guest installation,py -3.14 --version,shared setup,pass
+06,4,93,169,guest installation,winget install --id Gyan.FFmpeg --exact --source winget,shared setup,pass
+06,5,93,170,download,ffmpeg -version,PowerShell,pass
+06,6,93,170,download,ffprobe -version,PowerShell,pass
+06,7,93,170,download,rustup toolchain install stable-x86_64-pc-windows-msvc,PowerShell,pass
+06,8,93,170,download,$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc',PowerShell,pass
+06,9,93,170,download,rustc -vV,PowerShell,pass
+06,10,93,170,download,cargo --version,PowerShell,pass
+06,11,93,170,download,"Set-Location ""$HOME""",PowerShell,pass
+06,12,93,170,download,git clone --branch main https://github.com/once-ere/kelvin-wave.git Kelvin06,PowerShell,pass
+06,13,93,170,download,Set-Location Kelvin06,PowerShell,pass
+06,14,93,170,download,git rev-parse HEAD,PowerShell,pass
+06,15,93,170,build and test,"'fn main(){println!(""{}"",std::is_x86_feature_detected!(""fma""))}' | rustc - -o fma.exe",PowerShell,pass
+06,16,93,170,build and test,.\fma.exe,PowerShell,pass
+06,17,94,171,build and test,py -3.14 -m venv .venv,PowerShell,pass
+06,18,94,171,build and test,"$env:Path = ""$PWD\.venv\Scripts;$env:Path""",PowerShell,pass
+06,19,94,171,build and test,"python -c ""import sys; print(sys.executable)""",PowerShell,pass
+06,20,94,171,build and test,python -m pip install jupyterlab ipykernel nbconvert,PowerShell,pass
+06,21,94,171,build and test,python -m pip check,PowerShell,pass
+06,22,94,171,build and test,python -m jupyterlab --version,PowerShell,pass
+06,23,94,171,build and test,$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git',PowerShell,pass
+06,24,94,171,build and test,"git clone --filter=blob:none --no-checkout ""$repo"" .upstream",PowerShell,pass
+06,25,94,171,build and test,Set-Location .upstream,PowerShell,pass
+06,26,94,171,build and test,git sparse-checkout set .cargo posim quantum physical_object,PowerShell,pass
+06,27,94,171,build and test,git sparse-checkout add special_functions sundials_rs vendor jupyter,PowerShell,pass
+06,28,94,171,build and test,git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae,PowerShell,pass
+06,29,94,171,build and test,git rev-parse HEAD,PowerShell,pass
+06,30,94,171,build and test,cargo build --release --locked -p posim,PowerShell,pass
+06,31,94,171,build and test,Set-Location ..,PowerShell,pass
+06,32,94,171,build and test,Set-Location 06-fjords-lakes,PowerShell,pass
+06,33,94,171,build and test,cargo build --release --locked,PowerShell,pass
+06,34,94,171,build and test,cargo test --release --locked,PowerShell,pass
+06,35,94,171,build and test,cargo run --release --locked -- check,PowerShell,pass
+06,36,94,171,build and test,cargo run --release --locked -- execute,PowerShell,pass
+06,37,95,172,JupyterLab run,cargo run --release --locked -- lab,Cargo and Edge,pass
+06,38,97,174,saved results and media,cargo run --release --locked -- check,PowerShell,pass
+06,39,97,174,saved results and media,cargo run --release --locked -- execute,PowerShell,pass
+06,40,97,174,saved results and media,cargo run --release --locked -- media,PowerShell,pass
+06,41,97,174,saved results and media,..\.upstream\target\release\posim.exe --script lesson.posim,PowerShell,pass
+06,42,97,175,reopen,$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc',PowerShell,pass
+06,43,97,175,reopen,"Set-Location ""$HOME\Kelvin06""",PowerShell,pass
+06,44,97,175,reopen,"$env:Path = ""$PWD\.venv\Scripts;$env:Path""",PowerShell,pass
+06,45,97,175,reopen,Set-Location 06-fjords-lakes,PowerShell,pass
+06,46,97,175,reopen,cargo run --release --locked -- lab,Cargo and Edge,pass
