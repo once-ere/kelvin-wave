@@ -8,6 +8,8 @@ A **port** makes a project work on another operating system. Both ports use the 
 
 ## 1. Choose your computer
 
+To test a first installation without changing your M5 Mac’s development tools, follow the [self-contained macOS virtual machine guide](m5-mac/README.md) instead of running the commands below on your usual desktop.
+
 If you are checking what a new computer needs before anything has been installed, use the [first installation checklist](clean-install/README.md) before step 2. You can skip that checklist when you simply want to study the lessons.
 
 Open **Terminal**, the app where you type commands. On a Mac press **Command+Space**, type **Terminal** and press Return. On Ubuntu Desktop press **Ctrl+Alt+T**. Paste one command at a time and press Return. Wait until the prompt, the place where you can type the next command, reappears. Stop on an error. Keep this window open. You need internet access for downloads and a browser for the lessons.

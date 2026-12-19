@@ -19,6 +19,8 @@ An Apple silicon development Mac can run these notebooks normally. For a first i
 
 ## Apple silicon
 
+For the complete procedure on an M5 development Mac, follow the [macOS virtual machine guide](../m5-mac/README.md). It includes the inspection below, installation inside the guest, all six JupyterLab runs and a [blank test record](../m5-mac/RECORD.md).
+
 Apple supplies the compiler and linker with both Xcode, its application for writing programs, and the smaller Command Line Tools package. Homebrew installs software. Rustup installs Rust. The programs below look for signs of an earlier installation. They do not change the selected tools.
 
 ```sh

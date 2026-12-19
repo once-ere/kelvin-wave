@@ -17,6 +17,8 @@ The **map video** shows motion over an area. The **comparison video** shows two 
 
 ## Run a lesson
 
+**M5 Mac with existing development tools** · [Create a separate macOS virtual machine and test all six notebooks](ports/m5-mac/README.md). The [blank test record](ports/m5-mac/RECORD.md) keeps the first installation and the notebook results separate.
+
 For evidence about starting without developer tools, see the [first installation checklist](ports/clean-install/README.md) and [installation and browser results](ports/verification/clean-install-2026-12-19/README.md).
 
 **Apple silicon Mac or Ubuntu Linux** · Start with the [step-by-step setup and six worked checks](ports/README.md). Each system builds its own version of rustSolveIt. See the [port notes](ports/PORTING.md) and [JupyterLab results for all six rewritten notebooks](ports/verification/native-2026-12-19/README.md).
