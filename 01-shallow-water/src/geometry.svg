@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" font-family="sans-serif">
+<rect x="0" y="0" width="1000" height="560" fill="#faf9f4" stroke="none" stroke-width="2" rx="0"/>
+<rect x="36" y="25" width="6" height="53" fill="#006f77" stroke="none" stroke-width="2" rx="0"/>
+<text x="58" y="40" fill="#006f77" font-size="16" text-anchor="start">01     /     VERTICAL SECTION     •     DISTANCES EXAGGERATED</text>
+<text x="56" y="78" fill="#123449" font-size="31" text-anchor="start">Pressure at two points at the same elevation</text>
+<path d="M40 101L960 101" stroke="#bccfce" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M88 236 L650 139 V455 H88Z" stroke="none" stroke-width="0" fill="#d5eeec" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M88 236L650 139" stroke="#006f77" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M88 455L650 455" stroke="#123449" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M88 456L88 125" stroke="#123449" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M94.1 137.6 L88 125 L81.9 137.6Z" stroke="#123449" stroke-width="1" fill="#123449" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="131" fill="#123449" font-size="22" text-anchor="middle">z</text>
+<path d="M88 455L685 455" stroke="#123449" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M672.4 461.1 L685 455 L672.4 448.9Z" stroke="#123449" stroke-width="1" fill="#123449" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="697" y="462" fill="#123449" font-size="22" text-anchor="middle">x</text>
+<text x="362" y="147" fill="#466579" font-size="19" text-anchor="middle">Uniform air pressure</text>
+<path d="M123 359L630 359" stroke="#466579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<rect x="170" y="218" width="40" height="141" fill="#8acac6" stroke="none" stroke-width="2" rx="0"/>
+<path d="M232 222L232 355" stroke="#006f77" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M225.9 342.4 L232 355 L238.1 342.4Z" stroke="#006f77" stroke-width="1" fill="#006f77" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M238.1 234.6 L232 222 L225.9 234.6Z" stroke="#006f77" stroke-width="1" fill="#006f77" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="190" cy="359" fill="#123449" r="6"/>
+<text x="190" y="389" fill="#123449" font-size="22" text-anchor="middle">A</text>
+<text x="261" y="292.5" fill="#006f77" font-size="20" text-anchor="middle">h<tspan dy="5" font-size="14">A</tspan></text>
+<rect x="537" y="155" width="40" height="204" fill="#8acac6" stroke="none" stroke-width="2" rx="0"/>
+<path d="M599 159L599 355" stroke="#006f77" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M592.9 342.4 L599 355 L605.1 342.4Z" stroke="#006f77" stroke-width="1" fill="#006f77" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M605.1 171.6 L599 159 L592.9 171.6Z" stroke="#006f77" stroke-width="1" fill="#006f77" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="557" cy="359" fill="#123449" r="6"/>
+<text x="557" y="389" fill="#123449" font-size="22" text-anchor="middle">B</text>
+<text x="628" y="261" fill="#006f77" font-size="20" text-anchor="middle">h<tspan dy="5" font-size="14">B</tspan></text>
+<text x="395" y="339" fill="#123449" font-size="18" text-anchor="middle">Fixed elevation</text>
+<text x="385" y="486" fill="#123449" font-size="18" text-anchor="middle">Flat bed</text>
+<text x="730" y="150" fill="#123449" font-size="21" text-anchor="start" font-weight="bold">Small parcel</text>
+<rect x="766" y="247" width="130" height="111" fill="#fae3cf" stroke="#123449" stroke-width="2" rx="0"/>
+<path d="M831 200L831 245" stroke="#b64027" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M824.9 232.4 L831 245 L837.1 232.4Z" stroke="#b64027" stroke-width="1" fill="#b64027" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M831 451L831 361" stroke="#006f77" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M837.1 373.6 L831 361 L824.9 373.6Z" stroke="#006f77" stroke-width="1" fill="#006f77" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M866 297L866 342" stroke="#b64027" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M859.9 329.4 L866 342 L872.1 329.4Z" stroke="#b64027" stroke-width="1" fill="#b64027" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="752" y="224" fill="#b64027" font-size="17" text-anchor="middle">Top force</text>
+<text x="816" y="317" fill="#b64027" font-size="17" text-anchor="middle">Weight</text>
+<text x="831" y="478" fill="#006f77" font-size="18" text-anchor="middle">Bottom force</text>
+<path d="M40 500L960 500" stroke="#bccfce" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="500" y="537" fill="#123449" font-size="19" text-anchor="middle">The point under the higher surface has more water above it. Both points have the same z.</text>
+</svg>

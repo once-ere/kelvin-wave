@@ -3,6 +3,7 @@
 mod draw;
 mod notebook;
 mod video;
+pub use draw::profiles::Profiles;
 pub use draw::{Axes, Graph, Map};
 pub use notebook::canonical_saved;
 use sha2::{Digest, Sha256};
@@ -79,6 +80,15 @@ fn inventory(root: &Path) -> String {
 }
 
 pub fn run(study: Study) {
+    publish_lesson(study, None);
+}
+
+/// Each lesson defines the parameters and equations for its second movie.
+pub fn run_with_profiles(study: Study, profiles: Profiles) {
+    publish_lesson(study, Some(profiles));
+}
+
+fn publish_lesson(study: Study, profiles: Option<Profiles>) {
     let root = std::env::current_dir().unwrap();
     assert!(
         root.join("chapter.md").exists(),
@@ -91,6 +101,9 @@ pub fn run(study: Study) {
     }
     if action == "media" {
         draw::audit::verify(&study.graph, &study.map);
+        if let Some(extra) = &profiles {
+            extra.verify();
+        }
         return;
     }
     assert!(
@@ -151,9 +164,17 @@ pub fn run(study: Study) {
             .unwrap();
         publish(path, &format!("# {heading}\n\n{}\n", section.trim()));
     }
-    notebook::verify(&root, &study, build, action != "check", &publish);
+    let guide = if profiles.is_some() {
+        include_str!("../guide.md")
+    } else {
+        include_str!("../start.md")
+    };
+    notebook::verify(&root, &study, guide, build, action != "check", &publish);
     if build {
         draw::render(&root, &study.graph, &study.map);
+        if let Some(extra) = &profiles {
+            extra.render(&root);
+        }
     }
     publish("verification/SHA256SUMS", &inventory(&root));
     println!(

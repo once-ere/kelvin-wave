@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" font-family="sans-serif">
+<rect x="0" y="0" width="1000" height="560" fill="#faf9f4" stroke="none" stroke-width="2" rx="0"/>
+<rect x="36" y="25" width="6" height="53" fill="#006f77" stroke="none" stroke-width="2" rx="0"/>
+<text x="58" y="40" fill="#006f77" font-size="16" text-anchor="start">01     /     FORCE AND MOTION     •     TWO VIEWS</text>
+<text x="56" y="78" fill="#123449" font-size="31" text-anchor="start">From a surface slope to a coastal wave</text>
+<path d="M40 101L960 101" stroke="#bccfce" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="49" y="139" fill="#006f77" font-size="17" text-anchor="start" font-weight="bold">A    Horizontal pressure forces</text>
+<text x="528" y="139" fill="#006f77" font-size="17" text-anchor="start" font-weight="bold">B    Looking down on the crest</text>
+<path d="M490 126L490 470" stroke="#bdcdcf" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="190" y="215" width="150" height="109" fill="#d5eeec" stroke="#123449" stroke-width="2" rx="0"/>
+<text x="265" y="256" fill="#123449" font-size="20" text-anchor="middle">Water</text>
+<text x="265" y="280" fill="#123449" font-size="20" text-anchor="middle">parcel</text>
+<path d="M106 269L188 269" stroke="#006f77" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M175.4 275.1 L188 269 L175.4 262.9Z" stroke="#006f77" stroke-width="1" fill="#006f77" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M456 269L342 269" stroke="#b64027" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M354.6 262.9 L342 269 L354.6 275.1Z" stroke="#b64027" stroke-width="1" fill="#b64027" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="125" y="202" fill="#006f77" font-size="18" text-anchor="middle">Lower pressure</text>
+<text x="390" y="202" fill="#b64027" font-size="18" text-anchor="middle">Higher pressure</text>
+<path d="M283 377L251 377" stroke="#123449" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M263.6 370.9 L251 377 L263.6 383.1Z" stroke="#123449" stroke-width="1" fill="#123449" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="267" y="410" fill="#123449" font-size="18" text-anchor="middle">Net force toward lower pressure</text>
+<text x="267" y="452" fill="#466579" font-size="18" text-anchor="middle">Surface rises to the right.</text>
+<rect x="532" y="168" width="409" height="261" fill="#d5eeec" stroke="none" stroke-width="2" rx="0"/>
+<rect x="532" y="429" width="409" height="46" fill="#fae3cf" stroke="none" stroke-width="2" rx="0"/>
+<path d="M532 429L941 429" stroke="#123449" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="734" y="459" fill="#123449" font-size="18" text-anchor="middle">Southern shore</text>
+<path d="M678 300L900 300" stroke="#123449" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M887.4 306.1 L900 300 L887.4 293.9Z" stroke="#123449" stroke-width="1" fill="#123449" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="824" y="285" fill="#123449" font-size="19" text-anchor="middle">Eastward flow</text>
+<path d="M678 300L678 205" stroke="#006f77" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M684.1 217.6 L678 205 L671.9 217.6Z" stroke="#006f77" stroke-width="1" fill="#006f77" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M678 300L678 395" stroke="#b64027" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M671.9 382.4 L678 395 L684.1 382.4Z" stroke="#b64027" stroke-width="1" fill="#b64027" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="692" y="208" fill="#006f77" font-size="18" text-anchor="start">Pressure force</text>
+<text x="692" y="399" fill="#b64027" font-size="18" text-anchor="start">Coriolis effect</text>
+<text x="578" y="199" fill="#123449" font-size="18" text-anchor="middle">North</text>
+<path d="M40 500L960 500" stroke="#bccfce" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="500" y="537" fill="#123449" font-size="19" text-anchor="middle">At the crest, the offshore pressure force per mass balances the shoreward Coriolis acceleration.</text>
+</svg>

@@ -2,6 +2,7 @@
 //! Every horizontal and vertical coordinate passed to a model is in the
 //! physical or dimensionless units printed on the corresponding axis.
 pub mod audit;
+pub mod profiles;
 use resvg::{
     tiny_skia::{Pixmap, Transform},
     usvg,
@@ -220,7 +221,7 @@ fn plot_font() -> std::path::PathBuf {
     .expect("set KELVIN_FONT to the path of Arial or Liberation Sans Regular")
 }
 
-pub fn render(root: &Path, g: &Graph, m: &Map) {
+fn plot_options() -> usvg::Options<'static> {
     let mut opt = usvg::Options::default();
     // Register the actual family in the file. Hard-coding Arial in the
     // drawing would silently omit labels when only Liberation Sans is loaded.
@@ -230,6 +231,11 @@ pub fn render(root: &Path, g: &Graph, m: &Map) {
         .0
         .clone();
     db.set_sans_serif_family(family);
+    opt
+}
+
+pub fn render(root: &Path, g: &Graph, m: &Map) {
+    let opt = plot_options();
     graph_image(g, &opt, root);
     let mut data = format!("{},{},{}\n", m.axes.x.0, m.axes.y.0, m.unit);
     frame(m, &opt, 0., Some(&mut data))

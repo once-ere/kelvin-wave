@@ -101,9 +101,10 @@ fn instructions_precede_executed_cells_and_all_displays_are_saved() {
                 assert!(!source.contains("](videos/wave.webm)"));
                 for tag in source.split("<video ").skip(1) {
                     let attrs = tag.split_once('>').unwrap().0;
-                    assert!(
-                        attrs.contains("controls") && attrs.contains("src=\"videos/wave.webm\"")
-                    );
+                    assert!(attrs.contains("controls"));
+                    let file = if players == 0 { "wave" } else { "profiles" };
+                    assert!(attrs.contains(&format!("src=\"videos/{file}.webm\"")));
+                    assert!(dir.join(format!("videos/{file}.webm")).is_file());
                     assert!(tag.contains("</video>"));
                     players += 1;
                 }
@@ -126,7 +127,27 @@ fn instructions_precede_executed_cells_and_all_displays_are_saved() {
                 displays.push(output["data"]["text/plain"].as_str().unwrap());
             }
         }
-        assert_eq!(players, 1, "each lesson needs its own playable video");
+        let extended = dir.join("src/profiles.rs").is_file();
+        assert_eq!(players, if extended { 2 } else { 1 });
+        if extended {
+            for name in ["geometry", "balance", "profiles"] {
+                let folder = if name == "profiles" {
+                    "graphs"
+                } else {
+                    "figures"
+                };
+                let pic = Pixmap::load_png(dir.join(format!("{folder}/{name}.png"))).unwrap();
+                assert_eq!((pic.width(), pic.height()), (1000, 560));
+                assert!(pic.pixels().iter().filter(|p| p.red() < 100).count() > 3000);
+            }
+            let samples = fs::read_to_string(dir.join("calculations/profiles.csv")).unwrap();
+            assert_eq!(samples.lines().count(), 1 + 96 * 49);
+            for row in samples.lines().skip(1) {
+                let fields: Vec<_> = row.split(',').collect();
+                assert_eq!(fields.len(), 5);
+                assert!(fields.iter().all(|v| v.parse::<f64>().unwrap().is_finite()));
+            }
+        }
         assert!(count >= 3);
         assert_eq!(code, fs::read_to_string(dir.join("lesson.posim")).unwrap());
         let transcript = fs::read_to_string(dir.join("verification/transcript.txt")).unwrap();

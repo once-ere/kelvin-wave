@@ -1,3 +1,3 @@
 # Hypothesis
 
-If the solution satisfies all three linear equations, the errors left by approximating each derivative with two symmetric samples should fall by a factor approaching four when spacing halves. The leading derivative error is proportional to spacing squared by Taylor expansion. The Rust test checks each ratio between 3.99 and 4.01 at 128 and 256 samples per wavelength.
+A **residual** is the value left after moving all terms of an equation to one side. Replacing a derivative by the difference of two samples equally spaced about a point, divided by their separation, cancels the even powers in a Taylor expansion. The leading error after division is proportional to the square of the step. Halving all steps should reduce the three residuals by a factor of four.

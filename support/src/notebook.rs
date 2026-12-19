@@ -243,9 +243,16 @@ fn execute(root: &Path, book: &mut Value) {
     }
 }
 
-pub fn verify(root: &Path, study: &Study, build: bool, live: bool, publish: &impl Fn(&str, &str)) {
+pub fn verify(
+    root: &Path,
+    study: &Study,
+    guide: &str,
+    build: bool,
+    live: bool,
+    publish: &impl Fn(&str, &str),
+) {
     let name = root.file_name().unwrap().to_str().unwrap();
-    let intro = include_str!("../start.md").replace("@project@", name);
+    let intro = guide.replace("@project@", name);
     let mut cells = Vec::new();
     let mut script = String::new();
     let mut add = |code: bool, s: &str| {
@@ -261,16 +268,37 @@ pub fn verify(root: &Path, study: &Study, build: bool, live: bool, publish: &imp
         cells.push(cell);
     };
     add(false, &intro);
-    // Each posim fence is a runnable Jupyter cell. Everything surrounding
-    // it stays Markdown, so equations and attribution travel with the code.
+    // Keep each major section in its own cell. Splitting only at a level-two
+    // heading keeps derivations, their equations and their diagrams together.
+    let sections = |text: &str| -> Vec<String> {
+        if !guide.contains("Two treatments") {
+            return vec![text.to_owned()];
+        }
+        text.split("\n## ")
+            .enumerate()
+            .filter_map(|(i, part)| {
+                if part.trim().is_empty() {
+                    None
+                } else if i == 0 {
+                    Some(part.to_owned())
+                } else {
+                    Some(format!("## {part}"))
+                }
+            })
+            .collect()
+    };
     for (i, part) in study.chapter.split("```posim\n").enumerate() {
         if i == 0 {
-            add(false, part);
+            for section in sections(part) {
+                add(false, &section);
+            }
             continue;
         }
         let (code, explanation) = part.split_once("\n```").unwrap();
         add(true, code);
-        add(false, explanation);
+        for section in sections(explanation) {
+            add(false, &section);
+        }
     }
     publish("lesson.posim", &script);
     let out = Command::new(engine(root))

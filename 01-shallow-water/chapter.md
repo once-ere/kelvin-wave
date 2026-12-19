@@ -1,24 +1,105 @@
-# 1 · Why does a wave follow the coast?
+# 1 · Pressure, mass conservation and a coastal Kelvin wave
 
-Imagine a straight southern shore with water to its north. A **Kelvin wave** is a travelling disturbance held near a boundary or the equator by the balance between rotation and a pressure difference. Here the boundary is the shore. You will calculate a speed near 20 metres per second, locate the strip containing most of the wave energy and check three equations against the moving surface.
+## Expert treatment · Forces on a fluid element
 
-## From a column of water to equations
+Let $x,y,z$ be distances east, north and vertically upward, respectively, and let $t$ be time. The undisturbed surface is $z=0$, the bed is $z=-H$ and the moving surface is $z=\eta(x,y,t)$. Thus $H>0$ is the resting depth and $h=H+\eta$ is the instantaneous depth. Let $\rho$ denote the constant mass per volume, $g>0$ the magnitude of gravitational acceleration and $p$ the pressure, the normal compressive force per area. A subscript on a field denotes a partial derivative with the other independent variables fixed, for example $p_z=\partial p/\partial z$.
 
-Use metres (m) for length and seconds (s) for time. Let $x$ point east, $y$ north and $t$ denote time. The flat bottom lies $H$ below the resting surface. Its upward displacement is $\eta$ at the surface, so the local water depth is $h=H+\eta$. Let $u,v$ be the eastward and northward velocities averaged through the depth. Write $a_x=\partial a/\partial x$ for the rate at which any quantity $a$ changes with $x$ while other coordinates are fixed. Subscripts $y,t$ work the same way.
+Consider a small rectangular volume with horizontal area $S$ and height $\delta z$. The fluid below pushes up with force $p(z)S$. The fluid above pushes down with force $p(z+\delta z)S$. Gravity acts down on mass $\rho S\delta z$. With vertical acceleration $a_z$ and negligible viscous stress, Newton's second law gives
 
-**Shallow water** means the depth is small compared with the horizontal distance over which the wave varies. Assume constant density, nearly uniform horizontal velocity through the depth, negligible friction and **hydrostatic balance**, in which the vertical pressure change supports the weight above. With gravitational acceleration $g$, a surface slope then gives horizontal acceleration $-g(\eta_x,\eta_y)$. The **Coriolis parameter** $f$ measures the effect of Earth's rotation on horizontal motion. Take it constant and positive here, so the rotational acceleration is $(fv,-fu)$.
+$$
+\rho S\delta z\,a_z=S[p(z)-p(z+\delta z)]-\rho g S\delta z.
+$$
 
-A moving parcel experiences the rate $D_t=\partial_t+u\partial_x+v\partial_y$. Its two momentum equations and conservation of water volume are
-$$D_tu-fv=-g\eta_x,\qquad D_tv+fu=-g\eta_y,\qquad h_t+(hu)_x+(hv)_y=0.$$
-The last equation says more water leaving than entering lowers the surface. At the wall $v(x,0,t)=0$. Far offshore the disturbance vanishes.
+Divide by $S\delta z$ and let $\delta z$ tend to zero. The result is $\rho a_z=-p_z-\rho g$. **Hydrostatic balance** is the leading vertical force balance $p_z=-\rho g$ when $|a_z|/g$ is negligible. Vertical motion can still occur. For a long wave of horizontal scale $L$ and amplitude $A$, the travel time is of order $L/\sqrt{gH}$, so $|a_z|/g$ is of order $(A/H)(H/L)^2$. This estimate presupposes a smooth long wave, with no fast vertical oscillation.
 
-**Linearization** means retaining only terms first order in small disturbances about still water. Drop products of perturbations, leaving
-$$u_t-fv=-g\eta_x,\quad v_t+fu=-g\eta_y,\quad\eta_t+H(u_x+v_y)=0.$$
-Try $v=0$ everywhere. This is a special solution satisfying the wall condition. Differentiate the last equation in time and substitute $u_t$ to get $\eta_{tt}=gH\eta_{xx}$. Thus the speed $c=\sqrt{gH}$. An eastward shape $F(x-ct)$ gives $u=c\eta/H$ for zero background current. Substituting in $fu=-g\eta_y$ gives $\eta_y=-f\eta/c$. Define the **deformation radius** $R=c/f$ here as the distance over which height falls to $1/e$ of its wall value, with $e$ the base of natural logarithms. Reversing direction changes decay to growth and violates the offshore condition.
+Let $p_a$ be spatially uniform atmospheric pressure. Integrating upward from a fixed level $z$ to the free surface, where $p=p_a$, gives
 
-## Compute scales
+$$
+p_a-p(x,y,z,t)=\int_z^{\eta(x,y,t)}-\rho g\,dz'
+=-\rho g(\eta-z).
+$$
 
-Choose $H=40$ m, $g=9.81$ m per second squared and $f=0.0001$ per second. The **wavelength** $L$ is the distance between consecutive crests. Use 400,000 m. The **period** $T=L/c$ is the time between crests at one point. Expect about 19.81 m/s, 198.09 kilometres (km) and 5.61 hours.
+The integration variable $z'$ measures height. Thus $p=p_a+\rho g(\eta-z)$. In the section below, $h_A$ and $h_B$ denote the water heights above two points A and B, not the total local depths.
+
+![At a common elevation the taller column raises the pressure. A separate parcel has an upward pressure force at its base, a downward one at its top and a downward weight.](figures/geometry.png)
+
+## Expert treatment · Why the horizontal acceleration is proportional to slope
+
+Take a submerged parcel of eastward length $\delta x$ with two opposite faces of area $S_x$. Pressure acts inward. At the same $y,z,t$ the net eastward pressure force is $S_x[p(x)-p(x+\delta x)]$. Divide by the mass $\rho S_x\delta x$ and take the limit. The eastward acceleration due to pressure is $-p_x/\rho$. The northward faces give $-p_y/\rho$ by the same subtraction with $\delta y$ and face area $S_y$. Since **$z$ is held fixed**, the integrated pressure gives
+
+$$
+p_x=\rho g\eta_x,\quad p_y=\rho g\eta_y,\qquad
+(a_x^{\rm pressure},a_y^{\rm pressure})=-g(\eta_x,\eta_y).
+$$
+
+The pair in parentheses is the horizontal gradient of elevation, the two slopes along the coordinate axes. Differentiating the boundary value $p(x,y,\eta,t)=p_a$ along the moving surface would give zero and would compare different heights. With varying air pressure, an additional acceleration $-(p_{a,x},p_{a,y})/\rho$ remains. Both slopes are dimensionless. Multiplication by $g$ gives acceleration.
+
+Let $u,v$ be horizontal velocities averaged over depth. **Shallow-water theory** here takes horizontal length scales much greater than $H$, uses hydrostatic pressure and approximates horizontal velocity as vertically uniform. Let $\Omega$ be Earth's angular speed and $\varphi$ latitude. Use constant $f=2\Omega\sin\varphi>0$, the **Coriolis parameter**, over the domain. The apparent horizontal acceleration due to rotation of these axes is $(fv,-fu)$. At a crest the coastal elevation decreases northward, so the pressure acceleration points north.
+
+![Opposing horizontal pressure forces and a plan view of the northward pressure acceleration balancing the southward effect of rotation.](figures/balance.png)
+
+The derivative following a horizontal fluid trajectory is $D/Dt=\partial/\partial t+u\,\partial/\partial x+v\,\partial/\partial y$ by the chain rule. With no friction,
+
+$$
+\frac{Du}{Dt}-fv=-g\eta_x,\qquad \frac{Dv}{Dt}+fu=-g\eta_y.
+$$
+
+A rectangular column of base $\delta x\,\delta y$ contains volume $h\,\delta x\,\delta y$. The volume crossing a unit length of its east face per second is $hu$. Outflow minus inflow through the two east–west faces is $[(hu)(x+\delta x)-(hu)(x)]\delta y$. The other pair contributes $[(hv)(y+\delta y)-(hv)(y)]\delta x$. The rate of volume increase is the negative of their sum. Divide by base area and take the small-column limit to obtain
+
+$$
+h_t+(hu)_x+(hv)_y=0 .
+$$
+
+## Expert treatment · Propagation and confinement
+
+**Linearization** about still water retains first powers of the small disturbances $\eta,u,v$ and discards their products. Thus $uu_x,vu_y,uv_x,vv_y$ and the flux products $\eta u,\eta v$ drop out. With $H$ constant,
+
+$$
+u_t-fv=-g\eta_x,\quad v_t+fu=-g\eta_y,\quad
+\eta_t+H(u_x+v_y)=0 .
+$$
+
+Water occupies $y>0$. The coast is impermeable, so $v(x,0,t)=0$. Seek the special solution with $v=0$ everywhere and decay offshore. Differentiate continuity in time and substitute $u_t=-g\eta_x$ to obtain $\eta_{tt}=-H(u_t)_x=gH\eta_{xx}$. For a translating shape depending on $\xi=x-ct$ this gives $(c^2-gH)\eta_{\xi\xi}=0$. A nontrivial periodic profile requires $c=\pm\sqrt{gH}$.
+
+Integration of $-c\eta_\xi+Hu_\xi=0$ with zero background transport and zero mean elevation gives $u=c\eta/H$. The remaining momentum equation requires $fu=-g\eta_y$, hence $\eta_y=-(f/c)\eta$. Write $\exp(q)=e^q$ for the natural exponential. The offshore factor $\exp(-fy/c)$ decays only for $c>0$. This coastally confined wave, with the transverse pressure force balancing rotational deflection, is a **coastal Kelvin wave**. The decay distance $R=c/f$ is the **deformation radius** in this model. After one $R$ the amplitude is divided by $e$.
+
+The distance from crest to crest is the wavelength $\lambda$. The time between two crests at a fixed point is the period $T=\lambda/c$. A sinusoidal solution, with $2\pi$ radians in one cycle, is
+
+$$
+\eta=A\exp(-y/R)\cos[2\pi(x-ct)/\lambda],\qquad u=c\eta/H,\quad v=0 .
+$$
+
+At $t=0$ these expressions prescribe both elevation and velocity. Merely specifying an initial ridge with water at rest would excite other motions.
+
+## Expert treatment · Energy per area and the fraction near shore
+
+Multiplying the linear momentum equations by $\rho Hu,\rho Hv$ and continuity by $\rho g\eta$ makes the terms in $fuv$ cancel. The product rule combines the time derivatives into the rate of change of energy per horizontal area $E$ and the remaining derivatives into the divergence of the energy flux, the power transmitted per unit width.
+
+$$
+E=\frac{\rho H}{2}(u^2+v^2)+\frac{\rho g}{2}\eta^2,\qquad
+E_t+(\rho gH\eta u)_x+(\rho gH\eta v)_y=0.
+$$
+
+The first term is kinetic energy. The second is gravitational potential energy relative to an undisturbed surface after removing the constant and the part linear in total volume. The velocity relation makes them equal and gives eastward flux $cE$. At a crest, or averaged over one period, the ratio to the wall energy is $\exp(-2y/R)$. For a strip of width $Y$, integrating across the strip and dividing by the full offshore integral gives
+
+$$
+\frac{\int_0^Y \exp(-2y/R)\,dy}{\int_0^\infty \exp(-2y/R)\,dy}
+=\frac{(R/2)[1-\exp(-2Y/R)]}{R/2}.
+$$
+
+## High-school treatment · Two water columns and a small box
+
+A **force** is a push or pull. **Pressure** is force divided by the area it acts on. One pascal is one newton of force per square metre. **Density** is mass divided by volume. For this example one cubic metre of water has a mass of 1,000 kilograms. Gravity pulls each kilogram down with about 9.81 newtons.
+
+In the first drawing, imagine a column with a base of one square metre. Each additional metre of water adds one cubic metre, so its weight adds $1{,}000\times9.81=9{,}810$ newtons. The extra pressure at the bottom is 9,810 pascals. The pressure below a small submerged box must push up hard enough to balance both the pressure on its top and the boxful of water's own weight. That is the meaning of hydrostatic balance when upward acceleration is negligible.
+
+Now compare two vertical faces of a water parcel, one metre apart, each one square metre in area. Suppose the surface above the right face is one millimetre higher. At matching heights on the two faces the extra pressure on the right is $9{,}810\times0.001=9.81$ pascals. Thus the net force is 9.81 newtons to the left. The parcel has a mass of 1,000 kilograms. Its acceleration is $9.81/1{,}000=0.00981$ metres per second squared to the left. The slope was $0.001/1=0.001$. The acceleration equals gravity times that slope in the downhill direction. Using north and south faces gives the other component.
+
+On the map the shore runs east–west. At a crest, higher water near the shore pushes water north. In a frame rotating with Earth, eastward motion in the Northern Hemisphere has an apparent deflection to the right, here south. In this solution the effects balance. The surface pattern moves east even though the water has no northward speed.
+
+## Worked calculations · Read the outputs in order
+
+Use metres (m), seconds (s) and kilometres (km), with 1 km equal to 1,000 m. Enter resting depth 40 m, gravitational acceleration 9.81 m/s², rotation parameter 0.0001 per second and wavelength 400,000 m. The calculator calls the rotation parameter `rotation`. The speed is the square root of $9.81\times40$. Divide by the rotation parameter to get the offshore decay distance. Divide the wavelength by speed and then by 3,600 to convert seconds to hours. Expect **19.809 m/s, 198.091 km and 5.609 hours**.
 
 ```posim
 let depth = 40
@@ -32,11 +113,7 @@ radius/1000
 wavelength/speed/3600
 ```
 
-## Test the shape
-
-Let $A=0.20$ m be the maximum displacement at the wall. With $\pi$ the circumference-to-diameter ratio and $\cos$ the cosine function, the complete surface is
-$$\eta=A\exp(-y/R)\cos[2\pi(x-ct)/L].$$
-Here $\exp(z)=e^z$. At $t=0$ this sets the initial elevation and, through $u$, velocity. At the crest the height one radius away should be 0.0736 m. The wall velocity should be 0.0990 m/s.
+At its highest point the water rises 0.20 m at the wall. The function `height` takes distances east and north in metres and elapsed time in seconds. Its first value is the crest height one decay distance from shore. The second is water speed at the wall. Expect **0.07358 m** and **0.09905 m/s**. The crest travels about 200 times as fast as the water at that point.
 
 ```posim
 let amplitude = 0.20
@@ -45,35 +122,36 @@ height(0,radius,0)
 speed*height(0,0,0)/depth
 ```
 
-## Where is the energy?
-
-Take $\rho$ as mass per unit volume. Kinetic energy of motion plus gravitational energy from elevation per unit horizontal area is $E=\rho[H(u^2+v^2)+g\eta^2]/2$. Multiplying the three linear equations by $\rho Hu,\rho Hv,\rho g\eta$ and adding cancels the rotational terms. This yields $E_t+(\rho gH\eta u)_x+(\rho gH\eta v)_y=0$. Each term in $E$ contributes equally for this solution when $v=0$, and eastward energy flow per unit width is $cE$. Integrate $\exp(-2y/R)$ from zero to $R$ and divide by its integral to infinity. Expect about 86.47 percent of the energy inside one radius.
+The energy per square metre varies as height squared. At 198.091 km it is about $0.368^2=0.135$ of the wall value. The next result answers a different question. Adding up the energy from the coast out to that distance accounts for **0.864665**, or 86.47 percent, of all the energy across the ocean in this example.
 
 ```posim
 1-exp(-2)
 ```
 
-![Relative crest and energy versus offshore distance](graphs/comparison.png)
+![The solid height curve falls to about 0.37 at 198 km. The dashed energy curve falls to about 0.14 there.](graphs/comparison.png)
 
-Height falls to about 37 percent at 198 km. The energy density there is already down to about 14 percent. Distinguish this local value from the integrated fraction above.
+## Visual comparison · What changes when the water is shallower?
 
-![Surface elevation at time zero with shore at the bottom](figures/field.png)
+On the map red indicates water above its resting level and blue below. The shore is the lower edge. A crest initially at 400 km reaches 800 km in 5.609 hours.
 
-### Video · Play the surface wave
+![A coastal crest at 400 km with the amplitude decreasing offshore.](figures/field.png)
 
-<video controls preload="metadata" width="100%" src="videos/wave.webm">Play the surface wave</video>
+<video controls preload="metadata" width="100%" src="videos/wave.webm">Elevation over one period</video>
 
-Red means raised water and blue means lowered water. Follow the red crest at 400 km. It reaches 800 km in one period. The water itself does not travel that distance.
+Keep the wavelength, rotation and wall amplitude fixed. Compare depths 40 m and 10 m on a line 100 km offshore. Dividing depth by four halves both $c$ and $R$. During one period of the deeper case its crest travels 400 km, while the other travels 200 km. The smaller radius also reduces the height on this line. The next graph is taken 40 percent through that interval.
+
+![Two coastal profiles at the same offshore distance and time. The shallower case has the smaller amplitude and travels half as far.](graphs/profiles.png)
+
+<video controls preload="metadata" width="100%" src="videos/profiles.webm">Effect of depth on propagation and confinement</video>
 
 ## Claims
 
-- The linear solution propagates with the wall on its right for the stated positive rotation and northern water domain. The sign follows from offshore decay. [Eric Firing, Oceanography 620, Kelvin waves](https://uhslc.soest.hawaii.edu/ocn620/notes/kelvin-waves.html) derives the balances and discusses real coastlines.
-- The speed and energy partition are model calculations. Inputs are illustrative. A sloping bottom, variable rotation or large amplitude can change the solution. Here $A/H=0.005$ and $H/L=0.0001$.
+The fixed-height pressure subtraction explains the sign of each horizontal force. [MIT's long-wave derivation](https://web.mit.edu/fluids-modules/waves/www/material/chap-1.pdf) provides the shallow-water context. The sign of rotation and the side occupied by water select the travelling direction, as in [Firing's University of Hawaiʻi notes](https://uhslc.soest.hawaii.edu/ocn620/notes/kelvin-waves.html). The numerical depths are examples. The nonlinear equations were derived above, but the displayed wave solves the linearized equations only.
 
 ## Hypothesis
 
-If the solution satisfies all three linear equations, the errors left by approximating each derivative with two symmetric samples should fall by a factor approaching four when spacing halves. The leading derivative error is proportional to spacing squared by Taylor expansion. The Rust test checks each ratio between 3.99 and 4.01 at 128 and 256 samples per wavelength.
+A **residual** is the value left after moving all terms of an equation to one side. Replacing a derivative by the difference of two samples equally spaced about a point, divided by their separation, cancels the even powers in a Taylor expansion. The leading error after division is proportional to the square of the step. Halving all steps should reduce the three residuals by a factor of four.
 
-## Calculation record
+## Verification
 
-[Residuals](calculations/experiment.csv) give absolute left-minus-right errors at $x=0.19L$, $y=0.7R$, $t=0$, divided respectively by $2\pi gA/L$, $gA/R$, $2\pi cA/L$. For $n$ samples use spacings $L/n,R/n,0.37T/n$. Different relative time and space steps avoid artificial cancellation. The code evaluates a known solution and tests its derivatives. It does not evolve the nonlinear equations.
+[Residual table](calculations/experiment.csv) · [Independent numerical comparisons](verification/comparisons.csv). At $x=0.19\lambda$, $y=0.7R$, $t=0$ use steps $\lambda/n,R/n,0.37T/n$ with $n$ the printed resolution. Different fractions of wavelength and period prevent artificial cancellation. Divide absolute residuals by $2\pi gA/\lambda$, $gA/R$ and $2\pi cA/\lambda$ in equation order. The test requires a ratio between 3.99 and 4.01 for $n=128$ versus $256$.
