@@ -1,4 +1,5 @@
-//! Run commands from this project's folder. See PROVENANCE.md at the repository root.
+//! Launch this study with its own equations and comparison experiment.
+mod profiles;
 fn main() {
-    kelvin_support::run(fjords_lakes::study());
+    kelvin_support::run_with_profiles(fjords_lakes::study(), profiles::experiment());
 }

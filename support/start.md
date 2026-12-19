@@ -1,10 +1,14 @@
-# Start here · @project@
+# Using this notebook · @project@
 
-This notebook is a document you can run one block at a time. Each block is called a **cell**. The printed answers and images are already saved. **Already in JupyterLab?** Start at **Run the lesson** below. If the file list crowds the page, click the folder at the top left to hide it.
+A **notebook** is a document divided into blocks called **cells**. Text cells explain the mathematics. Code cells send calculations to **posim**, the calculator in rustSolveIt. **JupyterLab** is the program that displays the notebook in a web browser. A **kernel** connects the code cells to the calculator. This lesson requires the **posim (physical_object)** kernel. Its expressions are written in the calculator's language. Python runs the connection software.
+
+**Two treatments of the same problem** follow the instructions. The expert treatment gives the assumptions and derivation. The high-school treatment begins again with measurements and arithmetic. Either section leads to the same worked calculations. The small numbered boxes beside code cells record their execution order. Each lesson has two explanatory diagrams, two graphs, a colour map and two eight-second videos. The first movie shows a wave across an area. The second compares two solutions along a line.
+
+If this file is already open in JupyterLab, continue at **Run the lesson**. Otherwise keep the numbered folder and its contents together. **Git** copies a project and its revision history. **Rust** is the language used to calculate and plot the reference results. **Cargo** builds Rust programs and tests them.
 
 ## Apple silicon Mac or Ubuntu Linux
 
-Follow the [Mac and Linux guide](https://github.com/once-ere/kelvin-wave/blob/main/ports/README.md) through step 5 to install the tools and build the calculator for your computer. In Terminal, start in the `kelvin-wave` folder. Run these lines one at a time. The second line enters this lesson's folder. The last starts JupyterLab.
+Follow the [Mac and Ubuntu instructions](https://github.com/once-ere/kelvin-wave/blob/main/ports/README.md) through step 5. In Terminal, the application for typing commands, start in the `kelvin-wave` folder. Activate the private Python installation, enter the lesson folder and start the server. A server is a program that responds to the browser's requests.
 
 ```sh
 . .venv/bin/activate
@@ -12,23 +16,22 @@ cd @project@
 cargo run --release --locked -- lab
 ```
 
-Skip the Windows setup and go to **Run the lesson**. On a Mac use **Command+S** to save. Use Finder on a Mac or Files on Ubuntu to locate a video. After shutdown, use Terminal for the checks, `../.upstream/target/release/posim --script lesson.posim` for the calculator alone and `cd ..` to return to the project folder.
+Continue at **Run the lesson**. After shutdown, the command `../.upstream/target/release/posim --script lesson.posim` runs the same calculations in Terminal. Use `cd ..` to return to the project folder.
 
-## First setup on Windows
+## Windows 11 installation
 
-1. Use Windows 11 on a 64-bit Intel or AMD processor with fused multiply-add, an instruction that multiplies and adds in one operation. Install [Git for Windows](https://git-scm.com/download/win) with the default choices to download the projects.
-2. Install [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/). Select **Desktop development with C++** and keep the recommended components. These include the linker, which joins compiled code into a program. Then install [Rust](https://rustup.rs/) with the default choices. Rust includes **Cargo**, the program that builds and tests the code. If Build Tools takes too long in Windows Sandbox, see the optional route below.
-3. [Download the Python install manager for Windows](https://www.python.org/downloads/windows/). Open the downloaded `.msix` package and select **Install**. If Windows has no app to open it, open **Downloads** in File Explorer, right-click empty space and choose **Open in Terminal** or open PowerShell there. Run `Add-AppxPackage -Path .\python-manager-26.5.msix` with the actual downloaded file name. Open a new PowerShell window from Start. Run `py install 3.14` to install Python, which runs JupyterLab. If you already installed Python 3.14 using the standalone installer with **Add python.exe to PATH**, skip the manager and the `py install` command.
-4. In a new PowerShell window, run `git --version`, `cargo --version` and `python --version` one at a time. Each should print a version number. If Windows cannot find one, check its installation and reopen PowerShell before continuing.
+Use a 64-bit Intel or AMD processor that supports fused multiply-add, a single instruction that multiplies and adds with one final rounding. Install [Git for Windows](https://git-scm.com/download/win), then [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) with **Desktop development with C++** and its recommended components. These include the linker that combines compiled code into a program. After setup finishes, install [Rust](https://rustup.rs/) with its default options.
 
-**Optional route for Windows Sandbox.** The Microsoft installer can spend several minutes on each component. To work while it finishes, install Rust first. If asked about missing C++ tools, choose to continue without installing them again. The following two lines install and select Rust's GNU tools, which supply their own linker. Run them before building anything. The second line applies only to this PowerShell window. Repeat it in each new window you use for this route.
+Install the [Python install manager](https://www.python.org/downloads/windows/) by opening its downloaded package. If it has no associated application, open PowerShell, the Windows command window, in Downloads. Type `Add-AppxPackage -Path .\python-manager-26.5.msix` using the actual downloaded filename. Open a new PowerShell window and type `py install 3.14`. If Python 3.14 already runs as `python`, you can omit this step. In a new window check `git --version`, `cargo --version` and `python --version`. Each should print a version.
+
+**Optional Windows Sandbox alternative.** For a temporary Windows installation where Build Tools is unavailable, Rust offers a separate GNU toolchain with a different linker. For that alternative only, install Rust, choose to continue if it reports missing Microsoft tools, and run the next two commands. Repeat the second command whenever you open a new window for this alternative.
 
 ```powershell
-rustup toolchain install stable-x86_64-pc-windows-gnu --profile minimal --no-self-update
+rustup toolchain install stable-x86_64-pc-windows-gnu
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-gnu'
 ```
 
-**Download and build once.** Start in a folder you can write to. Copy the following lines in order, waiting for each to finish. If you already have this repository, start in its top folder and skip the first two lines. The folder `.upstream` holds rustSolveIt. Stop if a command reports an error.
+**Windows download and build.** Work in a folder you can write to. Type each command separately. Wait for it to finish and stop on any error. If you have already downloaded this project, open PowerShell in its top folder and skip the first two lines. The next three download the specific version of the calculator used for Windows. Skip those three only if that version is already in `.upstream`. The final commands install the notebook tools and check their dependencies. Expect **No broken requirements found**.
 
 ```powershell
 git clone https://github.com/once-ere/kelvin-wave.git
@@ -43,11 +46,7 @@ python -m pip install jupyterlab ipykernel nbconvert
 python -m pip check
 ```
 
-A warning that Python scripts are outside `PATH`, the list of places Windows searches for programs, is harmless here. These commands start Python directly. The last line should report **No broken requirements found**.
-
-## Open this lesson
-
-Start in the `kelvin-wave` folder. Repeat this block for each fresh session. Leave PowerShell open while JupyterLab runs. Wait for **PASS** from the check and then for the browser tab to appear.
+From the top folder of the project run the next commands. `--release` selects an optimized program. `--locked` requires the recorded dependency versions. The word after the separate `--` selects a lesson action. The tests must report zero failures. The check must print **PASS**. Keep this window open while the browser runs.
 
 ```powershell
 Set-Location @project@
@@ -59,7 +58,9 @@ cargo run --release --locked -- lab
 
 ## Run the lesson
 
-1. **posim** is rustSolveIt's calculation engine. Its **kernel**, the program connecting cells to the engine, should appear as **posim (physical_object)** in the browser. Open `lesson.ipynb` from the file list if needed. Wait for **Idle** at the bottom. If the Run menu stays grey, click inside the notebook. Choose **Run → Run All Cells**, or select the first cell and press **Shift+Enter** repeatedly. Wait for the numbers beside the code to appear. If the kernel is missing, close the server and restart with the last command from this project folder. A missing executable usually means the build in `.upstream` failed.
-2. A line beginning with `let` stores a value. A line beginning with `def` defines a function, a rule for calculating a value from inputs. A bare expression prints its value. The messages “set” and “defined” confirm setup. In code, `*` means multiply, `/` means divide, `sqrt` takes the positive square root, and `1e-4` means 0.0001. Read the predictions before each calculation. The last sections explain the graph, the colour figure and the eight-second video. If the page jumps to the last answer, scroll up to find the graph. The first two pictures are still images. Scroll past them to **Video** and press the triangle inside the player. The playback clock should advance from 0:00 to 0:08. The clock inside the picture shows time in the model. If the player is blank, open the project's `videos` folder in Windows File Explorer and drag `wave.webm` onto a new browser tab. Opening that file from JupyterLab's file list can give a text encoding error.
-3. To experiment, use **File → Save Notebook As** and choose a new name. Change one input and run all cells in order. The images, tables and video show the published inputs. Cell edits affect printed results only. Use **Kernel → Restart Kernel and Run All Cells** on the original to start over. When finished, save any work you want to keep with **Ctrl+S**. In JupyterLab choose **File → Shut Down** and confirm **Shut Down**. The tab may close automatically. If it stays open and shows **Server stopped**, close it. Check the PowerShell window that started this lesson. Wait until you can type a command again. If you closed the tab yourself without using **Shut Down** and the server is still running, press **Ctrl+C** in that window and confirm if prompted.
-4. After stopping the server, `cargo run --release --locked -- execute` runs the published cell sources through Jupyter and compares them with the saved lesson. `cargo run --release --locked -- build` regenerates the published files from `chapter.md` and `src/lib.rs`, replacing the notebook and media. Use a spare copy for that command. For a terminal-only run use `..\.upstream\target\release\posim.exe --script lesson.posim`. A successful Cargo check ends with **PASS**. To start another lesson in the same PowerShell window, use `Set-Location ..` to return to `kelvin-wave`.
+1. Open **lesson.ipynb** if needed. Check the kernel name at the top right. If it says **Python**, click it and select **posim (physical_object)**. If that choice is absent, stop this server and launch the lesson with the command ending in `lab`. Wait for **Idle**, meaning ready.
+2. Click in the notebook. Select **Run → Run All Cells**. Alternatively select the first cell and press **Shift+Enter** repeatedly. Wait for numbered results and **Idle**. In the calculator, `let` stores a value and `def` defines a function. “set” and “defined” confirm these actions. A separate expression displays a number. Multiplication uses `*`, division uses `/`, `sqrt` gives the nonnegative square root and `1e-4` means one ten-thousandth.
+3. Compare the results with the values beside the calculations. Scroll through the illustrations and press the triangle in **each** video. The player clock should advance from 0:00 to 0:08. Times printed in the picture describe the simulated process. If a player is blank, drag the corresponding file from the lesson's `videos` folder into a current Chrome or Firefox tab using Windows File Explorer, Finder on Mac or Files on Ubuntu.
+4. Use **File → Save Notebook As** before changing inputs. Cell edits change printed numbers. Pictures use the published inputs. **Kernel → Restart Kernel and Run All Cells** starts a fresh calculation. Use **File → Save Notebook** to save your work.
+5. Choose **File → Shut Down** and confirm. The tab may close automatically. If **Server stopped** appears, close that tab. Wait for the command window to accept input again. If you closed only the tab and the server continues to run, press **Ctrl+C** in its command window and confirm.
+6. From this folder, `cargo run --release --locked -- check` checks a saved lesson and `cargo run --release --locked -- execute` runs the published sources through a fresh kernel. Both should finish with **PASS** on the unedited lesson. For a Windows terminal calculation use `..\.upstream\target\release\posim.exe --script lesson.posim`. Use `Set-Location ..` to return to the parent folder in PowerShell. The separate action `build` replaces the notebook and media. Use it only in a spare copy.

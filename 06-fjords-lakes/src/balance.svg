@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" font-family="sans-serif">
+<rect x="0" y="0" width="1000" height="560" fill="#faf9f4" stroke="none" stroke-width="2" rx="0"/>
+<rect x="36" y="25" width="6" height="53" fill="#006f77" stroke="none" stroke-width="2" rx="0"/>
+<text x="58" y="40" fill="#006f77" font-size="16" text-anchor="start">06   /   POWER PER HORIZONTAL AREA     •     AT THE SHORE BY THE SOURCE</text>
+<text x="56" y="78" fill="#123449" font-size="31" text-anchor="start">Accounting for lost wave power in the fjord</text>
+<path d="M40 101L960 101" stroke="#bccfce" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="42" y="235" width="203" height="100" fill="#d5eeec" stroke="none" stroke-width="2" rx="6"/>
+<text x="143.5" y="272" fill="#123449" font-size="19" text-anchor="middle">Lost wave power</text>
+<text x="143.5" y="310" fill="#006f77" font-size="24" text-anchor="middle" font-weight="bold">691.875</text>
+<rect x="365" y="140" width="236" height="100" fill="#fae3cf" stroke="none" stroke-width="2" rx="6"/>
+<text x="483" y="177" fill="#123449" font-size="19" text-anchor="middle">Work on current</text>
+<text x="483" y="215" fill="#b64027" font-size="24" text-anchor="middle" font-weight="bold">3.503</text>
+<rect x="365" y="331" width="236" height="100" fill="#d5eeec" stroke="none" stroke-width="2" rx="6"/>
+<text x="483" y="368" fill="#123449" font-size="19" text-anchor="middle">Remaining power</text>
+<text x="483" y="406" fill="#006f77" font-size="24" text-anchor="middle" font-weight="bold">688.372</text>
+<rect x="717" y="235" width="239" height="100" fill="#d5eeec" stroke="none" stroke-width="2" rx="6"/>
+<text x="836.5" y="272" fill="#123449" font-size="19" text-anchor="middle">Viscous dissipation</text>
+<text x="836.5" y="310" fill="#006f77" font-size="24" text-anchor="middle" font-weight="bold">573.644</text>
+<rect x="717" y="381" width="239" height="100" fill="#d5eeec" stroke="none" stroke-width="2" rx="6"/>
+<text x="836.5" y="418" fill="#123449" font-size="19" text-anchor="middle">Irreversible mixing</text>
+<text x="836.5" y="456" fill="#006f77" font-size="24" text-anchor="middle" font-weight="bold">114.729</text>
+<path d="M245 275L363 190" stroke="#b64027" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M356.3 202.3 L363 190 L349.2 192.4Z" stroke="#b64027" stroke-width="1" fill="#b64027" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M245 298L363 381" stroke="#006f77" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M349.2 378.7 L363 381 L356.2 368.8Z" stroke="#006f77" stroke-width="1" fill="#006f77" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M602 368L716 285" stroke="#006f77" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M709.4 297.3 L716 285 L702.2 287.5Z" stroke="#006f77" stroke-width="1" fill="#006f77" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M602 394L716 431" stroke="#006f77" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M702.1 432.9 L716 431 L705.9 421.3Z" stroke="#006f77" stroke-width="1" fill="#006f77" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="837" y="154" fill="#466579" font-size="18" text-anchor="middle">Assumed ratio</text>
+<text x="837" y="182" fill="#006f77" font-size="18" text-anchor="middle">Mixing / dissipation = 0.2</text>
+<path d="M40 500L960 500" stroke="#bccfce" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="500" y="537" fill="#123449" font-size="19" text-anchor="middle">The values are in microwatts per square metre. The arrows show allocation and are not drawn to scale.</text>
+</svg>

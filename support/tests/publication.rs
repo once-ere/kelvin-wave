@@ -49,6 +49,14 @@ fn published_files_match_their_fingerprints() {
             "calculations/experiment.csv",
             "claims/README.md",
             "hypotheses/README.md",
+            "src/geometry.svg",
+            "src/balance.svg",
+            "src/profiles.rs",
+            "calculations/profiles.csv",
+            "figures/geometry.png",
+            "figures/balance.png",
+            "graphs/profiles.png",
+            "videos/profiles.webm",
             "videos/wave.webm",
             "figures/field.png",
             "graphs/comparison.png",
@@ -70,6 +78,60 @@ fn instructions_precede_executed_cells_and_all_displays_are_saved() {
         assert_eq!(book["nbformat"], 4);
         let cells = book["cells"].as_array().unwrap();
         let intro = cells[0]["source"].as_str().unwrap();
+        let lesson = dir.file_name().unwrap().to_str().unwrap();
+        assert_eq!(
+            intro,
+            include_str!("../start.md")
+                .replace("@project@", lesson)
+                .trim()
+        );
+        // Verify the reader's actual sequence in the notebook, independently
+        // of the Markdown file from which it was generated.
+        let first = |prefix: &str| {
+            cells
+                .iter()
+                .position(|c| c["source"].as_str().unwrap().starts_with(prefix))
+                .unwrap()
+        };
+        let expert = first("## Expert treatment");
+        let student = first("## High-school treatment");
+        let example = first("## Worked calculations");
+        assert!(0 < expert && expert < student && student < example);
+        let code_start = cells.iter().position(|c| c["cell_type"] == "code").unwrap();
+        assert!(example < code_start);
+        let pictures: Vec<_> = cells
+            .iter()
+            .enumerate()
+            .filter(|(_, cell)| cell["cell_type"] == "markdown")
+            .flat_map(|(i, cell)| {
+                cell["source"]
+                    .as_str()
+                    .unwrap()
+                    .split("![")
+                    .skip(1)
+                    .map(move |image| {
+                        let (caption, rest) = image.split_once("](").unwrap();
+                        assert!(!caption.trim().is_empty());
+                        (i, rest.split_once(')').unwrap().0)
+                    })
+            })
+            .collect();
+        assert_eq!(pictures.len(), 5);
+        for file in [
+            "figures/geometry.png",
+            "figures/balance.png",
+            "graphs/comparison.png",
+            "figures/field.png",
+            "graphs/profiles.png",
+        ] {
+            let (position, _) = pictures
+                .iter()
+                .find(|(_, name)| *name == file)
+                .expect("missing illustration");
+            if file.ends_with("geometry.png") || file.ends_with("balance.png") {
+                assert!((expert..student).contains(position));
+            }
+        }
         // A clean Windows guest may have neither Python nor a Microsoft linker.
         // Keep the setup and the optional linker choice ahead of the first build.
         let setup = intro.split_once("cargo build").unwrap().0;
@@ -127,9 +189,8 @@ fn instructions_precede_executed_cells_and_all_displays_are_saved() {
                 displays.push(output["data"]["text/plain"].as_str().unwrap());
             }
         }
-        let extended = dir.join("src/profiles.rs").is_file();
-        assert_eq!(players, if extended { 2 } else { 1 });
-        if extended {
+        assert_eq!(players, 2);
+        {
             for name in ["geometry", "balance", "profiles"] {
                 let folder = if name == "profiles" {
                     "graphs"
@@ -142,10 +203,29 @@ fn instructions_precede_executed_cells_and_all_displays_are_saved() {
             }
             let samples = fs::read_to_string(dir.join("calculations/profiles.csv")).unwrap();
             assert_eq!(samples.lines().count(), 1 + 96 * 49);
-            for row in samples.lines().skip(1) {
+            // Check the sampled lattice itself. A repeated frame can have
+            // finite values, yet fail to advance time or reset position.
+            let mut last_time = -1.0;
+            let mut positions = [0.; 49];
+            for (index, row) in samples.lines().skip(1).enumerate() {
                 let fields: Vec<_> = row.split(',').collect();
                 assert_eq!(fields.len(), 5);
-                assert!(fields.iter().all(|v| v.parse::<f64>().unwrap().is_finite()));
+                let values: Vec<f64> = fields.iter().map(|v| v.parse::<f64>().unwrap()).collect();
+                assert!(values.iter().all(|v| v.is_finite()));
+                let j = index % 49;
+                assert_eq!(values[0], (index / 49) as f64);
+                if j == 0 {
+                    assert!(values[1] > last_time);
+                    last_time = values[1];
+                }
+                assert_eq!(values[1], last_time);
+                if index < 49 {
+                    positions[j] = values[2];
+                }
+                assert_eq!(values[2], positions[j]);
+                if j > 0 {
+                    assert!(positions[j] > positions[j - 1]);
+                }
             }
         }
         assert!(count >= 3);

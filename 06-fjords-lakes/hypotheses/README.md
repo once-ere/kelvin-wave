@@ -1,3 +1,3 @@
 # Hypothesis
 
-If attenuation alone drives the modeled current, infinite decay length must give zero forcing and zero inferred diffusivity even for a visible wave. Rust tests this limit and integrates $D$ in 4096 intervals to recover the incoming minus outgoing energy flux. It also checks that mean drag, turbulent heat and mixing sum to the removed power. [Compare 492 combinations](calculations/experiment.csv) of basin, location, momentum fraction and mixing ratio.
+As $L$ tends to infinity at fixed amplitude, $D$ tends to zero. Both $U$ and the inferred $K_\rho$ must vanish in this model even though the interface continues to move. Rust tests the limit, integrates $D$ over 4,096 intervals to recover $c[E(0,y)-E(P,y)]$ and checks the power partition. The [492 cases](calculations/experiment.csv) vary basin, distance, momentum fraction and mixing ratio. The [calculator comparisons](verification/comparisons.csv) report independent numerical checks.

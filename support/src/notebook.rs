@@ -271,9 +271,6 @@ pub fn verify(
     // Keep each major section in its own cell. Splitting only at a level-two
     // heading keeps derivations, their equations and their diagrams together.
     let sections = |text: &str| -> Vec<String> {
-        if !guide.contains("Two treatments") {
-            return vec![text.to_owned()];
-        }
         text.split("\n## ")
             .enumerate()
             .filter_map(|(i, part)| {

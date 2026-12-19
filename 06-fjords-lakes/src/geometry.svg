@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" font-family="sans-serif">
+<rect x="0" y="0" width="1000" height="560" fill="#faf9f4" stroke="none" stroke-width="2" rx="0"/>
+<rect x="36" y="25" width="6" height="53" fill="#006f77" stroke="none" stroke-width="2" rx="0"/>
+<text x="58" y="40" fill="#006f77" font-size="16" text-anchor="start">06   /   HORIZONTAL SECTIONS     •     SCHEMATIC GEOMETRY</text>
+<text x="56" y="78" fill="#123449" font-size="31" text-anchor="start">Two paths for a wave along a shore</text>
+<path d="M40 101L960 101" stroke="#bccfce" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="138" fill="#006f77" font-size="17" text-anchor="start" font-weight="bold">A   Fjord, mouth at left</text>
+<text x="535" y="138" fill="#006f77" font-size="17" text-anchor="start" font-weight="bold">B   Lake, one circuit of the shoreline</text>
+<rect x="45" y="171" width="420" height="257" fill="#fae3cf" stroke="none" stroke-width="2" rx="0"/>
+<path d="M45 208 H396 Q430 208 430 242 V353 Q430 388 396 388 H45" stroke="none" stroke-width="0" fill="#d5eeec" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M45 208 H396 Q430 208 430 242 V353 Q430 388 396 388 H45" stroke="#123449" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M85 365L387 365" stroke="#006f77" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M374.4 371.1 L387 365 L374.4 358.9Z" stroke="#006f77" stroke-width="1" fill="#006f77" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M85 365L85 245" stroke="#466579" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M91.1 257.6 L85 245 L78.9 257.6Z" stroke="#466579" stroke-width="1" fill="#466579" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="85" cy="365" fill="#b64027" r="7"/>
+<text x="230" y="343" fill="#006f77" font-size="18" text-anchor="middle">Along the shore, x</text>
+<text x="106" y="262" fill="#466579" font-size="18" text-anchor="start">Offshore, y</text>
+<text x="85" y="414" fill="#b64027" font-size="18" text-anchor="middle">Source</text>
+<rect x="536" y="171" width="414" height="257" fill="#fae3cf" stroke="none" stroke-width="2" rx="0"/>
+<path d="M587 300 A156 106 0 1 0 899 300 A156 106 0 1 0 587 300 Z" stroke="#123449" stroke-width="3" fill="#d5eeec" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M743.0 384.0 L751.8 383.8 L760.6 383.2 L769.4 382.3 L778.0 381.0 L786.4 379.3 L794.6 377.3 L802.7 374.9 L810.4 372.2 L817.9 369.2 L825.0 365.8 L831.7 362.2 L838.1 358.3 L844.0 354.1 L849.4 349.7 L854.4 345.0 L858.9 340.2 L862.9 335.2 L866.3 330.0 L869.2 324.6 L871.5 319.2" stroke="#006f77" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M866.3 330L871.5 319.2" stroke="#006f77" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M871.5 333.2 L871.5 319.2 L860.5 327.9Z" stroke="#006f77" stroke-width="1" fill="#006f77" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M875.0 300.0 L874.7 294.4 L873.8 288.8 L872.3 283.2 L870.3 277.8 L867.7 272.4 L864.5 267.1 L860.7 262.0 L856.5 257.1 L851.7 252.4 L846.5 247.8 L840.7 243.5 L834.6 239.5 L828.0 235.7 L821.1 232.3 L813.8 229.1 L806.1 226.2 L798.2 223.7 L790.1 221.5 L781.7 219.7 L773.2 218.2" stroke="#006f77" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M790.1 221.5L773.2 218.2" stroke="#006f77" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M786.7 214.6 L773.2 218.2 L784.4 226.6Z" stroke="#006f77" stroke-width="1" fill="#006f77" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M743.0 216.0 L734.2 216.2 L725.4 216.8 L716.6 217.7 L708.0 219.0 L699.6 220.7 L691.4 222.7 L683.3 225.1 L675.6 227.8 L668.1 230.8 L661.0 234.2 L654.3 237.8 L647.9 241.7 L642.0 245.9 L636.6 250.3 L631.6 255.0 L627.1 259.8 L623.1 264.8 L619.7 270.0 L616.8 275.4 L614.5 280.8" stroke="#006f77" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M619.7 270L614.5 280.8" stroke="#006f77" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M614.5 266.8 L614.5 280.8 L625.5 272.1Z" stroke="#006f77" stroke-width="1" fill="#006f77" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M611.0 300.0 L611.3 305.6 L612.2 311.2 L613.7 316.8 L615.7 322.2 L618.3 327.6 L621.5 332.9 L625.3 338.0 L629.5 342.9 L634.3 347.6 L639.5 352.2 L645.3 356.5 L651.4 360.5 L658.0 364.3 L664.9 367.7 L672.2 370.9 L679.9 373.8 L687.8 376.3 L695.9 378.5 L704.3 380.3 L712.8 381.8" stroke="#006f77" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M695.9 378.5L712.8 381.8" stroke="#006f77" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M699.3 385.4 L712.8 381.8 L701.6 373.4Z" stroke="#006f77" stroke-width="1" fill="#006f77" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="743" cy="384" fill="#b64027" r="7"/>
+<text x="743" y="286" fill="#123449" font-size="18" text-anchor="middle">One wavelength</text>
+<text x="743" y="320" fill="#006f77" font-size="19" text-anchor="middle">40 km</text>
+<path d="M743 394L743 440" stroke="#b64027" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="738" y="467" fill="#b64027" font-size="18" text-anchor="middle">Source restores amplitude here</text>
+<text x="256" y="467" fill="#123449" font-size="18" text-anchor="middle">Forcing period of 12 hours</text>
+<path d="M40 500L960 500" stroke="#bccfce" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="500" y="537" fill="#123449" font-size="19" text-anchor="middle">The shore is on the right when facing forward. The lake path is cut at its source for the calculation.</text>
+</svg>

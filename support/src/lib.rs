@@ -79,16 +79,8 @@ fn inventory(root: &Path) -> String {
         .collect()
 }
 
-pub fn run(study: Study) {
-    publish_lesson(study, None);
-}
-
 /// Each lesson defines the parameters and equations for its second movie.
 pub fn run_with_profiles(study: Study, profiles: Profiles) {
-    publish_lesson(study, Some(profiles));
-}
-
-fn publish_lesson(study: Study, profiles: Option<Profiles>) {
     let root = std::env::current_dir().unwrap();
     assert!(
         root.join("chapter.md").exists(),
@@ -101,9 +93,7 @@ fn publish_lesson(study: Study, profiles: Option<Profiles>) {
     }
     if action == "media" {
         draw::audit::verify(&study.graph, &study.map);
-        if let Some(extra) = &profiles {
-            extra.verify();
-        }
+        profiles.verify();
         return;
     }
     assert!(
@@ -164,17 +154,11 @@ fn publish_lesson(study: Study, profiles: Option<Profiles>) {
             .unwrap();
         publish(path, &format!("# {heading}\n\n{}\n", section.trim()));
     }
-    let guide = if profiles.is_some() {
-        include_str!("../guide.md")
-    } else {
-        include_str!("../start.md")
-    };
+    let guide = include_str!("../start.md");
     notebook::verify(&root, &study, guide, build, action != "check", &publish);
     if build {
         draw::render(&root, &study.graph, &study.map);
-        if let Some(extra) = &profiles {
-            extra.render(&root);
-        }
+        profiles.render(&root);
     }
     publish("verification/SHA256SUMS", &inventory(&root));
     println!(
