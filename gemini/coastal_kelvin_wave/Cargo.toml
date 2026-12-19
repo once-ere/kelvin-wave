@@ -1,0 +1,9 @@
+[package]
+name = "coastal_kelvin_wave"
+version = "0.1.0"
+edition = "2021"
+description = "Pure Rust calculator for coastal Kelvin wave quantities."
+publish = false
+
+# This standalone project owns its lockfile and target directory.
+[workspace]

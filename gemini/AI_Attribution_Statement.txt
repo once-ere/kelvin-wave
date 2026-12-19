@@ -1,0 +1,20 @@
+ACADEMIC INTEGRITY & AI ATTRIBUTION STATEMENT
+=============================================
+
+Student Name: [Insert Your Full Name]
+Course / Class: [Insert Course Name, e.g., AP Physics / Oceanography]
+Assignment: [Insert Assignment Title]
+Date: [Insert Date]
+
+1. Disclosure of AI Assistance
+Portions of the Python code (kelvin_wave_calculator.py) and the mathematical explanations used in this assignment were generated with the assistance of an AI assistant (Google Gemini).
+
+2. How the AI Output Was Used
+- Used the AI tool to review the shallow-water equations governing coastal Kelvin waves (phase speed, hydrostatic pressure anomaly, Rossby radius of deformation, and mass conservation).
+- Used the AI-generated Python script to compute numerical values and verify that the continuity equation (mass conservation) holds for a coastal boundary condition.
+- Reviewed, ran, and verified all calculations and code outputs independently before submitting this work.
+
+3. Statement of Academic Honesty
+I confirm that I understand the physical equations and code logic included in my submission, and that this disclosure accurately reflects my use of external computational tools in accordance with my school's academic integrity policy.
+
+Student Signature: ___________________________

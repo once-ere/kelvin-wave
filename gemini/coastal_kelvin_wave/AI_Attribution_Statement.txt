@@ -1,0 +1,20 @@
+ACADEMIC INTEGRITY & AI ATTRIBUTION STATEMENT
+=============================================
+
+Student Name: [Insert Your Full Name]
+Course / Class: [Insert AP Course Name]
+Assignment: [Insert Assignment Title]
+Date: [Insert Date]
+
+1. Disclosure of AI Assistance
+The Rust/Cargo project (`coastal_kelvin_wave.zip`) and the step-by-step physical derivations included in my submission were developed with the assistance of Google Gemini.
+
+2. How the AI Output Was Used
+- Used the AI tool to review the step-by-step derivations of the linearized shallow-water equations for a coastal Kelvin wave (deriving phase speed, coastal exponential decay, hydrostatic pressure anomaly, and mass conservation from first principles).
+- Used the AI-generated pure Rust functions in `src/main.rs` to verify numerical results and check that the continuity equation residual equals zero.
+- Independently reviewed every derivation step, compiled and executed `cargo run` on my machine, and verified all calculations before submitting.
+
+3. Statement of Academic Honesty
+I understand the physical derivations and Rust implementation submitted in this homework and can explain each step upon request.
+
+Student Signature: ___________________________
