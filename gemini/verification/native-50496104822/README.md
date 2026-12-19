@@ -18,7 +18,7 @@ Each job used Rust and Cargo 1.100.1, JupyterLab 4.7.0, ipykernel 7.4.0 and nbco
 
 The computers already had development tools. The tests used fresh project copies and Python environments. Each job ran the notebook through a new `posim` kernel, the program that handles code cells, using `cargo run --release --locked -- execute`. All 14 replies matched, including eight setup confirmations and six numerical answers. This run covered calculations and saved-file checks. The [separate browser run](../../../PROVENANCE.md#separate-jupyterlab-test-on-computers-supplied-by-github) covers interactive playback and the displayed images.
 
-Each machine also extracted [the Rust ZIP](../../coastal_kelvin_wave.zip), compared its contents with the source directory and built it separately. The extracted copy passed the same five tests again. It produced byte-identical output to the directory build for each example.
+Each machine also extracted [the Rust ZIP](https://github.com/once-ere/kelvin-wave/blob/1bd419c26476872b1fc9612ab741c0bd7a425413/gemini/coastal_kelvin_wave.zip), compared its contents with the source directory and built it separately. The extracted copy passed the same five tests again. It produced byte-identical output to the directory build for each example.
 
 ## Inputs and observations
 

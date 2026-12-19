@@ -22,3 +22,7 @@ The test group `tests/physics.rs` must report **5 passed, 0 failed**. Other grou
 The first run uses a water depth of 100 metres. Expect a speed of about 31.3209 metres per second. The second uses Notebook 01’s depth of 40 metres. Expect about 19.8091 metres per second. Both use an eastward wave with water north of the coast. Each report separates the wave properties from measurements 100 kilometres east and 50 kilometres offshore after one hour. The remaining error in mass conservation should be very close to zero.
 
 For numbers suitable for further calculations append `--csv` after the notebook option. This prints a table of comma-separated values. The [complete comparison](https://github.com/once-ere/kelvin-wave/tree/main/gemini#compare-the-calculators-with-notebook-01) also requires the Python calculator, Notebook 01 and rustSolveIt, which are in the full project.
+
+## Supplied documents
+
+The [Kelvin wave printout](Kelvin%20wave.pdf) has 10 pages. The [Gmail printout](Gmail%20-%20gemini_%20kelvin%20wave.pdf) has 18 pages and includes the original email header. Both are reproduced as supplied. Use the commands above to build and test this version of the calculator.

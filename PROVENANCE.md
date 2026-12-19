@@ -2,6 +2,18 @@
 
 ## Gemini calculators and Notebook 01
 
+### Supplied PDFs and current Rust download
+
+On 19 December 2026 the contributor requested publication of both original files, including the email header. They are background material. The tests below use the notebook and executable programs. A SHA-256 fingerprint identifies the exact bytes of a file.
+
+| File | Pages | SHA-256 |
+| --- | ---: | --- |
+| [Gmail printout](gemini/coastal_kelvin_wave/Gmail%20-%20gemini_%20kelvin%20wave.pdf) | 18 | `c43cfffe96287e0ddd2a99d326592e09f7251ffe3cbd20372494ade7a3ee8ac2` |
+| [Kelvin wave](gemini/coastal_kelvin_wave/Kelvin%20wave.pdf) | 10 | `8ae8cefd6f1fc8c2774e920a83885e6d24f9add4067c6d0405158caa77e7472a` |
+| [Rust ZIP](gemini/coastal_kelvin_wave.zip) | — | `10d70c1dc47b7f25fec78a1b8ec5ef8c38e6d8d022d0f16cb6c2fe9adf27dcf4` |
+
+I rendered all 28 pages, checked all nine archive entries against the source files byte for byte and verified the Rust attribution against the original import. I extracted the ZIP into an empty Windows directory and ran the [four Cargo commands](gemini/coastal_kelvin_wave/README.md). Compilation, linking, five tests and both examples succeeded.
+
 ### Verification on Apple silicon and Linux
 
 On 19 December 2026, [three native jobs](https://github.com/once-ere/kelvin-wave/actions/runs/50496104822) tested revision [`1bd419c`](https://github.com/once-ere/kelvin-wave/tree/1bd419c26476872b1fc9612ab741c0bd7a425413) on macOS 15.8.3 with Apple silicon and Ubuntu 24.04.5 and 26.04.1 on x86-64. On each system a fresh `posim` kernel reproduced all 14 replies from Notebook 01. Both calculators matched its six numerical answers exactly. All nine inputs agreed in each example. All 26 rows passed the existing comparison limits and the complete table matched the Windows record byte for byte. The Rust ZIP also passed a separate build, test and output comparison on each system. No calculator or notebook corrections were needed.
@@ -26,7 +38,7 @@ The revised programs retain Gemini’s 100 m example and add `--notebook-01` for
 2. The [comparison program](gemini/verify.py) checks that the notebook code equals `lesson.posim`, compares all 14 replies with a new calculator run and checks nine input values exactly in each case. It reads both calculators’ full-precision output. For Gemini’s default case it changes three assignments in memory and checks all 13 quantities against the same wave equations. No lesson file is rewritten.
 3. The [seven extra evaluations](gemini/verification/observation.posim) use the lesson’s own height function. For the derivatives, moving a quarter wavelength west changes a cosine into the sine of the original phase. This supplies an independent way to evaluate the two nonzero terms in continuity. The two literal zeros represent the prescribed cross-shore velocity and the exact sum required by mass conservation. The calculators evaluate the sum from its terms. Both returned approximately $-3.39\times10^{-21}$ m/s for the notebook inputs and $+3.39\times10^{-21}$ m/s for Gemini’s inputs.
 4. For a reference value $r$ each pair must differ by at most $10^{-15}+10^{-12}|r|$ in the reported units. The absolute term allows rounding near zero. All 26 comparisons per calculator passed. The six published numbers matched exactly at the precision read by the verifier. The [five Rust tests](gemini/coastal_kelvin_wave/tests/physics.rs) and [four Python tests](gemini/test_kelvin_wave_calculator.py) passed. Both suites estimate derivatives using nearby samples. Rust also checks both horizontal momentum equations.
-5. The [rebuilt ZIP](gemini/coastal_kelvin_wave.zip) contains seven files matching the Rust project, including its tests, lockfile and attribution. I extracted it to a separate directory, compiled and linked it, passed all five Cargo tests and ran both examples there. Its SHA-256 file fingerprint is `4140c05009436b4ee5dc33f0bc14faa4621a60a45987b56ffd2b6e0af91b278d`.
+5. The [seven-file ZIP tested on Windows](https://github.com/once-ere/kelvin-wave/blob/1bd419c26476872b1fc9612ab741c0bd7a425413/gemini/coastal_kelvin_wave.zip) contained seven files matching the Rust project, including its tests, lockfile and attribution. I extracted it to a separate directory, compiled and linked it, passed all five Cargo tests and ran both examples there. Its SHA-256 file fingerprint is `4140c05009436b4ee5dc33f0bc14faa4621a60a45987b56ffd2b6e0af91b278d`.
 
 ## Windows JupyterLab kernel verification after restoring lesson 01
 
