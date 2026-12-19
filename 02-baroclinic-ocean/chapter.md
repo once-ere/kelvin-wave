@@ -2,7 +2,7 @@
 
 ## Expert treatment · Vertical structure and pressure
 
-A density difference allows the boundary between water masses to move even when the sea surface barely moves. This boundary is the **interface**. A disturbance is **baroclinic** here because the horizontal pressure gradient depends on depth and produces a difference between the layer velocities. An **equatorial Kelvin wave** in this model travels along the equator with zero northward velocity. A cross-equatorial pressure gradient balances rotational deflection away from the equator.
+A density difference allows the boundary between water masses to move even when the sea surface barely moves. This boundary is the **interface**. A disturbance is **baroclinic** here because the horizontal pressure gradient depends on depth and produces a difference between the layer velocities. An **equatorial Kelvin wave** in this model travels along the equator with zero northward velocity. At a downward displacement, the upper current flows east. On each side of the equator its rotational acceleration points toward the equator and its pressure acceleration points away. Both accelerations reverse for the lower current.
 
 Let $x,y,z$ measure distance east, north and upward. Time is $t$. Subscripts $x,y,t$ denote partial derivatives at fixed values of the other coordinates. In a fluid with constant density within each layer, let the upper and lower densities be $\rho_1,\rho_2$ with $\Delta\rho=\rho_2-\rho_1>0$. Let $H_1,H_2$ be the resting thicknesses. Put the upper boundary at $z=0$ and the bottom at $z=-H_1-H_2$. An interface displacement $d$ is **positive downward**, so the interface is at $z=-H_1-d$. The moving thicknesses are $H_1+d$ and $H_2-d$.
 
@@ -52,7 +52,7 @@ The effective depth $H_1H_2/(H_1+H_2)$ accounts for acceleration of **both** lay
 
 ## Expert treatment · Why the maximum lies at the equator
 
-The **Coriolis parameter** $f$ gives the northward apparent acceleration $-fu$ of an eastward flow in Earth's rotating frame. The **equatorial beta-plane approximation** uses $f=\beta y$, where $\beta>0$ is its northward derivative at the equator. Each layer requires $fu_j=-p_{j,y}/\rho_0$, where $j=1,2$. Subtract the equations and substitute the velocities.
+For an eastward velocity $u$, the **Coriolis parameter** $f$ gives the northward component $-fu$ of the apparent acceleration in Earth's rotating frame. The **equatorial beta-plane approximation** uses $f=\beta y$, where $\beta>0$ is its northward derivative at the equator. Each layer requires $fu_j=-p_{j,y}/\rho_0$, where $j=1,2$. Subtract the equations and substitute the velocities.
 
 $$
 \beta y\,cd\left(\frac1{H_1}+\frac1{H_2}\right)=-g'd_y,
@@ -67,7 +67,7 @@ $$
 
 The factor involving $y^2$ is a **Gaussian**, a symmetric bell-shaped function. It falls to $\exp(-1/2)$ at $|y|=L$ and to $\exp(-1)$ at $|y|=\sqrt{2}L$. These two distances differ. The diagram shows accelerations for the upper layer at a positive depression. They reverse for the lower layer.
 
-![In the upper layer the rotational acceleration points south north of the equator and north south of it. The eastward flow is greatest on the equator.](figures/balance.png)
+![In the upper layer the rotational acceleration points toward the equator in each hemisphere. The eastward flow is greatest on the equator.](figures/balance.png)
 
 ## High-school treatment · Why the lower current is slower
 
@@ -75,9 +75,11 @@ Density is the mass in a unit volume. Imagine a tank with lighter water on top a
 
 Pressure is the push per unit area. Compare two columns at the same depth in the lower water. If the boundary is lower by one metre in one column, a metre of heavier water has been replaced there by a metre of lighter water. For each square metre of base, only the **difference** in their masses changes the load from the water. Here that difference is 3 kilograms. Multiplying by gravity gives 29.43 newtons per square metre. The cover can also exert pressure. Its contribution is common to both layers, so it disappears when we compare their accelerations.
 
-A current 200 metres deep passing a vertical line one metre wide at 0.0934 metres per second carries about 18.68 cubic metres per second. The return flow fills 3,800 metres of depth. To carry that same volume back, its speed need only be $18.68/3800=0.00492$ metres per second. The lower layer is 19 times thicker. The upper current is 19 times faster. The wave itself travels much faster than either current.
+A current passing through a rectangular section 200 metres deep and one metre wide at 0.0934 metres per second carries about 18.68 cubic metres per second. The return flow fills 3,800 metres of depth. To carry that same volume back, its speed need only be $18.68/3800=0.00492$ metres per second. The lower layer is 19 times thicker. The upper current is 19 times faster. The wave itself travels much faster than either current.
 
 The second drawing is a view from above. Earth's rotation deflects the eastward upper current toward the equator on either side. Pressure must push it the other way for it to stay on an east–west path. The required slope changes sign at the equator. The largest depression lies there.
+
+The two-layer speed calculation also has a direct numerical interpretation. A unit of volume moving between columns has to be replaced by a return flow. The greater the depth of a layer, the less its water needs to accelerate to carry that volume. Each layer therefore contributes the reciprocal of its depth to the acceleration calculation. Adding $1/200+1/3800$ gives $1/190$ per metre. The corresponding effective depth is 190 m. Dividing the same total depth equally gives $1/2000+1/2000=1/1000$ per metre and an effective depth of 1,000 m. The wave speed grows by a factor $\sqrt{1000/190}=2.29$. The second movie compares the distance covered in the same number of days.
 
 ## Worked calculations · Speed and transport
 
@@ -106,7 +108,7 @@ upper*topflow+lower*bottomflow
 
 ![Eastward and westward layer velocities, in centimetres per second, versus distance north of the equator.](graphs/comparison.png)
 
-For $\beta=2.3\times10^{-11}$ per metre per second, the width is the square root of speed divided by $\beta$. The function `envelope` gives the maximum downward displacement at each northward distance in metres. For a wavelength of 10,000 kilometres (km), divide distance by speed and then by 86,400 seconds per day. Expect **318.67 km**, **4.852 m** and **49.554 days**.
+For $\beta=2.3\times10^{-11}$ per metre per second, obtain the width by dividing speed by $\beta$ and then taking the square root. The function `envelope` gives the maximum downward displacement at each northward distance in metres. For a wavelength of 10,000 kilometres (km), divide distance by speed and then by 86,400 seconds per day. Expect **318.67 km**, **4.852 m** and **49.554 days**.
 
 ```posim
 let gradient = 2.3e-11
@@ -119,7 +121,7 @@ envelope(width)
 
 ## Visual comparison · Redistributing the same total depth
 
-The map shows the depth change of the interface. Red means deeper and blue means shallower. At the equator, the central blue patch becomes red after half a period. A constant colour on a travelling crest tracks the pattern rather than a particular volume of water.
+The map shows the depth change of the interface. Red means deeper and blue means shallower. At the equator, the central blue patch becomes red after half a period. Tracking the moving maximum gives the speed of the pattern. Following one parcel would measure the current.
 
 ![Initial depression with maxima at the left and right edges and the largest upward displacement at 5,000 km.](figures/field.png)
 
