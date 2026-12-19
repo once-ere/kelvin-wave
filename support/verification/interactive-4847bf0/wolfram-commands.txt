@@ -1,0 +1,324 @@
+BEGIN wolfram-01-shallow-water tables
+01-shallow-water scalars: 6 rows agree
+01-shallow-water experiment: 6 rows agree
+01-shallow-water graph: 481 rows agree
+01-shallow-water field: 4410 rows agree
+01-shallow-water profiles: 4704 rows agree
+DONE wolfram-01-shallow-water tables
+BEGIN wolfram-01-shallow-water check
+01-shallow-water scalars: 6 rows agree
+01-shallow-water experiment: 6 rows agree
+01-shallow-water graph: 481 rows agree
+01-shallow-water field: 4410 rows agree
+01-shallow-water profiles: 4704 rows agree
+PASS 01-shallow-water: 14 replies, 6 comparisons
+DONE wolfram-01-shallow-water check
+BEGIN wolfram-01-shallow-water execute
+01-shallow-water scalars: 6 rows agree
+01-shallow-water experiment: 6 rows agree
+01-shallow-water graph: 481 rows agree
+01-shallow-water field: 4410 rows agree
+01-shallow-water profiles: 4704 rows agree
+PASS 01-shallow-water: 14 replies, 6 comparisons
+DONE wolfram-01-shallow-water execute
+BEGIN wolfram-01-shallow-water media
+01-shallow-water scalars: 6 rows agree
+01-shallow-water experiment: 6 rows agree
+01-shallow-water graph: 481 rows agree
+01-shallow-water field: 4410 rows agree
+01-shallow-water profiles: 4704 rows agree
+Comparison {481, 481} / 481. Profiles {480, 480} / 480
+96 frames, 16767 sites each, worst mean error 1.3143078666428103 / 255
+96 frames, minimum hits {480, 480} / 480
+DONE wolfram-01-shallow-water media
+BEGIN wolfram-01-shallow-water build
+01-shallow-water scalars: 6 rows agree
+01-shallow-water experiment: 6 rows agree
+01-shallow-water graph: 481 rows agree
+01-shallow-water field: 4410 rows agree
+01-shallow-water profiles: 4704 rows agree
+Comparison {481, 481} / 481. Profiles {480, 480} / 480
+96 frames, 16767 sites each, worst mean error 1.3219419097035845 / 255
+96 frames, minimum hits {480, 480} / 480
+PASS 01-shallow-water: 14 replies, 6 comparisons
+DONE wolfram-01-shallow-water build
+BEGIN wolfram-01-shallow-water media-built
+01-shallow-water scalars: 6 rows agree
+01-shallow-water experiment: 6 rows agree
+01-shallow-water graph: 481 rows agree
+01-shallow-water field: 4410 rows agree
+01-shallow-water profiles: 4704 rows agree
+Comparison {481, 481} / 481. Profiles {480, 480} / 480
+96 frames, 16767 sites each, worst mean error 1.3219419097035845 / 255
+96 frames, minimum hits {480, 480} / 480
+DONE wolfram-01-shallow-water media-built
+BEGIN wolfram-02-baroclinic-ocean tables
+02-baroclinic-ocean scalars: 9 rows agree
+02-baroclinic-ocean experiment: 39 rows agree
+02-baroclinic-ocean graph: 481 rows agree
+02-baroclinic-ocean field: 4410 rows agree
+02-baroclinic-ocean profiles: 4704 rows agree
+DONE wolfram-02-baroclinic-ocean tables
+BEGIN wolfram-02-baroclinic-ocean check
+02-baroclinic-ocean scalars: 9 rows agree
+02-baroclinic-ocean experiment: 39 rows agree
+02-baroclinic-ocean graph: 481 rows agree
+02-baroclinic-ocean field: 4410 rows agree
+02-baroclinic-ocean profiles: 4704 rows agree
+PASS 02-baroclinic-ocean: 19 replies, 9 comparisons
+DONE wolfram-02-baroclinic-ocean check
+BEGIN wolfram-02-baroclinic-ocean execute
+02-baroclinic-ocean scalars: 9 rows agree
+02-baroclinic-ocean experiment: 39 rows agree
+02-baroclinic-ocean graph: 481 rows agree
+02-baroclinic-ocean field: 4410 rows agree
+02-baroclinic-ocean profiles: 4704 rows agree
+PASS 02-baroclinic-ocean: 19 replies, 9 comparisons
+DONE wolfram-02-baroclinic-ocean execute
+BEGIN wolfram-02-baroclinic-ocean media
+02-baroclinic-ocean scalars: 9 rows agree
+02-baroclinic-ocean experiment: 39 rows agree
+02-baroclinic-ocean graph: 481 rows agree
+02-baroclinic-ocean field: 4410 rows agree
+02-baroclinic-ocean profiles: 4704 rows agree
+Comparison {481, 480} / 481. Profiles {480, 480} / 480
+96 frames, 16767 sites each, worst mean error 1.3610067394286396 / 255
+96 frames, minimum hits {480, 480} / 480
+DONE wolfram-02-baroclinic-ocean media
+BEGIN wolfram-02-baroclinic-ocean build
+02-baroclinic-ocean scalars: 9 rows agree
+02-baroclinic-ocean experiment: 39 rows agree
+02-baroclinic-ocean graph: 481 rows agree
+02-baroclinic-ocean field: 4410 rows agree
+02-baroclinic-ocean profiles: 4704 rows agree
+Comparison {481, 481} / 481. Profiles {480, 480} / 480
+96 frames, 16767 sites each, worst mean error 1.307111190632393 / 255
+96 frames, minimum hits {480, 480} / 480
+PASS 02-baroclinic-ocean: 19 replies, 9 comparisons
+DONE wolfram-02-baroclinic-ocean build
+BEGIN wolfram-02-baroclinic-ocean media-built
+02-baroclinic-ocean scalars: 9 rows agree
+02-baroclinic-ocean experiment: 39 rows agree
+02-baroclinic-ocean graph: 481 rows agree
+02-baroclinic-ocean field: 4410 rows agree
+02-baroclinic-ocean profiles: 4704 rows agree
+Comparison {481, 481} / 481. Profiles {480, 480} / 480
+96 frames, 16767 sites each, worst mean error 1.307111190632393 / 255
+96 frames, minimum hits {480, 480} / 480
+DONE wolfram-02-baroclinic-ocean media-built
+BEGIN wolfram-03-rotating-channel tables
+03-rotating-channel scalars: 9 rows agree
+03-rotating-channel experiment: 6 rows agree
+03-rotating-channel graph: 481 rows agree
+03-rotating-channel field: 4410 rows agree
+03-rotating-channel profiles: 4704 rows agree
+DONE wolfram-03-rotating-channel tables
+BEGIN wolfram-03-rotating-channel check
+03-rotating-channel scalars: 9 rows agree
+03-rotating-channel experiment: 6 rows agree
+03-rotating-channel graph: 481 rows agree
+03-rotating-channel field: 4410 rows agree
+03-rotating-channel profiles: 4704 rows agree
+PASS 03-rotating-channel: 21 replies, 9 comparisons
+DONE wolfram-03-rotating-channel check
+BEGIN wolfram-03-rotating-channel execute
+03-rotating-channel scalars: 9 rows agree
+03-rotating-channel experiment: 6 rows agree
+03-rotating-channel graph: 481 rows agree
+03-rotating-channel field: 4410 rows agree
+03-rotating-channel profiles: 4704 rows agree
+PASS 03-rotating-channel: 21 replies, 9 comparisons
+DONE wolfram-03-rotating-channel execute
+BEGIN wolfram-03-rotating-channel media
+03-rotating-channel scalars: 9 rows agree
+03-rotating-channel experiment: 6 rows agree
+03-rotating-channel graph: 481 rows agree
+03-rotating-channel field: 4410 rows agree
+03-rotating-channel profiles: 4704 rows agree
+Comparison {481, 481} / 481. Profiles {480, 480} / 480
+96 frames, 16767 sites each, worst mean error 1.301087453529751 / 255
+96 frames, minimum hits {480, 480} / 480
+DONE wolfram-03-rotating-channel media
+BEGIN wolfram-03-rotating-channel build
+03-rotating-channel scalars: 9 rows agree
+03-rotating-channel experiment: 6 rows agree
+03-rotating-channel graph: 481 rows agree
+03-rotating-channel field: 4410 rows agree
+03-rotating-channel profiles: 4704 rows agree
+Comparison {481, 481} / 481. Profiles {480, 480} / 480
+96 frames, 16767 sites each, worst mean error 1.5461322836524125 / 255
+96 frames, minimum hits {480, 480} / 480
+PASS 03-rotating-channel: 21 replies, 9 comparisons
+DONE wolfram-03-rotating-channel build
+BEGIN wolfram-03-rotating-channel media-built
+03-rotating-channel scalars: 9 rows agree
+03-rotating-channel experiment: 6 rows agree
+03-rotating-channel graph: 481 rows agree
+03-rotating-channel field: 4410 rows agree
+03-rotating-channel profiles: 4704 rows agree
+Comparison {481, 481} / 481. Profiles {480, 480} / 480
+96 frames, 16767 sites each, worst mean error 1.5461322836524125 / 255
+96 frames, minimum hits {480, 480} / 480
+DONE wolfram-03-rotating-channel media-built
+BEGIN wolfram-04-equatorial-topology tables
+04-equatorial-topology scalars: 9 rows agree
+04-equatorial-topology experiment: 5 rows agree
+04-equatorial-topology graph: 481 rows agree
+04-equatorial-topology field: 4410 rows agree
+04-equatorial-topology profiles: 4704 rows agree
+DONE wolfram-04-equatorial-topology tables
+BEGIN wolfram-04-equatorial-topology check
+04-equatorial-topology scalars: 9 rows agree
+04-equatorial-topology experiment: 5 rows agree
+04-equatorial-topology graph: 481 rows agree
+04-equatorial-topology field: 4410 rows agree
+04-equatorial-topology profiles: 4704 rows agree
+PASS 04-equatorial-topology: 14 replies, 9 comparisons
+DONE wolfram-04-equatorial-topology check
+BEGIN wolfram-04-equatorial-topology execute
+04-equatorial-topology scalars: 9 rows agree
+04-equatorial-topology experiment: 5 rows agree
+04-equatorial-topology graph: 481 rows agree
+04-equatorial-topology field: 4410 rows agree
+04-equatorial-topology profiles: 4704 rows agree
+PASS 04-equatorial-topology: 14 replies, 9 comparisons
+DONE wolfram-04-equatorial-topology execute
+BEGIN wolfram-04-equatorial-topology media
+04-equatorial-topology scalars: 9 rows agree
+04-equatorial-topology experiment: 5 rows agree
+04-equatorial-topology graph: 481 rows agree
+04-equatorial-topology field: 4410 rows agree
+04-equatorial-topology profiles: 4704 rows agree
+Comparison {481, 481} / 481. Profiles {480, 480} / 480
+96 frames, 16767 sites each, worst mean error 1.3786803443271505 / 255
+96 frames, minimum hits {480, 480} / 480
+DONE wolfram-04-equatorial-topology media
+BEGIN wolfram-04-equatorial-topology build
+04-equatorial-topology scalars: 9 rows agree
+04-equatorial-topology experiment: 5 rows agree
+04-equatorial-topology graph: 481 rows agree
+04-equatorial-topology field: 4410 rows agree
+04-equatorial-topology profiles: 4704 rows agree
+Comparison {481, 481} / 481. Profiles {480, 480} / 480
+96 frames, 16767 sites each, worst mean error 1.3779447724697322 / 255
+96 frames, minimum hits {480, 480} / 480
+PASS 04-equatorial-topology: 14 replies, 9 comparisons
+DONE wolfram-04-equatorial-topology build
+BEGIN wolfram-04-equatorial-topology media-built
+04-equatorial-topology scalars: 9 rows agree
+04-equatorial-topology experiment: 5 rows agree
+04-equatorial-topology graph: 481 rows agree
+04-equatorial-topology field: 4410 rows agree
+04-equatorial-topology profiles: 4704 rows agree
+Comparison {481, 481} / 481. Profiles {480, 480} / 480
+96 frames, 16767 sites each, worst mean error 1.3779447724697322 / 255
+96 frames, minimum hits {480, 480} / 480
+DONE wolfram-04-equatorial-topology media-built
+BEGIN wolfram-05-warming-climate tables
+05-warming-climate scalars: 10 rows agree
+05-warming-climate experiment: 153 rows agree
+05-warming-climate graph: 481 rows agree
+05-warming-climate field: 4410 rows agree
+05-warming-climate profiles: 4704 rows agree
+DONE wolfram-05-warming-climate tables
+BEGIN wolfram-05-warming-climate check
+05-warming-climate scalars: 10 rows agree
+05-warming-climate experiment: 153 rows agree
+05-warming-climate graph: 481 rows agree
+05-warming-climate field: 4410 rows agree
+05-warming-climate profiles: 4704 rows agree
+PASS 05-warming-climate: 21 replies, 10 comparisons
+DONE wolfram-05-warming-climate check
+BEGIN wolfram-05-warming-climate execute
+05-warming-climate scalars: 10 rows agree
+05-warming-climate experiment: 153 rows agree
+05-warming-climate graph: 481 rows agree
+05-warming-climate field: 4410 rows agree
+05-warming-climate profiles: 4704 rows agree
+PASS 05-warming-climate: 21 replies, 10 comparisons
+DONE wolfram-05-warming-climate execute
+BEGIN wolfram-05-warming-climate media
+05-warming-climate scalars: 10 rows agree
+05-warming-climate experiment: 153 rows agree
+05-warming-climate graph: 481 rows agree
+05-warming-climate field: 4410 rows agree
+05-warming-climate profiles: 4704 rows agree
+Comparison {479, 480} / 481. Profiles {480, 480} / 480
+96 frames, 16767 sites each, worst mean error 1.4411443112462974 / 255
+96 frames, minimum hits {480, 480} / 480
+DONE wolfram-05-warming-climate media
+BEGIN wolfram-05-warming-climate build
+05-warming-climate scalars: 10 rows agree
+05-warming-climate experiment: 153 rows agree
+05-warming-climate graph: 481 rows agree
+05-warming-climate field: 4410 rows agree
+05-warming-climate profiles: 4704 rows agree
+Comparison {481, 481} / 481. Profiles {480, 480} / 480
+96 frames, 16767 sites each, worst mean error 1.3642671119858452 / 255
+96 frames, minimum hits {480, 480} / 480
+PASS 05-warming-climate: 21 replies, 10 comparisons
+DONE wolfram-05-warming-climate build
+BEGIN wolfram-05-warming-climate media-built
+05-warming-climate scalars: 10 rows agree
+05-warming-climate experiment: 153 rows agree
+05-warming-climate graph: 481 rows agree
+05-warming-climate field: 4410 rows agree
+05-warming-climate profiles: 4704 rows agree
+Comparison {481, 481} / 481. Profiles {480, 480} / 480
+96 frames, 16767 sites each, worst mean error 1.3642671119858452 / 255
+96 frames, minimum hits {480, 480} / 480
+DONE wolfram-05-warming-climate media-built
+BEGIN wolfram-06-fjords-lakes tables
+06-fjords-lakes scalars: 16 rows agree
+06-fjords-lakes experiment: 492 rows agree
+06-fjords-lakes graph: 481 rows agree
+06-fjords-lakes field: 4410 rows agree
+06-fjords-lakes profiles: 4704 rows agree
+DONE wolfram-06-fjords-lakes tables
+BEGIN wolfram-06-fjords-lakes check
+06-fjords-lakes scalars: 16 rows agree
+06-fjords-lakes experiment: 492 rows agree
+06-fjords-lakes graph: 481 rows agree
+06-fjords-lakes field: 4410 rows agree
+06-fjords-lakes profiles: 4704 rows agree
+PASS 06-fjords-lakes: 33 replies, 16 comparisons
+DONE wolfram-06-fjords-lakes check
+BEGIN wolfram-06-fjords-lakes execute
+06-fjords-lakes scalars: 16 rows agree
+06-fjords-lakes experiment: 492 rows agree
+06-fjords-lakes graph: 481 rows agree
+06-fjords-lakes field: 4410 rows agree
+06-fjords-lakes profiles: 4704 rows agree
+PASS 06-fjords-lakes: 33 replies, 16 comparisons
+DONE wolfram-06-fjords-lakes execute
+BEGIN wolfram-06-fjords-lakes media
+06-fjords-lakes scalars: 16 rows agree
+06-fjords-lakes experiment: 492 rows agree
+06-fjords-lakes graph: 481 rows agree
+06-fjords-lakes field: 4410 rows agree
+06-fjords-lakes profiles: 4704 rows agree
+Comparison {481, 480} / 481. Profiles {480, 480} / 480
+96 frames, 16767 sites each, worst mean error 1.298105405459136 / 255
+96 frames, minimum hits {480, 480} / 480
+DONE wolfram-06-fjords-lakes media
+BEGIN wolfram-06-fjords-lakes build
+06-fjords-lakes scalars: 16 rows agree
+06-fjords-lakes experiment: 492 rows agree
+06-fjords-lakes graph: 481 rows agree
+06-fjords-lakes field: 4410 rows agree
+06-fjords-lakes profiles: 4704 rows agree
+Comparison {481, 481} / 481. Profiles {480, 480} / 480
+96 frames, 16767 sites each, worst mean error 1.3448042782449654 / 255
+96 frames, minimum hits {480, 480} / 480
+PASS 06-fjords-lakes: 33 replies, 16 comparisons
+DONE wolfram-06-fjords-lakes build
+BEGIN wolfram-06-fjords-lakes media-built
+06-fjords-lakes scalars: 16 rows agree
+06-fjords-lakes experiment: 492 rows agree
+06-fjords-lakes graph: 481 rows agree
+06-fjords-lakes field: 4410 rows agree
+06-fjords-lakes profiles: 4704 rows agree
+Comparison {481, 481} / 481. Profiles {480, 480} / 480
+96 frames, 16767 sites each, worst mean error 1.3448042782449654 / 255
+96 frames, minimum hits {480, 480} / 480
+DONE wolfram-06-fjords-lakes media-built

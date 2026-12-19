@@ -1,0 +1,360 @@
+BEGIN c3-01-shallow-water tables
+Program linked to executable '.\kelvin.exe'.
+01-shallow-water scalars: 6 rows agree
+01-shallow-water experiment: 6 rows agree
+01-shallow-water graph: 481 rows agree
+01-shallow-water field: 4410 rows agree
+01-shallow-water profiles: 4704 rows agree
+DONE c3-01-shallow-water tables
+BEGIN c3-01-shallow-water check
+Program linked to executable '.\kelvin.exe'.
+01-shallow-water scalars: 6 rows agree
+01-shallow-water experiment: 6 rows agree
+01-shallow-water graph: 481 rows agree
+01-shallow-water field: 4410 rows agree
+01-shallow-water profiles: 4704 rows agree
+PASS 01-shallow-water: 14 replies, 6 comparisons
+DONE c3-01-shallow-water check
+BEGIN c3-01-shallow-water execute
+Program linked to executable '.\kelvin.exe'.
+01-shallow-water scalars: 6 rows agree
+01-shallow-water experiment: 6 rows agree
+01-shallow-water graph: 481 rows agree
+01-shallow-water field: 4410 rows agree
+01-shallow-water profiles: 4704 rows agree
+PASS 01-shallow-water: 14 replies, 6 comparisons
+DONE c3-01-shallow-water execute
+BEGIN c3-01-shallow-water media
+Program linked to executable '.\kelvin.exe'.
+01-shallow-water scalars: 6 rows agree
+01-shallow-water experiment: 6 rows agree
+01-shallow-water graph: 481 rows agree
+01-shallow-water field: 4410 rows agree
+01-shallow-water profiles: 4704 rows agree
+Comparison 481 481 / 481. Profiles 480 480 / 480
+96 frames, 16767 sites each, worst mean error 1.31431 / 255
+96 frames, minimum hits 480 480 / 480
+DONE c3-01-shallow-water media
+BEGIN c3-01-shallow-water build
+Program linked to executable '.\kelvin.exe'.
+01-shallow-water scalars: 6 rows agree
+01-shallow-water experiment: 6 rows agree
+01-shallow-water graph: 481 rows agree
+01-shallow-water field: 4410 rows agree
+01-shallow-water profiles: 4704 rows agree
+Comparison 481 481 / 481. Profiles 480 480 / 480
+96 frames, 16767 sites each, worst mean error 1.32194 / 255
+96 frames, minimum hits 480 480 / 480
+PASS 01-shallow-water: 14 replies, 6 comparisons
+DONE c3-01-shallow-water build
+BEGIN c3-01-shallow-water media-built
+Program linked to executable '.\kelvin.exe'.
+01-shallow-water scalars: 6 rows agree
+01-shallow-water experiment: 6 rows agree
+01-shallow-water graph: 481 rows agree
+01-shallow-water field: 4410 rows agree
+01-shallow-water profiles: 4704 rows agree
+Comparison 481 481 / 481. Profiles 480 480 / 480
+96 frames, 16767 sites each, worst mean error 1.32194 / 255
+96 frames, minimum hits 480 480 / 480
+DONE c3-01-shallow-water media-built
+BEGIN c3-02-baroclinic-ocean tables
+Program linked to executable '.\kelvin.exe'.
+02-baroclinic-ocean scalars: 9 rows agree
+02-baroclinic-ocean experiment: 39 rows agree
+02-baroclinic-ocean graph: 481 rows agree
+02-baroclinic-ocean field: 4410 rows agree
+02-baroclinic-ocean profiles: 4704 rows agree
+DONE c3-02-baroclinic-ocean tables
+BEGIN c3-02-baroclinic-ocean check
+Program linked to executable '.\kelvin.exe'.
+02-baroclinic-ocean scalars: 9 rows agree
+02-baroclinic-ocean experiment: 39 rows agree
+02-baroclinic-ocean graph: 481 rows agree
+02-baroclinic-ocean field: 4410 rows agree
+02-baroclinic-ocean profiles: 4704 rows agree
+PASS 02-baroclinic-ocean: 19 replies, 9 comparisons
+DONE c3-02-baroclinic-ocean check
+BEGIN c3-02-baroclinic-ocean execute
+Program linked to executable '.\kelvin.exe'.
+02-baroclinic-ocean scalars: 9 rows agree
+02-baroclinic-ocean experiment: 39 rows agree
+02-baroclinic-ocean graph: 481 rows agree
+02-baroclinic-ocean field: 4410 rows agree
+02-baroclinic-ocean profiles: 4704 rows agree
+PASS 02-baroclinic-ocean: 19 replies, 9 comparisons
+DONE c3-02-baroclinic-ocean execute
+BEGIN c3-02-baroclinic-ocean media
+Program linked to executable '.\kelvin.exe'.
+02-baroclinic-ocean scalars: 9 rows agree
+02-baroclinic-ocean experiment: 39 rows agree
+02-baroclinic-ocean graph: 481 rows agree
+02-baroclinic-ocean field: 4410 rows agree
+02-baroclinic-ocean profiles: 4704 rows agree
+Comparison 481 480 / 481. Profiles 480 480 / 480
+96 frames, 16767 sites each, worst mean error 1.36101 / 255
+96 frames, minimum hits 480 480 / 480
+DONE c3-02-baroclinic-ocean media
+BEGIN c3-02-baroclinic-ocean build
+Program linked to executable '.\kelvin.exe'.
+02-baroclinic-ocean scalars: 9 rows agree
+02-baroclinic-ocean experiment: 39 rows agree
+02-baroclinic-ocean graph: 481 rows agree
+02-baroclinic-ocean field: 4410 rows agree
+02-baroclinic-ocean profiles: 4704 rows agree
+Comparison 481 481 / 481. Profiles 480 480 / 480
+96 frames, 16767 sites each, worst mean error 1.30711 / 255
+96 frames, minimum hits 480 480 / 480
+PASS 02-baroclinic-ocean: 19 replies, 9 comparisons
+DONE c3-02-baroclinic-ocean build
+BEGIN c3-02-baroclinic-ocean media-built
+Program linked to executable '.\kelvin.exe'.
+02-baroclinic-ocean scalars: 9 rows agree
+02-baroclinic-ocean experiment: 39 rows agree
+02-baroclinic-ocean graph: 481 rows agree
+02-baroclinic-ocean field: 4410 rows agree
+02-baroclinic-ocean profiles: 4704 rows agree
+Comparison 481 481 / 481. Profiles 480 480 / 480
+96 frames, 16767 sites each, worst mean error 1.30711 / 255
+96 frames, minimum hits 480 480 / 480
+DONE c3-02-baroclinic-ocean media-built
+BEGIN c3-03-rotating-channel tables
+Program linked to executable '.\kelvin.exe'.
+03-rotating-channel scalars: 9 rows agree
+03-rotating-channel experiment: 6 rows agree
+03-rotating-channel graph: 481 rows agree
+03-rotating-channel field: 4410 rows agree
+03-rotating-channel profiles: 4704 rows agree
+DONE c3-03-rotating-channel tables
+BEGIN c3-03-rotating-channel check
+Program linked to executable '.\kelvin.exe'.
+03-rotating-channel scalars: 9 rows agree
+03-rotating-channel experiment: 6 rows agree
+03-rotating-channel graph: 481 rows agree
+03-rotating-channel field: 4410 rows agree
+03-rotating-channel profiles: 4704 rows agree
+PASS 03-rotating-channel: 21 replies, 9 comparisons
+DONE c3-03-rotating-channel check
+BEGIN c3-03-rotating-channel execute
+Program linked to executable '.\kelvin.exe'.
+03-rotating-channel scalars: 9 rows agree
+03-rotating-channel experiment: 6 rows agree
+03-rotating-channel graph: 481 rows agree
+03-rotating-channel field: 4410 rows agree
+03-rotating-channel profiles: 4704 rows agree
+PASS 03-rotating-channel: 21 replies, 9 comparisons
+DONE c3-03-rotating-channel execute
+BEGIN c3-03-rotating-channel media
+Program linked to executable '.\kelvin.exe'.
+03-rotating-channel scalars: 9 rows agree
+03-rotating-channel experiment: 6 rows agree
+03-rotating-channel graph: 481 rows agree
+03-rotating-channel field: 4410 rows agree
+03-rotating-channel profiles: 4704 rows agree
+Comparison 481 481 / 481. Profiles 480 480 / 480
+96 frames, 16767 sites each, worst mean error 1.30109 / 255
+96 frames, minimum hits 480 480 / 480
+DONE c3-03-rotating-channel media
+BEGIN c3-03-rotating-channel build
+Program linked to executable '.\kelvin.exe'.
+03-rotating-channel scalars: 9 rows agree
+03-rotating-channel experiment: 6 rows agree
+03-rotating-channel graph: 481 rows agree
+03-rotating-channel field: 4410 rows agree
+03-rotating-channel profiles: 4704 rows agree
+Comparison 481 481 / 481. Profiles 480 480 / 480
+96 frames, 16767 sites each, worst mean error 1.54613 / 255
+96 frames, minimum hits 480 480 / 480
+PASS 03-rotating-channel: 21 replies, 9 comparisons
+DONE c3-03-rotating-channel build
+BEGIN c3-03-rotating-channel media-built
+Program linked to executable '.\kelvin.exe'.
+03-rotating-channel scalars: 9 rows agree
+03-rotating-channel experiment: 6 rows agree
+03-rotating-channel graph: 481 rows agree
+03-rotating-channel field: 4410 rows agree
+03-rotating-channel profiles: 4704 rows agree
+Comparison 481 481 / 481. Profiles 480 480 / 480
+96 frames, 16767 sites each, worst mean error 1.54613 / 255
+96 frames, minimum hits 480 480 / 480
+DONE c3-03-rotating-channel media-built
+BEGIN c3-04-equatorial-topology tables
+Program linked to executable '.\kelvin.exe'.
+04-equatorial-topology scalars: 9 rows agree
+04-equatorial-topology experiment: 5 rows agree
+04-equatorial-topology graph: 481 rows agree
+04-equatorial-topology field: 4410 rows agree
+04-equatorial-topology profiles: 4704 rows agree
+DONE c3-04-equatorial-topology tables
+BEGIN c3-04-equatorial-topology check
+Program linked to executable '.\kelvin.exe'.
+04-equatorial-topology scalars: 9 rows agree
+04-equatorial-topology experiment: 5 rows agree
+04-equatorial-topology graph: 481 rows agree
+04-equatorial-topology field: 4410 rows agree
+04-equatorial-topology profiles: 4704 rows agree
+PASS 04-equatorial-topology: 14 replies, 9 comparisons
+DONE c3-04-equatorial-topology check
+BEGIN c3-04-equatorial-topology execute
+Program linked to executable '.\kelvin.exe'.
+04-equatorial-topology scalars: 9 rows agree
+04-equatorial-topology experiment: 5 rows agree
+04-equatorial-topology graph: 481 rows agree
+04-equatorial-topology field: 4410 rows agree
+04-equatorial-topology profiles: 4704 rows agree
+PASS 04-equatorial-topology: 14 replies, 9 comparisons
+DONE c3-04-equatorial-topology execute
+BEGIN c3-04-equatorial-topology media
+Program linked to executable '.\kelvin.exe'.
+04-equatorial-topology scalars: 9 rows agree
+04-equatorial-topology experiment: 5 rows agree
+04-equatorial-topology graph: 481 rows agree
+04-equatorial-topology field: 4410 rows agree
+04-equatorial-topology profiles: 4704 rows agree
+Comparison 481 481 / 481. Profiles 480 480 / 480
+96 frames, 16767 sites each, worst mean error 1.37868 / 255
+96 frames, minimum hits 480 480 / 480
+DONE c3-04-equatorial-topology media
+BEGIN c3-04-equatorial-topology build
+Program linked to executable '.\kelvin.exe'.
+04-equatorial-topology scalars: 9 rows agree
+04-equatorial-topology experiment: 5 rows agree
+04-equatorial-topology graph: 481 rows agree
+04-equatorial-topology field: 4410 rows agree
+04-equatorial-topology profiles: 4704 rows agree
+Comparison 481 481 / 481. Profiles 480 480 / 480
+96 frames, 16767 sites each, worst mean error 1.37794 / 255
+96 frames, minimum hits 480 480 / 480
+PASS 04-equatorial-topology: 14 replies, 9 comparisons
+DONE c3-04-equatorial-topology build
+BEGIN c3-04-equatorial-topology media-built
+Program linked to executable '.\kelvin.exe'.
+04-equatorial-topology scalars: 9 rows agree
+04-equatorial-topology experiment: 5 rows agree
+04-equatorial-topology graph: 481 rows agree
+04-equatorial-topology field: 4410 rows agree
+04-equatorial-topology profiles: 4704 rows agree
+Comparison 481 481 / 481. Profiles 480 480 / 480
+96 frames, 16767 sites each, worst mean error 1.37794 / 255
+96 frames, minimum hits 480 480 / 480
+DONE c3-04-equatorial-topology media-built
+BEGIN c3-05-warming-climate tables
+Program linked to executable '.\kelvin.exe'.
+05-warming-climate scalars: 10 rows agree
+05-warming-climate experiment: 153 rows agree
+05-warming-climate graph: 481 rows agree
+05-warming-climate field: 4410 rows agree
+05-warming-climate profiles: 4704 rows agree
+DONE c3-05-warming-climate tables
+BEGIN c3-05-warming-climate check
+Program linked to executable '.\kelvin.exe'.
+05-warming-climate scalars: 10 rows agree
+05-warming-climate experiment: 153 rows agree
+05-warming-climate graph: 481 rows agree
+05-warming-climate field: 4410 rows agree
+05-warming-climate profiles: 4704 rows agree
+PASS 05-warming-climate: 21 replies, 10 comparisons
+DONE c3-05-warming-climate check
+BEGIN c3-05-warming-climate execute
+Program linked to executable '.\kelvin.exe'.
+05-warming-climate scalars: 10 rows agree
+05-warming-climate experiment: 153 rows agree
+05-warming-climate graph: 481 rows agree
+05-warming-climate field: 4410 rows agree
+05-warming-climate profiles: 4704 rows agree
+PASS 05-warming-climate: 21 replies, 10 comparisons
+DONE c3-05-warming-climate execute
+BEGIN c3-05-warming-climate media
+Program linked to executable '.\kelvin.exe'.
+05-warming-climate scalars: 10 rows agree
+05-warming-climate experiment: 153 rows agree
+05-warming-climate graph: 481 rows agree
+05-warming-climate field: 4410 rows agree
+05-warming-climate profiles: 4704 rows agree
+Comparison 479 480 / 481. Profiles 480 480 / 480
+96 frames, 16767 sites each, worst mean error 1.44114 / 255
+96 frames, minimum hits 480 480 / 480
+DONE c3-05-warming-climate media
+BEGIN c3-05-warming-climate build
+Program linked to executable '.\kelvin.exe'.
+05-warming-climate scalars: 10 rows agree
+05-warming-climate experiment: 153 rows agree
+05-warming-climate graph: 481 rows agree
+05-warming-climate field: 4410 rows agree
+05-warming-climate profiles: 4704 rows agree
+Comparison 481 481 / 481. Profiles 480 480 / 480
+96 frames, 16767 sites each, worst mean error 1.36427 / 255
+96 frames, minimum hits 480 480 / 480
+PASS 05-warming-climate: 21 replies, 10 comparisons
+DONE c3-05-warming-climate build
+BEGIN c3-05-warming-climate media-built
+Program linked to executable '.\kelvin.exe'.
+05-warming-climate scalars: 10 rows agree
+05-warming-climate experiment: 153 rows agree
+05-warming-climate graph: 481 rows agree
+05-warming-climate field: 4410 rows agree
+05-warming-climate profiles: 4704 rows agree
+Comparison 481 481 / 481. Profiles 480 480 / 480
+96 frames, 16767 sites each, worst mean error 1.36427 / 255
+96 frames, minimum hits 480 480 / 480
+DONE c3-05-warming-climate media-built
+BEGIN c3-06-fjords-lakes tables
+Program linked to executable '.\kelvin.exe'.
+06-fjords-lakes scalars: 16 rows agree
+06-fjords-lakes experiment: 492 rows agree
+06-fjords-lakes graph: 481 rows agree
+06-fjords-lakes field: 4410 rows agree
+06-fjords-lakes profiles: 4704 rows agree
+DONE c3-06-fjords-lakes tables
+BEGIN c3-06-fjords-lakes check
+Program linked to executable '.\kelvin.exe'.
+06-fjords-lakes scalars: 16 rows agree
+06-fjords-lakes experiment: 492 rows agree
+06-fjords-lakes graph: 481 rows agree
+06-fjords-lakes field: 4410 rows agree
+06-fjords-lakes profiles: 4704 rows agree
+PASS 06-fjords-lakes: 33 replies, 16 comparisons
+DONE c3-06-fjords-lakes check
+BEGIN c3-06-fjords-lakes execute
+Program linked to executable '.\kelvin.exe'.
+06-fjords-lakes scalars: 16 rows agree
+06-fjords-lakes experiment: 492 rows agree
+06-fjords-lakes graph: 481 rows agree
+06-fjords-lakes field: 4410 rows agree
+06-fjords-lakes profiles: 4704 rows agree
+PASS 06-fjords-lakes: 33 replies, 16 comparisons
+DONE c3-06-fjords-lakes execute
+BEGIN c3-06-fjords-lakes media
+Program linked to executable '.\kelvin.exe'.
+06-fjords-lakes scalars: 16 rows agree
+06-fjords-lakes experiment: 492 rows agree
+06-fjords-lakes graph: 481 rows agree
+06-fjords-lakes field: 4410 rows agree
+06-fjords-lakes profiles: 4704 rows agree
+Comparison 481 480 / 481. Profiles 480 480 / 480
+96 frames, 16767 sites each, worst mean error 1.29811 / 255
+96 frames, minimum hits 480 480 / 480
+DONE c3-06-fjords-lakes media
+BEGIN c3-06-fjords-lakes build
+Program linked to executable '.\kelvin.exe'.
+06-fjords-lakes scalars: 16 rows agree
+06-fjords-lakes experiment: 492 rows agree
+06-fjords-lakes graph: 481 rows agree
+06-fjords-lakes field: 4410 rows agree
+06-fjords-lakes profiles: 4704 rows agree
+Comparison 481 481 / 481. Profiles 480 480 / 480
+96 frames, 16767 sites each, worst mean error 1.34480 / 255
+96 frames, minimum hits 480 480 / 480
+PASS 06-fjords-lakes: 33 replies, 16 comparisons
+DONE c3-06-fjords-lakes build
+BEGIN c3-06-fjords-lakes media-built
+Program linked to executable '.\kelvin.exe'.
+06-fjords-lakes scalars: 16 rows agree
+06-fjords-lakes experiment: 492 rows agree
+06-fjords-lakes graph: 481 rows agree
+06-fjords-lakes field: 4410 rows agree
+06-fjords-lakes profiles: 4704 rows agree
+Comparison 481 481 / 481. Profiles 480 480 / 480
+96 frames, 16767 sites each, worst mean error 1.34480 / 255
+96 frames, minimum hits 480 480 / 480
+DONE c3-06-fjords-lakes media-built

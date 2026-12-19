@@ -1,6 +1,14 @@
 # Provenance and reproduction
 
-## C3 and Wolfram Language ports on local Windows
+## Twelve interactive JupyterLab runs on Windows
+
+On 19 December 2026 I followed the instructions for all six C3 and six WolframScript lessons at `4847bf0` in a separate local checkout. I used the installed Windows tools. The publishers generate notebooks that run calculations with the posim kernel. A browser test operated the JupyterLab menus and video players in visible Chrome. After clearing and saving all the old outputs, I ran all 40 code cells. The 244 new replies matched the references. All twelve servers shut down cleanly.
+
+The [interactive test record](support/verification/interactive-4847bf0/README.md) includes screenshots, measurements, reproduction commands and the limits of browser timing reports. All 60 displayed images matched the local files pixel for pixel. All 24 videos played for eight seconds. Chrome reported zero dropped frames and omitted some frame notifications. Separate decoding and numerical checks covered all 2,304 frames.
+
+A normal JupyterLab save changed the way the notebook stored text. The [corrected verifier](support/verification/c3-wolfram/Verify.cmake) accepted all twelve saves and verified the complete set of 216 files and two guide conversions. [Ten regression checks](support/verification/c3-wolfram/TestSaves.cmake) distinguish formatting changes from altered answers, missing output, edited code and the wrong kernel.
+
+## Initial tests of the C3 and Wolfram Language ports on local Windows
 
 On 19 December 2026 I built and tested [16 C3 projects and 16 WolframScript projects](C3-WOLFRAM.md) against the original inputs at `1b6c13a`. The [test record](support/verification/c3-wolfram/README.md) identifies the local tools, separate notebook inputs, numerical criteria, frame checks and Sandbox packaging test. It includes a [register of 216 generated files](support/verification/c3-wolfram/outputs.sha256) and repeatable CMake checks for the lesson publications and calculator reports. The notebook execution tests used Jupyter's local posim kernel. The JupyterLab checks used the server interface with browser opening disabled.
 

@@ -1,6 +1,6 @@
 # Kelvin waves in rustSolveIt
 
-**Local C3 and WolframScript projects.** The [project index and build commands](C3-WOLFRAM.md) cover all ten Rust projects and six Python programs. The [verification record](support/verification/c3-wolfram/README.md) includes the numerical and media checks.
+**Local C3 and WolframScript projects.** The [project index and build commands](C3-WOLFRAM.md) cover all ten Rust projects and six Python programs. The [verification record](support/verification/c3-wolfram/README.md) includes the numerical and media checks. The [interactive JupyterLab report](support/verification/interactive-4847bf0/README.md) shows all twelve notebook runs with screenshots and playback measurements.
 
 **Start here before opening a notebook.** Read the [installation manual](instructions.md) in your browser or [download the printable PDF](https://github.com/once-ere/kelvin-wave/raw/refs/heads/main/instructions.pdf). Choose your lesson and operating system in the first table. Each choice gives a complete procedure from installing the tools to checking your saved answers. The [LaTeX source](instructions.tex) is also available.
 

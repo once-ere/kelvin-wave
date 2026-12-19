@@ -1,5 +1,5 @@
-// End-to-end JupyterLab tests. All scientific calculations, plot generation
-// and the independent checks of decoded movie frames stay in the Rust projects.
+// End-to-end JupyterLab tests. The projects themselves calculate the numbers,
+// draw the plots and independently check the decoded movie frames.
 'use strict';
 const assert = require('node:assert/strict');
 const { spawn, execFileSync } = require('node:child_process');
@@ -14,7 +14,7 @@ const guide = process.env.KELVIN_GUIDE_TEST === '1';
 const cargoArgs = action => ['run', '--release', '--locked', '--', action];
 const root = path.resolve(__dirname, '../..');
 const evidence = path.join(root, 'support/target/browser-evidence');
-const copyRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'kelvin-lab-'));
+const copyRoot = require.main === module ? fs.mkdtempSync(path.join(os.tmpdir(), 'kelvin-lab-')) : null;
 const files = ['geometry.png', 'balance.png', 'comparison.png', 'field.png',
                'wave.webm', 'profiles.png', 'profiles.webm'];
 const clock = Array.from({length: 96}, (_, i) => Math.round(i * 1000 / 12));
@@ -172,7 +172,7 @@ async function play(page, video, file, shot) {
 
 // JupyterLab adds cells to the page as the reader scrolls. Work only with
 // visible cells. Centring one item can move a second one out of view.
-async function inspectMedia(page, dir, label) {
+async function inspectMedia(page, dir, label, destination = evidence) {
     const notebook = page.locator('.jp-Notebook').first();
     const seen = new Map();
     const wheel = async delta => {
@@ -205,7 +205,7 @@ async function inspectMedia(page, dir, label) {
         assert.ok(box && box.width > 350 && box.height > 190, 'Image too small ' + name);
         const folder = movie ? 'videos' : ['comparison.png', 'profiles.png'].includes(name) ? 'graphs' : 'figures';
         const file = path.join(dir, folder, name);
-        const shot = path.join(evidence, label + '-' + name + '.png');
+        const shot = path.join(destination, label + '-' + name + '.png');
         const measurement = movie ? await play(page, el, file, shot) : await inspectImage(el, file, shot);
         seen.set(name, measurement);
         console.log(label, name, movie ? [measurement.end, measurement.times.length, measurement.dropped] : 'pixels match');
@@ -412,7 +412,8 @@ async function main() {
         clearTimeout(quit);
     }
 }
-main().then(() => {
+module.exports = {waitFor, checkSave, inspectMedia};
+if (require.main === module) main().then(() => {
     // Success already requires the server, kernel and browser to exit.
     // If the event loop still has active work, report it explicitly.
     setTimeout(() => {

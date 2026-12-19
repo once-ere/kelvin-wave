@@ -1,5 +1,13 @@
 # Running the Kelvin-wave projects in C3 and Wolfram Language
 
+The [interactive JupyterLab results](support/verification/interactive-4847bf0/README.md) include screenshots from both versions of each lesson. Open the project instructions in the table before launching JupyterLab. Each publisher creates `build/lesson.ipynb` and the posim kernel runs its calculations. Follow the selected project's instructions for saving and checking that copy.
+
+For example, after saving the WolframScript version of Lesson 01 and shutting down JupyterLab, enter this command in PowerShell at the repository root.
+
+```powershell
+& 'C:\Program Files\CMake\bin\cmake.exe' '-DPROJECT=wolfram-01-shallow-water' -P .\support\verification\c3-wolfram\Verify.cmake
+```
+
 There are ten original Rust projects and six independent Python programs. Each row links to the original and both new projects. Each new folder sits beside the folder containing the original. Select a project name to open its instructions. All commands run on the local Windows machine.
 
 | Original | C3 with CMake | WolframScript |

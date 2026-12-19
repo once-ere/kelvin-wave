@@ -1,5 +1,7 @@
 # Local verification of the C3 and Wolfram Language ports
 
+The [subsequent interactive test](../interactive-4847bf0/README.md) covers the twelve generated notebooks in JupyterLab. It records the menu actions, the test of the saved copies, browser screenshots and the playback times of all 24 videos.
+
 ## Checking a copy saved in JupyterLab
 
 After **File → Save Notebook** and **File → Shut Down**, check just the project you ran from PowerShell in the repository root. Replace the project folder in this example with the one you launched.
