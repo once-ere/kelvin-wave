@@ -1,9 +1,13 @@
 // Windows browser regression for the C3 and WolframScript publishers.
 // Pass --originals after the checkout to run the six Rust lessons instead.
+// --manual PROJECT exercises the printed Windows commands for a fresh build.
+// --fallback PROJECT tests the local HTML launch file after a successful run.
+// --practice PROJECT also checks Shift+Enter and kernel restart on a copy.
 // Run only on a disposable checkout. The interface clears and saves outputs.
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
+const {pathToFileURL} = require('node:url');
 const {spawn, execFileSync} = require('node:child_process');
 const {createHash} = require('node:crypto');
 const {setTimeout: sleep} = require('node:timers/promises');
@@ -12,6 +16,9 @@ const {chromium} = require('playwright-core');
 const {waitFor, checkSave, inspectMedia} = require('./lessons.cjs');
 
 const root = path.resolve(process.argv[2] || '.');
+const practice = process.argv[3] === '--practice';
+const fallback = practice || process.argv[3] === '--fallback';
+const manual = fallback || process.argv[3] === '--manual';
 const originals = process.argv[3] === '--originals';
 const evidence = path.join(root,'support/target/windows-browser');
 const sha = f => createHash('sha256').update(fs.readFileSync(f)).digest('hex');
@@ -25,7 +32,120 @@ const lessons = ['01-shallow-water','02-baroclinic-ocean','03-rotating-channel',
 const targets = originals ? lessons : lessons.flatMap(study => Object.keys(programs).map(lang => lang+'-'+study));
 const command = (exe,args,cwd=root) => execFileSync(exe,args,{cwd,encoding:'utf8',windowsHide:true}).trim();
 
-async function run(browser, project, machine) {
+// Use only known project names, never execute instructions scraped from a
+// document. The test compares these fixed commands to the printed manual.
+function manualLauncher(project,config,reopen) {
+    const c3=project.startsWith('c3-');
+    const folder='Kelvin'+(c3?'C':'W')+project.split('-')[1];
+    assert.equal(root.toLowerCase(),path.join(process.env.USERPROFILE,folder).toLowerCase());
+    const tool=c3?'$cm':'$ws';
+    const setup=tool+" = '"+programs[c3?'c3':'wolfram']+"'";
+    const action=a=>c3 ? "& $cm '-DRUN="+a+"' -P \"$project\\CMakeLists.txt\"" :
+        '& $ws -script "$project\\main.wls" '+a;
+    const lines=[
+        "$ErrorActionPreference = 'Stop'",
+        'Set-Location "$HOME\\'+folder+'"',
+        '$env:Path = "$PWD\\.venv\\Scripts;$env:Path"',
+        setup,
+        "$project = '.\\"+project+"'",
+    ];
+    if(!c3 && !reopen) lines.push("$cm = '"+programs.c3+"'");
+    lines.push(action('lab'),"if ($LASTEXITCODE) { throw 'Launcher failed' }");
+    // After File > Shut Down the prompt returns in the same window. Verify
+    // the copy just saved there, then open a second PowerShell for step 19.
+    if(!reopen) lines.push(
+        "$check = '.\\support\\verification\\c3-wolfram\\Verify.cmake'",
+        '& $cm "-DPROJECT='+project+'" -P $check',
+        "if ($LASTEXITCODE) { throw 'Saved lesson check failed' }",
+        action('media-built'),
+        "if ($LASTEXITCODE) { throw 'Media check failed' }"
+    );
+    const file=path.join(config,'lesson.ps1');
+    fs.writeFileSync(file,lines.join('\r\n')+'\r\n');
+    return ['-NoProfile','-NonInteractive','-File',file];
+}
+
+async function checkReopened(page,answer) {
+    // Notebook virtualization means distant results enter the page only
+    // when the user scrolls to their cells.
+    await page.mouse.move(870,510);
+    await page.mouse.wheel(0,-80000);
+    await sleep(500);
+    for(let i=0;i<105;i++) {
+        const shown=await page.locator('.jp-Notebook .jp-OutputArea-output').allTextContents();
+        if(shown.some(s=>s.trim()===answer.trim())) return;
+        await page.mouse.wheel(0,550);
+        await sleep(170);
+    }
+    throw Error('The saved final answer was not visible on reopening');
+}
+
+// Use a new sibling of lesson.ipynb so the optional exercise can save its
+// own outputs without replacing the student's answers or breaking media links.
+async function practiceCells(page,address,dir,original,menu,save,progress,evidenceName) {
+    const filename='practice-'+require('node:crypto').randomUUID()+'.ipynb';
+    const copy=path.join(dir,filename);
+    const codes=original.cells.filter(c=>c.cell_type==='code');
+    const exercise=read(path.join(dir,'lesson.ipynb'));
+    for(const cell of exercise.cells) if(cell.cell_type==='code'){
+        cell.execution_count=null;
+        cell.outputs=[];
+    }
+    fs.writeFileSync(copy,JSON.stringify(exercise),{flag:'wx'});
+    try {
+        progress('opening a separate copy for the optional keyboard exercise');
+        await page.goto(address+'/lab/tree/'+filename,{waitUntil:'domcontentloaded'});
+        const active=page.locator('.jp-Notebook:visible').first();
+        const idle=()=>page.waitForFunction(()=>document.body.innerText.includes('posim (physical_object) | Idle'));
+        await active.locator('h1').first().waitFor({state:'visible'});
+        await idle();
+        await active.locator('h1').first().click();
+        await sleep(900);
+        for(const [index,cell] of codes.entries()){
+            progress('Shift+Enter on cell '+(index+1));
+            const source=Array.isArray(cell.source)?cell.source.join(''):cell.source;
+            const editor=active.locator('.jp-CodeCell .jp-InputArea-editor').filter({hasText:source.split('\n')[0].slice(0,30)}).first();
+            for(let n=0;n<120 && !(await editor.count());n++){
+                await page.mouse.move(900,610);
+                await page.mouse.wheel(0,440);
+                await sleep(145);
+            }
+            // After a scroll, JupyterLab replaces distant cells in the page.
+            // Centre the editor and confirm the selected cell before typing.
+            await editor.evaluate(el=>el.scrollIntoView({block:'center'}));
+            await sleep(450);
+            await editor.click({timeout:4000});
+            await waitFor(()=>editor.evaluate(el=>el.closest('.jp-CodeCell').classList.contains('jp-mod-active')),
+                'selected code cell',5000);
+            await page.keyboard.press('Shift+Enter');
+            await waitFor(()=>editor.evaluate(el=>el.closest('.jp-CodeCell').querySelectorAll('.jp-OutputArea-output').length)
+                .then(n=>n===cell.outputs.length),'visible results of cell '+(index+1),12000);
+            await idle();
+            await save();
+            await waitFor(()=>{try{const c=read(copy).cells.filter(c=>c.cell_type==='code')[index];return c.execution_count===index+1 && c.outputs.length===cell.outputs.length;}catch{return false;}},
+                'one-cell execution',14000);
+        }
+        checkSave(original,read(copy));
+        progress('Kernel > Restart Kernel and Run All Cells');
+        await menu('Edit',/^Clear Outputs of All Cells$/);
+        await save();
+        await waitFor(()=>{try{return read(copy).cells.filter(c=>c.cell_type==='code').every(c=>!c.outputs.length && c.execution_count===null);}catch{return false;}},
+            'empty practice document',15000);
+        await menu('Kernel',/^Restart Kernel and Run All Cells(?:…|\.\.\.)?$/);
+        await page.locator('.jp-Dialog button.jp-mod-accept').click({timeout:6000});
+        await sleep(3000);
+        await idle();
+        await save();
+        await waitFor(()=>{try{return checkSave(original,read(copy));}catch{return false;}},'restart and run',18000);
+        fs.copyFileSync(copy,evidenceName);
+        return {shiftEnter:codes.length,restartAndRunAll:codes.length};
+    } finally {
+        // Only this test's exclusively created temporary file.
+        fs.unlinkSync(copy);
+    }
+}
+
+async function run(browser, project, machine, previous=null) {
     const lang=originals ? 'rust' : project.split('-')[0];
     const study=originals ? project : project.slice(lang.length+1);
     const dir=originals ? path.join(root,project) : path.join(root,project,'build');
@@ -38,7 +158,7 @@ async function run(browser, project, machine) {
     const digest=createHash('sha256').update(reference).digest('hex');
     const original=JSON.parse(reference.toString('utf8'));
     assert.equal(original.metadata.kernelspec.name,'posim');
-    assert.equal(sha(file),digest,'Use a fresh copy. Never clear an edited notebook.');
+    assert.equal(sha(file),previous ? previous.saved : digest,'Use a fresh copy. Never clear an edited notebook.');
     const rt=path.join(dir,originals ? 'target/jupyter/runtime' : 'jupyter/runtime');
     const records=()=>fs.existsSync(rt) ? fs.readdirSync(rt).filter(n=>/^jpserver-\d+\.json$/.test(n)) : [];
     assert.equal(records().length,0,'Close the previous server before testing');
@@ -48,8 +168,9 @@ async function run(browser, project, machine) {
             ServerApp:{ip:'127.0.0.1',open_browser:false,shutdown_no_activity_timeout:240}
         }));
     }
-    // Launch the README command. A clean Chrome context is the only client.
-    const args=originals ? ['run','--release','--locked','--','lab'] :
+    // Use a fresh browser context as the only client of this server.
+    const args=manual ? manualLauncher(project,config,Boolean(previous)) :
+        originals ? ['run','--release','--locked','--','lab'] :
         lang==='c3' ? ['-DRUN=lab','-P','.\\'+project+'\\CMakeLists.txt'] :
         ['-script','.\\'+project+'\\main.wls','lab'];
     const env={...process.env,JUPYTER_CONFIG_DIR:config,JUPYTERLAB_SETTINGS_DIR:path.join(config,'settings')};
@@ -58,14 +179,14 @@ async function run(browser, project, machine) {
     const context=await browser.newContext({viewport:{width:1500,height:1040},deviceScaleFactor:1});
     const page=await context.newPage();
     page.setDefaultTimeout(24000);
-    const child=spawn(originals ? 'cargo' : programs[lang],args,{
+    const child=spawn(manual ? 'powershell.exe' : originals ? 'cargo' : programs[lang],args,{
         cwd:originals ? dir : root,env,windowsHide:true,stdio:['ignore','pipe','pipe']
     });
     const closed=new Promise(resolve=>child.once('close',resolve));
     let log='',address,secret,stage;
     for (const stream of [child.stdout,child.stderr]) stream.on('data',v=>{log+=String(v);});
     const progress=s=>{stage=s; console.log(project,s);};
-    const shot=s=>path.join(evidence,project+'-'+s+'.png');
+    const shot=s=>path.join(evidence,project+(fallback ? '-fallback-' : previous ? '-reopen-' : '-')+s+'.png');
     const save=()=>menu('File',/^Save Notebook$/);
     async function menu(title,pattern) {
         await page.locator('.lm-MenuBar-item').filter({hasText:new RegExp('^'+title+'$')}).first().click();
@@ -89,35 +210,52 @@ async function run(browser, project, machine) {
         secret=server.token;
         address='http://127.0.0.1:'+server.port;
         progress('opening lesson.ipynb');
-        await page.goto(address+'/lab/tree/lesson.ipynb?token='+encodeURIComponent(secret),{waitUntil:'domcontentloaded'});
+        if(fallback) {
+            // Open the file for this server only. Never print or copy its private URL.
+            assert.ok(Number.isInteger(server.pid));
+            const html=path.join(rt,'jpserver-file-to-run-'+server.pid+'-open.html');
+            await waitFor(()=>fs.existsSync(html) && fs.readFileSync(html,'utf8').includes('</html>'),
+                'Jupyter file for the selected notebook',15000);
+            await page.goto(pathToFileURL(html).href,{waitUntil:'domcontentloaded'});
+            await page.waitForURL(u=>u.origin===address && u.pathname==='/lab/tree/lesson.ipynb');
+        } else {
+            await page.goto(address+'/lab/tree/lesson.ipynb?token='+encodeURIComponent(secret),{waitUntil:'domcontentloaded'});
+        }
         const heading=page.locator('.jp-Notebook .jp-RenderedMarkdown h1').filter({hasText:'Using this notebook · '+study}).first();
         const idle=()=>page.waitForFunction(()=>document.body.innerText.includes('posim (physical_object) | Idle'));
         await heading.waitFor({state:'visible'});
         await idle();
         await heading.click();
         await sleep(600);
-        progress('clearing previous results in the Edit menu');
-        await menu('Edit',/^Clear Outputs of All Cells$/);
-        await save();
-        const blank=await waitFor(()=>{
-            try {
-                const cells=read(file).cells.filter(c=>c.cell_type==='code');
-                return cells.length && cells.every(c=>!c.outputs.length && c.execution_count===null) && cells.length;
-            }catch{return false;}
-        },'saved empty outputs',15000);
-        progress('Run > Run All Cells');
-        await menu('Run',/^Run All Cells$/);
-        await sleep(2000);
-        await idle();
-        await save();
-        const saved=await waitFor(()=>{
-            try {
-                const b=read(file);
-                return b.cells.filter(c=>c.cell_type==='code').every(c=>c.execution_count!==null) && b;
-            }catch{return false;}
-        },'freshly saved outputs',18000);
-        const counts=checkSave(original,saved);
-        assert.equal(counts.codeCells,blank);
+        let counts;
+        if(previous) {
+            progress('verifying the saved answer after reopening');
+            counts=checkSave(original,read(file));
+            await checkReopened(page,counts.last);
+        } else {
+            progress('clearing previous results in the Edit menu');
+            await menu('Edit',/^Clear Outputs of All Cells$/);
+            await save();
+            const blank=await waitFor(()=>{
+                try {
+                    const cells=read(file).cells.filter(c=>c.cell_type==='code');
+                    return cells.length && cells.every(c=>!c.outputs.length && c.execution_count===null) && cells.length;
+                }catch{return false;}
+            },'saved empty outputs',15000);
+            progress('Run > Run All Cells');
+            await menu('Run',/^Run All Cells$/);
+            await sleep(2000);
+            await idle();
+            await save();
+            const saved=await waitFor(()=>{
+                try {
+                    const b=read(file);
+                    return b.cells.filter(c=>c.cell_type==='code').every(c=>c.execution_count!==null) && b;
+                }catch{return false;}
+            },'freshly saved outputs',18000);
+            counts=checkSave(original,saved);
+            assert.equal(counts.codeCells,blank);
+        }
         // Verify the live session, independently of the saved kernel name
         // and the notebook's visible status bar. Never record session IDs.
         const response=await context.request.get(address+'/api/sessions',{
@@ -129,14 +267,20 @@ async function run(browser, project, machine) {
         const kernel=sessions[0].kernel.name;
         assert.equal(kernel,'posim');
         assert.equal(sessions[0].kernel.execution_state,'idle');
-        console.log(project,counts.codeCells,'executed code cells,',counts.replies,'matching replies');
+        console.log(project,previous?'reopened':'ran',counts.codeCells,'code cells,',counts.replies,'matching replies');
         await page.screenshot({path:shot('run')});
-        progress('scrolling to the five images and two video controls');
-        const media=await inspectMedia(page,dir,project,evidence);
+        let media=[];
+        if(!previous) {
+            progress('scrolling to the five images and two video controls');
+            media=await inspectMedia(page,dir,project,evidence);
+            if(manual) await save();
+        }
+        if(practice) previous.practice=await practiceCells(page,address,dir,original,menu,save,progress,
+            path.join(evidence,project+'-practice.ipynb'));
         progress('File > Shut Down');
         await menu('File',/^Shut Down(?:…|\.\.\.)?$/);
         await page.locator('.jp-Dialog button').filter({hasText:/^Shut Down$/}).click();
-        await waitFor(()=>child.exitCode!==null,'launcher shutdown',45000);
+        await waitFor(()=>child.exitCode!==null,'launcher shutdown',manual ? 150000 : 45000);
         assert.equal(await closed,0);
         if(!originals) assert.ok(log.includes('PASS '+study+': '+counts.replies+' replies'));
         assert.ok(!/Traceback \(most recent call last\)|Fatal Python error|Exception ignored|^\[E /m.test(log));
@@ -150,8 +294,18 @@ async function run(browser, project, machine) {
             assert.match(info.check,/PASS +\d+ numerical comparisons and project file checks/);
             assert.equal(sha(file),info.saved);
         }
-        fs.writeFileSync(path.join(evidence,project+'.json'),JSON.stringify(info,null,2)+'\n');
-        console.log('PASS',project);
+        if(manual && !previous) {
+            assert.ok(log.includes('PASS '+lang+' '+study+' including the canonical notebook and 192 frames'));
+            assert.ok(log.includes('96 frames, 16767 sites each') && log.includes('96 frames, minimum hits'));
+            info.verifiedAfterSave=true;
+        }
+        if(previous) {
+            assert.equal(info.saved,previous.saved,'The second launch changed the saved notebook');
+            previous[fallback?'fallback':'reopened']={kernel,shutdown:info.shutdown,replies:counts.replies,visibleLast:counts.last,saved:info.saved};
+        }
+        fs.writeFileSync(path.join(evidence,project+'.json'),JSON.stringify(previous||info,null,2)+'\n');
+        console.log('PASS',project,previous?'reopened':'checked');
+        return info;
     } catch(error) {
         if(!page.isClosed() && stage!=='opening lesson.ipynb') await page.screenshot({path:shot('error')}).catch(()=>{});
         const detail=String(error).replaceAll(secret||'unused','[removed]').replace(/token=[^\s"']+/g,'token=[removed]');
@@ -169,17 +323,28 @@ async function main() {
     assert.equal(process.platform,'win32');
     assert.ok(process.argv[2] && path.resolve(__dirname,'../..').toLowerCase()!==root.toLowerCase(),
         'Give the separate disposable checkout as the first argument');
-    const chosen=process.argv.slice(originals ? 4 : 3);
+    const chosen=process.argv.slice(originals || manual ? 4 : 3);
     const list=chosen.length ? chosen : targets;
     assert.ok(list.every(name=>targets.includes(name)));
+    if(manual) assert.equal(list.length,1,'Use --manual with one project in its own fresh manual checkout');
     fs.mkdirSync(evidence,{recursive:true});
-    const browser=await chromium.launch({channel:'chrome',headless:false,timeout:45000});
+    const browser=await chromium.launch({channel:manual?'msedge':'chrome',headless:false,timeout:45000});
     try {
         const machine={revision:command('git',['rev-parse','HEAD']),browser:browser.version(),
             playwright:require('playwright-core/package.json').version,
             lab:command(path.join(root,'.venv/Scripts/python.exe'),['-m','jupyterlab','--version'])};
         console.log(machine);
-        for (const project of list) await run(browser,project,machine);
+        for (const project of list) {
+            if(fallback) {
+                const prior=read(path.join(evidence,project+'.json'));
+                assert.ok(prior.verifiedAfterSave && prior.reopened?.saved===prior.saved);
+                assert.deepEqual(prior.machine,machine);
+                await run(browser,project,machine,prior);
+                continue;
+            }
+            const first=await run(browser,project,machine);
+            if(manual) await run(browser,project,machine,first);
+        }
     } finally {await browser.close();}
 }
 main().catch(error=>{console.error(error.message);process.exitCode=1;});

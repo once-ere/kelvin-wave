@@ -1,0 +1,679 @@
+project,printed_page,line_in_procedure,revision,status,powershell
+c3-01-shallow-water,178,1,4456034,passed,git --version
+c3-01-shallow-water,178,2,4456034,already installed,py install 3.14
+c3-01-shallow-water,178,3,4456034,passed,py -3.14 --version
+c3-01-shallow-water,178,4,4456034,already installed,winget install --id Gyan.FFmpeg --exact --source winget
+c3-01-shallow-water,178,5,4456034,passed,ffmpeg -version
+c3-01-shallow-water,178,6,4456034,passed,ffprobe -version
+c3-01-shallow-water,178,7,4456034,passed,rustup toolchain install stable-x86_64-pc-windows-msvc
+c3-01-shallow-water,178,8,4456034,passed,$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+c3-01-shallow-water,178,9,4456034,passed,rustc -vV
+c3-01-shallow-water,178,10,4456034,passed,cargo --version
+c3-01-shallow-water,178,11,4456034,passed,"Set-Location ""$HOME"""
+c3-01-shallow-water,178,12,4456034,passed,git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinC01
+c3-01-shallow-water,178,13,4456034,passed,Set-Location KelvinC01
+c3-01-shallow-water,178,14,4456034,passed,git rev-parse HEAD
+c3-01-shallow-water,178,15,4456034,passed,"'fn main(){println!(""{}"",std::is_x86_feature_detected!(""fma""))}' | rustc - -o fma.exe"
+c3-01-shallow-water,178,16,4456034,passed,.\fma.exe
+c3-01-shallow-water,179,17,4456034,passed,py -3.14 -m venv .venv
+c3-01-shallow-water,179,18,4456034,passed,"$env:Path = ""$PWD\.venv\Scripts;$env:Path"""
+c3-01-shallow-water,179,19,4456034,passed,"python -c ""import sys; print(sys.executable)"""
+c3-01-shallow-water,179,20,4456034,passed,python -m pip install jupyterlab ipykernel nbconvert
+c3-01-shallow-water,179,21,4456034,passed,python -m pip check
+c3-01-shallow-water,179,22,4456034,passed,python -m jupyterlab --version
+c3-01-shallow-water,179,23,4456034,passed,$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+c3-01-shallow-water,179,24,4456034,passed,"git clone --filter=blob:none --no-checkout ""$repo"" .upstream"
+c3-01-shallow-water,179,25,4456034,passed,Set-Location .upstream
+c3-01-shallow-water,179,26,4456034,passed,git sparse-checkout set .cargo posim quantum physical_object
+c3-01-shallow-water,179,27,4456034,passed,git sparse-checkout add special_functions sundials_rs vendor jupyter
+c3-01-shallow-water,179,28,4456034,passed,git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+c3-01-shallow-water,179,29,4456034,passed,git rev-parse HEAD
+c3-01-shallow-water,179,30,4456034,passed,cargo build --release --locked -p posim
+c3-01-shallow-water,179,31,4456034,passed,Set-Location ..
+c3-01-shallow-water,180,32,4456034,passed,"Set-Location ""$HOME\KelvinC01"""
+c3-01-shallow-water,180,33,4456034,passed,$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+c3-01-shallow-water,180,34,4456034,passed,$project = '.\c3-01-shallow-water'
+c3-01-shallow-water,180,35,4456034,passed,& $cm --version
+c3-01-shallow-water,180,36,4456034,passed,"& ""$HOME\.c3\c3c.exe"" --version"
+c3-01-shallow-water,180,37,4456034,passed,"Get-Item ""$HOME\.c3\lib"",""$HOME\.c3\c3c_rt"""
+c3-01-shallow-water,180,38,4456034,passed,"Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe"
+c3-01-shallow-water,180,39,4456034,passed,"& $cm -P ""$project\CMakeLists.txt"""
+c3-01-shallow-water,180,40,4456034,passed,if ($LASTEXITCODE) { throw 'CMake build failed' }
+c3-01-shallow-water,180,41,4456034,passed,"Get-Item ""$project\build\kelvin.exe"""
+c3-01-shallow-water,180,42,4456034,passed,"& $cm '-DRUN=tables' -P ""$project\CMakeLists.txt"""
+c3-01-shallow-water,180,43,4456034,passed,"& $cm '-DRUN=check' -P ""$project\CMakeLists.txt"""
+c3-01-shallow-water,180,44,4456034,passed,"& $cm '-DRUN=execute' -P ""$project\CMakeLists.txt"""
+c3-01-shallow-water,180,45,4456034,passed,"& $cm '-DRUN=media' -P ""$project\CMakeLists.txt"""
+c3-01-shallow-water,180,46,4456034,passed,"& $cm '-DRUN=build' -P ""$project\CMakeLists.txt"""
+c3-01-shallow-water,180,47,4456034,passed,"& $cm '-DRUN=media-built' -P ""$project\CMakeLists.txt"""
+c3-01-shallow-water,180,48,4456034,passed,"Get-Item ""$project\build\lesson.ipynb"""
+c3-01-shallow-water,181,49,4456034,passed,"& $cm '-DRUN=lab' -P ""$project\CMakeLists.txt"""
+c3-01-shallow-water,183,50,4456034,passed,$check = '.\support\verification\c3-wolfram\Verify.cmake'
+c3-01-shallow-water,183,51,4456034,passed,"& $cm ""-DPROJECT=c3-01-shallow-water"" -P $check"
+c3-01-shallow-water,183,52,4456034,passed,if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+c3-01-shallow-water,183,53,4456034,passed,"& $cm '-DRUN=media-built' -P ""$project\CMakeLists.txt"""
+c3-01-shallow-water,183,54,4456034,passed,"Set-Location ""$HOME\KelvinC01"""
+c3-01-shallow-water,183,55,4456034,passed,"$env:Path = ""$PWD\.venv\Scripts;$env:Path"""
+c3-01-shallow-water,183,56,4456034,passed,$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+c3-01-shallow-water,183,57,4456034,passed,$project = '.\c3-01-shallow-water'
+c3-01-shallow-water,183,58,4456034,passed,"& $cm '-DRUN=lab' -P ""$project\CMakeLists.txt"""
+wolfram-01-shallow-water,185,1,4456034,passed,git --version
+wolfram-01-shallow-water,185,2,4456034,already installed,py install 3.14
+wolfram-01-shallow-water,185,3,4456034,passed,py -3.14 --version
+wolfram-01-shallow-water,185,4,4456034,already installed,winget install --id Gyan.FFmpeg --exact --source winget
+wolfram-01-shallow-water,185,5,4456034,passed,ffmpeg -version
+wolfram-01-shallow-water,185,6,4456034,passed,ffprobe -version
+wolfram-01-shallow-water,185,7,4456034,passed,rustup toolchain install stable-x86_64-pc-windows-msvc
+wolfram-01-shallow-water,185,8,4456034,passed,$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+wolfram-01-shallow-water,185,9,4456034,passed,rustc -vV
+wolfram-01-shallow-water,185,10,4456034,passed,cargo --version
+wolfram-01-shallow-water,185,11,4456034,passed,"Set-Location ""$HOME"""
+wolfram-01-shallow-water,185,12,4456034,passed,git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinW01
+wolfram-01-shallow-water,185,13,4456034,passed,Set-Location KelvinW01
+wolfram-01-shallow-water,185,14,4456034,passed,git rev-parse HEAD
+wolfram-01-shallow-water,185,15,4456034,passed,"'fn main(){println!(""{}"",std::is_x86_feature_detected!(""fma""))}' | rustc - -o fma.exe"
+wolfram-01-shallow-water,185,16,4456034,passed,.\fma.exe
+wolfram-01-shallow-water,186,17,4456034,passed,py -3.14 -m venv .venv
+wolfram-01-shallow-water,186,18,4456034,passed,"$env:Path = ""$PWD\.venv\Scripts;$env:Path"""
+wolfram-01-shallow-water,186,19,4456034,passed,"python -c ""import sys; print(sys.executable)"""
+wolfram-01-shallow-water,186,20,4456034,passed,python -m pip install jupyterlab ipykernel nbconvert
+wolfram-01-shallow-water,186,21,4456034,passed,python -m pip check
+wolfram-01-shallow-water,186,22,4456034,passed,python -m jupyterlab --version
+wolfram-01-shallow-water,186,23,4456034,passed,$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+wolfram-01-shallow-water,186,24,4456034,passed,"git clone --filter=blob:none --no-checkout ""$repo"" .upstream"
+wolfram-01-shallow-water,186,25,4456034,passed,Set-Location .upstream
+wolfram-01-shallow-water,186,26,4456034,passed,git sparse-checkout set .cargo posim quantum physical_object
+wolfram-01-shallow-water,186,27,4456034,passed,git sparse-checkout add special_functions sundials_rs vendor jupyter
+wolfram-01-shallow-water,186,28,4456034,passed,git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+wolfram-01-shallow-water,186,29,4456034,passed,git rev-parse HEAD
+wolfram-01-shallow-water,186,30,4456034,passed,cargo build --release --locked -p posim
+wolfram-01-shallow-water,186,31,4456034,passed,Set-Location ..
+wolfram-01-shallow-water,187,32,443e568,passed,"Set-Location ""$HOME\KelvinW01"""
+wolfram-01-shallow-water,187,33,443e568,passed,$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+wolfram-01-shallow-water,187,34,443e568,passed,$project = '.\wolfram-01-shallow-water'
+wolfram-01-shallow-water,187,35,443e568,passed,& $cm --version
+wolfram-01-shallow-water,187,36,443e568,passed,$ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
+wolfram-01-shallow-water,187,37,443e568,passed,& $ws -local -code '$Version'
+wolfram-01-shallow-water,187,38,443e568,passed,"Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe"
+wolfram-01-shallow-water,187,39,443e568,passed,"& $ws -script ""$project\main.wls"" tables"
+wolfram-01-shallow-water,187,40,443e568,passed,"& $ws -script ""$project\main.wls"" check"
+wolfram-01-shallow-water,187,41,443e568,passed,"& $ws -script ""$project\main.wls"" execute"
+wolfram-01-shallow-water,187,42,443e568,passed,"& $ws -script ""$project\main.wls"" media"
+wolfram-01-shallow-water,187,43,443e568,passed,"& $ws -script ""$project\main.wls"" build"
+wolfram-01-shallow-water,187,44,443e568,passed,"& $ws -script ""$project\main.wls"" media-built"
+wolfram-01-shallow-water,187,45,443e568,passed,"Get-Item ""$project\build\lesson.ipynb"""
+wolfram-01-shallow-water,188,46,443e568,passed,"& $ws -script ""$project\main.wls"" lab"
+wolfram-01-shallow-water,190,47,443e568,passed,$check = '.\support\verification\c3-wolfram\Verify.cmake'
+wolfram-01-shallow-water,190,48,443e568,passed,"& $cm ""-DPROJECT=wolfram-01-shallow-water"" -P $check"
+wolfram-01-shallow-water,190,49,443e568,passed,if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+wolfram-01-shallow-water,190,50,443e568,passed,"& $ws -script ""$project\main.wls"" media-built"
+wolfram-01-shallow-water,190,51,443e568,passed,"Set-Location ""$HOME\KelvinW01"""
+wolfram-01-shallow-water,190,52,443e568,passed,"$env:Path = ""$PWD\.venv\Scripts;$env:Path"""
+wolfram-01-shallow-water,190,53,443e568,passed,$ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
+wolfram-01-shallow-water,190,54,443e568,passed,$project = '.\wolfram-01-shallow-water'
+wolfram-01-shallow-water,190,55,443e568,passed,"& $ws -script ""$project\main.wls"" lab"
+c3-02-baroclinic-ocean,192,1,4456034,passed,git --version
+c3-02-baroclinic-ocean,192,2,4456034,already installed,py install 3.14
+c3-02-baroclinic-ocean,192,3,4456034,passed,py -3.14 --version
+c3-02-baroclinic-ocean,192,4,4456034,already installed,winget install --id Gyan.FFmpeg --exact --source winget
+c3-02-baroclinic-ocean,192,5,4456034,passed,ffmpeg -version
+c3-02-baroclinic-ocean,192,6,4456034,passed,ffprobe -version
+c3-02-baroclinic-ocean,192,7,4456034,passed,rustup toolchain install stable-x86_64-pc-windows-msvc
+c3-02-baroclinic-ocean,192,8,4456034,passed,$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+c3-02-baroclinic-ocean,192,9,4456034,passed,rustc -vV
+c3-02-baroclinic-ocean,192,10,4456034,passed,cargo --version
+c3-02-baroclinic-ocean,192,11,4456034,passed,"Set-Location ""$HOME"""
+c3-02-baroclinic-ocean,192,12,4456034,passed,git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinC02
+c3-02-baroclinic-ocean,192,13,4456034,passed,Set-Location KelvinC02
+c3-02-baroclinic-ocean,192,14,4456034,passed,git rev-parse HEAD
+c3-02-baroclinic-ocean,192,15,4456034,passed,"'fn main(){println!(""{}"",std::is_x86_feature_detected!(""fma""))}' | rustc - -o fma.exe"
+c3-02-baroclinic-ocean,192,16,4456034,passed,.\fma.exe
+c3-02-baroclinic-ocean,193,17,4456034,passed,py -3.14 -m venv .venv
+c3-02-baroclinic-ocean,193,18,4456034,passed,"$env:Path = ""$PWD\.venv\Scripts;$env:Path"""
+c3-02-baroclinic-ocean,193,19,4456034,passed,"python -c ""import sys; print(sys.executable)"""
+c3-02-baroclinic-ocean,193,20,4456034,passed,python -m pip install jupyterlab ipykernel nbconvert
+c3-02-baroclinic-ocean,193,21,4456034,passed,python -m pip check
+c3-02-baroclinic-ocean,193,22,4456034,passed,python -m jupyterlab --version
+c3-02-baroclinic-ocean,193,23,4456034,passed,$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+c3-02-baroclinic-ocean,193,24,4456034,passed,"git clone --filter=blob:none --no-checkout ""$repo"" .upstream"
+c3-02-baroclinic-ocean,193,25,4456034,passed,Set-Location .upstream
+c3-02-baroclinic-ocean,193,26,4456034,passed,git sparse-checkout set .cargo posim quantum physical_object
+c3-02-baroclinic-ocean,193,27,4456034,passed,git sparse-checkout add special_functions sundials_rs vendor jupyter
+c3-02-baroclinic-ocean,193,28,4456034,passed,git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+c3-02-baroclinic-ocean,193,29,4456034,passed,git rev-parse HEAD
+c3-02-baroclinic-ocean,193,30,4456034,passed,cargo build --release --locked -p posim
+c3-02-baroclinic-ocean,193,31,4456034,passed,Set-Location ..
+c3-02-baroclinic-ocean,194,32,4456034,passed,"Set-Location ""$HOME\KelvinC02"""
+c3-02-baroclinic-ocean,194,33,4456034,passed,$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+c3-02-baroclinic-ocean,194,34,4456034,passed,$project = '.\c3-02-baroclinic-ocean'
+c3-02-baroclinic-ocean,194,35,4456034,passed,& $cm --version
+c3-02-baroclinic-ocean,194,36,4456034,passed,"& ""$HOME\.c3\c3c.exe"" --version"
+c3-02-baroclinic-ocean,194,37,4456034,passed,"Get-Item ""$HOME\.c3\lib"",""$HOME\.c3\c3c_rt"""
+c3-02-baroclinic-ocean,194,38,4456034,passed,"Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe"
+c3-02-baroclinic-ocean,194,39,4456034,passed,"& $cm -P ""$project\CMakeLists.txt"""
+c3-02-baroclinic-ocean,194,40,4456034,passed,if ($LASTEXITCODE) { throw 'CMake build failed' }
+c3-02-baroclinic-ocean,194,41,4456034,passed,"Get-Item ""$project\build\kelvin.exe"""
+c3-02-baroclinic-ocean,194,42,4456034,passed,"& $cm '-DRUN=tables' -P ""$project\CMakeLists.txt"""
+c3-02-baroclinic-ocean,194,43,4456034,passed,"& $cm '-DRUN=check' -P ""$project\CMakeLists.txt"""
+c3-02-baroclinic-ocean,194,44,4456034,passed,"& $cm '-DRUN=execute' -P ""$project\CMakeLists.txt"""
+c3-02-baroclinic-ocean,194,45,4456034,passed,"& $cm '-DRUN=media' -P ""$project\CMakeLists.txt"""
+c3-02-baroclinic-ocean,194,46,4456034,passed,"& $cm '-DRUN=build' -P ""$project\CMakeLists.txt"""
+c3-02-baroclinic-ocean,194,47,4456034,passed,"& $cm '-DRUN=media-built' -P ""$project\CMakeLists.txt"""
+c3-02-baroclinic-ocean,194,48,4456034,passed,"Get-Item ""$project\build\lesson.ipynb"""
+c3-02-baroclinic-ocean,195,49,4456034,passed,"& $cm '-DRUN=lab' -P ""$project\CMakeLists.txt"""
+c3-02-baroclinic-ocean,197,50,4456034,passed,$check = '.\support\verification\c3-wolfram\Verify.cmake'
+c3-02-baroclinic-ocean,197,51,4456034,passed,"& $cm ""-DPROJECT=c3-02-baroclinic-ocean"" -P $check"
+c3-02-baroclinic-ocean,197,52,4456034,passed,if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+c3-02-baroclinic-ocean,197,53,4456034,passed,"& $cm '-DRUN=media-built' -P ""$project\CMakeLists.txt"""
+c3-02-baroclinic-ocean,197,54,4456034,passed,"Set-Location ""$HOME\KelvinC02"""
+c3-02-baroclinic-ocean,197,55,4456034,passed,"$env:Path = ""$PWD\.venv\Scripts;$env:Path"""
+c3-02-baroclinic-ocean,197,56,4456034,passed,$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+c3-02-baroclinic-ocean,197,57,4456034,passed,$project = '.\c3-02-baroclinic-ocean'
+c3-02-baroclinic-ocean,197,58,4456034,passed,"& $cm '-DRUN=lab' -P ""$project\CMakeLists.txt"""
+wolfram-02-baroclinic-ocean,199,1,4456034,passed,git --version
+wolfram-02-baroclinic-ocean,199,2,4456034,already installed,py install 3.14
+wolfram-02-baroclinic-ocean,199,3,4456034,passed,py -3.14 --version
+wolfram-02-baroclinic-ocean,199,4,4456034,already installed,winget install --id Gyan.FFmpeg --exact --source winget
+wolfram-02-baroclinic-ocean,199,5,4456034,passed,ffmpeg -version
+wolfram-02-baroclinic-ocean,199,6,4456034,passed,ffprobe -version
+wolfram-02-baroclinic-ocean,199,7,4456034,passed,rustup toolchain install stable-x86_64-pc-windows-msvc
+wolfram-02-baroclinic-ocean,199,8,4456034,passed,$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+wolfram-02-baroclinic-ocean,199,9,4456034,passed,rustc -vV
+wolfram-02-baroclinic-ocean,199,10,4456034,passed,cargo --version
+wolfram-02-baroclinic-ocean,199,11,4456034,passed,"Set-Location ""$HOME"""
+wolfram-02-baroclinic-ocean,199,12,4456034,passed,git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinW02
+wolfram-02-baroclinic-ocean,199,13,4456034,passed,Set-Location KelvinW02
+wolfram-02-baroclinic-ocean,199,14,4456034,passed,git rev-parse HEAD
+wolfram-02-baroclinic-ocean,199,15,4456034,passed,"'fn main(){println!(""{}"",std::is_x86_feature_detected!(""fma""))}' | rustc - -o fma.exe"
+wolfram-02-baroclinic-ocean,199,16,4456034,passed,.\fma.exe
+wolfram-02-baroclinic-ocean,200,17,4456034,passed,py -3.14 -m venv .venv
+wolfram-02-baroclinic-ocean,200,18,4456034,passed,"$env:Path = ""$PWD\.venv\Scripts;$env:Path"""
+wolfram-02-baroclinic-ocean,200,19,4456034,passed,"python -c ""import sys; print(sys.executable)"""
+wolfram-02-baroclinic-ocean,200,20,4456034,passed,python -m pip install jupyterlab ipykernel nbconvert
+wolfram-02-baroclinic-ocean,200,21,4456034,passed,python -m pip check
+wolfram-02-baroclinic-ocean,200,22,4456034,passed,python -m jupyterlab --version
+wolfram-02-baroclinic-ocean,200,23,4456034,passed,$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+wolfram-02-baroclinic-ocean,200,24,4456034,passed,"git clone --filter=blob:none --no-checkout ""$repo"" .upstream"
+wolfram-02-baroclinic-ocean,200,25,4456034,passed,Set-Location .upstream
+wolfram-02-baroclinic-ocean,200,26,4456034,passed,git sparse-checkout set .cargo posim quantum physical_object
+wolfram-02-baroclinic-ocean,200,27,4456034,passed,git sparse-checkout add special_functions sundials_rs vendor jupyter
+wolfram-02-baroclinic-ocean,200,28,4456034,passed,git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+wolfram-02-baroclinic-ocean,200,29,4456034,passed,git rev-parse HEAD
+wolfram-02-baroclinic-ocean,200,30,4456034,passed,cargo build --release --locked -p posim
+wolfram-02-baroclinic-ocean,200,31,4456034,passed,Set-Location ..
+wolfram-02-baroclinic-ocean,201,32,443e568,passed,"Set-Location ""$HOME\KelvinW02"""
+wolfram-02-baroclinic-ocean,201,33,443e568,passed,$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+wolfram-02-baroclinic-ocean,201,34,443e568,passed,$project = '.\wolfram-02-baroclinic-ocean'
+wolfram-02-baroclinic-ocean,201,35,443e568,passed,& $cm --version
+wolfram-02-baroclinic-ocean,201,36,443e568,passed,$ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
+wolfram-02-baroclinic-ocean,201,37,443e568,passed,& $ws -local -code '$Version'
+wolfram-02-baroclinic-ocean,201,38,443e568,passed,"Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe"
+wolfram-02-baroclinic-ocean,201,39,443e568,passed,"& $ws -script ""$project\main.wls"" tables"
+wolfram-02-baroclinic-ocean,201,40,443e568,passed,"& $ws -script ""$project\main.wls"" check"
+wolfram-02-baroclinic-ocean,201,41,443e568,passed,"& $ws -script ""$project\main.wls"" execute"
+wolfram-02-baroclinic-ocean,201,42,443e568,passed,"& $ws -script ""$project\main.wls"" media"
+wolfram-02-baroclinic-ocean,201,43,443e568,passed,"& $ws -script ""$project\main.wls"" build"
+wolfram-02-baroclinic-ocean,201,44,443e568,passed,"& $ws -script ""$project\main.wls"" media-built"
+wolfram-02-baroclinic-ocean,201,45,443e568,passed,"Get-Item ""$project\build\lesson.ipynb"""
+wolfram-02-baroclinic-ocean,202,46,443e568,passed,"& $ws -script ""$project\main.wls"" lab"
+wolfram-02-baroclinic-ocean,204,47,443e568,passed,$check = '.\support\verification\c3-wolfram\Verify.cmake'
+wolfram-02-baroclinic-ocean,204,48,443e568,passed,"& $cm ""-DPROJECT=wolfram-02-baroclinic-ocean"" -P $check"
+wolfram-02-baroclinic-ocean,204,49,443e568,passed,if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+wolfram-02-baroclinic-ocean,204,50,443e568,passed,"& $ws -script ""$project\main.wls"" media-built"
+wolfram-02-baroclinic-ocean,204,51,443e568,passed,"Set-Location ""$HOME\KelvinW02"""
+wolfram-02-baroclinic-ocean,204,52,443e568,passed,"$env:Path = ""$PWD\.venv\Scripts;$env:Path"""
+wolfram-02-baroclinic-ocean,204,53,443e568,passed,$ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
+wolfram-02-baroclinic-ocean,204,54,443e568,passed,$project = '.\wolfram-02-baroclinic-ocean'
+wolfram-02-baroclinic-ocean,204,55,443e568,passed,"& $ws -script ""$project\main.wls"" lab"
+c3-03-rotating-channel,206,1,4456034,passed,git --version
+c3-03-rotating-channel,206,2,4456034,already installed,py install 3.14
+c3-03-rotating-channel,206,3,4456034,passed,py -3.14 --version
+c3-03-rotating-channel,206,4,4456034,already installed,winget install --id Gyan.FFmpeg --exact --source winget
+c3-03-rotating-channel,206,5,4456034,passed,ffmpeg -version
+c3-03-rotating-channel,206,6,4456034,passed,ffprobe -version
+c3-03-rotating-channel,206,7,4456034,passed,rustup toolchain install stable-x86_64-pc-windows-msvc
+c3-03-rotating-channel,206,8,4456034,passed,$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+c3-03-rotating-channel,206,9,4456034,passed,rustc -vV
+c3-03-rotating-channel,206,10,4456034,passed,cargo --version
+c3-03-rotating-channel,206,11,4456034,passed,"Set-Location ""$HOME"""
+c3-03-rotating-channel,206,12,4456034,passed,git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinC03
+c3-03-rotating-channel,206,13,4456034,passed,Set-Location KelvinC03
+c3-03-rotating-channel,206,14,4456034,passed,git rev-parse HEAD
+c3-03-rotating-channel,206,15,4456034,passed,"'fn main(){println!(""{}"",std::is_x86_feature_detected!(""fma""))}' | rustc - -o fma.exe"
+c3-03-rotating-channel,206,16,4456034,passed,.\fma.exe
+c3-03-rotating-channel,207,17,4456034,passed,py -3.14 -m venv .venv
+c3-03-rotating-channel,207,18,4456034,passed,"$env:Path = ""$PWD\.venv\Scripts;$env:Path"""
+c3-03-rotating-channel,207,19,4456034,passed,"python -c ""import sys; print(sys.executable)"""
+c3-03-rotating-channel,207,20,4456034,passed,python -m pip install jupyterlab ipykernel nbconvert
+c3-03-rotating-channel,207,21,4456034,passed,python -m pip check
+c3-03-rotating-channel,207,22,4456034,passed,python -m jupyterlab --version
+c3-03-rotating-channel,207,23,4456034,passed,$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+c3-03-rotating-channel,207,24,4456034,passed,"git clone --filter=blob:none --no-checkout ""$repo"" .upstream"
+c3-03-rotating-channel,207,25,4456034,passed,Set-Location .upstream
+c3-03-rotating-channel,207,26,4456034,passed,git sparse-checkout set .cargo posim quantum physical_object
+c3-03-rotating-channel,207,27,4456034,passed,git sparse-checkout add special_functions sundials_rs vendor jupyter
+c3-03-rotating-channel,207,28,4456034,passed,git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+c3-03-rotating-channel,207,29,4456034,passed,git rev-parse HEAD
+c3-03-rotating-channel,207,30,4456034,passed,cargo build --release --locked -p posim
+c3-03-rotating-channel,207,31,4456034,passed,Set-Location ..
+c3-03-rotating-channel,208,32,4456034,passed,"Set-Location ""$HOME\KelvinC03"""
+c3-03-rotating-channel,208,33,4456034,passed,$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+c3-03-rotating-channel,208,34,4456034,passed,$project = '.\c3-03-rotating-channel'
+c3-03-rotating-channel,208,35,4456034,passed,& $cm --version
+c3-03-rotating-channel,208,36,4456034,passed,"& ""$HOME\.c3\c3c.exe"" --version"
+c3-03-rotating-channel,208,37,4456034,passed,"Get-Item ""$HOME\.c3\lib"",""$HOME\.c3\c3c_rt"""
+c3-03-rotating-channel,208,38,4456034,passed,"Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe"
+c3-03-rotating-channel,208,39,4456034,passed,"& $cm -P ""$project\CMakeLists.txt"""
+c3-03-rotating-channel,208,40,4456034,passed,if ($LASTEXITCODE) { throw 'CMake build failed' }
+c3-03-rotating-channel,208,41,4456034,passed,"Get-Item ""$project\build\kelvin.exe"""
+c3-03-rotating-channel,208,42,4456034,passed,"& $cm '-DRUN=tables' -P ""$project\CMakeLists.txt"""
+c3-03-rotating-channel,208,43,4456034,passed,"& $cm '-DRUN=check' -P ""$project\CMakeLists.txt"""
+c3-03-rotating-channel,208,44,4456034,passed,"& $cm '-DRUN=execute' -P ""$project\CMakeLists.txt"""
+c3-03-rotating-channel,208,45,4456034,passed,"& $cm '-DRUN=media' -P ""$project\CMakeLists.txt"""
+c3-03-rotating-channel,208,46,4456034,passed,"& $cm '-DRUN=build' -P ""$project\CMakeLists.txt"""
+c3-03-rotating-channel,208,47,4456034,passed,"& $cm '-DRUN=media-built' -P ""$project\CMakeLists.txt"""
+c3-03-rotating-channel,208,48,4456034,passed,"Get-Item ""$project\build\lesson.ipynb"""
+c3-03-rotating-channel,209,49,4456034,passed,"& $cm '-DRUN=lab' -P ""$project\CMakeLists.txt"""
+c3-03-rotating-channel,211,50,4456034,passed,$check = '.\support\verification\c3-wolfram\Verify.cmake'
+c3-03-rotating-channel,211,51,4456034,passed,"& $cm ""-DPROJECT=c3-03-rotating-channel"" -P $check"
+c3-03-rotating-channel,211,52,4456034,passed,if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+c3-03-rotating-channel,211,53,4456034,passed,"& $cm '-DRUN=media-built' -P ""$project\CMakeLists.txt"""
+c3-03-rotating-channel,211,54,4456034,passed,"Set-Location ""$HOME\KelvinC03"""
+c3-03-rotating-channel,211,55,4456034,passed,"$env:Path = ""$PWD\.venv\Scripts;$env:Path"""
+c3-03-rotating-channel,211,56,4456034,passed,$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+c3-03-rotating-channel,211,57,4456034,passed,$project = '.\c3-03-rotating-channel'
+c3-03-rotating-channel,211,58,4456034,passed,"& $cm '-DRUN=lab' -P ""$project\CMakeLists.txt"""
+wolfram-03-rotating-channel,213,1,4456034,passed,git --version
+wolfram-03-rotating-channel,213,2,4456034,already installed,py install 3.14
+wolfram-03-rotating-channel,213,3,4456034,passed,py -3.14 --version
+wolfram-03-rotating-channel,213,4,4456034,already installed,winget install --id Gyan.FFmpeg --exact --source winget
+wolfram-03-rotating-channel,213,5,4456034,passed,ffmpeg -version
+wolfram-03-rotating-channel,213,6,4456034,passed,ffprobe -version
+wolfram-03-rotating-channel,213,7,4456034,passed,rustup toolchain install stable-x86_64-pc-windows-msvc
+wolfram-03-rotating-channel,213,8,4456034,passed,$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+wolfram-03-rotating-channel,213,9,4456034,passed,rustc -vV
+wolfram-03-rotating-channel,213,10,4456034,passed,cargo --version
+wolfram-03-rotating-channel,213,11,4456034,passed,"Set-Location ""$HOME"""
+wolfram-03-rotating-channel,213,12,4456034,passed,git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinW03
+wolfram-03-rotating-channel,213,13,4456034,passed,Set-Location KelvinW03
+wolfram-03-rotating-channel,213,14,4456034,passed,git rev-parse HEAD
+wolfram-03-rotating-channel,213,15,4456034,passed,"'fn main(){println!(""{}"",std::is_x86_feature_detected!(""fma""))}' | rustc - -o fma.exe"
+wolfram-03-rotating-channel,213,16,4456034,passed,.\fma.exe
+wolfram-03-rotating-channel,214,17,4456034,passed,py -3.14 -m venv .venv
+wolfram-03-rotating-channel,214,18,4456034,passed,"$env:Path = ""$PWD\.venv\Scripts;$env:Path"""
+wolfram-03-rotating-channel,214,19,4456034,passed,"python -c ""import sys; print(sys.executable)"""
+wolfram-03-rotating-channel,214,20,4456034,passed,python -m pip install jupyterlab ipykernel nbconvert
+wolfram-03-rotating-channel,214,21,4456034,passed,python -m pip check
+wolfram-03-rotating-channel,214,22,4456034,passed,python -m jupyterlab --version
+wolfram-03-rotating-channel,214,23,4456034,passed,$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+wolfram-03-rotating-channel,214,24,4456034,passed,"git clone --filter=blob:none --no-checkout ""$repo"" .upstream"
+wolfram-03-rotating-channel,214,25,4456034,passed,Set-Location .upstream
+wolfram-03-rotating-channel,214,26,4456034,passed,git sparse-checkout set .cargo posim quantum physical_object
+wolfram-03-rotating-channel,214,27,4456034,passed,git sparse-checkout add special_functions sundials_rs vendor jupyter
+wolfram-03-rotating-channel,214,28,4456034,passed,git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+wolfram-03-rotating-channel,214,29,4456034,passed,git rev-parse HEAD
+wolfram-03-rotating-channel,214,30,4456034,passed,cargo build --release --locked -p posim
+wolfram-03-rotating-channel,214,31,4456034,passed,Set-Location ..
+wolfram-03-rotating-channel,215,32,443e568,passed,"Set-Location ""$HOME\KelvinW03"""
+wolfram-03-rotating-channel,215,33,443e568,passed,$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+wolfram-03-rotating-channel,215,34,443e568,passed,$project = '.\wolfram-03-rotating-channel'
+wolfram-03-rotating-channel,215,35,443e568,passed,& $cm --version
+wolfram-03-rotating-channel,215,36,443e568,passed,$ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
+wolfram-03-rotating-channel,215,37,443e568,passed,& $ws -local -code '$Version'
+wolfram-03-rotating-channel,215,38,443e568,passed,"Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe"
+wolfram-03-rotating-channel,215,39,443e568,passed,"& $ws -script ""$project\main.wls"" tables"
+wolfram-03-rotating-channel,215,40,443e568,passed,"& $ws -script ""$project\main.wls"" check"
+wolfram-03-rotating-channel,215,41,443e568,passed,"& $ws -script ""$project\main.wls"" execute"
+wolfram-03-rotating-channel,215,42,443e568,passed,"& $ws -script ""$project\main.wls"" media"
+wolfram-03-rotating-channel,215,43,443e568,passed,"& $ws -script ""$project\main.wls"" build"
+wolfram-03-rotating-channel,215,44,443e568,passed,"& $ws -script ""$project\main.wls"" media-built"
+wolfram-03-rotating-channel,215,45,443e568,passed,"Get-Item ""$project\build\lesson.ipynb"""
+wolfram-03-rotating-channel,216,46,443e568,passed,"& $ws -script ""$project\main.wls"" lab"
+wolfram-03-rotating-channel,218,47,443e568,passed,$check = '.\support\verification\c3-wolfram\Verify.cmake'
+wolfram-03-rotating-channel,218,48,443e568,passed,"& $cm ""-DPROJECT=wolfram-03-rotating-channel"" -P $check"
+wolfram-03-rotating-channel,218,49,443e568,passed,if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+wolfram-03-rotating-channel,218,50,443e568,passed,"& $ws -script ""$project\main.wls"" media-built"
+wolfram-03-rotating-channel,218,51,443e568,passed,"Set-Location ""$HOME\KelvinW03"""
+wolfram-03-rotating-channel,218,52,443e568,passed,"$env:Path = ""$PWD\.venv\Scripts;$env:Path"""
+wolfram-03-rotating-channel,218,53,443e568,passed,$ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
+wolfram-03-rotating-channel,218,54,443e568,passed,$project = '.\wolfram-03-rotating-channel'
+wolfram-03-rotating-channel,218,55,443e568,passed,"& $ws -script ""$project\main.wls"" lab"
+c3-04-equatorial-topology,220,1,4456034,passed,git --version
+c3-04-equatorial-topology,220,2,4456034,already installed,py install 3.14
+c3-04-equatorial-topology,220,3,4456034,passed,py -3.14 --version
+c3-04-equatorial-topology,220,4,4456034,already installed,winget install --id Gyan.FFmpeg --exact --source winget
+c3-04-equatorial-topology,220,5,4456034,passed,ffmpeg -version
+c3-04-equatorial-topology,220,6,4456034,passed,ffprobe -version
+c3-04-equatorial-topology,220,7,4456034,passed,rustup toolchain install stable-x86_64-pc-windows-msvc
+c3-04-equatorial-topology,220,8,4456034,passed,$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+c3-04-equatorial-topology,220,9,4456034,passed,rustc -vV
+c3-04-equatorial-topology,220,10,4456034,passed,cargo --version
+c3-04-equatorial-topology,220,11,4456034,passed,"Set-Location ""$HOME"""
+c3-04-equatorial-topology,220,12,4456034,passed,git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinC04
+c3-04-equatorial-topology,220,13,4456034,passed,Set-Location KelvinC04
+c3-04-equatorial-topology,220,14,4456034,passed,git rev-parse HEAD
+c3-04-equatorial-topology,220,15,4456034,passed,"'fn main(){println!(""{}"",std::is_x86_feature_detected!(""fma""))}' | rustc - -o fma.exe"
+c3-04-equatorial-topology,220,16,4456034,passed,.\fma.exe
+c3-04-equatorial-topology,221,17,4456034,passed,py -3.14 -m venv .venv
+c3-04-equatorial-topology,221,18,4456034,passed,"$env:Path = ""$PWD\.venv\Scripts;$env:Path"""
+c3-04-equatorial-topology,221,19,4456034,passed,"python -c ""import sys; print(sys.executable)"""
+c3-04-equatorial-topology,221,20,4456034,passed,python -m pip install jupyterlab ipykernel nbconvert
+c3-04-equatorial-topology,221,21,4456034,passed,python -m pip check
+c3-04-equatorial-topology,221,22,4456034,passed,python -m jupyterlab --version
+c3-04-equatorial-topology,221,23,4456034,passed,$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+c3-04-equatorial-topology,221,24,4456034,passed,"git clone --filter=blob:none --no-checkout ""$repo"" .upstream"
+c3-04-equatorial-topology,221,25,4456034,passed,Set-Location .upstream
+c3-04-equatorial-topology,221,26,4456034,passed,git sparse-checkout set .cargo posim quantum physical_object
+c3-04-equatorial-topology,221,27,4456034,passed,git sparse-checkout add special_functions sundials_rs vendor jupyter
+c3-04-equatorial-topology,221,28,4456034,passed,git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+c3-04-equatorial-topology,221,29,4456034,passed,git rev-parse HEAD
+c3-04-equatorial-topology,221,30,4456034,passed,cargo build --release --locked -p posim
+c3-04-equatorial-topology,221,31,4456034,passed,Set-Location ..
+c3-04-equatorial-topology,222,32,4456034,passed,"Set-Location ""$HOME\KelvinC04"""
+c3-04-equatorial-topology,222,33,4456034,passed,$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+c3-04-equatorial-topology,222,34,4456034,passed,$project = '.\c3-04-equatorial-topology'
+c3-04-equatorial-topology,222,35,4456034,passed,& $cm --version
+c3-04-equatorial-topology,222,36,4456034,passed,"& ""$HOME\.c3\c3c.exe"" --version"
+c3-04-equatorial-topology,222,37,4456034,passed,"Get-Item ""$HOME\.c3\lib"",""$HOME\.c3\c3c_rt"""
+c3-04-equatorial-topology,222,38,4456034,passed,"Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe"
+c3-04-equatorial-topology,222,39,4456034,passed,"& $cm -P ""$project\CMakeLists.txt"""
+c3-04-equatorial-topology,222,40,4456034,passed,if ($LASTEXITCODE) { throw 'CMake build failed' }
+c3-04-equatorial-topology,222,41,4456034,passed,"Get-Item ""$project\build\kelvin.exe"""
+c3-04-equatorial-topology,222,42,4456034,passed,"& $cm '-DRUN=tables' -P ""$project\CMakeLists.txt"""
+c3-04-equatorial-topology,222,43,4456034,passed,"& $cm '-DRUN=check' -P ""$project\CMakeLists.txt"""
+c3-04-equatorial-topology,222,44,4456034,passed,"& $cm '-DRUN=execute' -P ""$project\CMakeLists.txt"""
+c3-04-equatorial-topology,222,45,4456034,passed,"& $cm '-DRUN=media' -P ""$project\CMakeLists.txt"""
+c3-04-equatorial-topology,222,46,4456034,passed,"& $cm '-DRUN=build' -P ""$project\CMakeLists.txt"""
+c3-04-equatorial-topology,222,47,4456034,passed,"& $cm '-DRUN=media-built' -P ""$project\CMakeLists.txt"""
+c3-04-equatorial-topology,222,48,4456034,passed,"Get-Item ""$project\build\lesson.ipynb"""
+c3-04-equatorial-topology,223,49,4456034,passed,"& $cm '-DRUN=lab' -P ""$project\CMakeLists.txt"""
+c3-04-equatorial-topology,225,50,4456034,passed,$check = '.\support\verification\c3-wolfram\Verify.cmake'
+c3-04-equatorial-topology,225,51,4456034,passed,"& $cm ""-DPROJECT=c3-04-equatorial-topology"" -P $check"
+c3-04-equatorial-topology,225,52,4456034,passed,if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+c3-04-equatorial-topology,225,53,4456034,passed,"& $cm '-DRUN=media-built' -P ""$project\CMakeLists.txt"""
+c3-04-equatorial-topology,225,54,4456034,passed,"Set-Location ""$HOME\KelvinC04"""
+c3-04-equatorial-topology,225,55,4456034,passed,"$env:Path = ""$PWD\.venv\Scripts;$env:Path"""
+c3-04-equatorial-topology,225,56,4456034,passed,$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+c3-04-equatorial-topology,225,57,4456034,passed,$project = '.\c3-04-equatorial-topology'
+c3-04-equatorial-topology,225,58,4456034,passed,"& $cm '-DRUN=lab' -P ""$project\CMakeLists.txt"""
+wolfram-04-equatorial-topology,227,1,4456034,passed,git --version
+wolfram-04-equatorial-topology,227,2,4456034,already installed,py install 3.14
+wolfram-04-equatorial-topology,227,3,4456034,passed,py -3.14 --version
+wolfram-04-equatorial-topology,227,4,4456034,already installed,winget install --id Gyan.FFmpeg --exact --source winget
+wolfram-04-equatorial-topology,227,5,4456034,passed,ffmpeg -version
+wolfram-04-equatorial-topology,227,6,4456034,passed,ffprobe -version
+wolfram-04-equatorial-topology,227,7,4456034,passed,rustup toolchain install stable-x86_64-pc-windows-msvc
+wolfram-04-equatorial-topology,227,8,4456034,passed,$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+wolfram-04-equatorial-topology,227,9,4456034,passed,rustc -vV
+wolfram-04-equatorial-topology,227,10,4456034,passed,cargo --version
+wolfram-04-equatorial-topology,227,11,4456034,passed,"Set-Location ""$HOME"""
+wolfram-04-equatorial-topology,227,12,4456034,passed,git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinW04
+wolfram-04-equatorial-topology,227,13,4456034,passed,Set-Location KelvinW04
+wolfram-04-equatorial-topology,227,14,4456034,passed,git rev-parse HEAD
+wolfram-04-equatorial-topology,227,15,4456034,passed,"'fn main(){println!(""{}"",std::is_x86_feature_detected!(""fma""))}' | rustc - -o fma.exe"
+wolfram-04-equatorial-topology,227,16,4456034,passed,.\fma.exe
+wolfram-04-equatorial-topology,228,17,4456034,passed,py -3.14 -m venv .venv
+wolfram-04-equatorial-topology,228,18,4456034,passed,"$env:Path = ""$PWD\.venv\Scripts;$env:Path"""
+wolfram-04-equatorial-topology,228,19,4456034,passed,"python -c ""import sys; print(sys.executable)"""
+wolfram-04-equatorial-topology,228,20,4456034,passed,python -m pip install jupyterlab ipykernel nbconvert
+wolfram-04-equatorial-topology,228,21,4456034,passed,python -m pip check
+wolfram-04-equatorial-topology,228,22,4456034,passed,python -m jupyterlab --version
+wolfram-04-equatorial-topology,228,23,4456034,passed,$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+wolfram-04-equatorial-topology,228,24,4456034,passed,"git clone --filter=blob:none --no-checkout ""$repo"" .upstream"
+wolfram-04-equatorial-topology,228,25,4456034,passed,Set-Location .upstream
+wolfram-04-equatorial-topology,228,26,4456034,passed,git sparse-checkout set .cargo posim quantum physical_object
+wolfram-04-equatorial-topology,228,27,4456034,passed,git sparse-checkout add special_functions sundials_rs vendor jupyter
+wolfram-04-equatorial-topology,228,28,4456034,passed,git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+wolfram-04-equatorial-topology,228,29,4456034,passed,git rev-parse HEAD
+wolfram-04-equatorial-topology,228,30,4456034,passed,cargo build --release --locked -p posim
+wolfram-04-equatorial-topology,228,31,4456034,passed,Set-Location ..
+wolfram-04-equatorial-topology,229,32,443e568,passed,"Set-Location ""$HOME\KelvinW04"""
+wolfram-04-equatorial-topology,229,33,443e568,passed,$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+wolfram-04-equatorial-topology,229,34,443e568,passed,$project = '.\wolfram-04-equatorial-topology'
+wolfram-04-equatorial-topology,229,35,443e568,passed,& $cm --version
+wolfram-04-equatorial-topology,229,36,443e568,passed,$ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
+wolfram-04-equatorial-topology,229,37,443e568,passed,& $ws -local -code '$Version'
+wolfram-04-equatorial-topology,229,38,443e568,passed,"Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe"
+wolfram-04-equatorial-topology,229,39,443e568,passed,"& $ws -script ""$project\main.wls"" tables"
+wolfram-04-equatorial-topology,229,40,443e568,passed,"& $ws -script ""$project\main.wls"" check"
+wolfram-04-equatorial-topology,229,41,443e568,passed,"& $ws -script ""$project\main.wls"" execute"
+wolfram-04-equatorial-topology,229,42,443e568,passed,"& $ws -script ""$project\main.wls"" media"
+wolfram-04-equatorial-topology,229,43,443e568,passed,"& $ws -script ""$project\main.wls"" build"
+wolfram-04-equatorial-topology,229,44,443e568,passed,"& $ws -script ""$project\main.wls"" media-built"
+wolfram-04-equatorial-topology,229,45,443e568,passed,"Get-Item ""$project\build\lesson.ipynb"""
+wolfram-04-equatorial-topology,230,46,443e568,passed,"& $ws -script ""$project\main.wls"" lab"
+wolfram-04-equatorial-topology,232,47,443e568,passed,$check = '.\support\verification\c3-wolfram\Verify.cmake'
+wolfram-04-equatorial-topology,232,48,443e568,passed,"& $cm ""-DPROJECT=wolfram-04-equatorial-topology"" -P $check"
+wolfram-04-equatorial-topology,232,49,443e568,passed,if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+wolfram-04-equatorial-topology,232,50,443e568,passed,"& $ws -script ""$project\main.wls"" media-built"
+wolfram-04-equatorial-topology,232,51,443e568,passed,"Set-Location ""$HOME\KelvinW04"""
+wolfram-04-equatorial-topology,232,52,443e568,passed,"$env:Path = ""$PWD\.venv\Scripts;$env:Path"""
+wolfram-04-equatorial-topology,232,53,443e568,passed,$ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
+wolfram-04-equatorial-topology,232,54,443e568,passed,$project = '.\wolfram-04-equatorial-topology'
+wolfram-04-equatorial-topology,232,55,443e568,passed,"& $ws -script ""$project\main.wls"" lab"
+c3-05-warming-climate,234,1,4456034,passed,git --version
+c3-05-warming-climate,234,2,4456034,already installed,py install 3.14
+c3-05-warming-climate,234,3,4456034,passed,py -3.14 --version
+c3-05-warming-climate,234,4,4456034,already installed,winget install --id Gyan.FFmpeg --exact --source winget
+c3-05-warming-climate,234,5,4456034,passed,ffmpeg -version
+c3-05-warming-climate,234,6,4456034,passed,ffprobe -version
+c3-05-warming-climate,234,7,4456034,passed,rustup toolchain install stable-x86_64-pc-windows-msvc
+c3-05-warming-climate,234,8,4456034,passed,$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+c3-05-warming-climate,234,9,4456034,passed,rustc -vV
+c3-05-warming-climate,234,10,4456034,passed,cargo --version
+c3-05-warming-climate,234,11,4456034,passed,"Set-Location ""$HOME"""
+c3-05-warming-climate,234,12,4456034,passed,git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinC05
+c3-05-warming-climate,234,13,4456034,passed,Set-Location KelvinC05
+c3-05-warming-climate,234,14,4456034,passed,git rev-parse HEAD
+c3-05-warming-climate,234,15,4456034,passed,"'fn main(){println!(""{}"",std::is_x86_feature_detected!(""fma""))}' | rustc - -o fma.exe"
+c3-05-warming-climate,234,16,4456034,passed,.\fma.exe
+c3-05-warming-climate,235,17,4456034,passed,py -3.14 -m venv .venv
+c3-05-warming-climate,235,18,4456034,passed,"$env:Path = ""$PWD\.venv\Scripts;$env:Path"""
+c3-05-warming-climate,235,19,4456034,passed,"python -c ""import sys; print(sys.executable)"""
+c3-05-warming-climate,235,20,4456034,passed,python -m pip install jupyterlab ipykernel nbconvert
+c3-05-warming-climate,235,21,4456034,passed,python -m pip check
+c3-05-warming-climate,235,22,4456034,passed,python -m jupyterlab --version
+c3-05-warming-climate,235,23,4456034,passed,$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+c3-05-warming-climate,235,24,4456034,passed,"git clone --filter=blob:none --no-checkout ""$repo"" .upstream"
+c3-05-warming-climate,235,25,4456034,passed,Set-Location .upstream
+c3-05-warming-climate,235,26,4456034,passed,git sparse-checkout set .cargo posim quantum physical_object
+c3-05-warming-climate,235,27,4456034,passed,git sparse-checkout add special_functions sundials_rs vendor jupyter
+c3-05-warming-climate,235,28,4456034,passed,git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+c3-05-warming-climate,235,29,4456034,passed,git rev-parse HEAD
+c3-05-warming-climate,235,30,4456034,passed,cargo build --release --locked -p posim
+c3-05-warming-climate,235,31,4456034,passed,Set-Location ..
+c3-05-warming-climate,236,32,4456034,passed,"Set-Location ""$HOME\KelvinC05"""
+c3-05-warming-climate,236,33,4456034,passed,$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+c3-05-warming-climate,236,34,4456034,passed,$project = '.\c3-05-warming-climate'
+c3-05-warming-climate,236,35,4456034,passed,& $cm --version
+c3-05-warming-climate,236,36,4456034,passed,"& ""$HOME\.c3\c3c.exe"" --version"
+c3-05-warming-climate,236,37,4456034,passed,"Get-Item ""$HOME\.c3\lib"",""$HOME\.c3\c3c_rt"""
+c3-05-warming-climate,236,38,4456034,passed,"Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe"
+c3-05-warming-climate,236,39,4456034,passed,"& $cm -P ""$project\CMakeLists.txt"""
+c3-05-warming-climate,236,40,4456034,passed,if ($LASTEXITCODE) { throw 'CMake build failed' }
+c3-05-warming-climate,236,41,4456034,passed,"Get-Item ""$project\build\kelvin.exe"""
+c3-05-warming-climate,236,42,4456034,passed,"& $cm '-DRUN=tables' -P ""$project\CMakeLists.txt"""
+c3-05-warming-climate,236,43,4456034,passed,"& $cm '-DRUN=check' -P ""$project\CMakeLists.txt"""
+c3-05-warming-climate,236,44,4456034,passed,"& $cm '-DRUN=execute' -P ""$project\CMakeLists.txt"""
+c3-05-warming-climate,236,45,4456034,passed,"& $cm '-DRUN=media' -P ""$project\CMakeLists.txt"""
+c3-05-warming-climate,236,46,4456034,passed,"& $cm '-DRUN=build' -P ""$project\CMakeLists.txt"""
+c3-05-warming-climate,236,47,4456034,passed,"& $cm '-DRUN=media-built' -P ""$project\CMakeLists.txt"""
+c3-05-warming-climate,236,48,4456034,passed,"Get-Item ""$project\build\lesson.ipynb"""
+c3-05-warming-climate,237,49,4456034,passed,"& $cm '-DRUN=lab' -P ""$project\CMakeLists.txt"""
+c3-05-warming-climate,239,50,4456034,passed,$check = '.\support\verification\c3-wolfram\Verify.cmake'
+c3-05-warming-climate,239,51,4456034,passed,"& $cm ""-DPROJECT=c3-05-warming-climate"" -P $check"
+c3-05-warming-climate,239,52,4456034,passed,if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+c3-05-warming-climate,239,53,4456034,passed,"& $cm '-DRUN=media-built' -P ""$project\CMakeLists.txt"""
+c3-05-warming-climate,239,54,4456034,passed,"Set-Location ""$HOME\KelvinC05"""
+c3-05-warming-climate,239,55,4456034,passed,"$env:Path = ""$PWD\.venv\Scripts;$env:Path"""
+c3-05-warming-climate,239,56,4456034,passed,$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+c3-05-warming-climate,239,57,4456034,passed,$project = '.\c3-05-warming-climate'
+c3-05-warming-climate,239,58,4456034,passed,"& $cm '-DRUN=lab' -P ""$project\CMakeLists.txt"""
+wolfram-05-warming-climate,241,1,4456034,passed,git --version
+wolfram-05-warming-climate,241,2,4456034,already installed,py install 3.14
+wolfram-05-warming-climate,241,3,4456034,passed,py -3.14 --version
+wolfram-05-warming-climate,241,4,4456034,already installed,winget install --id Gyan.FFmpeg --exact --source winget
+wolfram-05-warming-climate,241,5,4456034,passed,ffmpeg -version
+wolfram-05-warming-climate,241,6,4456034,passed,ffprobe -version
+wolfram-05-warming-climate,241,7,4456034,passed,rustup toolchain install stable-x86_64-pc-windows-msvc
+wolfram-05-warming-climate,241,8,4456034,passed,$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+wolfram-05-warming-climate,241,9,4456034,passed,rustc -vV
+wolfram-05-warming-climate,241,10,4456034,passed,cargo --version
+wolfram-05-warming-climate,241,11,4456034,passed,"Set-Location ""$HOME"""
+wolfram-05-warming-climate,241,12,4456034,passed,git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinW05
+wolfram-05-warming-climate,241,13,4456034,passed,Set-Location KelvinW05
+wolfram-05-warming-climate,241,14,4456034,passed,git rev-parse HEAD
+wolfram-05-warming-climate,241,15,4456034,passed,"'fn main(){println!(""{}"",std::is_x86_feature_detected!(""fma""))}' | rustc - -o fma.exe"
+wolfram-05-warming-climate,241,16,4456034,passed,.\fma.exe
+wolfram-05-warming-climate,242,17,4456034,passed,py -3.14 -m venv .venv
+wolfram-05-warming-climate,242,18,4456034,passed,"$env:Path = ""$PWD\.venv\Scripts;$env:Path"""
+wolfram-05-warming-climate,242,19,4456034,passed,"python -c ""import sys; print(sys.executable)"""
+wolfram-05-warming-climate,242,20,4456034,passed,python -m pip install jupyterlab ipykernel nbconvert
+wolfram-05-warming-climate,242,21,4456034,passed,python -m pip check
+wolfram-05-warming-climate,242,22,4456034,passed,python -m jupyterlab --version
+wolfram-05-warming-climate,242,23,4456034,passed,$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+wolfram-05-warming-climate,242,24,4456034,passed,"git clone --filter=blob:none --no-checkout ""$repo"" .upstream"
+wolfram-05-warming-climate,242,25,4456034,passed,Set-Location .upstream
+wolfram-05-warming-climate,242,26,4456034,passed,git sparse-checkout set .cargo posim quantum physical_object
+wolfram-05-warming-climate,242,27,4456034,passed,git sparse-checkout add special_functions sundials_rs vendor jupyter
+wolfram-05-warming-climate,242,28,4456034,passed,git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+wolfram-05-warming-climate,242,29,4456034,passed,git rev-parse HEAD
+wolfram-05-warming-climate,242,30,4456034,passed,cargo build --release --locked -p posim
+wolfram-05-warming-climate,242,31,4456034,passed,Set-Location ..
+wolfram-05-warming-climate,243,32,443e568,passed,"Set-Location ""$HOME\KelvinW05"""
+wolfram-05-warming-climate,243,33,443e568,passed,$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+wolfram-05-warming-climate,243,34,443e568,passed,$project = '.\wolfram-05-warming-climate'
+wolfram-05-warming-climate,243,35,443e568,passed,& $cm --version
+wolfram-05-warming-climate,243,36,443e568,passed,$ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
+wolfram-05-warming-climate,243,37,443e568,passed,& $ws -local -code '$Version'
+wolfram-05-warming-climate,243,38,443e568,passed,"Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe"
+wolfram-05-warming-climate,243,39,443e568,passed,"& $ws -script ""$project\main.wls"" tables"
+wolfram-05-warming-climate,243,40,443e568,passed,"& $ws -script ""$project\main.wls"" check"
+wolfram-05-warming-climate,243,41,443e568,passed,"& $ws -script ""$project\main.wls"" execute"
+wolfram-05-warming-climate,243,42,443e568,passed after stream failure and retest,"& $ws -script ""$project\main.wls"" media"
+wolfram-05-warming-climate,243,43,443e568,passed,"& $ws -script ""$project\main.wls"" build"
+wolfram-05-warming-climate,243,44,443e568,passed,"& $ws -script ""$project\main.wls"" media-built"
+wolfram-05-warming-climate,243,45,443e568,passed,"Get-Item ""$project\build\lesson.ipynb"""
+wolfram-05-warming-climate,244,46,443e568,passed,"& $ws -script ""$project\main.wls"" lab"
+wolfram-05-warming-climate,246,47,443e568,passed,$check = '.\support\verification\c3-wolfram\Verify.cmake'
+wolfram-05-warming-climate,246,48,443e568,passed,"& $cm ""-DPROJECT=wolfram-05-warming-climate"" -P $check"
+wolfram-05-warming-climate,246,49,443e568,passed,if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+wolfram-05-warming-climate,246,50,443e568,passed,"& $ws -script ""$project\main.wls"" media-built"
+wolfram-05-warming-climate,246,51,443e568,passed,"Set-Location ""$HOME\KelvinW05"""
+wolfram-05-warming-climate,246,52,443e568,passed,"$env:Path = ""$PWD\.venv\Scripts;$env:Path"""
+wolfram-05-warming-climate,246,53,443e568,passed,$ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
+wolfram-05-warming-climate,246,54,443e568,passed,$project = '.\wolfram-05-warming-climate'
+wolfram-05-warming-climate,246,55,443e568,passed,"& $ws -script ""$project\main.wls"" lab"
+c3-06-fjords-lakes,248,1,4456034,passed,git --version
+c3-06-fjords-lakes,248,2,4456034,already installed,py install 3.14
+c3-06-fjords-lakes,248,3,4456034,passed,py -3.14 --version
+c3-06-fjords-lakes,248,4,4456034,already installed,winget install --id Gyan.FFmpeg --exact --source winget
+c3-06-fjords-lakes,248,5,4456034,passed,ffmpeg -version
+c3-06-fjords-lakes,248,6,4456034,passed,ffprobe -version
+c3-06-fjords-lakes,248,7,4456034,passed,rustup toolchain install stable-x86_64-pc-windows-msvc
+c3-06-fjords-lakes,248,8,4456034,passed,$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+c3-06-fjords-lakes,248,9,4456034,passed,rustc -vV
+c3-06-fjords-lakes,248,10,4456034,passed,cargo --version
+c3-06-fjords-lakes,248,11,4456034,passed,"Set-Location ""$HOME"""
+c3-06-fjords-lakes,248,12,4456034,passed,git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinC06
+c3-06-fjords-lakes,248,13,4456034,passed,Set-Location KelvinC06
+c3-06-fjords-lakes,248,14,4456034,passed,git rev-parse HEAD
+c3-06-fjords-lakes,248,15,4456034,passed,"'fn main(){println!(""{}"",std::is_x86_feature_detected!(""fma""))}' | rustc - -o fma.exe"
+c3-06-fjords-lakes,248,16,4456034,passed,.\fma.exe
+c3-06-fjords-lakes,249,17,4456034,passed,py -3.14 -m venv .venv
+c3-06-fjords-lakes,249,18,4456034,passed,"$env:Path = ""$PWD\.venv\Scripts;$env:Path"""
+c3-06-fjords-lakes,249,19,4456034,passed,"python -c ""import sys; print(sys.executable)"""
+c3-06-fjords-lakes,249,20,4456034,passed,python -m pip install jupyterlab ipykernel nbconvert
+c3-06-fjords-lakes,249,21,4456034,passed,python -m pip check
+c3-06-fjords-lakes,249,22,4456034,passed,python -m jupyterlab --version
+c3-06-fjords-lakes,249,23,4456034,passed,$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+c3-06-fjords-lakes,249,24,4456034,passed,"git clone --filter=blob:none --no-checkout ""$repo"" .upstream"
+c3-06-fjords-lakes,249,25,4456034,passed,Set-Location .upstream
+c3-06-fjords-lakes,249,26,4456034,passed,git sparse-checkout set .cargo posim quantum physical_object
+c3-06-fjords-lakes,249,27,4456034,passed,git sparse-checkout add special_functions sundials_rs vendor jupyter
+c3-06-fjords-lakes,249,28,4456034,passed,git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+c3-06-fjords-lakes,249,29,4456034,passed,git rev-parse HEAD
+c3-06-fjords-lakes,249,30,4456034,passed,cargo build --release --locked -p posim
+c3-06-fjords-lakes,249,31,4456034,passed,Set-Location ..
+c3-06-fjords-lakes,250,32,4456034,passed,"Set-Location ""$HOME\KelvinC06"""
+c3-06-fjords-lakes,250,33,4456034,passed,$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+c3-06-fjords-lakes,250,34,4456034,passed,$project = '.\c3-06-fjords-lakes'
+c3-06-fjords-lakes,250,35,4456034,passed,& $cm --version
+c3-06-fjords-lakes,250,36,4456034,passed,"& ""$HOME\.c3\c3c.exe"" --version"
+c3-06-fjords-lakes,250,37,4456034,passed,"Get-Item ""$HOME\.c3\lib"",""$HOME\.c3\c3c_rt"""
+c3-06-fjords-lakes,250,38,4456034,passed,"Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe"
+c3-06-fjords-lakes,250,39,4456034,passed,"& $cm -P ""$project\CMakeLists.txt"""
+c3-06-fjords-lakes,250,40,4456034,passed,if ($LASTEXITCODE) { throw 'CMake build failed' }
+c3-06-fjords-lakes,250,41,4456034,passed,"Get-Item ""$project\build\kelvin.exe"""
+c3-06-fjords-lakes,250,42,4456034,passed,"& $cm '-DRUN=tables' -P ""$project\CMakeLists.txt"""
+c3-06-fjords-lakes,250,43,4456034,passed,"& $cm '-DRUN=check' -P ""$project\CMakeLists.txt"""
+c3-06-fjords-lakes,250,44,4456034,passed,"& $cm '-DRUN=execute' -P ""$project\CMakeLists.txt"""
+c3-06-fjords-lakes,250,45,4456034,passed,"& $cm '-DRUN=media' -P ""$project\CMakeLists.txt"""
+c3-06-fjords-lakes,250,46,4456034,passed,"& $cm '-DRUN=build' -P ""$project\CMakeLists.txt"""
+c3-06-fjords-lakes,250,47,4456034,passed,"& $cm '-DRUN=media-built' -P ""$project\CMakeLists.txt"""
+c3-06-fjords-lakes,250,48,4456034,passed,"Get-Item ""$project\build\lesson.ipynb"""
+c3-06-fjords-lakes,251,49,4456034,passed,"& $cm '-DRUN=lab' -P ""$project\CMakeLists.txt"""
+c3-06-fjords-lakes,253,50,4456034,passed,$check = '.\support\verification\c3-wolfram\Verify.cmake'
+c3-06-fjords-lakes,253,51,4456034,passed,"& $cm ""-DPROJECT=c3-06-fjords-lakes"" -P $check"
+c3-06-fjords-lakes,253,52,4456034,passed,if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+c3-06-fjords-lakes,253,53,4456034,passed,"& $cm '-DRUN=media-built' -P ""$project\CMakeLists.txt"""
+c3-06-fjords-lakes,253,54,4456034,passed,"Set-Location ""$HOME\KelvinC06"""
+c3-06-fjords-lakes,253,55,4456034,passed,"$env:Path = ""$PWD\.venv\Scripts;$env:Path"""
+c3-06-fjords-lakes,253,56,4456034,passed,$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+c3-06-fjords-lakes,253,57,4456034,passed,$project = '.\c3-06-fjords-lakes'
+c3-06-fjords-lakes,253,58,4456034,passed,"& $cm '-DRUN=lab' -P ""$project\CMakeLists.txt"""
+wolfram-06-fjords-lakes,255,1,4456034,passed,git --version
+wolfram-06-fjords-lakes,255,2,4456034,already installed,py install 3.14
+wolfram-06-fjords-lakes,255,3,4456034,passed,py -3.14 --version
+wolfram-06-fjords-lakes,255,4,4456034,already installed,winget install --id Gyan.FFmpeg --exact --source winget
+wolfram-06-fjords-lakes,255,5,4456034,passed,ffmpeg -version
+wolfram-06-fjords-lakes,255,6,4456034,passed,ffprobe -version
+wolfram-06-fjords-lakes,255,7,4456034,passed,rustup toolchain install stable-x86_64-pc-windows-msvc
+wolfram-06-fjords-lakes,255,8,4456034,passed,$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+wolfram-06-fjords-lakes,255,9,4456034,passed,rustc -vV
+wolfram-06-fjords-lakes,255,10,4456034,passed,cargo --version
+wolfram-06-fjords-lakes,255,11,4456034,passed,"Set-Location ""$HOME"""
+wolfram-06-fjords-lakes,255,12,4456034,passed,git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinW06
+wolfram-06-fjords-lakes,255,13,4456034,passed,Set-Location KelvinW06
+wolfram-06-fjords-lakes,255,14,4456034,passed,git rev-parse HEAD
+wolfram-06-fjords-lakes,255,15,4456034,passed,"'fn main(){println!(""{}"",std::is_x86_feature_detected!(""fma""))}' | rustc - -o fma.exe"
+wolfram-06-fjords-lakes,255,16,4456034,passed,.\fma.exe
+wolfram-06-fjords-lakes,256,17,4456034,passed,py -3.14 -m venv .venv
+wolfram-06-fjords-lakes,256,18,4456034,passed,"$env:Path = ""$PWD\.venv\Scripts;$env:Path"""
+wolfram-06-fjords-lakes,256,19,4456034,passed,"python -c ""import sys; print(sys.executable)"""
+wolfram-06-fjords-lakes,256,20,4456034,passed,python -m pip install jupyterlab ipykernel nbconvert
+wolfram-06-fjords-lakes,256,21,4456034,passed,python -m pip check
+wolfram-06-fjords-lakes,256,22,4456034,passed,python -m jupyterlab --version
+wolfram-06-fjords-lakes,256,23,4456034,passed,$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+wolfram-06-fjords-lakes,256,24,4456034,passed,"git clone --filter=blob:none --no-checkout ""$repo"" .upstream"
+wolfram-06-fjords-lakes,256,25,4456034,passed,Set-Location .upstream
+wolfram-06-fjords-lakes,256,26,4456034,passed,git sparse-checkout set .cargo posim quantum physical_object
+wolfram-06-fjords-lakes,256,27,4456034,passed,git sparse-checkout add special_functions sundials_rs vendor jupyter
+wolfram-06-fjords-lakes,256,28,4456034,passed,git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+wolfram-06-fjords-lakes,256,29,4456034,passed,git rev-parse HEAD
+wolfram-06-fjords-lakes,256,30,4456034,passed,cargo build --release --locked -p posim
+wolfram-06-fjords-lakes,256,31,4456034,passed,Set-Location ..
+wolfram-06-fjords-lakes,257,32,443e568,passed,"Set-Location ""$HOME\KelvinW06"""
+wolfram-06-fjords-lakes,257,33,443e568,passed,$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+wolfram-06-fjords-lakes,257,34,443e568,passed,$project = '.\wolfram-06-fjords-lakes'
+wolfram-06-fjords-lakes,257,35,443e568,passed,& $cm --version
+wolfram-06-fjords-lakes,257,36,443e568,passed,$ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
+wolfram-06-fjords-lakes,257,37,443e568,passed,& $ws -local -code '$Version'
+wolfram-06-fjords-lakes,257,38,443e568,passed,"Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe"
+wolfram-06-fjords-lakes,257,39,443e568,passed,"& $ws -script ""$project\main.wls"" tables"
+wolfram-06-fjords-lakes,257,40,443e568,passed,"& $ws -script ""$project\main.wls"" check"
+wolfram-06-fjords-lakes,257,41,443e568,passed,"& $ws -script ""$project\main.wls"" execute"
+wolfram-06-fjords-lakes,257,42,443e568,passed,"& $ws -script ""$project\main.wls"" media"
+wolfram-06-fjords-lakes,257,43,443e568,passed,"& $ws -script ""$project\main.wls"" build"
+wolfram-06-fjords-lakes,257,44,443e568,passed,"& $ws -script ""$project\main.wls"" media-built"
+wolfram-06-fjords-lakes,257,45,443e568,passed,"Get-Item ""$project\build\lesson.ipynb"""
+wolfram-06-fjords-lakes,258,46,443e568,passed,"& $ws -script ""$project\main.wls"" lab"
+wolfram-06-fjords-lakes,260,47,443e568,passed,$check = '.\support\verification\c3-wolfram\Verify.cmake'
+wolfram-06-fjords-lakes,260,48,443e568,passed,"& $cm ""-DPROJECT=wolfram-06-fjords-lakes"" -P $check"
+wolfram-06-fjords-lakes,260,49,443e568,passed,if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+wolfram-06-fjords-lakes,260,50,443e568,passed,"& $ws -script ""$project\main.wls"" media-built"
+wolfram-06-fjords-lakes,260,51,443e568,passed,"Set-Location ""$HOME\KelvinW06"""
+wolfram-06-fjords-lakes,260,52,443e568,passed,"$env:Path = ""$PWD\.venv\Scripts;$env:Path"""
+wolfram-06-fjords-lakes,260,53,443e568,passed,$ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
+wolfram-06-fjords-lakes,260,54,443e568,passed,$project = '.\wolfram-06-fjords-lakes'
+wolfram-06-fjords-lakes,260,55,443e568,passed,"& $ws -script ""$project\main.wls"" lab"

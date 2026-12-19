@@ -1,5 +1,11 @@
 # Provenance and reproduction
 
+## Twelve Windows lessons tested from the printed manual
+
+On 19 December 2026 I tested the twelve C3 and WolframScript procedures on pages 176–260 in new local checkouts on an existing Windows 11 development computer. I executed 654 printed PowerShell lines and followed the explicit skip instructions for 24 Python and FFmpeg installer lines. All six C3 lessons compiled and linked through CMake. All twelve notebooks ran in JupyterLab with posim, saved and reopened successfully. The separate Shift+Enter and kernel restart checks also passed.
+
+The [test report](support/verification/pdf-4456034/README.md) records the original failures, the Wolfram process reader correction and the revised PDF launch instructions. It includes the [line-by-line record](support/verification/pdf-4456034/commands.csv), [saved results](support/verification/pdf-4456034/runs.csv), [118 printed answers](support/verification/pdf-4456034/numbers.csv), browser captures and [media measurements](support/verification/pdf-4456034/media.csv). All 244 replies, 60 still images and 24 videos passed. Every generated video frame was decoded and checked.
+
 ## Notebook 01 restored and six original JupyterLab runs verified
 
 On 19 December 2026 I restored the local `01-shallow-water/lesson.ipynb` from GitHub `main` at `cb9bb6b`. The local copy had selected Python for posim instructions. All six original notebooks now match their published file digests. No change to the published lesson files was necessary.
