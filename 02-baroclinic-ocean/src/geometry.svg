@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" font-family="sans-serif">
+<rect x="0" y="0" width="1000" height="560" fill="#faf9f4" stroke="none" stroke-width="2" rx="0"/>
+<rect x="36" y="25" width="6" height="53" fill="#006f77" stroke="none" stroke-width="2" rx="0"/>
+<text x="58" y="40" fill="#006f77" font-size="16" text-anchor="start">02     /     TWO LAYERS     •     VERTICAL SCALE EXAGGERATED</text>
+<text x="56" y="78" fill="#123449" font-size="31" text-anchor="start">Motion on either side of a density interface</text>
+<path d="M40 101L960 101" stroke="#bccfce" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="66" y="151" width="868" height="303" fill="#d5eeec" stroke="none" stroke-width="2" rx="0"/>
+<path d="M66 254 C230 254 330 254 392 304 S568 375 663 300 S827 254 934 254 V454H66Z" stroke="none" stroke-width="0" fill="#a9cddd" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66 254 C230 254 330 254 392 304 S568 375 663 300 S827 254 934 254" stroke="#006f77" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66 151L934 151" stroke="#123449" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="500" y="135" fill="#123449" font-size="19" text-anchor="middle">Rigid lid</text>
+<path d="M66 454L934 454" stroke="#123449" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="500" y="484" fill="#123449" font-size="19" text-anchor="middle">Level bed</text>
+<path d="M66 254L934 254" stroke="#466579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<text x="205" y="242" fill="#123449" font-size="17" text-anchor="middle">Resting interface</text>
+<path d="M500 259L500 346" stroke="#b64027" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M493.9 333.4 L500 346 L506.1 333.4Z" stroke="#b64027" stroke-width="1" fill="#b64027" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M506.1 271.6 L500 259 L493.9 271.6Z" stroke="#b64027" stroke-width="1" fill="#b64027" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="525" y="304" fill="#b64027" font-size="22" text-anchor="middle">d</text>
+<path d="M389 204L610 204" stroke="#006f77" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M597.4 210.1 L610 204 L597.4 197.9Z" stroke="#006f77" stroke-width="1" fill="#006f77" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="728" y="211" fill="#123449" font-size="20" text-anchor="middle">Upper flow east</text>
+<path d="M610 401L389 401" stroke="#123449" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M401.6 394.9 L389 401 L401.6 407.1Z" stroke="#123449" stroke-width="1" fill="#123449" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="254" y="408" fill="#123449" font-size="20" text-anchor="middle">Lower flow west</text>
+<text x="206" y="202" fill="#123449" font-size="20" text-anchor="middle">Lighter water</text>
+<text x="786" y="397" fill="#123449" font-size="20" text-anchor="middle">Denser water</text>
+<text x="192" y="295" fill="#006f77" font-size="17" text-anchor="middle">Moving interface</text>
+<path d="M272 284L323 269" stroke="#006f77" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 500L960 500" stroke="#bccfce" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="500" y="537" fill="#123449" font-size="19" text-anchor="middle">The upper layer gains exactly the thickness that the lower layer loses. Both boundaries stay fixed.</text>
+</svg>

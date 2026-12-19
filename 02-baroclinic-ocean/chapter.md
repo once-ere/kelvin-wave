@@ -1,17 +1,87 @@
-# 2 · A wave beneath the ocean surface
+# 2 · An internal Kelvin wave in a two-layer ocean
 
-Water with greater mass per unit volume has higher **density**. A lighter layer over a denser one can support a wave on their shared boundary, the **interface**. When their currents oppose each other, the changing pressure force with depth makes this a **baroclinic** motion. A **Kelvin wave** is a travelling disturbance confined by a balance between a sideways pressure force and the effect of planetary rotation. Here it follows the equator. Expect the subsurface signal to take about 50 days to travel 10,000 kilometres.
+## Expert treatment · Vertical structure and pressure
 
-## Account for both layers
+A density difference allows the boundary between water masses to move even when the sea surface barely moves. This boundary is the **interface**. A disturbance is **baroclinic** here because the horizontal pressure gradient depends on depth and produces a difference between the layer velocities. An **equatorial Kelvin wave** in this model travels along the equator with zero northward velocity. A cross-equatorial pressure gradient balances rotational deflection away from the equator.
 
-Use metres (m), seconds (s) and kilograms (kg). Measure distance $x$ east, $y$ north from the equator and time $t$ forward. Take $H_1,H_2$ as resting upper and lower depths, $u_1,u_2$ as eastward velocities and $d$ as **downward** displacement. Assume the top stays level, the **rigid lid** approximation. Upper thickness grows by $d$, lower thickness shrinks by $d$. Both layers move horizontally with no northward current for this mode, a fixed pattern of motion across depth. Use small displacements and wavelengths long compared with both depths.
+Let $x,y,z$ measure distance east, north and upward. Time is $t$. Subscripts $x,y,t$ denote partial derivatives at fixed values of the other coordinates. In a fluid with constant density within each layer, let the upper and lower densities be $\rho_1,\rho_2$ with $\Delta\rho=\rho_2-\rho_1>0$. Let $H_1,H_2$ be the resting thicknesses. Put the upper boundary at $z=0$ and the bottom at $z=-H_1-H_2$. An interface displacement $d$ is **positive downward**, so the interface is at $z=-H_1-d$. The moving thicknesses are $H_1+d$ and $H_2-d$.
 
-Let $g$ denote gravitational acceleration, $\Delta\rho$ the positive lower-minus-upper density difference and $\rho_0$ a representative density. In the **Boussinesq approximation**, only the weight difference retains the density contrast. The restoring acceleration is scaled by **reduced gravity** $g'=g\Delta\rho/\rho_0$. A downward interface slope changes the relative pressure force by $-g'd_x$ because the heavier water column becomes shorter. Subscripts denote partial derivatives, changes in one variable with others fixed. Subtracting the two momentum equations eliminates the pressure common to both layers. Conservation of volume in each layer gives
-$$d_t+H_1u_{1x}=0,\qquad -d_t+H_2u_{2x}=0,\qquad (u_1-u_2)_t=-g'd_x.$$
+![A downward bend thickens the lighter layer. Under a travelling depression the upper current points east and the lower current west.](figures/geometry.png)
 
-For a wave moving east at speed $c$, each field depends on $x-ct$ and $y$. With no background flow the first two equations imply $u_1=cd/H_1$, $u_2=-cd/H_2$. Inserting these into the third gives
-$$c^2=g'\frac{H_1H_2}{H_1+H_2}.$$
-For a very deep lower layer this tends to $g'H_1$. Choose $H_1=200$ m, $H_2=3800$ m, $g=9.81$ m/s², $\Delta\rho=3$ kg/m³ and $\rho_0=1025$ kg/m³. Expect $g'$ near 0.0287 m/s², then 2.336 and 2.396 m/s for the two speeds.
+Use a **rigid lid**, a fixed upper boundary at which the pressure $p_L(x,y,t)$ can vary. Fixing both height and pressure there would generally overconstrain the internal motion. Neglect vertical acceleration compared with gravitational acceleration $g$, so a column of thickness $b$ and density $\rho$ adds pressure $\rho gb$ to its base. At the same horizontal location, the pressures at fixed levels within the respective layers are
+
+$$
+\begin{aligned}
+p_1(z)&=p_L-\rho_1gz,\\
+p_2(z)&=p_L+\rho_1g(H_1+d)+\rho_2g(-H_1-d-z)\\
+&=p_L-\rho_2gz-\Delta\rho\,g(H_1+d).
+\end{aligned}
+$$
+
+The **Boussinesq approximation** uses one reference density $\rho_0$ in inertia and keeps the small density difference in buoyancy. Define **reduced gravity** $g'=g\Delta\rho/\rho_0$. A horizontal pressure difference across a short parcel exerts a net force toward lower pressure. Dividing by its mass gives eastward acceleration $-p_x/\rho_0$. For the upper layer minus the lower layer this is
+
+$$
+-\frac{p_{1,x}-p_{2,x}}{\rho_0}
+=-\frac{p_{L,x}-(p_{L,x}-\Delta\rho\,g d_x)}{\rho_0}=-g'd_x.
+$$
+
+This subtraction eliminates lid pressure. It also shows why replacing $g'$ by $g$ would greatly overestimate the restoring force.
+
+## Expert treatment · A wave with no net volume transport
+
+Assume long waves compared with depth, $|d|\ll H_1,H_2$, no friction, no background current and no exchange of mass through the interface. Retain first-order terms about rest. Denote eastward velocities by $u_1,u_2$. Conservation of volume equates each rate of thickening to the negative eastward derivative of the layer's volume transport per unit width. With northward velocity zero,
+
+$$
+d_t+H_1 u_{1,x}=0,\qquad -d_t+H_2 u_{2,x}=0,\qquad
+(u_1-u_2)_t=-g'd_x .
+$$
+
+Let $\xi=x-ct$ be the coordinate moving with a wave of signed speed $c$. For any field depending on $\xi,y$, its time derivative is $-c$ times its eastward derivative. Integrating the volume equations in $\xi$ and imposing zero mean flow and displacement yields
+
+$$
+u_1=\frac{cd}{H_1},\qquad u_2=-\frac{cd}{H_2},\qquad H_1u_1+H_2u_2=0.
+$$
+
+The velocity difference is $cd(1/H_1+1/H_2)$. Its time derivative is $-c^2(1/H_1+1/H_2)d_x$. Equality to the pressure acceleration for a nonconstant wave requires
+
+$$
+c^2=g'\frac{H_1H_2}{H_1+H_2}.
+$$
+
+The effective depth $H_1H_2/(H_1+H_2)$ accounts for acceleration of **both** layers. Only as $H_2/H_1$ tends to infinity does $c^2$ approach $g'H_1$. As a consistency check, the separate upper momentum equation requires $p_{L,x}=\rho_0 c^2 d_x/H_1$. The lid pressure is generally nonuniform.
+
+## Expert treatment · Why the maximum lies at the equator
+
+The **Coriolis parameter** $f$ gives the northward apparent acceleration $-fu$ of an eastward flow in Earth's rotating frame. The **equatorial beta-plane approximation** uses $f=\beta y$, where $\beta>0$ is its northward derivative at the equator. Each layer requires $fu_j=-p_{j,y}/\rho_0$, where $j=1,2$. Subtract the equations and substitute the velocities.
+
+$$
+\beta y\,cd\left(\frac1{H_1}+\frac1{H_2}\right)=-g'd_y,
+\qquad d_y=-\frac{\beta y}{c}d.
+$$
+
+At each $\xi$ the integral of $-\beta y/c$ from the equator to $y$ is $-\beta y^2/(2c)$. Thus the amplitude factor is $\exp[-\beta y^2/(2c)]$, where $\exp$ denotes the natural exponential. Negative $c$ gives growth on both sides and violates decay far from the equator. For the eastward solution set $L=\sqrt{c/\beta}$, the **equatorial deformation length**. For equatorial amplitude $A$ and wavelength $\lambda$, the distance between successive maxima,
+
+$$
+d=A\exp[-y^2/(2L^2)]\cos[2\pi(x-ct)/\lambda].
+$$
+
+The factor involving $y^2$ is a **Gaussian**, a symmetric bell-shaped function. It falls to $\exp(-1/2)$ at $|y|=L$ and to $\exp(-1)$ at $|y|=\sqrt{2}L$. These two distances differ. The diagram shows accelerations for the upper layer at a positive depression. They reverse for the lower layer.
+
+![In the upper layer the rotational acceleration points south north of the equator and north south of it. The eastward flow is greatest on the equator.](figures/balance.png)
+
+## High-school treatment · Why the lower current is slower
+
+Density is the mass in a unit volume. Imagine a tank with lighter water on top and denser water below. A fixed cover prevents the upper surface from rising. The line where the two waters meet can still move. If it moves down by 8 metres, the upper layer gains 8 metres of thickness and the lower layer loses exactly 8. The first drawing shows this change.
+
+Pressure is the push per unit area. Compare two columns at the same depth in the lower water. If the boundary is lower by one metre in one column, a metre of heavier water has been replaced there by a metre of lighter water. For each square metre of base, only the **difference** in their masses changes the load from the water. Here that difference is 3 kilograms. Multiplying by gravity gives 29.43 newtons per square metre. The cover can also exert pressure. Its contribution is common to both layers, so it disappears when we compare their accelerations.
+
+A current 200 metres deep passing a vertical line one metre wide at 0.0934 metres per second carries about 18.68 cubic metres per second. The return flow fills 3,800 metres of depth. To carry that same volume back, its speed need only be $18.68/3800=0.00492$ metres per second. The lower layer is 19 times thicker. The upper current is 19 times faster. The wave itself travels much faster than either current.
+
+The second drawing is a view from above. Earth's rotation deflects the eastward upper current toward the equator on either side. Pressure must push it the other way for it to stay on an east–west path. The required slope changes sign at the equator. The largest depression lies there.
+
+## Worked calculations · Speed and transport
+
+Use metres (m), seconds (s) and kilograms (kg). Divide the density difference 3 kg/m³ by the reference density 1,025 kg/m³ and multiply by 9.81 m/s². Multiply this reduced gravity by the effective depth $200\times3800/4000=190$ m and take a square root. Expect **0.02871 m/s²**, **2.33566 m/s** and **2.39634 m/s**. The last value uses an infinitely deep lower layer and exceeds the finite-depth value by about 2.6 percent.
 
 ```posim
 let upper = 200
@@ -23,9 +93,7 @@ speed
 sqrt(reduced*upper)
 ```
 
-## Which way does the water move?
-
-**Transport per unit width** is depth times velocity. At a depression of 8 m expect +0.0934 and −0.00492 m/s. The weak current fills a much thicker layer. The last output should be zero to rounding in square metres per second.
+Use an 8 m downward displacement. Positive flow is eastward. The next three results should be **+0.09343 m/s**, **−0.004917 m/s** and **zero square metres per second** to rounding. The last number is the net volume transport per metre of width.
 
 ```posim
 let displacement = 8
@@ -36,15 +104,9 @@ bottomflow
 upper*topflow+lower*bottomflow
 ```
 
-![Layer velocities as a function of distance from the equator](graphs/comparison.png)
+![Eastward and westward layer velocities, in centimetres per second, versus distance north of the equator.](graphs/comparison.png)
 
-## Why the equator?
-
-The **Coriolis parameter** $f$ measures the local effect of rotation on horizontal velocity. Approximate it by $f=\beta y$, with $\beta=2.3\times10^{-11}$ per metre per second. Northward force balance requires $f(u_1-u_2)=-g'd_y$. This gives $d_y=-\beta yd/c$. The solution that vanishes to the north and south is
-$$d=A\exp[-y^2/(2L^2)]\cos[2\pi(x-ct)/\lambda],\qquad L=\sqrt{c/\beta}.$$
-Here $A$ is the largest depression, $\exp$ denotes the natural exponential and the cosine repeats after a wavelength $\lambda=10^7$ m. The constant $\pi$ is half a full turn in radians. The bell-shaped factor is called a Gaussian. Changing the sign of $c$ would make the solution grow poleward. At distance $L$ the fraction is $\exp(-1/2)$.
-
-Expect a width parameter of 319 kilometres (km), a depression of 4.85 m there under the crest and 49.55 days per wavelength. One day has 86,400 seconds.
+For $\beta=2.3\times10^{-11}$ per metre per second, the width is the square root of speed divided by $\beta$. The function `envelope` gives the maximum downward displacement at each northward distance in metres. For a wavelength of 10,000 kilometres (km), divide distance by speed and then by 86,400 seconds per day. Expect **318.67 km**, **4.852 m** and **49.554 days**.
 
 ```posim
 let gradient = 2.3e-11
@@ -55,23 +117,24 @@ envelope(width)
 10000000/speed/86400
 ```
 
-![Interface depression at the initial time](figures/field.png)
+## Visual comparison · Redistributing the same total depth
 
-### Video · Watch a wavelength pass
+The map shows the depth change of the interface. Red means deeper and blue means shallower. At the equator, the central blue patch becomes red after half a period. A constant colour on a travelling crest tracks the pattern rather than a particular volume of water.
 
-<video controls preload="metadata" width="100%" src="videos/wave.webm">Watch a wavelength pass</video>
+![Initial depression with maxima at the left and right edges and the largest upward displacement at 5,000 km.](figures/field.png)
 
-Red indicates a deeper interface, blue a shallower one. At about day 25 the central blue region has turned red. Negative vertical coordinates are south of the equator. The horizontal axis spans one wavelength with repeating ends.
+<video controls preload="metadata" width="100%" src="videos/wave.webm">One wavelength of equatorial propagation</video>
+
+In the second experiment the upper and lower depths change from 200 and 3,800 m to 2,000 and 2,000 m. The total remains 4,000 m. The effective depth increases from 190 m to 1,000 m. Wave speed increases by $\sqrt{1000/190}$, about 2.29. The horizontal line of observation is the equator. At day 8 the crest that started at zero lies near 1,614 km in the first case and 3,704 km in the second. Both movies use the same sign convention.
+
+![Equatorial depression after eight days for unequal and equal resting thicknesses.](graphs/profiles.png)
+
+<video controls preload="metadata" width="100%" src="videos/profiles.webm">Twenty days of propagation for two depth distributions</video>
 
 ## Claims
 
-- [Firing's oceanography notes on vertical modes](https://uhslc.soest.hawaii.edu/ocn620/notes/kelvin-waves.html) describe opposing currents and the approximation of fixed surface height. For the stated depths the infinite-lower-depth speed is about 2.6 percent high.
-- [Kessler and colleagues, 1995](https://doi.org/10.1029/95JC00382) reported eastward propagation at 2.4 m/s from equatorial Pacific buoy data. The numerical proximity is a scale comparison. The parameters here are illustrative, and these calculations omit winds, background currents, continuous density variation and reflection.
+The finite-depth calculation is a two-layer representation of vertical shear, the change of horizontal velocity with depth. [Firing's account of vertical modes](https://uhslc.soest.hawaii.edu/ocn620/notes/kelvin-waves.html) places this representation in the context of continuous density profiles. [Kessler, McPhaden and Weickmann](https://doi.org/10.1029/95JC00382) inferred propagation near 2.4 m/s from Pacific buoy observations. The example gives a comparable scale. It does not fit those observations, resolve wind forcing or include reflection.
 
 ## Hypothesis
 
-At fixed total depth and density contrast the speed peaks when both layers have equal depth. The product $H_1H_2$ is one quarter of the squared total depth minus one quarter of the squared depth difference. The [depth sweep](calculations/experiment.csv) and a Rust test compare 39 splits against the equal split.
-
-## Checks
-
-The other tests compare the velocity difference with the pressure relation and approximate the northward slope one metre either side of two locations. The opposite rotation signs must give opposite slopes. [Compare the notebook and Rust calculations](verification/comparisons.csv).
+At fixed total depth $H=H_1+H_2$, the identity $4H_1H_2=H^2-(H_1-H_2)^2$ implies a unique maximum speed at equal depths. The squared difference is nonnegative and vanishes only at equality. The [39 depth partitions](calculations/experiment.csv) test this prediction. The other tests compare the pressure and velocity relations and use values one metre on either side of two locations to check the sign and magnitude of the transverse balance. See the [numerical comparisons](verification/comparisons.csv).

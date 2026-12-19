@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" font-family="sans-serif">
+<rect x="0" y="0" width="1000" height="560" fill="#faf9f4" stroke="none" stroke-width="2" rx="0"/>
+<rect x="36" y="25" width="6" height="53" fill="#006f77" stroke="none" stroke-width="2" rx="0"/>
+<text x="58" y="40" fill="#006f77" font-size="16" text-anchor="start">02     /     PLAN VIEW     •     DEPRESSION AT A CREST</text>
+<text x="56" y="78" fill="#123449" font-size="31" text-anchor="start">Confinement on both sides of the equator</text>
+<path d="M40 101L960 101" stroke="#bccfce" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="64" y="144" width="408" height="310" fill="#d5eeec" stroke="none" stroke-width="2" rx="0"/>
+<path d="M64 300L472 300" stroke="#123449" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<text x="130" y="289" fill="#123449" font-size="17" text-anchor="middle">Equator</text>
+<path d="M210 207L335 207" stroke="#006f77" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M322.4 213.1 L335 207 L322.4 200.9Z" stroke="#006f77" stroke-width="1" fill="#006f77" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M210 300L419 300" stroke="#006f77" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M406.4 306.1 L419 300 L406.4 293.9Z" stroke="#006f77" stroke-width="1" fill="#006f77" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M210 393L335 393" stroke="#006f77" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M322.4 399.1 L335 393 L322.4 386.9Z" stroke="#006f77" stroke-width="1" fill="#006f77" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M237 207L237 265" stroke="#b64027" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M230.9 252.4 L237 265 L243.1 252.4Z" stroke="#b64027" stroke-width="1" fill="#b64027" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M237 393L237 335" stroke="#b64027" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M243.1 347.6 L237 335 L230.9 347.6Z" stroke="#b64027" stroke-width="1" fill="#b64027" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="213" fill="#123449" font-size="18" text-anchor="middle">North</text>
+<text x="139" y="399" fill="#123449" font-size="18" text-anchor="middle">South</text>
+<text x="268" y="477" fill="#466579" font-size="17" text-anchor="middle">Arrows in plan view</text>
+<text x="524" y="160" fill="#006f77" font-size="17" text-anchor="start" font-weight="bold">UPPER LAYER</text>
+<path d="M525 201L574 201" stroke="#006f77" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="592" y="208" fill="#123449" font-size="20" text-anchor="start">Eastward velocity</text>
+<path d="M525 247L574 247" stroke="#b64027" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="592" y="253" fill="#123449" font-size="20" text-anchor="start">Coriolis acceleration</text>
+<text x="525" y="314" fill="#123449" font-size="20" text-anchor="start">North of the equator it points south.</text>
+<text x="525" y="358" fill="#123449" font-size="20" text-anchor="start">South of the equator it points north.</text>
+<text x="525" y="411" fill="#466579" font-size="19" text-anchor="start">The pressure acceleration opposes</text>
+<text x="525" y="440" fill="#466579" font-size="19" text-anchor="start">each red arrow.</text>
+<path d="M40 500L960 500" stroke="#bccfce" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="500" y="537" fill="#123449" font-size="19" text-anchor="middle">The northward slope changes sign at the equator. The eastward upper current retains its sign.</text>
+</svg>
