@@ -140,7 +140,6 @@ async function play(page, video, file, shot) {
     await video.click();
     await page.mouse.move(3, 3);
     await waitFor(() => video.evaluate(v => v.currentTime >= 3.4), 'motion in ' + file, 20000);
-    await video.screenshot({path: shot});
     await waitFor(() => video.evaluate(v => v.ended), 'end of ' + file, 20000);
     const result = await video.evaluate(v => {
         const q = v.getVideoPlaybackQuality();
@@ -152,7 +151,18 @@ async function play(page, video, file, shot) {
     assert.ok(result.times.every(t => clock.includes(t)), 'Unexpected presentation time');
     assert.ok(result.times.length >= 90 && result.times[0] <= 100 && result.times.at(-1) > 7800,
               'Incomplete playback ' + JSON.stringify(result));
-    return {name: path.basename(file), sha256: hash(fs.readFileSync(file)), encoded, ...result};
+    // Taking a screenshot can temporarily delay the display of frames.
+    // Complete the uninterrupted measurement first. Replay the same player
+    // only for the still image, and record the interval of that capture.
+    await video.evaluate(v => v.play());
+    await waitFor(() => video.evaluate(v => !v.paused && v.currentTime >= 3.4 && v.currentTime < 8),
+                  'replay of ' + file, 15000);
+    const before = await video.evaluate(v => v.currentTime);
+    await video.screenshot({path: shot});
+    const after = await video.evaluate(v => { v.pause(); return v.currentTime; });
+    assert.ok(before >= 3.4 && after >= before && after < 8);
+    return {name: path.basename(file), sha256: hash(fs.readFileSync(file)), encoded, ...result,
+            captureOnReplay: [before, after]};
 }
 
 // JupyterLab adds cells to the page as the reader scrolls. Work only with
