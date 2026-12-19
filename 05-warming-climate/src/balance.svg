@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" font-family="sans-serif">
+<rect x="0" y="0" width="1000" height="560" fill="#faf9f4" stroke="none" stroke-width="2" rx="0"/>
+<rect x="36" y="25" width="6" height="53" fill="#006f77" stroke="none" stroke-width="2" rx="0"/>
+<text x="58" y="40" fill="#006f77" font-size="16" text-anchor="start">05   /   SQUARED SPEED     •     SQUARE METRES PER SECOND SQUARED</text>
+<text x="56" y="78" fill="#123449" font-size="31" text-anchor="start">Why the same moisture increase permits two speeds</text>
+<path d="M40 101L960 101" stroke="#bccfce" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="60" y="131" width="26" height="20" fill="#b64027" stroke="none" stroke-width="2" rx="0"/>
+<text x="99" y="148" fill="#123449" font-size="19" text-anchor="start">Moisture contribution aM</text>
+<rect x="469" y="131" width="26" height="20" fill="#006f77" stroke="none" stroke-width="2" rx="0"/>
+<text x="508" y="148" fill="#123449" font-size="19" text-anchor="start">Remainder after subtraction</text>
+<text x="56" y="229" fill="#123449" font-size="18" text-anchor="start">300 K   •   Initial</text>
+<rect x="272" y="204" width="378.00000000000006" height="38" fill="#b64027" stroke="none" stroke-width="2" rx="0"/>
+<rect x="650" y="204" width="126.00000000000001" height="38" fill="#006f77" stroke="none" stroke-width="2" rx="0"/>
+<text x="461" y="230" fill="#ffffff" font-size="18" text-anchor="middle">675.0</text>
+<text x="776" y="195" fill="#466579" font-size="17" text-anchor="end">S = 900</text>
+<text x="788" y="230" fill="#006f77" font-size="18" text-anchor="start" font-weight="bold">225.0</text>
+<text x="56" y="321" fill="#123449" font-size="18" text-anchor="start">304 K   •   Fixed S</text>
+<rect x="272" y="296" width="479.50000000000006" height="38" fill="#b64027" stroke="none" stroke-width="2" rx="0"/>
+<rect x="751.5" y="296" width="24.500000000000004" height="38" fill="#006f77" stroke="none" stroke-width="2" rx="0"/>
+<text x="511.75" y="322" fill="#ffffff" font-size="18" text-anchor="middle">856.3</text>
+<text x="776" y="287" fill="#466579" font-size="17" text-anchor="end">S = 900</text>
+<text x="788" y="322" fill="#006f77" font-size="18" text-anchor="start" font-weight="bold">43.7</text>
+<text x="56" y="413" fill="#123449" font-size="18" text-anchor="start">304 K   •   Increased S</text>
+<rect x="272" y="388" width="479.50000000000006" height="38" fill="#b64027" stroke="none" stroke-width="2" rx="0"/>
+<rect x="751.5" y="388" width="145.46" height="38" fill="#006f77" stroke="none" stroke-width="2" rx="0"/>
+<text x="511.75" y="414" fill="#ffffff" font-size="18" text-anchor="middle">856.3</text>
+<text x="896.96" y="379" fill="#466579" font-size="17" text-anchor="end">S = 1116</text>
+<text x="908.96" y="414" fill="#006f77" font-size="18" text-anchor="start" font-weight="bold">259.7</text>
+<path d="M272 445L272 452" stroke="#466579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="272" y="477" fill="#123449" font-size="17" text-anchor="middle">0</text>
+<path d="M440 445L440 452" stroke="#466579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="440" y="477" fill="#123449" font-size="17" text-anchor="middle">300</text>
+<path d="M608 445L608 452" stroke="#466579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="608" y="477" fill="#123449" font-size="17" text-anchor="middle">600</text>
+<path d="M776 445L776 452" stroke="#466579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="776" y="477" fill="#123449" font-size="17" text-anchor="middle">900</text>
+<path d="M944.0000000000001 445L944.0000000000001 452" stroke="#466579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="944.0000000000001" y="477" fill="#123449" font-size="17" text-anchor="middle">1200</text>
+<path d="M272 445L944 445" stroke="#466579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 500L960 500" stroke="#bccfce" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="500" y="537" fill="#123449" font-size="19" text-anchor="middle">For each row the two lengths add to the dry coefficient S. The teal remainder is the squared speed.</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" font-family="sans-serif">
+<rect x="0" y="0" width="1000" height="560" fill="#faf9f4" stroke="none" stroke-width="2" rx="0"/>
+<rect x="36" y="25" width="6" height="53" fill="#006f77" stroke="none" stroke-width="2" rx="0"/>
+<text x="58" y="40" fill="#006f77" font-size="16" text-anchor="start">05   /   A SECTION ALONG THE EQUATOR     •     INITIAL TIME</text>
+<text x="56" y="78" fill="#123449" font-size="31" text-anchor="start">From a wind pattern to a rainfall anomaly</text>
+<path d="M40 101L960 101" stroke="#bccfce" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="50" y="135" width="452" height="303" fill="#d5eeec" stroke="none" stroke-width="2" rx="0"/>
+<rect x="502" y="135" width="448" height="303" fill="#fae3cf" stroke="none" stroke-width="2" rx="0"/>
+<text x="277" y="166" fill="#006f77" font-size="21" text-anchor="middle">Positive rain anomaly</text>
+<text x="727" y="166" fill="#b64027" font-size="21" text-anchor="middle">Negative rain anomaly</text>
+<path d="M272 339L272 195" stroke="#006f77" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M278.1 207.6 L272 195 L265.9 207.6Z" stroke="#006f77" stroke-width="1" fill="#006f77" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 345L245 345" stroke="#006f77" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M232.4 351.1 L245 345 L232.4 338.9Z" stroke="#006f77" stroke-width="1" fill="#006f77" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M465 345L300 345" stroke="#006f77" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M312.6 338.9 L300 345 L312.6 351.1Z" stroke="#006f77" stroke-width="1" fill="#006f77" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M705 345L537 345" stroke="#b64027" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M549.6 338.9 L537 345 L549.6 351.1Z" stroke="#b64027" stroke-width="1" fill="#b64027" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M746 345L915 345" stroke="#b64027" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M902.4 351.1 L915 345 L902.4 338.9Z" stroke="#b64027" stroke-width="1" fill="#b64027" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M178 230L172 241" stroke="#006f77" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M178 257L172 268" stroke="#006f77" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M178 284L172 295" stroke="#006f77" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M201 230L195 241" stroke="#006f77" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M201 257L195 268" stroke="#006f77" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M201 284L195 295" stroke="#006f77" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M224 230L218 241" stroke="#006f77" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M224 257L218 268" stroke="#006f77" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M224 284L218 295" stroke="#006f77" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M320 230L314 241" stroke="#006f77" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M320 257L314 268" stroke="#006f77" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M320 284L314 295" stroke="#006f77" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M343 230L337 241" stroke="#006f77" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M343 257L337 268" stroke="#006f77" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M343 284L337 295" stroke="#006f77" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M366 230L360 241" stroke="#006f77" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M366 257L360 268" stroke="#006f77" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M366 284L360 295" stroke="#006f77" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="726" y="252" fill="#b64027" font-size="21" text-anchor="middle">Reduced condensation</text>
+<text x="727" y="283" fill="#123449" font-size="18" text-anchor="middle">relative to the background</text>
+<text x="272" y="388" fill="#006f77" font-size="20" text-anchor="middle">Convergence</text>
+<text x="726" y="388" fill="#b64027" font-size="20" text-anchor="middle">Divergence</text>
+<text x="272" y="417" fill="#123449" font-size="17" text-anchor="middle">Air rises and cools</text>
+<text x="726" y="417" fill="#123449" font-size="17" text-anchor="middle">Air spreads horizontally</text>
+<path d="M50 438L50 448" stroke="#466579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="50" y="471" fill="#123449" font-size="17" text-anchor="middle">0</text>
+<path d="M275 438L275 448" stroke="#466579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="275" y="471" fill="#123449" font-size="17" text-anchor="middle">1500</text>
+<path d="M500 438L500 448" stroke="#466579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="500" y="471" fill="#123449" font-size="17" text-anchor="middle">3000</text>
+<path d="M725 438L725 448" stroke="#466579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="725" y="471" fill="#123449" font-size="17" text-anchor="middle">4500</text>
+<path d="M950 438L950 448" stroke="#466579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="950" y="471" fill="#123449" font-size="17" text-anchor="middle">6000</text>
+<text x="500" y="492" fill="#123449" font-size="16" text-anchor="middle">Eastward distance (km)</text>
+<path d="M40 500L960 500" stroke="#bccfce" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="500" y="537" fill="#123449" font-size="19" text-anchor="middle">The strongest convergence is where the eastward wind decreases most rapidly with distance.</text>
+</svg>
