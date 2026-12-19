@@ -1,0 +1,113 @@
+name: Apple silicon reinstall and JupyterLab
+on: workflow_dispatch
+permissions:
+  contents: read
+
+# This is a reinstallation on a disposable GitHub Mac. An untouched Mac must
+# instead follow the first-install steps in ports/README.md. Never do the
+# machine preparation below on a personal, shared or self-hosted computer.
+jobs:
+  reinstall:
+    if: github.repository == 'once-ere/kelvin-wave' && github.ref == 'refs/heads/main'
+    runs-on: macos-15
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: /bin/bash --noprofile --norc -eo pipefail {0}
+    steps:
+      - name: Set aside the supplied developer tools on this disposable image only
+        env:
+          HOSTED: ${{ runner.environment }}
+        run: |
+          set -u
+          test "$HOSTED" = github-hosted
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$GITHUB_ACTIONS" = true
+          test "$HOME" = /Users/runner
+          test "$(uname -sm)" = 'Darwin arm64'
+          test "$RUNNER_OS" = macOS
+          sw_vers
+          echo "Supplied developer directory before preparation"
+          xcode-select -p
+          export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+          # Keep files in a private directory on the same disk. No deletes.
+          vault=$(sudo mktemp -d /private/var/tmp/kelvin-prior.XXXXXXXX)
+          sudo chmod 700 "$vault"
+          n=0
+          for old in /Applications/Xcode*.app /Library/Developer/CommandLineTools \
+                     /opt/homebrew /Library/Frameworks/Python.framework \
+                     "$HOME/.cargo" "$HOME/.rustup" "$HOME/Library/Caches/Homebrew"; do
+            if [[ -e "$old" || -L "$old" ]]; then
+              echo "Setting aside $old"
+              n=$((n + 1))
+              sudo /bin/mv "$old" "$vault/item-$n"
+            fi
+          done
+          sudo xcode-select --reset
+          # Run the student steps without runner search paths or tool variables.
+          cat > "$RUNNER_TEMP/standard-shell" <<'BASH'
+          exec /usr/bin/env -i HOME="$HOME" USER="$USER" LOGNAME="$USER" TMPDIR="$TMPDIR" \
+            SHELL=/bin/bash PATH=/usr/bin:/bin:/usr/sbin:/sbin LANG=en_US.UTF-8 \
+            /bin/bash --noprofile --norc -eo pipefail "$@"
+          BASH
+          /bin/bash "$RUNNER_TEMP/standard-shell" -s <<'BASH'
+          uname -sm
+          if xcode-select -p; then echo 'Existing toolchain selected'; exit 1; fi
+          for path in /Applications/Xcode*.app /Library/Developer/CommandLineTools \
+                      /opt/homebrew /Library/Frameworks/Python.framework \
+                      "$HOME/.cargo" "$HOME/.rustup" "$HOME/kelvin-wave"; do
+            test ! -e "$path"
+            test ! -L "$path"
+          done
+          for tool in brew rustup cargo rustc python3.13 ffmpeg node npm jupyter jupyter-lab; do
+            if command -v "$tool"; then exit 1; fi
+            echo "ABSENT $tool"
+          done
+          # /usr/bin/git and clang are macOS launchers, not a working compiler.
+          echo 'PASS no selected Xcode or Command Line Tools'
+          BASH
+      - name: Download the Apple command line tools and install Homebrew
+        timeout-minutes: 18
+        run: |
+          /bin/bash "$RUNNER_TEMP/standard-shell" -s <<'BASH'
+          # The official installer requests the CLT through Apple Software
+          # Update on a machine without the package. This avoids a GUI prompt.
+          url=https://raw.githubusercontent.com/Homebrew/install/6e00322e1cb8d4a9f048a35857771ab8a3f4eb00/install.sh
+          curl -fsSL --retry 3 "$url" -o "$TMPDIR/install-homebrew.sh"
+          shasum -a 256 "$TMPDIR/install-homebrew.sh"
+          NONINTERACTIVE=1 /bin/bash "$TMPDIR/install-homebrew.sh"
+          test "$(xcode-select -p)" = /Library/Developer/CommandLineTools
+          xcode-select -p
+          pkgutil --pkg-info com.apple.pkg.CLTools_Executables
+          xcrun --find clang
+          xcrun --find ld
+          clang --version
+          git --version
+          eval "$(/opt/homebrew/bin/brew shellenv)"
+          brew --version
+          brew install python@3.13 ffmpeg
+          python3.13 --version
+          ffmpeg -version | sed -n '1p'
+          BASH
+      - name: Install Rust, clone main, install JupyterLab and verify all lessons
+        run: |
+          /bin/bash "$RUNNER_TEMP/standard-shell" -s -- "$GITHUB_SHA" <<'BASH'
+          eval "$(/opt/homebrew/bin/brew shellenv)"
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/once-ere/kelvin-wave/$1/ports/clean-install/student.sh" -o "$TMPDIR/lessons.sh"
+          /bin/bash "$TMPDIR/lessons.sh" "$1"
+          BASH
+      - name: Use the guide's Cargo commands, JupyterLab menus and players
+        run: |
+          /bin/bash "$RUNNER_TEMP/standard-shell" -s <<'BASH'
+          eval "$(/opt/homebrew/bin/brew shellenv)"
+          /bin/bash "$HOME/kelvin-wave/ports/clean-install/inspect.sh"
+          BASH
+      - name: Preserve measurements and browser views
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lessons-macos-15
+          path: |
+            /Users/runner/kelvin-wave/support/target/browser-evidence/*.json
+            /Users/runner/kelvin-wave/support/target/browser-evidence/*.png
+          retention-days: 14
