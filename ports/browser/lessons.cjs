@@ -124,6 +124,9 @@ async function inspectImage(img, file, shot) {
 
 async function play(page, video, file, shot) {
     const encoded = probe(file);
+    // Wait for the player to know the duration before clicking play.
+    await waitFor(() => video.evaluate(v => v.readyState >= 1 && v.duration === 8),
+                  'video metadata for ' + path.basename(file), 15000);
     await video.evaluate(v => {
         if (!v.controls || v.error) throw Error('Video is unavailable');
         v.testTimes = [];
@@ -196,6 +199,44 @@ async function inspectMedia(page, dir, label) {
     return [...seen.values()];
 }
 
+// The normal File menu shutdown must already have succeeded for a pass.
+// This fallback runs only after failure. Stopping just the launcher can
+// leave a Python child holding its output pipes open on macOS.
+async function stopFailedServer(launcher, closed, grace = 10000) {
+    const stopped = ms => Promise.race([
+        closed.then(() => true), sleep(ms, false, {ref: false})
+    ]);
+    if (await stopped(grace)) return;
+    assert.ok(launcher.pid > 1);
+    const stopGroup = signal => {
+        try { process.kill(-launcher.pid, signal); }
+        catch (e) { if (e.code !== 'ESRCH') throw e; }
+    };
+    stopGroup('SIGTERM');
+    if (!await stopped(6000)) stopGroup('SIGKILL');
+    assert.ok(await stopped(4000), 'Test server still has open pipes');
+}
+
+// Regression test for an orphaned child. The parent launches a waiting
+// subprocess that inherits the same pipes. Neither belongs to a user.
+async function testCleanup() {
+    const fixture = `
+        const {spawn} = require('node:child_process');
+        spawn(process.execPath, ['-e', 'console.log("ready"); setInterval(() => {}, 1000)'],
+              {stdio: 'inherit'});
+    `;
+    const child = spawn(process.execPath, ['-e', fixture], {detached: true, stdio: ['ignore','pipe','pipe']});
+    const closed = new Promise(resolve => child.once('close', resolve));
+    let ready = false;
+    child.stdout.on('data', text => { ready = String(text).includes('ready'); });
+    try {
+        await waitFor(() => ready, 'cleanup test child', 6000);
+    } finally {
+        await stopFailedServer(child, closed, 100);
+    }
+    console.log('PASS cleanup of test process and its child');
+}
+
 async function run(browser, project, machine) {
     const label = project.slice(0, 2);
     const {dir, bin, file, original, config} = prepare(project);
@@ -204,7 +245,11 @@ async function run(browser, project, machine) {
     page.setDefaultTimeout(28000);
     const env = {...process.env, JUPYTER_CONFIG_DIR: config,
                  JUPYTERLAB_SETTINGS_DIR: path.join(config, 'settings')};
-    const launcher = spawn(bin, ['lab'], {cwd: dir, env, stdio: ['ignore','pipe','pipe']});
+    // On both native Unix targets, give just this test server its own
+    // process group. A failed browser test must also stop its Python child.
+    const launcher = spawn(bin, ['lab'], {
+        cwd: dir, env, detached: true, stdio: ['ignore','pipe','pipe']
+    });
     // Never print or upload a server's private login URL.
     let log = '', secret = '', address;
     for (const stream of [launcher.stdout, launcher.stderr]) {
@@ -240,9 +285,13 @@ async function run(browser, project, machine) {
         progress('notebook load');
         await page.goto(address + '/lab/tree/lesson.ipynb?token=' + encodeURIComponent(secret),
                         {waitUntil: 'domcontentloaded'});
-        const heading = page.locator('.jp-Notebook .jp-RenderedMarkdown h1').first();
-        await heading.waitFor();
-        assert.ok((await heading.innerText()).includes(project));
+        // JupyterLab can render another Markdown cell before rendering the
+        // title. Wait for the title of this exact project to become visible.
+        const title = 'Using this notebook · ' + project;
+        const heading = page.locator('.jp-Notebook .jp-RenderedMarkdown h1')
+            .filter({hasText: title}).first();
+        await heading.waitFor({state: 'visible'});
+        assert.ok((await heading.innerText()).includes(title));
         const idle = () => page.waitForFunction(() => document.body.innerText.includes('posim (physical_object) | Idle'));
         await idle();
         await heading.click();
@@ -300,9 +349,7 @@ async function run(browser, project, machine) {
             await fetch(address + '/api/shutdown', {method: 'POST', redirect: 'error',
                 headers: {Authorization: 'token ' + secret}, signal: AbortSignal.timeout(4000)}).catch(() => {});
         }
-        if (launcher.exitCode === null) {
-            await waitFor(() => launcher.exitCode !== null, 'cleanup', 6000).catch(() => launcher.kill());
-        }
+        if (process.exitCode) await stopFailedServer(launcher, closed);
         clearTimeout(timer);
     }
 }
@@ -312,6 +359,7 @@ async function main() {
     fs.symlinkSync(path.join(root, '.upstream'), path.join(copyRoot, '.upstream'), 'dir');
     const projects = fs.readdirSync(root).filter(p => /^0[1-6]-/.test(p)).sort();
     assert.equal(projects.length, 6);
+    await testCleanup();
     const browser = await chromium.launch({headless: false, timeout: 45000});
     try {
         const machine = {
