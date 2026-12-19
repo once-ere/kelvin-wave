@@ -2,7 +2,7 @@
 
 ## Installations from a system without developer tools
 
-The [new installation record](ports/verification/clean-install-2026-12-19/README.md) distinguishes a [first installation](ports/clean-install/README.md#what-unprovisioned-means-for-this-test) from a reinstallation. On 19 December 2026 Ubuntu Minimal 24.04 and 26.04 each started from a new disk, passed the initial inspection and built all seven Rust programs. Each completed all six notebooks in graphical JupyterLab, matched 122 results and 59 numerical comparisons, displayed all 30 still images and played all 12 videos. The separate Apple silicon test began on an image that originally included developer tools.
+The [new installation record](ports/verification/clean-install-2026-12-19/README.md) distinguishes a [first installation](ports/clean-install/README.md#what-unprovisioned-means-for-this-test) from a reinstallation. On 19 December 2026 Ubuntu Minimal 24.04 and 26.04 each started from a new disk, passed the initial inspection and built all seven Rust programs. Each completed all six notebooks in graphical JupyterLab, matched 122 results and 59 numerical comparisons, displayed all 30 still images and played all 12 videos. The separate Apple silicon test began on an image that originally included developer tools. After a fresh download of Apple's Command Line Tools, the Mac also completed all six lessons and matched every result and still image. All 12 videos reached the end. The Mac browser dropped two frames in the first map video. The independent decoder found all 96 frames in the file. A first installation on an untouched Mac remains unverified.
 
 ## Rewritten notebooks on Apple silicon and Ubuntu
 
