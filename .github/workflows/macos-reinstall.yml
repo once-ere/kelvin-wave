@@ -1,5 +1,12 @@
 name: Apple silicon reinstall and JupyterLab
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Run all six lessons or compare the Gemini calculators with Notebook 01
+        type: choice
+        default: lessons
+        options: [lessons, calculators]
 permissions:
   contents: read
 
@@ -27,8 +34,16 @@ jobs:
           test "$(uname -sm)" = 'Darwin arm64'
           test "$RUNNER_OS" = macOS
           sw_vers
-          echo "Supplied developer directory before preparation"
-          xcode-select -p
+          {
+            echo "Reinstallation on a previously provisioned GitHub Mac"
+            uname -sm
+            sw_vers
+            sysctl -n hw.model
+            sysctl kern.hv_support || true
+            xcode-select -p
+            xcrun --find clang
+            xcrun --find ld
+          } | tee "$RUNNER_TEMP/before.txt"
           export PATH=/usr/bin:/bin:/usr/sbin:/sbin
           # Keep files in a private directory on the same disk. No deletes.
           vault=$(sudo mktemp -d /private/var/tmp/kelvin-prior.XXXXXXXX)
@@ -89,25 +104,43 @@ jobs:
           python3.13 --version
           ffmpeg -version | sed -n '1p'
           BASH
-      - name: Install Rust, clone main, install JupyterLab and verify all lessons
+      - name: Install Rust, clone main, install JupyterLab and run the selected tests
+        env:
+          SUITE: ${{ inputs.suite }}
         run: |
-          /bin/bash "$RUNNER_TEMP/standard-shell" -s -- "$GITHUB_SHA" <<'BASH'
+          /bin/bash "$RUNNER_TEMP/standard-shell" -s -- "$GITHUB_SHA" "$SUITE" <<'BASH'
           eval "$(/opt/homebrew/bin/brew shellenv)"
           curl -fsSL --retry 3 "https://raw.githubusercontent.com/once-ere/kelvin-wave/$1/ports/clean-install/student.sh" -o "$TMPDIR/lessons.sh"
-          /bin/bash "$TMPDIR/lessons.sh" "$1"
+          /bin/bash "$TMPDIR/lessons.sh" "$1" "$2"
           BASH
       - name: Use the guide's Cargo commands, JupyterLab menus and players
+        if: inputs.suite != 'calculators'
         run: |
           /bin/bash "$RUNNER_TEMP/standard-shell" -s <<'BASH'
           eval "$(/opt/homebrew/bin/brew shellenv)"
           /bin/bash "$HOME/kelvin-wave/ports/clean-install/inspect.sh"
           BASH
       - name: Preserve measurements and browser views
-        if: always()
+        if: always() && inputs.suite != 'calculators'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: lessons-macos-15
           path: |
             /Users/runner/kelvin-wave/support/target/browser-evidence/*.json
             /Users/runner/kelvin-wave/support/target/browser-evidence/*.png
+          retention-days: 14
+      - name: Collect the initial Mac inventory and calculator reports
+        if: always() && inputs.suite == 'calculators'
+        run: |
+          mkdir -p "$RUNNER_TEMP/reports"
+          cp "$RUNNER_TEMP/before.txt" "$RUNNER_TEMP/reports/"
+          if [[ -d "$HOME/kelvin-wave/support/target/calculator-evidence" ]]; then
+            cp "$HOME"/kelvin-wave/support/target/calculator-evidence/* "$RUNNER_TEMP/reports/"
+          fi
+      - name: Preserve Mac reinstallation reports
+        if: always() && inputs.suite == 'calculators'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: calculators-macos-15
+          path: ${{ runner.temp }}/reports/
           retention-days: 14

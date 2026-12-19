@@ -2,6 +2,8 @@
 # Steps 3 to 5 of ports/README.md. The operating system specific step must
 # already have installed Git, a linker, FFmpeg and the indicated Python.
 set -euo pipefail
+suite=${2:-lessons}
+case "$suite" in lessons|calculators) ;; *) exit 2 ;; esac
 cd "$HOME"
 test ! -e .cargo && test ! -e .rustup && test ! -e kelvin-wave || exit 1
 # -y accepts the rustup installer's default settings in a terminal without input.
@@ -31,5 +33,9 @@ python3 -V
 python3 -m pip list | grep -E '^(jupyterlab |ipykernel |nbconvert |pyzmq )'
 ffmpeg -version | sed -n '1p'
 bash ports/engine.sh
-bash ports/verify.sh
+if [[ "$suite" == calculators ]]; then
+  bash gemini/check-install.sh
+else
+  bash ports/verify.sh
+fi
 git diff --exit-code --stat

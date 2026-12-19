@@ -2,6 +2,7 @@
 
 Use the project Python environment. All three programs run as subprocesses.
 Only --write replaces the recorded comparison table, after every check passes.
+Use --output to keep a new run separate from that record.
 """
 import argparse
 import csv
@@ -115,14 +116,17 @@ def compare(script, saved, use_lesson):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write", action="store_true", help="update the verified CSV")
+    destination = parser.add_mutually_exclusive_group()
+    destination.add_argument("--write", action="store_true", help="update the verified CSV")
+    destination.add_argument("--output", type=Path, help="save as a new CSV without overwriting a file")
     options = parser.parse_args()
     if not POSIM.is_file():
         raise SystemExit("Build the repository's posim calculator first. See gemini/README.md.")
     source, saved = notebook_source()
     rows = compare(source, saved, True) + compare(source, saved, False)
-    if options.write:
-        with (EVIDENCE / "comparison.csv").open("w", encoding="utf-8", newline="") as file:
+    if options.write or options.output:
+        path = EVIDENCE / "comparison.csv" if options.write else options.output
+        with path.open("w" if options.write else "x", encoding="utf-8", newline="") as file:
             writer = csv.writer(file, lineterminator="\n")
             writer.writerow(["case", "source", "quantity", "reference", "rust", "python",
                              "abs_rust_reference", "abs_python_reference", "abs_rust_python", "limit"])
