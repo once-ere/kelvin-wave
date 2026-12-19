@@ -1,7 +1,20 @@
 (* Invoke only the local dependencies of the original operations. *)
-call[command_,cwd_:Automatic] := Module[{p},
- p=RunProcess[command,All,ProcessDirectory->If[cwd===Automatic,root,cwd]];
- need[AssociationQ[p]&&p["ExitCode"]===0,{First[command],p["StandardError"]}];
+runLocal[command_,cwd_]:=RunProcess[command,All,ProcessDirectory->If[cwd===Automatic,root,cwd]];
+call[command_,cwd_:Automatic] := Module[{p,received,attempt,limit},
+ (* Windows ProcessLink can lose its temporary output streams even when
+    ffprobe finishes successfully. Only this read-only inspection can be
+    repeated. Never repeat notebook execution or an operation writing a file. *)
+ limit=If[First[command]==="ffprobe",3,1];
+ Do[
+   received=Quiet[Check[p=runLocal[command,cwd];True,False,
+     {OpenRead::noopen,Read::stream}],{OpenRead::noopen,Read::stream}];
+   need[AssociationQ[p]&&KeyExistsQ[p,"ExitCode"],{First[command],"no process result"}];
+   need[p["ExitCode"]===0,{First[command],p["ExitCode"],p["StandardError"]}];
+   If[received,Break[]];
+   need[attempt<limit,{First[command],"could not read process output",Last[command]}];
+   Print["Retrying ffprobe after a temporary stream read failure: ",Last[command]];
+   Pause[0.25 attempt],{attempt,limit}];
+ need[StringQ[p["StandardError"]]&&StringQ[p["StandardOutput"]],{First[command],"invalid process output"}];
  need[!StringContainsQ[p["StandardError"],"Fatal Python error:"|"Assertion failed:"|
   "Windows fatal exception:"|"Exception ignored in atexit callback"],"shutdown failure"];
  (* On Windows RunProcess returns the UTF-8 bytes as individual characters. *)

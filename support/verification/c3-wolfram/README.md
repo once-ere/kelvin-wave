@@ -1,5 +1,17 @@
 # Local verification of the C3 and Wolfram Language ports
 
+## Testing the Wolfram process reader
+
+On Windows, Wolfram can report that it lost a temporary file containing a program's output. During the printed procedure for the fifth Wolfram lesson this happened while reading the dimensions of an unchanged image. The reader now retries only a successful, read-only `ffprobe` inspection that reported such a stream error. It makes at most three attempts. A nonzero program exit status stops the check immediately.
+
+From the repository root in PowerShell, run the following test with the local Wolfram installation.
+
+```powershell
+& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\support\verification\c3-wolfram\TestStreams.wls
+```
+
+Expect eight lines beginning with `PASS`. The test simulates unavailable streams and counts calls. It checks that persistent errors fail and that a writing program or notebook execution is never repeated. It does not open a notebook or change media.
+
 The [CMake build checks](../cmake-windows/README.md) include the two build modes, the four Windows lab examples and the fix for WolframScript paths in checkout folders containing a space.
 
 The [subsequent interactive test](../interactive-4847bf0/README.md) covers the twelve generated notebooks in JupyterLab. It records the menu actions, the test of the saved copies, browser screenshots and the playback times of all 24 videos.
