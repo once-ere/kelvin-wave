@@ -1,5 +1,9 @@
 # Provenance and reproduction
 
+## Installations from a system without developer tools
+
+The [new installation record](ports/verification/clean-install-2026-12-19/README.md) distinguishes a [first installation](ports/clean-install/README.md#what-unprovisioned-means-for-this-test) from a reinstallation. On 19 December 2026 Ubuntu Minimal 24.04 and 26.04 each started from a new disk, passed the initial inspection and built all seven Rust programs. Each completed all six notebooks in graphical JupyterLab, matched 122 results and 59 numerical comparisons, displayed all 30 still images and played all 12 videos. The separate Apple silicon test began on an image that originally included developer tools.
+
 ## Rewritten notebooks on Apple silicon and Ubuntu
 
 On 19 December 2026 in Coordinated Universal Time, all six rewritten notebooks passed on macOS 15.8.3 on Apple silicon and on Ubuntu 24.04.5 and 26.04.1 on x86-64. Each test started on a fresh GitHub machine with developer tools already available. Each machine built the matching rustSolveIt calculator and six Rust programs. An independent run also rebuilt the published calculations, graphs, figures and movies in temporary copies.

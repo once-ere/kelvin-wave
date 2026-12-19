@@ -8,6 +8,8 @@ A **port** makes a project work on another operating system. Both ports use the 
 
 ## 1. Choose your computer
 
+If you are checking what a new computer needs before anything has been installed, use the [first installation checklist](clean-install/README.md) before step 2. You can skip that checklist when you simply want to study the lessons.
+
 Open **Terminal**, the app where you type commands. On a Mac press **Command+Space**, type **Terminal** and press Return. On Ubuntu Desktop press **Ctrl+Alt+T**. Paste one command at a time and press Return. Wait until the prompt, the place where you can type the next command, reappears. Stop on an error. Keep this window open. You need internet access for downloads and a browser for the lessons.
 
 ```sh
@@ -29,12 +31,16 @@ uname -sm
 xcode-select --install
 ```
 
+On a new Mac the command opens a window. Select **Install** and read the terms. If you accept them, let the download and installation finish and select **Done**. A message saying that installation was requested only means the request was sent. Wait for completion before proceeding.
+
 2. Check that the first command below prints a directory and the second prints a version.
 
 ```sh
 xcode-select -p
 git --version
 ```
+
+With only the Command Line Tools installed, the first command should print `/Library/Developer/CommandLineTools`. If you already use the full Xcode application, the path may end in `Xcode.app/Contents/Developer`.
 
 3. **Homebrew** installs programs on your Mac. If you do not have it, follow the [official installation page](https://docs.brew.sh/Installation). The Apple silicon package installer is an option there. Complete its setup and reopen Terminal. The first line below makes the programs in its standard installation directory available in this window. Install [Python 3.13](https://formulae.brew.sh/formula/python@3.13) and [FFmpeg](https://formulae.brew.sh/formula/ffmpeg), which reads the stored movie frames for checking.
 
