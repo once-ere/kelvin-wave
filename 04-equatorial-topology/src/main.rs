@@ -1,4 +1,5 @@
-//! Run commands from this project's folder. See PROVENANCE.md at the repository root.
+//! Launch this study with its own equations and comparison experiment.
+mod profiles;
 fn main() {
-    kelvin_support::run(equatorial_topology::study());
+    kelvin_support::run_with_profiles(equatorial_topology::study(), profiles::experiment());
 }

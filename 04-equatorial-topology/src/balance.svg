@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" font-family="sans-serif">
+<rect x="0" y="0" width="1000" height="560" fill="#faf9f4" stroke="none" stroke-width="2" rx="0"/>
+<rect x="36" y="25" width="6" height="53" fill="#006f77" stroke="none" stroke-width="2" rx="0"/>
+<text x="58" y="40" fill="#006f77" font-size="16" text-anchor="start">04   /   EQUATORIAL SOLUTIONS     •     DIMENSIONLESS VARIABLES</text>
+<text x="56" y="78" fill="#123449" font-size="31" text-anchor="start">Two positive slopes at one frequency</text>
+<path d="M40 101L960 101" stroke="#bccfce" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 430L80 141" stroke="#466579" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
+<text x="80" y="453" fill="#123449" font-size="16" text-anchor="middle">-2</text>
+<path d="M180 430L180 141" stroke="#466579" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
+<text x="180" y="453" fill="#123449" font-size="16" text-anchor="middle">-1.5</text>
+<path d="M280 430L280 141" stroke="#466579" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
+<text x="280" y="453" fill="#123449" font-size="16" text-anchor="middle">-1</text>
+<path d="M480 430L480 141" stroke="#466579" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
+<text x="480" y="453" fill="#123449" font-size="16" text-anchor="middle">0</text>
+<path d="M580 430L580 141" stroke="#466579" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
+<text x="580" y="453" fill="#123449" font-size="16" text-anchor="middle">0.5</text>
+<path d="M680 430L680 141" stroke="#466579" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
+<text x="680" y="453" fill="#123449" font-size="16" text-anchor="middle">1</text>
+<text x="67" y="435" fill="#123449" font-size="16" text-anchor="end">0</text>
+<path d="M80 430L680 430" stroke="#466579" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="67" y="350" fill="#123449" font-size="16" text-anchor="end">0.5</text>
+<path d="M80 345L680 345" stroke="#466579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="67" y="265" fill="#123449" font-size="16" text-anchor="end">1</text>
+<path d="M80 260L680 260" stroke="#466579" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="67" y="180" fill="#123449" font-size="16" text-anchor="end">1.5</text>
+<path d="M80 175L680 175" stroke="#466579" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<path d="M80 430L710 430" stroke="#123449" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M697.4 436.1 L710 430 L697.4 423.9Z" stroke="#123449" stroke-width="1" fill="#123449" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 430L80 128" stroke="#123449" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M86.1 140.6 L80 128 L73.9 140.6Z" stroke="#123449" stroke-width="1" fill="#123449" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="106" y="134" fill="#123449" font-size="17" text-anchor="start">Frequency w</text>
+<text x="373" y="481" fill="#123449" font-size="17" text-anchor="middle">Eastward wavenumber k</text>
+<path d="M80 359.58L87.50000000000001 358.64L94.99999999999999 357.67L102.5 356.69L109.99999999999999 355.67L117.5 354.64L125.00000000000001 353.58L132.5 352.50L140 351.39L147.5 350.25L155 349.09L162.5 347.89L170 346.67L177.5 345.42L185 344.14L192.5 342.83L200 341.49L207.5 340.11L215 338.70L222.49999999999997 337.26L230 335.78L237.50000000000003 334.26L245 332.71L252.5 331.12L260 329.48L267.5 327.81L275 326.10L282.5 324.34L290 322.55L297.5 320.70L305 318.82L312.5 316.88L320 314.90L327.5 312.88L335 310.80L342.5 308.67L350 306.50L357.5 304.27L365 301.99L372.5 299.66L380 297.27L387.5 294.83L395 292.33L402.5 289.78L410 287.17L417.5 284.50L425 281.78L432.5 278.99L440 276.15L447.5 273.25L455 270.29L462.5 267.27L470 264.20L477.5 261.06L485 257.86L492.5 254.60L500 251.29L507.50000000000006 247.91L515 244.48L522.5 240.98L530 237.43L537.5 233.82L545 230.15L552.5 226.42L560 222.63L567.5 218.79L575 214.90L582.5 210.94L590 206.94L597.5 202.88L605 198.77L612.5 194.60L620 190.39L627.5 186.12L635 181.81L642.5 177.44L650 173.03L657.5 168.58L665 164.07L672.5 159.53L680 154.93" stroke="#b64027" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M480 430L680 260" stroke="#006f77" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="180" cy="345" fill="#b64027" r="7"/>
+<path d="M180 355L180 430" stroke="#b64027" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<circle cx="580" cy="345" fill="#006f77" r="7"/>
+<path d="M580 355L580 430" stroke="#006f77" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<rect x="730" y="162" width="230" height="117" fill="#fae3cf" stroke="none" stroke-width="2" rx="0"/>
+<rect x="730" y="303" width="230" height="117" fill="#d5eeec" stroke="none" stroke-width="2" rx="0"/>
+<text x="750" y="194" fill="#b64027" font-size="20" text-anchor="start" font-weight="bold">Yanai</text>
+<text x="750" y="226" fill="#123449" font-size="19" text-anchor="start">k = −1.5</text>
+<text x="750" y="254" fill="#123449" font-size="19" text-anchor="start">Slope = +0.2</text>
+<text x="750" y="335" fill="#006f77" font-size="20" text-anchor="start" font-weight="bold">Kelvin</text>
+<text x="750" y="367" fill="#123449" font-size="19" text-anchor="start">k = 0.5</text>
+<text x="750" y="395" fill="#123449" font-size="19" text-anchor="start">Slope = +1.0</text>
+<path d="M40 500L960 500" stroke="#bccfce" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="500" y="537" fill="#123449" font-size="19" text-anchor="middle">The slope describes a narrow group of waves. The speed of a single crest is frequency divided by k.</text>
+</svg>
