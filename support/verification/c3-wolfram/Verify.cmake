@@ -4,20 +4,15 @@ cmake_minimum_required(VERSION 3.22)
 # comes from the published lesson register.
 get_filename_component(root "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
 find_program(probe ffprobe REQUIRED)
-set(expected
-  calculations/experiment.csv calculations/field.csv calculations/graph.csv
-  calculations/profiles.csv calculations/scalars.csv claims/README.md
-  figures/balance.png figures/field.png figures/geometry.png graphs/comparison.png
-  graphs/profiles.png hypotheses/README.md lesson.ipynb lesson.posim
-  verification/comparisons.csv verification/transcript.txt videos/profiles.webm videos/wave.webm)
-list(SORT expected)
+include("${CMAKE_CURRENT_LIST_DIR}/Files.cmake")
 set(selected 0)
 set(compiled FALSE)
 # A browser save may change line arrays, execution numbers, indentation and
-# timing metadata. Use the publisher's own normalizer only for that file.
+# timing metadata. Normalize only that file. A student using an already
+# published Wolfram lesson can explicitly select the independent C3 reader.
 # A changed cell, kernel or answer must still disagree with the original.
 macro(saved_digest book)
-  if(language STREQUAL "c3")
+  if(language STREQUAL "c3" OR USE_C3_READER)
     if(NOT compiled)
       execute_process(COMMAND "${CMAKE_COMMAND}" -P "${root}/c3-support/CMakeLists.txt"
         WORKING_DIRECTORY "${root}" COMMAND_ERROR_IS_FATAL ANY)

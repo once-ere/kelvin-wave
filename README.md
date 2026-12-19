@@ -4,7 +4,7 @@
 
 **Start here before opening a notebook.** Read the [installation manual](instructions.md) or [download the printable PDF](https://github.com/once-ere/kelvin-wave/raw/refs/heads/main/instructions.pdf). Use the first table for the original Rust and Python installation. For the twelve Windows projects, use the [C3 and WolframScript table](instructions.md#windows-11-lessons-built-with-c3-or-wolframscript) on page 176. Each choice gives a complete procedure from installing the tools to checking your saved answers. The [LaTeX source](instructions.tex) is also available.
 
-**Using Windows Sandbox?** Choose **Sandbox** on page 1 of the PDF or **Windows Sandbox** in the Markdown table. Pages 110–175 give a complete procedure for each lesson on a temporary Windows 11 desktop without developer tools or Microsoft Store. Keep the manual on the physical computer and record your results before closing Sandbox.
+**Using Windows Sandbox?** For the six original lessons choose **Sandbox** on page 1 of the PDF. For the twelve C3 and Wolfram lessons open the [Sandbox index](instructions.md#sandbox-publications) on page 261. Both routes start with a temporary Windows 11 desktop without developer tools or Microsoft Store. The guest builds C3 lessons and runs the supplied WolframScript publications. Generating a new Wolfram publication requires a licensed Wolfram installation. Keep the manual on the physical computer and record your results before closing Sandbox.
 
 A Kelvin wave is a travelling disturbance confined near a coast or the equator by rotation and a pressure difference. These experiments follow what changes when the water has layers, the wave becomes large, or the surrounding fluid exchanges energy with the wave.
 

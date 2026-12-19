@@ -2,7 +2,7 @@
 
 **Six lessons in rustSolveIt and JupyterLab**
 
-**Choose the project language.** The original lessons use Rust with Python for JupyterLab. For the other twelve projects, open the [C3 and WolframScript table](#windows-11-lessons-built-with-c3-or-wolframscript). All three versions use the posim kernel for notebook calculations.
+**Choose the project language.** The original lessons use Rust with Python for JupyterLab. For the other twelve projects, open the [C3 and WolframScript table](#windows-11-lessons-built-with-c3-or-wolframscript). For a clean Windows Sandbox, open the [C3 and published Wolfram lessons](#sandbox-publications). All three versions use the posim kernel for notebook calculations.
 
 Start with a web browser and this manual. You can read it before installing anything. Choose one lesson and one operating system. Each procedure includes its own installation, build commands, browser steps, expected results, verification and instructions for returning later.
 
@@ -7791,6 +7791,8 @@ Confirm you have recorded everything you need outside the guest. Close the Windo
 
 ## Windows 11 lessons built with C3 or WolframScript
 
+[For a temporary Windows Sandbox without developer tools, use the new index on page 261.](#sandbox-publications)
+
 Choose one column and one lesson. Each seven-page procedure starts from installation, uses a separate project folder and ends with the expected answers, media checks and instructions for reopening. Use the Rust and Python procedures in the first table for the original projects.
 
 | Lesson | C3 with CMake | WolframScript |
@@ -7934,7 +7936,7 @@ Install the Windows x64 edition of **CMake** in `C:\Program Files\CMake`. CMake 
 
 <https://cmake.org/download/>
 
-Use the Windows x64 release of **C3**, the programming language for this project. Extract the complete compiler package into `.c3` under your Windows home folder. The tested version is 0.8.7. Keep `c3c.exe`, `lib` and `c3c_rt` directly inside `.c3`.
+Use the Windows x64 release of **C3**, the programming language for this project. Choose `c3-windows.zip` for x64. Extract the complete compiler package into `.c3` under your Windows home folder. The tested version is 0.8.7. Keep `c3c.exe`, `lib` and `c3c_rt` directly inside `.c3`.
 
 <https://github.com/c3lang/c3c/releases>
 
@@ -8522,7 +8524,7 @@ Install the Windows x64 edition of **CMake** in `C:\Program Files\CMake`. CMake 
 
 <https://cmake.org/download/>
 
-Use the Windows x64 release of **C3**, the programming language for this project. Extract the complete compiler package into `.c3` under your Windows home folder. The tested version is 0.8.7. Keep `c3c.exe`, `lib` and `c3c_rt` directly inside `.c3`.
+Use the Windows x64 release of **C3**, the programming language for this project. Choose `c3-windows.zip` for x64. Extract the complete compiler package into `.c3` under your Windows home folder. The tested version is 0.8.7. Keep `c3c.exe`, `lib` and `c3c_rt` directly inside `.c3`.
 
 <https://github.com/c3lang/c3c/releases>
 
@@ -9110,7 +9112,7 @@ Install the Windows x64 edition of **CMake** in `C:\Program Files\CMake`. CMake 
 
 <https://cmake.org/download/>
 
-Use the Windows x64 release of **C3**, the programming language for this project. Extract the complete compiler package into `.c3` under your Windows home folder. The tested version is 0.8.7. Keep `c3c.exe`, `lib` and `c3c_rt` directly inside `.c3`.
+Use the Windows x64 release of **C3**, the programming language for this project. Choose `c3-windows.zip` for x64. Extract the complete compiler package into `.c3` under your Windows home folder. The tested version is 0.8.7. Keep `c3c.exe`, `lib` and `c3c_rt` directly inside `.c3`.
 
 <https://github.com/c3lang/c3c/releases>
 
@@ -9698,7 +9700,7 @@ Install the Windows x64 edition of **CMake** in `C:\Program Files\CMake`. CMake 
 
 <https://cmake.org/download/>
 
-Use the Windows x64 release of **C3**, the programming language for this project. Extract the complete compiler package into `.c3` under your Windows home folder. The tested version is 0.8.7. Keep `c3c.exe`, `lib` and `c3c_rt` directly inside `.c3`.
+Use the Windows x64 release of **C3**, the programming language for this project. Choose `c3-windows.zip` for x64. Extract the complete compiler package into `.c3` under your Windows home folder. The tested version is 0.8.7. Keep `c3c.exe`, `lib` and `c3c_rt` directly inside `.c3`.
 
 <https://github.com/c3lang/c3c/releases>
 
@@ -10294,7 +10296,7 @@ Install the Windows x64 edition of **CMake** in `C:\Program Files\CMake`. CMake 
 
 <https://cmake.org/download/>
 
-Use the Windows x64 release of **C3**, the programming language for this project. Extract the complete compiler package into `.c3` under your Windows home folder. The tested version is 0.8.7. Keep `c3c.exe`, `lib` and `c3c_rt` directly inside `.c3`.
+Use the Windows x64 release of **C3**, the programming language for this project. Choose `c3-windows.zip` for x64. Extract the complete compiler package into `.c3` under your Windows home folder. The tested version is 0.8.7. Keep `c3c.exe`, `lib` and `c3c_rt` directly inside `.c3`.
 
 <https://github.com/c3lang/c3c/releases>
 
@@ -10882,7 +10884,7 @@ Install the Windows x64 edition of **CMake** in `C:\Program Files\CMake`. CMake 
 
 <https://cmake.org/download/>
 
-Use the Windows x64 release of **C3**, the programming language for this project. Extract the complete compiler package into `.c3` under your Windows home folder. The tested version is 0.8.7. Keep `c3c.exe`, `lib` and `c3c_rt` directly inside `.c3`.
+Use the Windows x64 release of **C3**, the programming language for this project. Choose `c3-windows.zip` for x64. Extract the complete compiler package into `.c3` under your Windows home folder. The tested version is 0.8.7. Keep `c3c.exe`, `lib` and `c3c_rt` directly inside `.c3`.
 
 <https://github.com/c3lang/c3c/releases>
 
@@ -11347,3 +11349,7268 @@ $project = '.\wolfram-06-fjords-lakes'
 Confirm the current folder contains the whole repository. If linking fails, use Visual Studio Installer to check the C++ tools and Windows SDK. If a video is missing, verify that `ffmpeg -version` and `ffprobe -version` work. Keep figures, graphs and videos beside the notebook in their folders.
 
 > If answers differ, preserve a copy with **File > Save Notebook As**. Check the kernel, run all cells in order with the original inputs and save. For a research record keep the two Git revisions, program versions, inputs, outputs and the comparison report. Edited inputs do not redraw the published illustrations.
+
+<a id="sandbox-publications"></a>
+
+## C3 and published Wolfram lessons in Windows Sandbox
+
+Choose a single column and one lesson. Each procedure starts from an empty Windows Sandbox and includes its own installation steps.
+
+| Lesson | C3 | Published by WolframScript |
+|---|---|---|
+| 01 Shallow water | [Pages 262 to 274](#box01C) | [Pages 275 to 287](#box01W) |
+| 02 Two ocean layers | [Pages 288 to 300](#box02C) | [Pages 301 to 313](#box02W) |
+| 03 A rotating channel | [Pages 314 to 326](#box03C) | [Pages 327 to 339](#box03W) |
+| 04 Equatorial waves | [Pages 340 to 352](#box04C) | [Pages 353 to 365](#box04W) |
+| 05 Warming and rainfall | [Pages 366 to 378](#box05C) | [Pages 379 to 391](#box05W) |
+| 06 Fjords and lakes | [Pages 392 to 404](#box06C) | [Pages 405 to 417](#box06W) |
+
+##### What runs on each computer
+
+A notebook contains text and calculation instructions. A publisher prepares the notebook, tables and media. The calculator is the program that actually evaluates the instructions when you run a cell. Both columns use a copy of the posim calculator compiled inside Sandbox.
+
+**C3**  Install CMake and C3 in the guest. Compile and link the publisher there, generate the lesson and run the notebook in JupyterLab.
+
+**WolframScript**  A licensed computer has already generated each publication. In the guest, extract the supplied lesson, run its calculations in JupyterLab and use the C3 model to check the media. This procedure requires no guest Wolfram installation and does not test Wolfram activation.
+
+> Keep the Sandbox open until you have saved your observations outside it. The host keeps its own files. Closing Sandbox discards the temporary desktop and its contents.
+
+<a id="box01C"></a>
+
+### 01 Shallow water in Sandbox with C3 and CMake
+
+#### Part 1 of 13. Start with an empty Windows desktop
+
+**Pressure, mass conservation and a coastal Kelvin wave.**  How do water depth and distance from shore affect the speed and height of a coastal wave?
+
+**Your file**  `c3-01-shallow-water/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+
+##### 1. Prepare the physical computer
+
+**Windows Sandbox** creates a temporary Windows computer called the **guest**. The actual computer is the **host**. Closing Sandbox discards the guest, including the installations, notebook and saved results. Use this procedure for a trial. Keep this manual open on the host.
+
+Use 64-bit Windows 11 Pro, Enterprise or Education on an Intel or AMD x64 processor. Open **Settings > System > About** to check. Allow an internet connection and space for several gigabytes of downloads and builds. For this example we recommend 32 GB of memory on the host so the guest can use 16 GB.
+
+Press **Ctrl+Shift+Esc**. In Task Manager select **Performance > CPU**. Check **Virtualization** is enabled. This processor feature lets a guest run. If disabled, ask the computer administrator to enable it. Save work before changing Windows features.
+
+On the host, search Start for **Turn Windows features on or off**. If **Windows Sandbox** is unchecked, select it, click **OK**, approve installation and restart if prompted. A missing option or a restriction set by your organization requires the administrator's help.
+
+##### Create the launch file on the host
+
+Open Notepad. Enter these lines in a new document. They select software graphics, 16 GB of memory and no microphone or camera. Networking stays on. No host folder is shared. Only copy the commands you intend to run.
+
+```xml
+<Configuration>
+  <VGpu>Disable</VGpu>
+  <MemoryInMB>16384</MemoryInMB>
+  <AudioInput>Disable</AudioInput>
+  <VideoInput>Disable</VideoInput>
+</Configuration>
+```
+
+Select **File > Save As**, select Desktop and **All files**, name it `KelvinC01.wsb` and save. Double-click that file on the host. Approve the Sandbox launch if asked. Wait for the second desktop. If you see text in Notepad instead, check that the file name ends in `.wsb` without `.txt`.
+
+> **Inside the guest**  Open Start there, type **Windows PowerShell** and select **Run as administrator**. Approve if asked. This is the built-in command window. You do not need PowerShell 7. Keep this window open. Enter one command per line and wait for each prompt. Stop on errors. All remaining work takes place inside Sandbox.
+
+#### Part 2 of 13. Install Git and the Microsoft build tools
+
+##### 2. Check the guest and download Git
+
+The account name must be **WDAGUtilityAccount**. If a different name appears, stop and check which desktop you are using. Create an empty folder in the guest. The command `curl.exe` downloads files. A **digital signature** lets Windows check their publisher and whether the signed contents have changed.
+
+```powershell
+whoami
+```
+
+Look for the account name after the backslash. Continue only in the guest.
+
+```powershell
+New-Item -ItemType Directory C:\tools
+Set-Location C:\tools
+$base = 'https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2'
+curl.exe -fL --retry 3 -o gitsetup.exe "$base/Git-2.56.1.2-64-bit.exe"
+$sig = Get-AuthenticodeSignature .\gitsetup.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Require **Valid** and **Johannes Schindelin** before running the installer. Git downloads projects with their revision histories. These settings select the default installation without a series of dialogs.
+
+```powershell
+$opt = '/VERYSILENT /NORESTART /SP- /SUPPRESSMSGBOXES'
+$p = Start-Process .\gitsetup.exe -ArgumentList $opt -Wait -PassThru
+$p.ExitCode
+$env:Path = "C:\Program Files\Git\cmd;$env:Path"
+git --version
+```
+
+Expect exit code **0**, meaning success, and Git version **2.56.1.windows.2**. The **Path** setting lists the folders where this command window looks for programs.
+
+##### Install the x64 Microsoft Visual C++ tools
+
+A **compiler** translates program text to machine instructions. A **linker** joins compiled parts into a program. Microsoft Visual C++ (MSVC) supplies the linker and libraries here. The next commands download Microsoft's Build Tools installer. Require **Valid** and **Microsoft Corporation**.
+
+```powershell
+$base = 'https://download.visualstudio.microsoft.com/download/pr'
+$id = '9c7f87fc-cb71-46b9-8031-d25fdb20ff5a'
+$key = 'dea6ceb162acfebec31d8e3b64f9e6b03dd7383cc43352061ea8d55217a71129'
+curl.exe -fL --retry 3 -o vs_BuildTools.exe "$base/$id/$key/vs_BuildTools.exe"
+$sig = Get-AuthenticodeSignature .\vs_BuildTools.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Read the Build Tools license at the following address. Proceed only if you accept the applicable terms.
+
+https://visualstudio.microsoft.com/license-terms/
+
+```powershell
+$opt = '--quiet --wait --norestart --installPath C:\VS'
+$opt += ' --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64'
+$p = Start-Process .\vs_BuildTools.exe -ArgumentList $opt -Wait -PassThru
+$p.ExitCode
+```
+
+> Allow tens of minutes. A quiet installer can spend several minutes on one file. Wait for **0**. If a restart is required, stop. Closing and relaunching Sandbox loses the installation.
+
+#### Part 3 of 13. Supply the Windows libraries
+
+##### Install the Windows software development kit (SDK) files
+
+A **library** supplies routines for other programs. **Headers** describe how to use them. **NuGet** downloads Microsoft packages containing the SDK libraries and headers. Check the NuGet program first. Require **Valid** and **Microsoft Corporation**.
+
+```powershell
+Set-Location C:\tools
+$url = 'https://dist.nuget.org/win-x86-commandline/latest/nuget.exe'
+curl.exe -fL --retry 3 -o nuget.exe $url
+$sig = Get-AuthenticodeSignature .\nuget.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Install both matching packages. Expect a count of **2**. Each signature check must succeed. After either check, `$LASTEXITCODE` should be **0**.
+
+```powershell
+$name = 'Microsoft.Windows.SDK.CPP.x64'
+$feed = 'https://api.nuget.org/v3/index.json'
+.\nuget.exe install $name -Version 10.0.26100.9457 -Source $feed -OutputDirectory sdk
+$pkg = Get-ChildItem .\sdk -Recurse -Filter *.nupkg
+$pkg.Count
+.\nuget.exe verify -Signatures $pkg[0].FullName
+$LASTEXITCODE
+.\nuget.exe verify -Signatures $pkg[1].FullName
+$LASTEXITCODE
+```
+
+##### Tell this window where to find the linker and libraries
+
+These settings select the installed MSVC version, the x64 tools and the two SDK packages. The final setting tells the Rust build program exactly which linker to use.
+
+```powershell
+$tools = 'C:\VS\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt'
+$ver = (Get-Content $tools -Raw).Trim()
+$vc = "C:\VS\VC\Tools\MSVC\$ver"
+$bin = "$vc\bin\Hostx64\x64"
+$kit = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c'
+$inc = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0'
+$env:Path = "$bin;$env:Path"
+$env:LIB = "$vc\lib\x64;$kit\ucrt\x64;$kit\um\x64"
+$env:INCLUDE = "$vc\include;$inc\ucrt;$inc\shared;$inc\um;$inc\winrt"
+$env:VCINSTALLDIR = 'C:\VS\VC\'
+$env:VCToolsInstallDir = "$vc\"
+$env:VSCMD_ARG_TGT_ARCH = 'x64'
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = "$bin\link.exe"
+$link = "$bin\link.exe"
+(Get-AuthenticodeSignature $link).Status
+Test-Path "$kit\um\x64\kernel32.lib"
+Test-Path "$kit\ucrt\x64\ucrt.lib"
+Test-Path "$vc\lib\x64\libcmt.lib"
+```
+
+> Require **Valid** and three **True** results. Keep this PowerShell window open so it retains the settings.
+
+#### Part 4 of 13. Install Python and Rust
+
+##### Check that the installer finished
+
+The program **vswhere** lists installed Microsoft build tools. Expect `C:\VS`. An empty response means the installation is unavailable. Stop in that case.
+
+```powershell
+$vs = 'C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe'
+$need = 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64'
+& $vs -products '*' -requires $need -property installationPath
+```
+
+##### 3. Install Python without Microsoft Store
+
+Stay in the same guest PowerShell window. The **Python install manager** installs versions of Python. Windows can register its downloaded application package, an **MSIX** file, directly. A double-click may fail in a clean guest because App Installer is missing.
+
+A **SHA-256 hash** is a 64-character fingerprint computed from the bytes in a file. Compare each printed fingerprint with the line below it. Ignore letter case. If any character differs, stop before running that installer.
+
+```powershell
+Set-Location C:\tools
+$url = 'https://www.python.org/ftp/python/pymanager/python-manager-26.5.msix'
+curl.exe -fL --retry 3 -o python-manager.msix $url
+(Get-FileHash .\python-manager.msix).Hash
+```
+
+```text
+D2C237955A362FE6176680F577D0E8BC11FCA75D55CF7905DA6BEA2393139418
+```
+
+Register the package for this guest account. Add the folder containing its commands to the search path. Install Python 3.14 and require a version beginning with **Python 3.14**.
+
+```powershell
+Add-AppxPackage -Path C:\tools\python-manager.msix
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:Path"
+py install 3.14
+py -3.14 --version
+```
+
+##### Install the Microsoft target for Rust
+
+**Rust** is the language used for the calculator and lesson program. A **target** specifies the processor and operating system for the built program and the tools used to link it. **rustup** manages Rust installations. **Cargo** builds and tests Rust programs.
+
+```powershell
+$site = 'https://static.rust-lang.org/rustup/archive/1.29.4/x86_64-pc-windows-msvc'
+curl.exe -fL --retry 3 -o rustup-init.exe "$site/rustup-init.exe"
+(Get-FileHash .\rustup-init.exe).Hash
+```
+
+```text
+0DC87B5146CAE6CC2F7DD73BA0C44D5937CDBB50B3937D6A5BB3B9A8F303876B
+```
+
+After the fingerprint matches, install the stable Rust tools for 64-bit Windows with the MSVC linker. The option `-y` uses the supplied settings without a dialog.
+
+```powershell
+.\rustup-init.exe -y --default-host x86_64-pc-windows-msvc --default-toolchain stable-msvc
+$env:Path = "$HOME\.cargo\bin;$env:Path"
+```
+
+> The Rust installer may warn about missing prerequisites when the Windows libraries were installed separately. Require a successful installation. The test program below must compile, link and run in this same window before you build the calculator.
+
+#### Part 5 of 13. Install the two movie tools
+
+##### 4. Choose exactly one method in the guest
+
+**FFmpeg** reads and decodes video frames. **ffprobe** reports file details. The full Windows package contains both. Method B installs the Windows package manager and was used in this test. Method A works without that manager.
+
+##### A. Download the full ZIP archive
+
+A **ZIP archive** is a file containing compressed files. The address `https://gyan.dev` returns a web page. Saving that page as `ffmpeg.zip` gives an invalid archive. Use the file address below. In a new guest the temporary file and destination folder must both be absent. Stop if either test says **True**.
+
+```powershell
+$zip = "$env:TEMP\ffmpeg.zip"
+$dest = "$env:LOCALAPPDATA\Programs\ffmpeg"
+Test-Path $zip
+Test-Path $dest
+$ProgressPreference = 'SilentlyContinue'
+$base = 'https://github.com/GyanD/codexffmpeg/releases/download/9.1'
+$url = "$base/ffmpeg-9.1-full_build.zip"
+Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $zip
+(Get-FileHash -LiteralPath $zip).Hash
+```
+
+Require this SHA-256 fingerprint before extracting. Wait for extraction to finish without an error before removing the temporary copy. The last line selects the extracted programs for this window.
+
+```text
+F9A83BE8F97B8989A223A15E4AF234ACCD0842BACF7C126AF5A3AAE759785E48
+```
+
+```powershell
+Expand-Archive -Path $zip -DestinationPath $dest -Force
+Remove-Item -LiteralPath $zip
+$binFF = "$env:LOCALAPPDATA\Programs\ffmpeg\ffmpeg-9.1-full_build\bin"
+$env:Path = "$binFF;$env:Path"
+```
+
+Method A is complete. Skip method B. Continue with the tool checks on the next page.
+
+##### B. Alternative using WinGet
+
+**WinGet** is Microsoft's package manager. In the guest administrator window, these lines allow locally installed PowerShell modules for this process, install Microsoft's WinGet module from PowerShell Gallery and repair App Installer for the guest. Require `RemoteSigned` and a WinGet version. If policy blocks this, use method A.
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned -Force
+Get-ExecutionPolicy
+$ProgressPreference = 'SilentlyContinue'
+Install-PackageProvider -Name NuGet -Force
+$module = 'Microsoft.WinGet.Client'
+Install-Module $module -Repository PSGallery -Scope CurrentUser -Force
+Repair-WinGetPackageManager -AllUsers
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:Path"
+winget --version
+winget install --id Gyan.FFmpeg --exact --source winget
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WinGet\Links;$env:Path"
+```
+
+> The option `--exact` requires an exact match. Selecting the `winget` source avoids a separate Microsoft Store agreement prompt. Require successful installation.
+
+#### Part 6 of 13. Verify the tools and obtain the lesson
+
+##### Check both movie programs and the Rust installation
+
+Continue after either movie installation method. Expect version information from both movie programs. For method A both should identify the full build of version 9.1. A later WinGet release may report a different version. Stop if either program is missing.
+
+```powershell
+ffmpeg -version
+ffprobe -version
+rustup toolchain install stable-x86_64-pc-windows-msvc
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+rustc -vV
+cargo --version
+```
+
+Require `host: x86_64-pc-windows-msvc` from the Rust compiler and a version number for Cargo. The tool selection applies to this window.
+
+##### 5. Download the project
+
+`$HOME` is your personal folder. Use a new folder named `KelvinC01` so that your other notebooks stay separate. If it already exists, choose a fresh name and substitute it everywhere in this procedure. Git calls this download a **clone**.
+
+```powershell
+Set-Location "$HOME"
+git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinC01
+Set-Location KelvinC01
+git rev-parse HEAD
+```
+
+Record the long identifier. It identifies the exact project revision for your experiment. Keep all numbered folders and the shared `support` folder together.
+
+##### 6. Check the processor before using the calculator
+
+The Windows calculator needs fused multiply-add, a processor operation that multiplies and adds with one rounding. The first line compiles a small Rust test. The second runs it. Stop if it prints `false`. Use a processor that prints `true`.
+
+```powershell
+'fn main(){println!("{}",std::is_x86_feature_detected!("fma"))}' | rustc - -o fma.exe
+.\fma.exe
+```
+
+> Keep the guest running and use this same PowerShell window. The compiler must find Microsoft's linker and all three libraries. A message about `link.exe` or a missing `.lib` file is a build failure even if Rust installed successfully.
+
+#### Part 7 of 13. Prepare JupyterLab and build posim
+
+##### 7. Install JupyterLab for this copy
+
+A **virtual environment** keeps Python packages in a private folder named `.venv`. The second command selects it for this window. Keep it open until shutdown. Check that the printed Python location includes `KelvinC01\.venv`. The package installer, pip, adds JupyterLab, the kernel support package and the notebook execution tool.
+
+```powershell
+py -3.14 -m venv .venv
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+python -c "import sys; print(sys.executable)"
+python -m pip install jupyterlab ipykernel nbconvert
+python -m pip check
+python -m jupyterlab --version
+```
+
+Expect **No broken requirements found** and a version number. Python runs these packages directly. There is no separate Python compilation step.
+
+##### 8. Build the correct rustSolveIt version
+
+The first two lines download this computer's calculator source into `.upstream`, a separate folder inside your project. Git selects the required folders and the exact tested revision. Run Cargo inside that directory so it reads the required Windows processor settings.
+
+```powershell
+$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+git clone --filter=blob:none --no-checkout "$repo" .upstream
+Set-Location .upstream
+git sparse-checkout set .cargo posim quantum physical_object
+git sparse-checkout add special_functions sundials_rs vendor jupyter
+git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+git rev-parse HEAD
+cargo build --release --locked -p posim
+Set-Location ..
+```
+
+Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+
+> You have compiled the calculator. You will now install the C3 compiler and CMake to create the notebook and its illustrations in the guest. Keep the same PowerShell window open.
+
+#### Part 8 of 13. Install CMake and C3
+
+##### 9. Download the Windows x64 packages
+
+CMake reads the build rules. C3 is the language used for the independent calculation and image checks. These commands install the same versions in each new guest. Work inside the guest administrator window.
+
+```powershell
+Set-Location C:\tools
+$base = 'https://github.com/Kitware/CMake/releases/download/v4.1.2'
+$file = 'cmake-4.1.2-windows-x86_64.zip'
+curl.exe -fL --retry 3 -o $file "$base/$file"
+(Get-FileHash $file).Hash
+```
+
+Stop unless the CMake archive has this SHA-256 fingerprint.
+
+```text
+82730741149681597510A4BC7095DA1460B472DAC24EAF9C23AD7440F47753AB
+```
+
+```powershell
+Expand-Archive -LiteralPath $file -DestinationPath .\cmake-distribution
+$dir = '.\cmake-distribution\cmake-4.1.2-windows-x86_64'
+Copy-Item -LiteralPath $dir -Destination 'C:\Program Files\CMake' -Recurse
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+& $cm --version
+```
+
+Expect CMake 4.1.2. The next download is `c3-windows.zip` for Intel or AMD x64. Files labelled `aarch64` are for Arm processors.
+
+```powershell
+$base = 'https://github.com/c3lang/c3c/releases/download/v0.8.7'
+curl.exe -fL --retry 3 -o c3-x64.zip "$base/c3-windows.zip"
+(Get-FileHash .\c3-x64.zip).Hash
+```
+
+Stop unless the C3 archive has this SHA-256 fingerprint.
+
+```text
+E468785A513925577FAA07B34856E3AEA0CEE7021820AB4F35B220C98722EC63
+```
+
+```powershell
+Expand-Archive -LiteralPath .\c3-x64.zip -DestinationPath .\c3-x64
+$compiler = Get-ChildItem .\c3-x64 -Recurse -File -Filter c3c.exe
+$dir = $compiler.Directory.FullName
+Get-Item "$dir\lib","$dir\c3c_rt"
+Copy-Item -LiteralPath $dir -Destination "$HOME\.c3" -Recurse
+& "$HOME\.c3\c3c.exe" --version
+```
+
+> Expect both directories, C3 version 0.8.7 and the target `x86_64-pc-windows-msvc`. The copy command assumes a new guest with no existing `.c3` folder. Install the tools only once per guest.
+
+#### Part 9 of 13. Prepare this lesson
+
+##### 10. Confirm the working folder and the tools
+
+Stay in PowerShell. A variable starting with `$` stores a value for this window. The `&` sign starts the program named by the following path. Run one line at a time. Stop if a command reports an error.
+
+```powershell
+Set-Location "$HOME\KelvinC01"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\c3-01-shallow-water'
+& $cm --version
+& "$HOME\.c3\c3c.exe" --version
+Get-Item "$HOME\.c3\lib","$HOME\.c3\c3c_rt"
+Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe
+```
+
+Expect the CMake and C3 versions and the listed files or directories. Here `-P` runs a CMake script. The compiler uses its installed library and built-in linker. The following command only builds the program. It requires no Ninja installation.
+
+```powershell
+& $cm -P "$project\CMakeLists.txt"
+if ($LASTEXITCODE) { throw 'CMake build failed' }
+Get-Item "$project\build\kelvin.exe"
+```
+
+Expect `kelvin.exe`. The option `-DRUN=` followed by an action instructs CMake to run that action after linking. Put the option before `-P`. A missing option builds only. An empty value starts the program with no arguments.
+
+##### 11. Check the model and create the notebook
+
+`tables` compares five calculated tables. `check` verifies the original saved results. `execute` runs new calculations. `media` checks the original artwork and movies. Require 14 replies and 6 numerical comparisons in the execution report.
+
+```powershell
+& $cm '-DRUN=tables' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=check' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=execute' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=media' -P "$project\CMakeLists.txt"
+```
+
+The `build` action replaces the generated notebook and media. Save any existing work separately first. `media-built` checks the new plots and every frame in the new movies.
+
+```powershell
+& $cm '-DRUN=build' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=media-built' -P "$project\CMakeLists.txt"
+Get-Item "$project\build\lesson.ipynb"
+```
+
+> Expect two 96-frame reports and a notebook in this project’s `build` folder. A failed comparison or a missing file must be resolved before opening JupyterLab.
+
+#### Part 10 of 13. Open JupyterLab and run every cell
+
+##### 12. Start the server
+
+A **server** sends the notebook to your browser. Start it from the same PowerShell window and keep the window open. The launcher connects the local calculator to this particular JupyterLab session.
+
+```powershell
+& $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
+```
+
+Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
+
+`%USERPROFILE%\KelvinC01\c3-01-shallow-water\build\jupyter\runtime`
+
+Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
+
+Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
+
+The heading should end in `01-shallow-water`. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.
+
+##### 13. Confirm the calculation language
+
+Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though C3 produced the document.
+
+> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+
+##### 14. Produce new answers
+
+Use the fresh copy just built for this test. Click inside the notebook. Select **Edit > Clear Outputs of All Cells** and then **File > Save Notebook**. Confirm the old answers disappear. Preserve your own work separately before clearing any results.
+
+Choose **Run > Run All Cells**. A star indicates pending work. Wait until the status returns to **Idle**. On the first run, look for 3 code cells numbered 1 through 3 and 14 replies. Select **File > Save Notebook** and wait for saving to finish.
+
+To run one cell at a time, select it and press **Shift+Enter**. Work in order. To recover from an interruption, choose **Kernel > Restart Kernel and Run All Cells**. Save again.
+
+#### Part 11 of 13. Check the answers and the illustrations
+
+##### 15. Read the results in order
+
+Look for **14 replies** across 3 code cells. `let` stores a value and `def` defines a function. Messages ending in `set` or containing `defined` confirm these operations. They count as replies. The 6 numbers below omit those messages and are rounded to six significant digits. For example, the ending `e-05` means multiply by 0.00001.
+
+**Cell 1 / 9 replies**  Speed in metres per second, offshore decay distance in kilometres and period in hours.
+
+`19.8091  198.091  5.6091`
+
+**Cell 2 / 4 replies**  Crest height one decay distance offshore in metres, then alongshore velocity at the coastal crest in metres per second.
+
+`0.0735759  0.0990454`
+
+**Cell 3 / 1 reply**  Fraction of the energy inside one decay distance from shore. Multiply by 100 for a percentage.
+
+`0.864665`
+
+> One decay distance is where crest height has fallen to about 37 percent of its coastal value. About 86.47 percent of the total energy lies between the coast and that distance.
+
+##### 16. Inspect five pictures and play two videos
+
+**Diagrams**  Compare two water columns at the same elevation. Then identify the pressure forces on a small volume of water and its weight.
+
+**First graph and colour map**  Energy per unit area decreases more rapidly offshore than crest height when both are divided by their coastal values. In the map, locate the crest 400 kilometres along the coast.
+
+**Map video**  Follow the crest towards 800 kilometres over 5.609 simulated hours.
+
+**Second graph and comparison video**  Compare heights 100 kilometres offshore. A depth of 40 metres gives twice the speed obtained at 10 metres.
+
+Press the triangle on each player. Let each run from 0:00 to 0:08. The time printed inside each picture belongs to the model. If a player is blank, open the two files below directly in Edge from File Explorer. The paths start in the generated build folder.
+
+```text
+videos/wave.webm
+videos/profiles.webm
+```
+
+For a missing image, look in `figures` for `geometry.png`, `balance.png` and `field.png` and in `graphs` for `comparison.png` and `profiles.png`. Moving just the notebook breaks the paths to these files.
+
+Students can start with **High-school treatment**. For the mathematical assumptions, derivations and limits, read **Expert treatment**. Both lead to the same **Worked calculations**.
+
+#### Part 12 of 13. Save and verify the experiment
+
+##### 17. Save and shut down
+
+Choose **File > Save Notebook**. Wait for the unsaved indicator to disappear. Select **File > Shut Down** and confirm. Wait for the PowerShell prompt. Closing the browser tab alone leaves the server running.
+
+##### 18. Verify your saved notebook
+
+Run this command at the repository root in the same window. It checks the file you saved, the other 17 generated files and the properties of both videos. It leaves the saved copy unchanged.
+
+```powershell
+$check = '.\support\verification\c3-wolfram\Verify.cmake'
+& $cm "-DPROJECT=c3-01-shallow-water" -P $check
+if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+```
+
+Expect **PASS c3 01-shallow-water including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
+
+Repeat the scientific checks on the generated media if necessary. They test both curves and decode every frame in each eight-second video.
+
+```powershell
+& $cm '-DRUN=media-built' -P "$project\CMakeLists.txt"
+```
+
+##### Record the experiment before closing Sandbox
+
+Compare the saved answers with the printed numerical results. If they differ, keep a separate copy, confirm the kernel, check the inputs and run the cells in order. A change to a cell does not redraw the published images.
+
+```powershell
+git rev-parse HEAD
+git -C .upstream rev-parse HEAD
+Get-Content "$project\build\verification\comparisons.csv"
+```
+
+> Record both Git identifiers, versions, inputs, results and messages outside the guest. For example, use the Snipping Tool on the host to record the visible results. A save inside Sandbox lasts only until you close Sandbox. Keep the guest open to try the next step.
+
+#### Part 13 of 13. Return within the same Sandbox session
+
+##### 19. Restore the search paths in a new command window
+
+After the server has stopped, open Start inside the same guest, type **Windows PowerShell** and open it under the same account. Each window has its own search paths. Enter these lines one at a time. They make Git, Python, Rust, the movie programs and Microsoft's build tools available again.
+
+```powershell
+$apps = "$env:LOCALAPPDATA\Microsoft"
+$env:Path = "$apps\WindowsApps;$apps\WinGet\Links;C:\Program Files\Git\cmd;$env:Path"
+$env:Path = "$HOME\.cargo\bin;$env:Path"
+$binFF = "$env:LOCALAPPDATA\Programs\ffmpeg\ffmpeg-9.1-full_build\bin"
+if (Test-Path $binFF) { $env:Path = "$binFF;$env:Path" }
+$tools = 'C:\VS\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt'
+$ver = (Get-Content $tools -Raw).Trim()
+$vc = "C:\VS\VC\Tools\MSVC\$ver"
+$bin = "$vc\bin\Hostx64\x64"
+$kit = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c'
+$inc = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0'
+$env:Path = "$bin;$env:Path"
+$env:LIB = "$vc\lib\x64;$kit\ucrt\x64;$kit\um\x64"
+$env:INCLUDE = "$vc\include;$inc\ucrt;$inc\shared;$inc\um;$inc\winrt"
+$env:VCINSTALLDIR = 'C:\VS\VC\'
+$env:VCToolsInstallDir = "$vc\"
+$env:VSCMD_ARG_TGT_ARCH = 'x64'
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = "$bin\link.exe"
+$link = "$bin\link.exe"
+(Get-AuthenticodeSignature $link).Status
+Test-Path "$kit\um\x64\kernel32.lib"
+Test-Path "$kit\ucrt\x64\ucrt.lib"
+Test-Path "$vc\lib\x64\libcmt.lib"
+```
+
+Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+
+##### Open the existing notebook
+
+```powershell
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+Set-Location "$HOME\KelvinC01"
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\c3-01-shallow-water'
+& $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
+```
+
+Confirm that the last saved answer is still present. Select **File > Shut Down** and confirm. Wait for PowerShell. Close Sandbox only when you have recorded everything you need outside it. Closing it discards the guest.
+
+<a id="box01W"></a>
+
+### 01 Shallow water in Sandbox with a Wolfram publication
+
+#### Part 1 of 13. Start with an empty Windows desktop
+
+**Pressure, mass conservation and a coastal Kelvin wave.**  How do water depth and distance from shore affect the speed and height of a coastal wave?
+
+**Your file**  `wolfram-01-shallow-water/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+
+##### 1. Prepare the physical computer
+
+**Windows Sandbox** creates a temporary Windows computer called the **guest**. The actual computer is the **host**. Closing Sandbox discards the guest, including the installations, notebook and saved results. Use this procedure for a trial. Keep this manual open on the host.
+
+Use 64-bit Windows 11 Pro, Enterprise or Education on an Intel or AMD x64 processor. Open **Settings > System > About** to check. Allow an internet connection and space for several gigabytes of downloads and builds. For this example we recommend 32 GB of memory on the host so the guest can use 16 GB.
+
+Press **Ctrl+Shift+Esc**. In Task Manager select **Performance > CPU**. Check **Virtualization** is enabled. This processor feature lets a guest run. If disabled, ask the computer administrator to enable it. Save work before changing Windows features.
+
+On the host, search Start for **Turn Windows features on or off**. If **Windows Sandbox** is unchecked, select it, click **OK**, approve installation and restart if prompted. A missing option or a restriction set by your organization requires the administrator's help.
+
+##### Create the launch file on the host
+
+Open Notepad. Enter these lines in a new document. They select software graphics, 16 GB of memory and no microphone or camera. Networking stays on. No host folder is shared. Only copy the commands you intend to run.
+
+```xml
+<Configuration>
+  <VGpu>Disable</VGpu>
+  <MemoryInMB>16384</MemoryInMB>
+  <AudioInput>Disable</AudioInput>
+  <VideoInput>Disable</VideoInput>
+</Configuration>
+```
+
+Select **File > Save As**, select Desktop and **All files**, name it `KelvinW01.wsb` and save. Double-click that file on the host. Approve the Sandbox launch if asked. Wait for the second desktop. If you see text in Notepad instead, check that the file name ends in `.wsb` without `.txt`.
+
+> **Inside the guest**  Open Start there, type **Windows PowerShell** and select **Run as administrator**. Approve if asked. This is the built-in command window. You do not need PowerShell 7. Keep this window open. Enter one command per line and wait for each prompt. Stop on errors. All remaining work takes place inside Sandbox.
+
+#### Part 2 of 13. Install Git and the Microsoft build tools
+
+##### 2. Check the guest and download Git
+
+The account name must be **WDAGUtilityAccount**. If a different name appears, stop and check which desktop you are using. Create an empty folder in the guest. The command `curl.exe` downloads files. A **digital signature** lets Windows check their publisher and whether the signed contents have changed.
+
+```powershell
+whoami
+```
+
+Look for the account name after the backslash. Continue only in the guest.
+
+```powershell
+New-Item -ItemType Directory C:\tools
+Set-Location C:\tools
+$base = 'https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2'
+curl.exe -fL --retry 3 -o gitsetup.exe "$base/Git-2.56.1.2-64-bit.exe"
+$sig = Get-AuthenticodeSignature .\gitsetup.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Require **Valid** and **Johannes Schindelin** before running the installer. Git downloads projects with their revision histories. These settings select the default installation without a series of dialogs.
+
+```powershell
+$opt = '/VERYSILENT /NORESTART /SP- /SUPPRESSMSGBOXES'
+$p = Start-Process .\gitsetup.exe -ArgumentList $opt -Wait -PassThru
+$p.ExitCode
+$env:Path = "C:\Program Files\Git\cmd;$env:Path"
+git --version
+```
+
+Expect exit code **0**, meaning success, and Git version **2.56.1.windows.2**. The **Path** setting lists the folders where this command window looks for programs.
+
+##### Install the x64 Microsoft Visual C++ tools
+
+A **compiler** translates program text to machine instructions. A **linker** joins compiled parts into a program. Microsoft Visual C++ (MSVC) supplies the linker and libraries here. The next commands download Microsoft's Build Tools installer. Require **Valid** and **Microsoft Corporation**.
+
+```powershell
+$base = 'https://download.visualstudio.microsoft.com/download/pr'
+$id = '9c7f87fc-cb71-46b9-8031-d25fdb20ff5a'
+$key = 'dea6ceb162acfebec31d8e3b64f9e6b03dd7383cc43352061ea8d55217a71129'
+curl.exe -fL --retry 3 -o vs_BuildTools.exe "$base/$id/$key/vs_BuildTools.exe"
+$sig = Get-AuthenticodeSignature .\vs_BuildTools.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Read the Build Tools license at the following address. Proceed only if you accept the applicable terms.
+
+https://visualstudio.microsoft.com/license-terms/
+
+```powershell
+$opt = '--quiet --wait --norestart --installPath C:\VS'
+$opt += ' --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64'
+$p = Start-Process .\vs_BuildTools.exe -ArgumentList $opt -Wait -PassThru
+$p.ExitCode
+```
+
+> Allow tens of minutes. A quiet installer can spend several minutes on one file. Wait for **0**. If a restart is required, stop. Closing and relaunching Sandbox loses the installation.
+
+#### Part 3 of 13. Supply the Windows libraries
+
+##### Install the Windows software development kit (SDK) files
+
+A **library** supplies routines for other programs. **Headers** describe how to use them. **NuGet** downloads Microsoft packages containing the SDK libraries and headers. Check the NuGet program first. Require **Valid** and **Microsoft Corporation**.
+
+```powershell
+Set-Location C:\tools
+$url = 'https://dist.nuget.org/win-x86-commandline/latest/nuget.exe'
+curl.exe -fL --retry 3 -o nuget.exe $url
+$sig = Get-AuthenticodeSignature .\nuget.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Install both matching packages. Expect a count of **2**. Each signature check must succeed. After either check, `$LASTEXITCODE` should be **0**.
+
+```powershell
+$name = 'Microsoft.Windows.SDK.CPP.x64'
+$feed = 'https://api.nuget.org/v3/index.json'
+.\nuget.exe install $name -Version 10.0.26100.9457 -Source $feed -OutputDirectory sdk
+$pkg = Get-ChildItem .\sdk -Recurse -Filter *.nupkg
+$pkg.Count
+.\nuget.exe verify -Signatures $pkg[0].FullName
+$LASTEXITCODE
+.\nuget.exe verify -Signatures $pkg[1].FullName
+$LASTEXITCODE
+```
+
+##### Tell this window where to find the linker and libraries
+
+These settings select the installed MSVC version, the x64 tools and the two SDK packages. The final setting tells the Rust build program exactly which linker to use.
+
+```powershell
+$tools = 'C:\VS\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt'
+$ver = (Get-Content $tools -Raw).Trim()
+$vc = "C:\VS\VC\Tools\MSVC\$ver"
+$bin = "$vc\bin\Hostx64\x64"
+$kit = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c'
+$inc = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0'
+$env:Path = "$bin;$env:Path"
+$env:LIB = "$vc\lib\x64;$kit\ucrt\x64;$kit\um\x64"
+$env:INCLUDE = "$vc\include;$inc\ucrt;$inc\shared;$inc\um;$inc\winrt"
+$env:VCINSTALLDIR = 'C:\VS\VC\'
+$env:VCToolsInstallDir = "$vc\"
+$env:VSCMD_ARG_TGT_ARCH = 'x64'
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = "$bin\link.exe"
+$link = "$bin\link.exe"
+(Get-AuthenticodeSignature $link).Status
+Test-Path "$kit\um\x64\kernel32.lib"
+Test-Path "$kit\ucrt\x64\ucrt.lib"
+Test-Path "$vc\lib\x64\libcmt.lib"
+```
+
+> Require **Valid** and three **True** results. Keep this PowerShell window open so it retains the settings.
+
+#### Part 4 of 13. Install Python and Rust
+
+##### Check that the installer finished
+
+The program **vswhere** lists installed Microsoft build tools. Expect `C:\VS`. An empty response means the installation is unavailable. Stop in that case.
+
+```powershell
+$vs = 'C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe'
+$need = 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64'
+& $vs -products '*' -requires $need -property installationPath
+```
+
+##### 3. Install Python without Microsoft Store
+
+Stay in the same guest PowerShell window. The **Python install manager** installs versions of Python. Windows can register its downloaded application package, an **MSIX** file, directly. A double-click may fail in a clean guest because App Installer is missing.
+
+A **SHA-256 hash** is a 64-character fingerprint computed from the bytes in a file. Compare each printed fingerprint with the line below it. Ignore letter case. If any character differs, stop before running that installer.
+
+```powershell
+Set-Location C:\tools
+$url = 'https://www.python.org/ftp/python/pymanager/python-manager-26.5.msix'
+curl.exe -fL --retry 3 -o python-manager.msix $url
+(Get-FileHash .\python-manager.msix).Hash
+```
+
+```text
+D2C237955A362FE6176680F577D0E8BC11FCA75D55CF7905DA6BEA2393139418
+```
+
+Register the package for this guest account. Add the folder containing its commands to the search path. Install Python 3.14 and require a version beginning with **Python 3.14**.
+
+```powershell
+Add-AppxPackage -Path C:\tools\python-manager.msix
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:Path"
+py install 3.14
+py -3.14 --version
+```
+
+##### Install the Microsoft target for Rust
+
+**Rust** is the language used for the calculator and lesson program. A **target** specifies the processor and operating system for the built program and the tools used to link it. **rustup** manages Rust installations. **Cargo** builds and tests Rust programs.
+
+```powershell
+$site = 'https://static.rust-lang.org/rustup/archive/1.29.4/x86_64-pc-windows-msvc'
+curl.exe -fL --retry 3 -o rustup-init.exe "$site/rustup-init.exe"
+(Get-FileHash .\rustup-init.exe).Hash
+```
+
+```text
+0DC87B5146CAE6CC2F7DD73BA0C44D5937CDBB50B3937D6A5BB3B9A8F303876B
+```
+
+After the fingerprint matches, install the stable Rust tools for 64-bit Windows with the MSVC linker. The option `-y` uses the supplied settings without a dialog.
+
+```powershell
+.\rustup-init.exe -y --default-host x86_64-pc-windows-msvc --default-toolchain stable-msvc
+$env:Path = "$HOME\.cargo\bin;$env:Path"
+```
+
+> The Rust installer may warn about missing prerequisites when the Windows libraries were installed separately. Require a successful installation. The test program below must compile, link and run in this same window before you build the calculator.
+
+#### Part 5 of 13. Install the two movie tools
+
+##### 4. Choose exactly one method in the guest
+
+**FFmpeg** reads and decodes video frames. **ffprobe** reports file details. The full Windows package contains both. Method B installs the Windows package manager and was used in this test. Method A works without that manager.
+
+##### A. Download the full ZIP archive
+
+A **ZIP archive** is a file containing compressed files. The address `https://gyan.dev` returns a web page. Saving that page as `ffmpeg.zip` gives an invalid archive. Use the file address below. In a new guest the temporary file and destination folder must both be absent. Stop if either test says **True**.
+
+```powershell
+$zip = "$env:TEMP\ffmpeg.zip"
+$dest = "$env:LOCALAPPDATA\Programs\ffmpeg"
+Test-Path $zip
+Test-Path $dest
+$ProgressPreference = 'SilentlyContinue'
+$base = 'https://github.com/GyanD/codexffmpeg/releases/download/9.1'
+$url = "$base/ffmpeg-9.1-full_build.zip"
+Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $zip
+(Get-FileHash -LiteralPath $zip).Hash
+```
+
+Require this SHA-256 fingerprint before extracting. Wait for extraction to finish without an error before removing the temporary copy. The last line selects the extracted programs for this window.
+
+```text
+F9A83BE8F97B8989A223A15E4AF234ACCD0842BACF7C126AF5A3AAE759785E48
+```
+
+```powershell
+Expand-Archive -Path $zip -DestinationPath $dest -Force
+Remove-Item -LiteralPath $zip
+$binFF = "$env:LOCALAPPDATA\Programs\ffmpeg\ffmpeg-9.1-full_build\bin"
+$env:Path = "$binFF;$env:Path"
+```
+
+Method A is complete. Skip method B. Continue with the tool checks on the next page.
+
+##### B. Alternative using WinGet
+
+**WinGet** is Microsoft's package manager. In the guest administrator window, these lines allow locally installed PowerShell modules for this process, install Microsoft's WinGet module from PowerShell Gallery and repair App Installer for the guest. Require `RemoteSigned` and a WinGet version. If policy blocks this, use method A.
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned -Force
+Get-ExecutionPolicy
+$ProgressPreference = 'SilentlyContinue'
+Install-PackageProvider -Name NuGet -Force
+$module = 'Microsoft.WinGet.Client'
+Install-Module $module -Repository PSGallery -Scope CurrentUser -Force
+Repair-WinGetPackageManager -AllUsers
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:Path"
+winget --version
+winget install --id Gyan.FFmpeg --exact --source winget
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WinGet\Links;$env:Path"
+```
+
+> The option `--exact` requires an exact match. Selecting the `winget` source avoids a separate Microsoft Store agreement prompt. Require successful installation.
+
+#### Part 6 of 13. Verify the tools and obtain the lesson
+
+##### Check both movie programs and the Rust installation
+
+Continue after either movie installation method. Expect version information from both movie programs. For method A both should identify the full build of version 9.1. A later WinGet release may report a different version. Stop if either program is missing.
+
+```powershell
+ffmpeg -version
+ffprobe -version
+rustup toolchain install stable-x86_64-pc-windows-msvc
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+rustc -vV
+cargo --version
+```
+
+Require `host: x86_64-pc-windows-msvc` from the Rust compiler and a version number for Cargo. The tool selection applies to this window.
+
+##### 5. Download the project
+
+`$HOME` is your personal folder. Use a new folder named `KelvinW01` so that your other notebooks stay separate. If it already exists, choose a fresh name and substitute it everywhere in this procedure. Git calls this download a **clone**.
+
+```powershell
+Set-Location "$HOME"
+git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinW01
+Set-Location KelvinW01
+git rev-parse HEAD
+```
+
+Record the long identifier. It identifies the exact project revision for your experiment. Keep all numbered folders and the shared `support` folder together.
+
+##### 6. Check the processor before using the calculator
+
+The Windows calculator needs fused multiply-add, a processor operation that multiplies and adds with one rounding. The first line compiles a small Rust test. The second runs it. Stop if it prints `false`. Use a processor that prints `true`.
+
+```powershell
+'fn main(){println!("{}",std::is_x86_feature_detected!("fma"))}' | rustc - -o fma.exe
+.\fma.exe
+```
+
+> Keep the guest running and use this same PowerShell window. The compiler must find Microsoft's linker and all three libraries. A message about `link.exe` or a missing `.lib` file is a build failure even if Rust installed successfully.
+
+#### Part 7 of 13. Prepare JupyterLab and build posim
+
+##### 7. Install JupyterLab for this copy
+
+A **virtual environment** keeps Python packages in a private folder named `.venv`. The second command selects it for this window. Keep it open until shutdown. Check that the printed Python location includes `KelvinW01\.venv`. The package installer, pip, adds JupyterLab, the kernel support package and the notebook execution tool.
+
+```powershell
+py -3.14 -m venv .venv
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+python -c "import sys; print(sys.executable)"
+python -m pip install jupyterlab ipykernel nbconvert
+python -m pip check
+python -m jupyterlab --version
+```
+
+Expect **No broken requirements found** and a version number. Python runs these packages directly. There is no separate Python compilation step.
+
+##### 8. Build the correct rustSolveIt version
+
+The first two lines download this computer's calculator source into `.upstream`, a separate folder inside your project. Git selects the required folders and the exact tested revision. Run Cargo inside that directory so it reads the required Windows processor settings.
+
+```powershell
+$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+git clone --filter=blob:none --no-checkout "$repo" .upstream
+Set-Location .upstream
+git sparse-checkout set .cargo posim quantum physical_object
+git sparse-checkout add special_functions sundials_rs vendor jupyter
+git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+git rev-parse HEAD
+cargo build --release --locked -p posim
+Set-Location ..
+```
+
+Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+
+> This lesson was prepared by WolframScript on a licensed computer. Its tables, notebook and videos are in the project. You will use the guest calculator to run the cells and a separate C3 calculation to check the pictures. No Wolfram installation or activation is required in the guest.
+
+#### Part 8 of 13. Install CMake and C3
+
+##### 9. Download the Windows x64 packages
+
+CMake reads the build rules. C3 is the language used for the independent calculation and image checks. These commands install the same versions in each new guest. Work inside the guest administrator window.
+
+```powershell
+Set-Location C:\tools
+$base = 'https://github.com/Kitware/CMake/releases/download/v4.1.2'
+$file = 'cmake-4.1.2-windows-x86_64.zip'
+curl.exe -fL --retry 3 -o $file "$base/$file"
+(Get-FileHash $file).Hash
+```
+
+Stop unless the CMake archive has this SHA-256 fingerprint.
+
+```text
+82730741149681597510A4BC7095DA1460B472DAC24EAF9C23AD7440F47753AB
+```
+
+```powershell
+Expand-Archive -LiteralPath $file -DestinationPath .\cmake-distribution
+$dir = '.\cmake-distribution\cmake-4.1.2-windows-x86_64'
+Copy-Item -LiteralPath $dir -Destination 'C:\Program Files\CMake' -Recurse
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+& $cm --version
+```
+
+Expect CMake 4.1.2. The next download is `c3-windows.zip` for Intel or AMD x64. Files labelled `aarch64` are for Arm processors.
+
+```powershell
+$base = 'https://github.com/c3lang/c3c/releases/download/v0.8.7'
+curl.exe -fL --retry 3 -o c3-x64.zip "$base/c3-windows.zip"
+(Get-FileHash .\c3-x64.zip).Hash
+```
+
+Stop unless the C3 archive has this SHA-256 fingerprint.
+
+```text
+E468785A513925577FAA07B34856E3AEA0CEE7021820AB4F35B220C98722EC63
+```
+
+```powershell
+Expand-Archive -LiteralPath .\c3-x64.zip -DestinationPath .\c3-x64
+$compiler = Get-ChildItem .\c3-x64 -Recurse -File -Filter c3c.exe
+$dir = $compiler.Directory.FullName
+Get-Item "$dir\lib","$dir\c3c_rt"
+Copy-Item -LiteralPath $dir -Destination "$HOME\.c3" -Recurse
+& "$HOME\.c3\c3c.exe" --version
+```
+
+> Expect both directories, C3 version 0.8.7 and the target `x86_64-pc-windows-msvc`. The copy command assumes a new guest with no existing `.c3` folder. Install the tools only once per guest.
+
+#### Part 9 of 13. Prepare this lesson
+
+##### 10. Select the published lesson
+
+A publication is a copy of the lesson files created by WolframScript. This archive contains 18 files and a register listing their fingerprints. Use a fresh project copy. Keep the archive and your edited work separate.
+
+```powershell
+Set-Location "$HOME\KelvinW01"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = 'wolfram-01-shallow-water'
+$archive = ".\support\windows\published\$project.zip"
+(Get-FileHash $archive).Hash
+```
+
+Check the archive against this SHA-256 fingerprint. If it differs, stop and make sure your manual matches your checkout.
+
+```text
+2E616989E64CBC8EA37CF6C0A2DD19444BA07CF7C5EE442D2C899D050473C1EB
+```
+
+The following commands extract those files and check them before use. The import command refuses to replace an existing `build` directory. The option `-P` tells CMake to run the specified script.
+
+```powershell
+$package = "$PWD\publication"
+Expand-Archive -LiteralPath $archive -DestinationPath $package
+$script = '.\support\windows\Published.cmake'
+& $cm "-DPROJECT=$project" -DACTION=import "-DPACKAGE=$package" -P $script
+if ($LASTEXITCODE) { throw 'Import failed' }
+Get-Item "$project\build\lesson.ipynb"
+```
+
+##### 11. Check the publication using the C3 model
+
+Expect the imported notebook and a report covering 18 files. Now compile the corresponding C3 model through CMake. It checks five sets of numbers, the two graphs, the initial map and all frames of both videos. It reads the Wolfram files in their own folder.
+
+```powershell
+& $cm "-DPROJECT=$project" -DACTION=check -P .\support\windows\Published.cmake
+if ($LASTEXITCODE) { throw 'Publication check failed' }
+```
+
+> Require `PASS wolfram 01-shallow-water` and two 96-frame reports. If a check fails, preserve the output and check the folder names, tool versions and archive fingerprint before starting the notebook.
+
+#### Part 10 of 13. Open JupyterLab and run every cell
+
+##### 12. Start the server
+
+A **server** sends the notebook to your browser. Start it from the same PowerShell window and keep the window open. The launcher connects the local calculator to this particular JupyterLab session.
+
+```powershell
+& $cm "-DPROJECT=$project" -DACTION=lab -P .\support\windows\Published.cmake
+```
+
+Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
+
+`%USERPROFILE%\KelvinW01\wolfram-01-shallow-water\build\jupyter\runtime`
+
+Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
+
+Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder.
+
+The heading should end in `01-shallow-water`. Its opening instructions describe the original Rust project. For this copy keep using the CMake commands printed here for the published lesson.
+
+##### 13. Confirm the calculation language
+
+Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though WolframScript produced the document.
+
+> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+
+##### 14. Produce new answers
+
+Use the fresh copy just imported for this test. Click inside the notebook. Select **Edit > Clear Outputs of All Cells** and then **File > Save Notebook**. Confirm the old answers disappear. Preserve your own work separately before clearing any results.
+
+Choose **Run > Run All Cells**. A star indicates pending work. Wait until the status returns to **Idle**. On the first run, look for 3 code cells numbered 1 through 3 and 14 replies. Select **File > Save Notebook** and wait for saving to finish.
+
+To run one cell at a time, select it and press **Shift+Enter**. Work in order. To recover from an interruption, choose **Kernel > Restart Kernel and Run All Cells**. Save again.
+
+#### Part 11 of 13. Check the answers and the illustrations
+
+##### 15. Read the results in order
+
+Look for **14 replies** across 3 code cells. `let` stores a value and `def` defines a function. Messages ending in `set` or containing `defined` confirm these operations. They count as replies. The 6 numbers below omit those messages and are rounded to six significant digits. For example, the ending `e-05` means multiply by 0.00001.
+
+**Cell 1 / 9 replies**  Speed in metres per second, offshore decay distance in kilometres and period in hours.
+
+`19.8091  198.091  5.6091`
+
+**Cell 2 / 4 replies**  Crest height one decay distance offshore in metres, then alongshore velocity at the coastal crest in metres per second.
+
+`0.0735759  0.0990454`
+
+**Cell 3 / 1 reply**  Fraction of the energy inside one decay distance from shore. Multiply by 100 for a percentage.
+
+`0.864665`
+
+> One decay distance is where crest height has fallen to about 37 percent of its coastal value. About 86.47 percent of the total energy lies between the coast and that distance.
+
+##### 16. Inspect five pictures and play two videos
+
+**Diagrams**  Compare two water columns at the same elevation. Then identify the pressure forces on a small volume of water and its weight.
+
+**First graph and colour map**  Energy per unit area decreases more rapidly offshore than crest height when both are divided by their coastal values. In the map, locate the crest 400 kilometres along the coast.
+
+**Map video**  Follow the crest towards 800 kilometres over 5.609 simulated hours.
+
+**Second graph and comparison video**  Compare heights 100 kilometres offshore. A depth of 40 metres gives twice the speed obtained at 10 metres.
+
+Press the triangle on each player. Let each run from 0:00 to 0:08. The time printed inside each picture belongs to the model. If a player is blank, open the two files below directly in Edge from File Explorer. The paths start in the generated build folder.
+
+```text
+videos/wave.webm
+videos/profiles.webm
+```
+
+For a missing image, look in `figures` for `geometry.png`, `balance.png` and `field.png` and in `graphs` for `comparison.png` and `profiles.png`. Moving just the notebook breaks the paths to these files.
+
+Students can start with **High-school treatment**. For the mathematical assumptions, derivations and limits, read **Expert treatment**. Both lead to the same **Worked calculations**.
+
+#### Part 12 of 13. Save and verify the experiment
+
+##### 17. Save and shut down
+
+Choose **File > Save Notebook**. Wait for the unsaved indicator to disappear. Select **File > Shut Down** and confirm. Wait for the PowerShell prompt. Closing the browser tab alone leaves the server running.
+
+##### 18. Verify your saved answers and media
+
+In the same window, use the command below. The independent C3 reader compares your saved file with the published document. It allows changes to execution numbers and line formatting. Your cell contents, answers and chosen kernel must agree.
+
+```powershell
+& $cm "-DPROJECT=$project" -DACTION=check -P .\support\windows\Published.cmake
+if ($LASTEXITCODE) { throw 'Publication check failed' }
+```
+
+Require `PASS wolfram 01-shallow-water including the canonical notebook and 192 frames`. Here canonical means an agreed representation of the same content. Require two 96-frame reports from the scientific checks.
+
+##### Record the experiment before closing Sandbox
+
+Compare the saved answers with the printed numerical results. If they differ, keep a separate copy, confirm the kernel, check the inputs and run the cells in order. A change to a cell does not redraw the published images.
+
+```powershell
+git rev-parse HEAD
+git -C .upstream rev-parse HEAD
+Get-Content "$project\build\verification\comparisons.csv"
+```
+
+> Record both Git identifiers, versions, inputs, results and messages outside the guest. For example, use the Snipping Tool on the host to record the visible results. A save inside Sandbox lasts only until you close Sandbox. Keep the guest open to try the next step.
+
+#### Part 13 of 13. Return within the same Sandbox session
+
+##### 19. Restore the search paths in a new command window
+
+After the server has stopped, open Start inside the same guest, type **Windows PowerShell** and open it under the same account. Each window has its own search paths. Enter these lines one at a time. They make Git, Python, Rust, the movie programs and Microsoft's build tools available again.
+
+```powershell
+$apps = "$env:LOCALAPPDATA\Microsoft"
+$env:Path = "$apps\WindowsApps;$apps\WinGet\Links;C:\Program Files\Git\cmd;$env:Path"
+$env:Path = "$HOME\.cargo\bin;$env:Path"
+$binFF = "$env:LOCALAPPDATA\Programs\ffmpeg\ffmpeg-9.1-full_build\bin"
+if (Test-Path $binFF) { $env:Path = "$binFF;$env:Path" }
+$tools = 'C:\VS\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt'
+$ver = (Get-Content $tools -Raw).Trim()
+$vc = "C:\VS\VC\Tools\MSVC\$ver"
+$bin = "$vc\bin\Hostx64\x64"
+$kit = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c'
+$inc = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0'
+$env:Path = "$bin;$env:Path"
+$env:LIB = "$vc\lib\x64;$kit\ucrt\x64;$kit\um\x64"
+$env:INCLUDE = "$vc\include;$inc\ucrt;$inc\shared;$inc\um;$inc\winrt"
+$env:VCINSTALLDIR = 'C:\VS\VC\'
+$env:VCToolsInstallDir = "$vc\"
+$env:VSCMD_ARG_TGT_ARCH = 'x64'
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = "$bin\link.exe"
+$link = "$bin\link.exe"
+(Get-AuthenticodeSignature $link).Status
+Test-Path "$kit\um\x64\kernel32.lib"
+Test-Path "$kit\ucrt\x64\ucrt.lib"
+Test-Path "$vc\lib\x64\libcmt.lib"
+```
+
+Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+
+##### Open the existing notebook
+
+```powershell
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+Set-Location "$HOME\KelvinW01"
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = 'wolfram-01-shallow-water'
+& $cm "-DPROJECT=$project" -DACTION=lab -P .\support\windows\Published.cmake
+```
+
+Confirm that the last saved answer is still present. Select **File > Shut Down** and confirm. Wait for PowerShell. Close Sandbox only when you have recorded everything you need outside it. Closing it discards the guest.
+
+<a id="box02C"></a>
+
+### 02 Two ocean layers in Sandbox with C3 and CMake
+
+#### Part 1 of 13. Start with an empty Windows desktop
+
+**An internal Kelvin wave in a two-layer ocean.**  Why do the upper and lower layers of the ocean move in opposite directions as an internal wave passes?
+
+**Your file**  `c3-02-baroclinic-ocean/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+
+##### 1. Prepare the physical computer
+
+**Windows Sandbox** creates a temporary Windows computer called the **guest**. The actual computer is the **host**. Closing Sandbox discards the guest, including the installations, notebook and saved results. Use this procedure for a trial. Keep this manual open on the host.
+
+Use 64-bit Windows 11 Pro, Enterprise or Education on an Intel or AMD x64 processor. Open **Settings > System > About** to check. Allow an internet connection and space for several gigabytes of downloads and builds. For this example we recommend 32 GB of memory on the host so the guest can use 16 GB.
+
+Press **Ctrl+Shift+Esc**. In Task Manager select **Performance > CPU**. Check **Virtualization** is enabled. This processor feature lets a guest run. If disabled, ask the computer administrator to enable it. Save work before changing Windows features.
+
+On the host, search Start for **Turn Windows features on or off**. If **Windows Sandbox** is unchecked, select it, click **OK**, approve installation and restart if prompted. A missing option or a restriction set by your organization requires the administrator's help.
+
+##### Create the launch file on the host
+
+Open Notepad. Enter these lines in a new document. They select software graphics, 16 GB of memory and no microphone or camera. Networking stays on. No host folder is shared. Only copy the commands you intend to run.
+
+```xml
+<Configuration>
+  <VGpu>Disable</VGpu>
+  <MemoryInMB>16384</MemoryInMB>
+  <AudioInput>Disable</AudioInput>
+  <VideoInput>Disable</VideoInput>
+</Configuration>
+```
+
+Select **File > Save As**, select Desktop and **All files**, name it `KelvinC02.wsb` and save. Double-click that file on the host. Approve the Sandbox launch if asked. Wait for the second desktop. If you see text in Notepad instead, check that the file name ends in `.wsb` without `.txt`.
+
+> **Inside the guest**  Open Start there, type **Windows PowerShell** and select **Run as administrator**. Approve if asked. This is the built-in command window. You do not need PowerShell 7. Keep this window open. Enter one command per line and wait for each prompt. Stop on errors. All remaining work takes place inside Sandbox.
+
+#### Part 2 of 13. Install Git and the Microsoft build tools
+
+##### 2. Check the guest and download Git
+
+The account name must be **WDAGUtilityAccount**. If a different name appears, stop and check which desktop you are using. Create an empty folder in the guest. The command `curl.exe` downloads files. A **digital signature** lets Windows check their publisher and whether the signed contents have changed.
+
+```powershell
+whoami
+```
+
+Look for the account name after the backslash. Continue only in the guest.
+
+```powershell
+New-Item -ItemType Directory C:\tools
+Set-Location C:\tools
+$base = 'https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2'
+curl.exe -fL --retry 3 -o gitsetup.exe "$base/Git-2.56.1.2-64-bit.exe"
+$sig = Get-AuthenticodeSignature .\gitsetup.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Require **Valid** and **Johannes Schindelin** before running the installer. Git downloads projects with their revision histories. These settings select the default installation without a series of dialogs.
+
+```powershell
+$opt = '/VERYSILENT /NORESTART /SP- /SUPPRESSMSGBOXES'
+$p = Start-Process .\gitsetup.exe -ArgumentList $opt -Wait -PassThru
+$p.ExitCode
+$env:Path = "C:\Program Files\Git\cmd;$env:Path"
+git --version
+```
+
+Expect exit code **0**, meaning success, and Git version **2.56.1.windows.2**. The **Path** setting lists the folders where this command window looks for programs.
+
+##### Install the x64 Microsoft Visual C++ tools
+
+A **compiler** translates program text to machine instructions. A **linker** joins compiled parts into a program. Microsoft Visual C++ (MSVC) supplies the linker and libraries here. The next commands download Microsoft's Build Tools installer. Require **Valid** and **Microsoft Corporation**.
+
+```powershell
+$base = 'https://download.visualstudio.microsoft.com/download/pr'
+$id = '9c7f87fc-cb71-46b9-8031-d25fdb20ff5a'
+$key = 'dea6ceb162acfebec31d8e3b64f9e6b03dd7383cc43352061ea8d55217a71129'
+curl.exe -fL --retry 3 -o vs_BuildTools.exe "$base/$id/$key/vs_BuildTools.exe"
+$sig = Get-AuthenticodeSignature .\vs_BuildTools.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Read the Build Tools license at the following address. Proceed only if you accept the applicable terms.
+
+https://visualstudio.microsoft.com/license-terms/
+
+```powershell
+$opt = '--quiet --wait --norestart --installPath C:\VS'
+$opt += ' --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64'
+$p = Start-Process .\vs_BuildTools.exe -ArgumentList $opt -Wait -PassThru
+$p.ExitCode
+```
+
+> Allow tens of minutes. A quiet installer can spend several minutes on one file. Wait for **0**. If a restart is required, stop. Closing and relaunching Sandbox loses the installation.
+
+#### Part 3 of 13. Supply the Windows libraries
+
+##### Install the Windows software development kit (SDK) files
+
+A **library** supplies routines for other programs. **Headers** describe how to use them. **NuGet** downloads Microsoft packages containing the SDK libraries and headers. Check the NuGet program first. Require **Valid** and **Microsoft Corporation**.
+
+```powershell
+Set-Location C:\tools
+$url = 'https://dist.nuget.org/win-x86-commandline/latest/nuget.exe'
+curl.exe -fL --retry 3 -o nuget.exe $url
+$sig = Get-AuthenticodeSignature .\nuget.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Install both matching packages. Expect a count of **2**. Each signature check must succeed. After either check, `$LASTEXITCODE` should be **0**.
+
+```powershell
+$name = 'Microsoft.Windows.SDK.CPP.x64'
+$feed = 'https://api.nuget.org/v3/index.json'
+.\nuget.exe install $name -Version 10.0.26100.9457 -Source $feed -OutputDirectory sdk
+$pkg = Get-ChildItem .\sdk -Recurse -Filter *.nupkg
+$pkg.Count
+.\nuget.exe verify -Signatures $pkg[0].FullName
+$LASTEXITCODE
+.\nuget.exe verify -Signatures $pkg[1].FullName
+$LASTEXITCODE
+```
+
+##### Tell this window where to find the linker and libraries
+
+These settings select the installed MSVC version, the x64 tools and the two SDK packages. The final setting tells the Rust build program exactly which linker to use.
+
+```powershell
+$tools = 'C:\VS\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt'
+$ver = (Get-Content $tools -Raw).Trim()
+$vc = "C:\VS\VC\Tools\MSVC\$ver"
+$bin = "$vc\bin\Hostx64\x64"
+$kit = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c'
+$inc = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0'
+$env:Path = "$bin;$env:Path"
+$env:LIB = "$vc\lib\x64;$kit\ucrt\x64;$kit\um\x64"
+$env:INCLUDE = "$vc\include;$inc\ucrt;$inc\shared;$inc\um;$inc\winrt"
+$env:VCINSTALLDIR = 'C:\VS\VC\'
+$env:VCToolsInstallDir = "$vc\"
+$env:VSCMD_ARG_TGT_ARCH = 'x64'
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = "$bin\link.exe"
+$link = "$bin\link.exe"
+(Get-AuthenticodeSignature $link).Status
+Test-Path "$kit\um\x64\kernel32.lib"
+Test-Path "$kit\ucrt\x64\ucrt.lib"
+Test-Path "$vc\lib\x64\libcmt.lib"
+```
+
+> Require **Valid** and three **True** results. Keep this PowerShell window open so it retains the settings.
+
+#### Part 4 of 13. Install Python and Rust
+
+##### Check that the installer finished
+
+The program **vswhere** lists installed Microsoft build tools. Expect `C:\VS`. An empty response means the installation is unavailable. Stop in that case.
+
+```powershell
+$vs = 'C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe'
+$need = 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64'
+& $vs -products '*' -requires $need -property installationPath
+```
+
+##### 3. Install Python without Microsoft Store
+
+Stay in the same guest PowerShell window. The **Python install manager** installs versions of Python. Windows can register its downloaded application package, an **MSIX** file, directly. A double-click may fail in a clean guest because App Installer is missing.
+
+A **SHA-256 hash** is a 64-character fingerprint computed from the bytes in a file. Compare each printed fingerprint with the line below it. Ignore letter case. If any character differs, stop before running that installer.
+
+```powershell
+Set-Location C:\tools
+$url = 'https://www.python.org/ftp/python/pymanager/python-manager-26.5.msix'
+curl.exe -fL --retry 3 -o python-manager.msix $url
+(Get-FileHash .\python-manager.msix).Hash
+```
+
+```text
+D2C237955A362FE6176680F577D0E8BC11FCA75D55CF7905DA6BEA2393139418
+```
+
+Register the package for this guest account. Add the folder containing its commands to the search path. Install Python 3.14 and require a version beginning with **Python 3.14**.
+
+```powershell
+Add-AppxPackage -Path C:\tools\python-manager.msix
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:Path"
+py install 3.14
+py -3.14 --version
+```
+
+##### Install the Microsoft target for Rust
+
+**Rust** is the language used for the calculator and lesson program. A **target** specifies the processor and operating system for the built program and the tools used to link it. **rustup** manages Rust installations. **Cargo** builds and tests Rust programs.
+
+```powershell
+$site = 'https://static.rust-lang.org/rustup/archive/1.29.4/x86_64-pc-windows-msvc'
+curl.exe -fL --retry 3 -o rustup-init.exe "$site/rustup-init.exe"
+(Get-FileHash .\rustup-init.exe).Hash
+```
+
+```text
+0DC87B5146CAE6CC2F7DD73BA0C44D5937CDBB50B3937D6A5BB3B9A8F303876B
+```
+
+After the fingerprint matches, install the stable Rust tools for 64-bit Windows with the MSVC linker. The option `-y` uses the supplied settings without a dialog.
+
+```powershell
+.\rustup-init.exe -y --default-host x86_64-pc-windows-msvc --default-toolchain stable-msvc
+$env:Path = "$HOME\.cargo\bin;$env:Path"
+```
+
+> The Rust installer may warn about missing prerequisites when the Windows libraries were installed separately. Require a successful installation. The test program below must compile, link and run in this same window before you build the calculator.
+
+#### Part 5 of 13. Install the two movie tools
+
+##### 4. Choose exactly one method in the guest
+
+**FFmpeg** reads and decodes video frames. **ffprobe** reports file details. The full Windows package contains both. Method B installs the Windows package manager and was used in this test. Method A works without that manager.
+
+##### A. Download the full ZIP archive
+
+A **ZIP archive** is a file containing compressed files. The address `https://gyan.dev` returns a web page. Saving that page as `ffmpeg.zip` gives an invalid archive. Use the file address below. In a new guest the temporary file and destination folder must both be absent. Stop if either test says **True**.
+
+```powershell
+$zip = "$env:TEMP\ffmpeg.zip"
+$dest = "$env:LOCALAPPDATA\Programs\ffmpeg"
+Test-Path $zip
+Test-Path $dest
+$ProgressPreference = 'SilentlyContinue'
+$base = 'https://github.com/GyanD/codexffmpeg/releases/download/9.1'
+$url = "$base/ffmpeg-9.1-full_build.zip"
+Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $zip
+(Get-FileHash -LiteralPath $zip).Hash
+```
+
+Require this SHA-256 fingerprint before extracting. Wait for extraction to finish without an error before removing the temporary copy. The last line selects the extracted programs for this window.
+
+```text
+F9A83BE8F97B8989A223A15E4AF234ACCD0842BACF7C126AF5A3AAE759785E48
+```
+
+```powershell
+Expand-Archive -Path $zip -DestinationPath $dest -Force
+Remove-Item -LiteralPath $zip
+$binFF = "$env:LOCALAPPDATA\Programs\ffmpeg\ffmpeg-9.1-full_build\bin"
+$env:Path = "$binFF;$env:Path"
+```
+
+Method A is complete. Skip method B. Continue with the tool checks on the next page.
+
+##### B. Alternative using WinGet
+
+**WinGet** is Microsoft's package manager. In the guest administrator window, these lines allow locally installed PowerShell modules for this process, install Microsoft's WinGet module from PowerShell Gallery and repair App Installer for the guest. Require `RemoteSigned` and a WinGet version. If policy blocks this, use method A.
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned -Force
+Get-ExecutionPolicy
+$ProgressPreference = 'SilentlyContinue'
+Install-PackageProvider -Name NuGet -Force
+$module = 'Microsoft.WinGet.Client'
+Install-Module $module -Repository PSGallery -Scope CurrentUser -Force
+Repair-WinGetPackageManager -AllUsers
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:Path"
+winget --version
+winget install --id Gyan.FFmpeg --exact --source winget
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WinGet\Links;$env:Path"
+```
+
+> The option `--exact` requires an exact match. Selecting the `winget` source avoids a separate Microsoft Store agreement prompt. Require successful installation.
+
+#### Part 6 of 13. Verify the tools and obtain the lesson
+
+##### Check both movie programs and the Rust installation
+
+Continue after either movie installation method. Expect version information from both movie programs. For method A both should identify the full build of version 9.1. A later WinGet release may report a different version. Stop if either program is missing.
+
+```powershell
+ffmpeg -version
+ffprobe -version
+rustup toolchain install stable-x86_64-pc-windows-msvc
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+rustc -vV
+cargo --version
+```
+
+Require `host: x86_64-pc-windows-msvc` from the Rust compiler and a version number for Cargo. The tool selection applies to this window.
+
+##### 5. Download the project
+
+`$HOME` is your personal folder. Use a new folder named `KelvinC02` so that your other notebooks stay separate. If it already exists, choose a fresh name and substitute it everywhere in this procedure. Git calls this download a **clone**.
+
+```powershell
+Set-Location "$HOME"
+git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinC02
+Set-Location KelvinC02
+git rev-parse HEAD
+```
+
+Record the long identifier. It identifies the exact project revision for your experiment. Keep all numbered folders and the shared `support` folder together.
+
+##### 6. Check the processor before using the calculator
+
+The Windows calculator needs fused multiply-add, a processor operation that multiplies and adds with one rounding. The first line compiles a small Rust test. The second runs it. Stop if it prints `false`. Use a processor that prints `true`.
+
+```powershell
+'fn main(){println!("{}",std::is_x86_feature_detected!("fma"))}' | rustc - -o fma.exe
+.\fma.exe
+```
+
+> Keep the guest running and use this same PowerShell window. The compiler must find Microsoft's linker and all three libraries. A message about `link.exe` or a missing `.lib` file is a build failure even if Rust installed successfully.
+
+#### Part 7 of 13. Prepare JupyterLab and build posim
+
+##### 7. Install JupyterLab for this copy
+
+A **virtual environment** keeps Python packages in a private folder named `.venv`. The second command selects it for this window. Keep it open until shutdown. Check that the printed Python location includes `KelvinC02\.venv`. The package installer, pip, adds JupyterLab, the kernel support package and the notebook execution tool.
+
+```powershell
+py -3.14 -m venv .venv
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+python -c "import sys; print(sys.executable)"
+python -m pip install jupyterlab ipykernel nbconvert
+python -m pip check
+python -m jupyterlab --version
+```
+
+Expect **No broken requirements found** and a version number. Python runs these packages directly. There is no separate Python compilation step.
+
+##### 8. Build the correct rustSolveIt version
+
+The first two lines download this computer's calculator source into `.upstream`, a separate folder inside your project. Git selects the required folders and the exact tested revision. Run Cargo inside that directory so it reads the required Windows processor settings.
+
+```powershell
+$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+git clone --filter=blob:none --no-checkout "$repo" .upstream
+Set-Location .upstream
+git sparse-checkout set .cargo posim quantum physical_object
+git sparse-checkout add special_functions sundials_rs vendor jupyter
+git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+git rev-parse HEAD
+cargo build --release --locked -p posim
+Set-Location ..
+```
+
+Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+
+> You have compiled the calculator. You will now install the C3 compiler and CMake to create the notebook and its illustrations in the guest. Keep the same PowerShell window open.
+
+#### Part 8 of 13. Install CMake and C3
+
+##### 9. Download the Windows x64 packages
+
+CMake reads the build rules. C3 is the language used for the independent calculation and image checks. These commands install the same versions in each new guest. Work inside the guest administrator window.
+
+```powershell
+Set-Location C:\tools
+$base = 'https://github.com/Kitware/CMake/releases/download/v4.1.2'
+$file = 'cmake-4.1.2-windows-x86_64.zip'
+curl.exe -fL --retry 3 -o $file "$base/$file"
+(Get-FileHash $file).Hash
+```
+
+Stop unless the CMake archive has this SHA-256 fingerprint.
+
+```text
+82730741149681597510A4BC7095DA1460B472DAC24EAF9C23AD7440F47753AB
+```
+
+```powershell
+Expand-Archive -LiteralPath $file -DestinationPath .\cmake-distribution
+$dir = '.\cmake-distribution\cmake-4.1.2-windows-x86_64'
+Copy-Item -LiteralPath $dir -Destination 'C:\Program Files\CMake' -Recurse
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+& $cm --version
+```
+
+Expect CMake 4.1.2. The next download is `c3-windows.zip` for Intel or AMD x64. Files labelled `aarch64` are for Arm processors.
+
+```powershell
+$base = 'https://github.com/c3lang/c3c/releases/download/v0.8.7'
+curl.exe -fL --retry 3 -o c3-x64.zip "$base/c3-windows.zip"
+(Get-FileHash .\c3-x64.zip).Hash
+```
+
+Stop unless the C3 archive has this SHA-256 fingerprint.
+
+```text
+E468785A513925577FAA07B34856E3AEA0CEE7021820AB4F35B220C98722EC63
+```
+
+```powershell
+Expand-Archive -LiteralPath .\c3-x64.zip -DestinationPath .\c3-x64
+$compiler = Get-ChildItem .\c3-x64 -Recurse -File -Filter c3c.exe
+$dir = $compiler.Directory.FullName
+Get-Item "$dir\lib","$dir\c3c_rt"
+Copy-Item -LiteralPath $dir -Destination "$HOME\.c3" -Recurse
+& "$HOME\.c3\c3c.exe" --version
+```
+
+> Expect both directories, C3 version 0.8.7 and the target `x86_64-pc-windows-msvc`. The copy command assumes a new guest with no existing `.c3` folder. Install the tools only once per guest.
+
+#### Part 9 of 13. Prepare this lesson
+
+##### 10. Confirm the working folder and the tools
+
+Stay in PowerShell. A variable starting with `$` stores a value for this window. The `&` sign starts the program named by the following path. Run one line at a time. Stop if a command reports an error.
+
+```powershell
+Set-Location "$HOME\KelvinC02"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\c3-02-baroclinic-ocean'
+& $cm --version
+& "$HOME\.c3\c3c.exe" --version
+Get-Item "$HOME\.c3\lib","$HOME\.c3\c3c_rt"
+Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe
+```
+
+Expect the CMake and C3 versions and the listed files or directories. Here `-P` runs a CMake script. The compiler uses its installed library and built-in linker. The following command only builds the program. It requires no Ninja installation.
+
+```powershell
+& $cm -P "$project\CMakeLists.txt"
+if ($LASTEXITCODE) { throw 'CMake build failed' }
+Get-Item "$project\build\kelvin.exe"
+```
+
+Expect `kelvin.exe`. The option `-DRUN=` followed by an action instructs CMake to run that action after linking. Put the option before `-P`. A missing option builds only. An empty value starts the program with no arguments.
+
+##### 11. Check the model and create the notebook
+
+`tables` compares five calculated tables. `check` verifies the original saved results. `execute` runs new calculations. `media` checks the original artwork and movies. Require 19 replies and 9 numerical comparisons in the execution report.
+
+```powershell
+& $cm '-DRUN=tables' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=check' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=execute' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=media' -P "$project\CMakeLists.txt"
+```
+
+The `build` action replaces the generated notebook and media. Save any existing work separately first. `media-built` checks the new plots and every frame in the new movies.
+
+```powershell
+& $cm '-DRUN=build' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=media-built' -P "$project\CMakeLists.txt"
+Get-Item "$project\build\lesson.ipynb"
+```
+
+> Expect two 96-frame reports and a notebook in this project’s `build` folder. A failed comparison or a missing file must be resolved before opening JupyterLab.
+
+#### Part 10 of 13. Open JupyterLab and run every cell
+
+##### 12. Start the server
+
+A **server** sends the notebook to your browser. Start it from the same PowerShell window and keep the window open. The launcher connects the local calculator to this particular JupyterLab session.
+
+```powershell
+& $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
+```
+
+Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
+
+`%USERPROFILE%\KelvinC02\c3-02-baroclinic-ocean\build\jupyter\runtime`
+
+Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
+
+Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
+
+The heading should end in `02-baroclinic-ocean`. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.
+
+##### 13. Confirm the calculation language
+
+Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though C3 produced the document.
+
+> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+
+##### 14. Produce new answers
+
+Use the fresh copy just built for this test. Click inside the notebook. Select **Edit > Clear Outputs of All Cells** and then **File > Save Notebook**. Confirm the old answers disappear. Preserve your own work separately before clearing any results.
+
+Choose **Run > Run All Cells**. A star indicates pending work. Wait until the status returns to **Idle**. On the first run, look for 3 code cells numbered 1 through 3 and 19 replies. Select **File > Save Notebook** and wait for saving to finish.
+
+To run one cell at a time, select it and press **Shift+Enter**. Work in order. To recover from an interruption, choose **Kernel > Restart Kernel and Run All Cells**. Save again.
+
+#### Part 11 of 13. Check the answers and the illustrations
+
+##### 15. Read the results in order
+
+Look for **19 replies** across 3 code cells. `let` stores a value and `def` defines a function. Messages ending in `set` or containing `defined` confirm these operations. They count as replies. The 9 numbers below omit those messages and are rounded to six significant digits. For example, the ending `e-05` means multiply by 0.00001.
+
+**Cell 1 / 7 replies**  Reduced gravity in metres per second squared, then speeds in metres per second for a finite and an infinitely deep lower layer.
+
+`0.0287122  2.33566  2.39634`
+
+**Cell 2 / 6 replies**  Upper and lower velocities in metres per second. Adding the velocities weighted by their layer depths gives zero net volume flow per unit width.
+
+`0.0934265  -0.00491718  0`
+
+**Cell 3 / 6 replies**  Equatorial width in kilometres, displacement at that width in metres and travel time across 10,000 kilometres in days.
+
+`318.67  4.85225  49.5537`
+
+> The zero in cell 2 describes a cancellation between two moving layers. Neither layer is at rest.
+
+##### 16. Inspect five pictures and play two videos
+
+**Diagrams**  Locate the interface separating the layers. Compare the arrows showing the effects of rotation north and south of the equator.
+
+**First graph and colour map**  Look for velocities of opposite signs above and below the interface. Locate the blue centre in the map.
+
+**Map video**  The centre changes from blue to red and back to blue over about 49.554 simulated days.
+
+**Second graph and comparison video**  Compare the downward displacement of the interface for upper layers 200 and 2,000 metres thick. The total depth stays fixed.
+
+Press the triangle on each player. Let each run from 0:00 to 0:08. The time printed inside each picture belongs to the model. If a player is blank, open the two files below directly in Edge from File Explorer. The paths start in the generated build folder.
+
+```text
+videos/wave.webm
+videos/profiles.webm
+```
+
+For a missing image, look in `figures` for `geometry.png`, `balance.png` and `field.png` and in `graphs` for `comparison.png` and `profiles.png`. Moving just the notebook breaks the paths to these files.
+
+Students can start with **High-school treatment**. For the mathematical assumptions, derivations and limits, read **Expert treatment**. Both lead to the same **Worked calculations**.
+
+#### Part 12 of 13. Save and verify the experiment
+
+##### 17. Save and shut down
+
+Choose **File > Save Notebook**. Wait for the unsaved indicator to disappear. Select **File > Shut Down** and confirm. Wait for the PowerShell prompt. Closing the browser tab alone leaves the server running.
+
+##### 18. Verify your saved notebook
+
+Run this command at the repository root in the same window. It checks the file you saved, the other 17 generated files and the properties of both videos. It leaves the saved copy unchanged.
+
+```powershell
+$check = '.\support\verification\c3-wolfram\Verify.cmake'
+& $cm "-DPROJECT=c3-02-baroclinic-ocean" -P $check
+if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+```
+
+Expect **PASS c3 02-baroclinic-ocean including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
+
+Repeat the scientific checks on the generated media if necessary. They test both curves and decode every frame in each eight-second video.
+
+```powershell
+& $cm '-DRUN=media-built' -P "$project\CMakeLists.txt"
+```
+
+##### Record the experiment before closing Sandbox
+
+Compare the saved answers with the printed numerical results. If they differ, keep a separate copy, confirm the kernel, check the inputs and run the cells in order. A change to a cell does not redraw the published images.
+
+```powershell
+git rev-parse HEAD
+git -C .upstream rev-parse HEAD
+Get-Content "$project\build\verification\comparisons.csv"
+```
+
+> Record both Git identifiers, versions, inputs, results and messages outside the guest. For example, use the Snipping Tool on the host to record the visible results. A save inside Sandbox lasts only until you close Sandbox. Keep the guest open to try the next step.
+
+#### Part 13 of 13. Return within the same Sandbox session
+
+##### 19. Restore the search paths in a new command window
+
+After the server has stopped, open Start inside the same guest, type **Windows PowerShell** and open it under the same account. Each window has its own search paths. Enter these lines one at a time. They make Git, Python, Rust, the movie programs and Microsoft's build tools available again.
+
+```powershell
+$apps = "$env:LOCALAPPDATA\Microsoft"
+$env:Path = "$apps\WindowsApps;$apps\WinGet\Links;C:\Program Files\Git\cmd;$env:Path"
+$env:Path = "$HOME\.cargo\bin;$env:Path"
+$binFF = "$env:LOCALAPPDATA\Programs\ffmpeg\ffmpeg-9.1-full_build\bin"
+if (Test-Path $binFF) { $env:Path = "$binFF;$env:Path" }
+$tools = 'C:\VS\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt'
+$ver = (Get-Content $tools -Raw).Trim()
+$vc = "C:\VS\VC\Tools\MSVC\$ver"
+$bin = "$vc\bin\Hostx64\x64"
+$kit = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c'
+$inc = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0'
+$env:Path = "$bin;$env:Path"
+$env:LIB = "$vc\lib\x64;$kit\ucrt\x64;$kit\um\x64"
+$env:INCLUDE = "$vc\include;$inc\ucrt;$inc\shared;$inc\um;$inc\winrt"
+$env:VCINSTALLDIR = 'C:\VS\VC\'
+$env:VCToolsInstallDir = "$vc\"
+$env:VSCMD_ARG_TGT_ARCH = 'x64'
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = "$bin\link.exe"
+$link = "$bin\link.exe"
+(Get-AuthenticodeSignature $link).Status
+Test-Path "$kit\um\x64\kernel32.lib"
+Test-Path "$kit\ucrt\x64\ucrt.lib"
+Test-Path "$vc\lib\x64\libcmt.lib"
+```
+
+Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+
+##### Open the existing notebook
+
+```powershell
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+Set-Location "$HOME\KelvinC02"
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\c3-02-baroclinic-ocean'
+& $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
+```
+
+Confirm that the last saved answer is still present. Select **File > Shut Down** and confirm. Wait for PowerShell. Close Sandbox only when you have recorded everything you need outside it. Closing it discards the guest.
+
+<a id="box02W"></a>
+
+### 02 Two ocean layers in Sandbox with a Wolfram publication
+
+#### Part 1 of 13. Start with an empty Windows desktop
+
+**An internal Kelvin wave in a two-layer ocean.**  Why do the upper and lower layers of the ocean move in opposite directions as an internal wave passes?
+
+**Your file**  `wolfram-02-baroclinic-ocean/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+
+##### 1. Prepare the physical computer
+
+**Windows Sandbox** creates a temporary Windows computer called the **guest**. The actual computer is the **host**. Closing Sandbox discards the guest, including the installations, notebook and saved results. Use this procedure for a trial. Keep this manual open on the host.
+
+Use 64-bit Windows 11 Pro, Enterprise or Education on an Intel or AMD x64 processor. Open **Settings > System > About** to check. Allow an internet connection and space for several gigabytes of downloads and builds. For this example we recommend 32 GB of memory on the host so the guest can use 16 GB.
+
+Press **Ctrl+Shift+Esc**. In Task Manager select **Performance > CPU**. Check **Virtualization** is enabled. This processor feature lets a guest run. If disabled, ask the computer administrator to enable it. Save work before changing Windows features.
+
+On the host, search Start for **Turn Windows features on or off**. If **Windows Sandbox** is unchecked, select it, click **OK**, approve installation and restart if prompted. A missing option or a restriction set by your organization requires the administrator's help.
+
+##### Create the launch file on the host
+
+Open Notepad. Enter these lines in a new document. They select software graphics, 16 GB of memory and no microphone or camera. Networking stays on. No host folder is shared. Only copy the commands you intend to run.
+
+```xml
+<Configuration>
+  <VGpu>Disable</VGpu>
+  <MemoryInMB>16384</MemoryInMB>
+  <AudioInput>Disable</AudioInput>
+  <VideoInput>Disable</VideoInput>
+</Configuration>
+```
+
+Select **File > Save As**, select Desktop and **All files**, name it `KelvinW02.wsb` and save. Double-click that file on the host. Approve the Sandbox launch if asked. Wait for the second desktop. If you see text in Notepad instead, check that the file name ends in `.wsb` without `.txt`.
+
+> **Inside the guest**  Open Start there, type **Windows PowerShell** and select **Run as administrator**. Approve if asked. This is the built-in command window. You do not need PowerShell 7. Keep this window open. Enter one command per line and wait for each prompt. Stop on errors. All remaining work takes place inside Sandbox.
+
+#### Part 2 of 13. Install Git and the Microsoft build tools
+
+##### 2. Check the guest and download Git
+
+The account name must be **WDAGUtilityAccount**. If a different name appears, stop and check which desktop you are using. Create an empty folder in the guest. The command `curl.exe` downloads files. A **digital signature** lets Windows check their publisher and whether the signed contents have changed.
+
+```powershell
+whoami
+```
+
+Look for the account name after the backslash. Continue only in the guest.
+
+```powershell
+New-Item -ItemType Directory C:\tools
+Set-Location C:\tools
+$base = 'https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2'
+curl.exe -fL --retry 3 -o gitsetup.exe "$base/Git-2.56.1.2-64-bit.exe"
+$sig = Get-AuthenticodeSignature .\gitsetup.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Require **Valid** and **Johannes Schindelin** before running the installer. Git downloads projects with their revision histories. These settings select the default installation without a series of dialogs.
+
+```powershell
+$opt = '/VERYSILENT /NORESTART /SP- /SUPPRESSMSGBOXES'
+$p = Start-Process .\gitsetup.exe -ArgumentList $opt -Wait -PassThru
+$p.ExitCode
+$env:Path = "C:\Program Files\Git\cmd;$env:Path"
+git --version
+```
+
+Expect exit code **0**, meaning success, and Git version **2.56.1.windows.2**. The **Path** setting lists the folders where this command window looks for programs.
+
+##### Install the x64 Microsoft Visual C++ tools
+
+A **compiler** translates program text to machine instructions. A **linker** joins compiled parts into a program. Microsoft Visual C++ (MSVC) supplies the linker and libraries here. The next commands download Microsoft's Build Tools installer. Require **Valid** and **Microsoft Corporation**.
+
+```powershell
+$base = 'https://download.visualstudio.microsoft.com/download/pr'
+$id = '9c7f87fc-cb71-46b9-8031-d25fdb20ff5a'
+$key = 'dea6ceb162acfebec31d8e3b64f9e6b03dd7383cc43352061ea8d55217a71129'
+curl.exe -fL --retry 3 -o vs_BuildTools.exe "$base/$id/$key/vs_BuildTools.exe"
+$sig = Get-AuthenticodeSignature .\vs_BuildTools.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Read the Build Tools license at the following address. Proceed only if you accept the applicable terms.
+
+https://visualstudio.microsoft.com/license-terms/
+
+```powershell
+$opt = '--quiet --wait --norestart --installPath C:\VS'
+$opt += ' --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64'
+$p = Start-Process .\vs_BuildTools.exe -ArgumentList $opt -Wait -PassThru
+$p.ExitCode
+```
+
+> Allow tens of minutes. A quiet installer can spend several minutes on one file. Wait for **0**. If a restart is required, stop. Closing and relaunching Sandbox loses the installation.
+
+#### Part 3 of 13. Supply the Windows libraries
+
+##### Install the Windows software development kit (SDK) files
+
+A **library** supplies routines for other programs. **Headers** describe how to use them. **NuGet** downloads Microsoft packages containing the SDK libraries and headers. Check the NuGet program first. Require **Valid** and **Microsoft Corporation**.
+
+```powershell
+Set-Location C:\tools
+$url = 'https://dist.nuget.org/win-x86-commandline/latest/nuget.exe'
+curl.exe -fL --retry 3 -o nuget.exe $url
+$sig = Get-AuthenticodeSignature .\nuget.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Install both matching packages. Expect a count of **2**. Each signature check must succeed. After either check, `$LASTEXITCODE` should be **0**.
+
+```powershell
+$name = 'Microsoft.Windows.SDK.CPP.x64'
+$feed = 'https://api.nuget.org/v3/index.json'
+.\nuget.exe install $name -Version 10.0.26100.9457 -Source $feed -OutputDirectory sdk
+$pkg = Get-ChildItem .\sdk -Recurse -Filter *.nupkg
+$pkg.Count
+.\nuget.exe verify -Signatures $pkg[0].FullName
+$LASTEXITCODE
+.\nuget.exe verify -Signatures $pkg[1].FullName
+$LASTEXITCODE
+```
+
+##### Tell this window where to find the linker and libraries
+
+These settings select the installed MSVC version, the x64 tools and the two SDK packages. The final setting tells the Rust build program exactly which linker to use.
+
+```powershell
+$tools = 'C:\VS\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt'
+$ver = (Get-Content $tools -Raw).Trim()
+$vc = "C:\VS\VC\Tools\MSVC\$ver"
+$bin = "$vc\bin\Hostx64\x64"
+$kit = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c'
+$inc = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0'
+$env:Path = "$bin;$env:Path"
+$env:LIB = "$vc\lib\x64;$kit\ucrt\x64;$kit\um\x64"
+$env:INCLUDE = "$vc\include;$inc\ucrt;$inc\shared;$inc\um;$inc\winrt"
+$env:VCINSTALLDIR = 'C:\VS\VC\'
+$env:VCToolsInstallDir = "$vc\"
+$env:VSCMD_ARG_TGT_ARCH = 'x64'
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = "$bin\link.exe"
+$link = "$bin\link.exe"
+(Get-AuthenticodeSignature $link).Status
+Test-Path "$kit\um\x64\kernel32.lib"
+Test-Path "$kit\ucrt\x64\ucrt.lib"
+Test-Path "$vc\lib\x64\libcmt.lib"
+```
+
+> Require **Valid** and three **True** results. Keep this PowerShell window open so it retains the settings.
+
+#### Part 4 of 13. Install Python and Rust
+
+##### Check that the installer finished
+
+The program **vswhere** lists installed Microsoft build tools. Expect `C:\VS`. An empty response means the installation is unavailable. Stop in that case.
+
+```powershell
+$vs = 'C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe'
+$need = 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64'
+& $vs -products '*' -requires $need -property installationPath
+```
+
+##### 3. Install Python without Microsoft Store
+
+Stay in the same guest PowerShell window. The **Python install manager** installs versions of Python. Windows can register its downloaded application package, an **MSIX** file, directly. A double-click may fail in a clean guest because App Installer is missing.
+
+A **SHA-256 hash** is a 64-character fingerprint computed from the bytes in a file. Compare each printed fingerprint with the line below it. Ignore letter case. If any character differs, stop before running that installer.
+
+```powershell
+Set-Location C:\tools
+$url = 'https://www.python.org/ftp/python/pymanager/python-manager-26.5.msix'
+curl.exe -fL --retry 3 -o python-manager.msix $url
+(Get-FileHash .\python-manager.msix).Hash
+```
+
+```text
+D2C237955A362FE6176680F577D0E8BC11FCA75D55CF7905DA6BEA2393139418
+```
+
+Register the package for this guest account. Add the folder containing its commands to the search path. Install Python 3.14 and require a version beginning with **Python 3.14**.
+
+```powershell
+Add-AppxPackage -Path C:\tools\python-manager.msix
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:Path"
+py install 3.14
+py -3.14 --version
+```
+
+##### Install the Microsoft target for Rust
+
+**Rust** is the language used for the calculator and lesson program. A **target** specifies the processor and operating system for the built program and the tools used to link it. **rustup** manages Rust installations. **Cargo** builds and tests Rust programs.
+
+```powershell
+$site = 'https://static.rust-lang.org/rustup/archive/1.29.4/x86_64-pc-windows-msvc'
+curl.exe -fL --retry 3 -o rustup-init.exe "$site/rustup-init.exe"
+(Get-FileHash .\rustup-init.exe).Hash
+```
+
+```text
+0DC87B5146CAE6CC2F7DD73BA0C44D5937CDBB50B3937D6A5BB3B9A8F303876B
+```
+
+After the fingerprint matches, install the stable Rust tools for 64-bit Windows with the MSVC linker. The option `-y` uses the supplied settings without a dialog.
+
+```powershell
+.\rustup-init.exe -y --default-host x86_64-pc-windows-msvc --default-toolchain stable-msvc
+$env:Path = "$HOME\.cargo\bin;$env:Path"
+```
+
+> The Rust installer may warn about missing prerequisites when the Windows libraries were installed separately. Require a successful installation. The test program below must compile, link and run in this same window before you build the calculator.
+
+#### Part 5 of 13. Install the two movie tools
+
+##### 4. Choose exactly one method in the guest
+
+**FFmpeg** reads and decodes video frames. **ffprobe** reports file details. The full Windows package contains both. Method B installs the Windows package manager and was used in this test. Method A works without that manager.
+
+##### A. Download the full ZIP archive
+
+A **ZIP archive** is a file containing compressed files. The address `https://gyan.dev` returns a web page. Saving that page as `ffmpeg.zip` gives an invalid archive. Use the file address below. In a new guest the temporary file and destination folder must both be absent. Stop if either test says **True**.
+
+```powershell
+$zip = "$env:TEMP\ffmpeg.zip"
+$dest = "$env:LOCALAPPDATA\Programs\ffmpeg"
+Test-Path $zip
+Test-Path $dest
+$ProgressPreference = 'SilentlyContinue'
+$base = 'https://github.com/GyanD/codexffmpeg/releases/download/9.1'
+$url = "$base/ffmpeg-9.1-full_build.zip"
+Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $zip
+(Get-FileHash -LiteralPath $zip).Hash
+```
+
+Require this SHA-256 fingerprint before extracting. Wait for extraction to finish without an error before removing the temporary copy. The last line selects the extracted programs for this window.
+
+```text
+F9A83BE8F97B8989A223A15E4AF234ACCD0842BACF7C126AF5A3AAE759785E48
+```
+
+```powershell
+Expand-Archive -Path $zip -DestinationPath $dest -Force
+Remove-Item -LiteralPath $zip
+$binFF = "$env:LOCALAPPDATA\Programs\ffmpeg\ffmpeg-9.1-full_build\bin"
+$env:Path = "$binFF;$env:Path"
+```
+
+Method A is complete. Skip method B. Continue with the tool checks on the next page.
+
+##### B. Alternative using WinGet
+
+**WinGet** is Microsoft's package manager. In the guest administrator window, these lines allow locally installed PowerShell modules for this process, install Microsoft's WinGet module from PowerShell Gallery and repair App Installer for the guest. Require `RemoteSigned` and a WinGet version. If policy blocks this, use method A.
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned -Force
+Get-ExecutionPolicy
+$ProgressPreference = 'SilentlyContinue'
+Install-PackageProvider -Name NuGet -Force
+$module = 'Microsoft.WinGet.Client'
+Install-Module $module -Repository PSGallery -Scope CurrentUser -Force
+Repair-WinGetPackageManager -AllUsers
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:Path"
+winget --version
+winget install --id Gyan.FFmpeg --exact --source winget
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WinGet\Links;$env:Path"
+```
+
+> The option `--exact` requires an exact match. Selecting the `winget` source avoids a separate Microsoft Store agreement prompt. Require successful installation.
+
+#### Part 6 of 13. Verify the tools and obtain the lesson
+
+##### Check both movie programs and the Rust installation
+
+Continue after either movie installation method. Expect version information from both movie programs. For method A both should identify the full build of version 9.1. A later WinGet release may report a different version. Stop if either program is missing.
+
+```powershell
+ffmpeg -version
+ffprobe -version
+rustup toolchain install stable-x86_64-pc-windows-msvc
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+rustc -vV
+cargo --version
+```
+
+Require `host: x86_64-pc-windows-msvc` from the Rust compiler and a version number for Cargo. The tool selection applies to this window.
+
+##### 5. Download the project
+
+`$HOME` is your personal folder. Use a new folder named `KelvinW02` so that your other notebooks stay separate. If it already exists, choose a fresh name and substitute it everywhere in this procedure. Git calls this download a **clone**.
+
+```powershell
+Set-Location "$HOME"
+git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinW02
+Set-Location KelvinW02
+git rev-parse HEAD
+```
+
+Record the long identifier. It identifies the exact project revision for your experiment. Keep all numbered folders and the shared `support` folder together.
+
+##### 6. Check the processor before using the calculator
+
+The Windows calculator needs fused multiply-add, a processor operation that multiplies and adds with one rounding. The first line compiles a small Rust test. The second runs it. Stop if it prints `false`. Use a processor that prints `true`.
+
+```powershell
+'fn main(){println!("{}",std::is_x86_feature_detected!("fma"))}' | rustc - -o fma.exe
+.\fma.exe
+```
+
+> Keep the guest running and use this same PowerShell window. The compiler must find Microsoft's linker and all three libraries. A message about `link.exe` or a missing `.lib` file is a build failure even if Rust installed successfully.
+
+#### Part 7 of 13. Prepare JupyterLab and build posim
+
+##### 7. Install JupyterLab for this copy
+
+A **virtual environment** keeps Python packages in a private folder named `.venv`. The second command selects it for this window. Keep it open until shutdown. Check that the printed Python location includes `KelvinW02\.venv`. The package installer, pip, adds JupyterLab, the kernel support package and the notebook execution tool.
+
+```powershell
+py -3.14 -m venv .venv
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+python -c "import sys; print(sys.executable)"
+python -m pip install jupyterlab ipykernel nbconvert
+python -m pip check
+python -m jupyterlab --version
+```
+
+Expect **No broken requirements found** and a version number. Python runs these packages directly. There is no separate Python compilation step.
+
+##### 8. Build the correct rustSolveIt version
+
+The first two lines download this computer's calculator source into `.upstream`, a separate folder inside your project. Git selects the required folders and the exact tested revision. Run Cargo inside that directory so it reads the required Windows processor settings.
+
+```powershell
+$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+git clone --filter=blob:none --no-checkout "$repo" .upstream
+Set-Location .upstream
+git sparse-checkout set .cargo posim quantum physical_object
+git sparse-checkout add special_functions sundials_rs vendor jupyter
+git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+git rev-parse HEAD
+cargo build --release --locked -p posim
+Set-Location ..
+```
+
+Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+
+> This lesson was prepared by WolframScript on a licensed computer. Its tables, notebook and videos are in the project. You will use the guest calculator to run the cells and a separate C3 calculation to check the pictures. No Wolfram installation or activation is required in the guest.
+
+#### Part 8 of 13. Install CMake and C3
+
+##### 9. Download the Windows x64 packages
+
+CMake reads the build rules. C3 is the language used for the independent calculation and image checks. These commands install the same versions in each new guest. Work inside the guest administrator window.
+
+```powershell
+Set-Location C:\tools
+$base = 'https://github.com/Kitware/CMake/releases/download/v4.1.2'
+$file = 'cmake-4.1.2-windows-x86_64.zip'
+curl.exe -fL --retry 3 -o $file "$base/$file"
+(Get-FileHash $file).Hash
+```
+
+Stop unless the CMake archive has this SHA-256 fingerprint.
+
+```text
+82730741149681597510A4BC7095DA1460B472DAC24EAF9C23AD7440F47753AB
+```
+
+```powershell
+Expand-Archive -LiteralPath $file -DestinationPath .\cmake-distribution
+$dir = '.\cmake-distribution\cmake-4.1.2-windows-x86_64'
+Copy-Item -LiteralPath $dir -Destination 'C:\Program Files\CMake' -Recurse
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+& $cm --version
+```
+
+Expect CMake 4.1.2. The next download is `c3-windows.zip` for Intel or AMD x64. Files labelled `aarch64` are for Arm processors.
+
+```powershell
+$base = 'https://github.com/c3lang/c3c/releases/download/v0.8.7'
+curl.exe -fL --retry 3 -o c3-x64.zip "$base/c3-windows.zip"
+(Get-FileHash .\c3-x64.zip).Hash
+```
+
+Stop unless the C3 archive has this SHA-256 fingerprint.
+
+```text
+E468785A513925577FAA07B34856E3AEA0CEE7021820AB4F35B220C98722EC63
+```
+
+```powershell
+Expand-Archive -LiteralPath .\c3-x64.zip -DestinationPath .\c3-x64
+$compiler = Get-ChildItem .\c3-x64 -Recurse -File -Filter c3c.exe
+$dir = $compiler.Directory.FullName
+Get-Item "$dir\lib","$dir\c3c_rt"
+Copy-Item -LiteralPath $dir -Destination "$HOME\.c3" -Recurse
+& "$HOME\.c3\c3c.exe" --version
+```
+
+> Expect both directories, C3 version 0.8.7 and the target `x86_64-pc-windows-msvc`. The copy command assumes a new guest with no existing `.c3` folder. Install the tools only once per guest.
+
+#### Part 9 of 13. Prepare this lesson
+
+##### 10. Select the published lesson
+
+A publication is a copy of the lesson files created by WolframScript. This archive contains 18 files and a register listing their fingerprints. Use a fresh project copy. Keep the archive and your edited work separate.
+
+```powershell
+Set-Location "$HOME\KelvinW02"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = 'wolfram-02-baroclinic-ocean'
+$archive = ".\support\windows\published\$project.zip"
+(Get-FileHash $archive).Hash
+```
+
+Check the archive against this SHA-256 fingerprint. If it differs, stop and make sure your manual matches your checkout.
+
+```text
+98647620506646819D68E24E14249FCCB2E39CA6F8CAE6EBF457F4257933953B
+```
+
+The following commands extract those files and check them before use. The import command refuses to replace an existing `build` directory. The option `-P` tells CMake to run the specified script.
+
+```powershell
+$package = "$PWD\publication"
+Expand-Archive -LiteralPath $archive -DestinationPath $package
+$script = '.\support\windows\Published.cmake'
+& $cm "-DPROJECT=$project" -DACTION=import "-DPACKAGE=$package" -P $script
+if ($LASTEXITCODE) { throw 'Import failed' }
+Get-Item "$project\build\lesson.ipynb"
+```
+
+##### 11. Check the publication using the C3 model
+
+Expect the imported notebook and a report covering 18 files. Now compile the corresponding C3 model through CMake. It checks five sets of numbers, the two graphs, the initial map and all frames of both videos. It reads the Wolfram files in their own folder.
+
+```powershell
+& $cm "-DPROJECT=$project" -DACTION=check -P .\support\windows\Published.cmake
+if ($LASTEXITCODE) { throw 'Publication check failed' }
+```
+
+> Require `PASS wolfram 02-baroclinic-ocean` and two 96-frame reports. If a check fails, preserve the output and check the folder names, tool versions and archive fingerprint before starting the notebook.
+
+#### Part 10 of 13. Open JupyterLab and run every cell
+
+##### 12. Start the server
+
+A **server** sends the notebook to your browser. Start it from the same PowerShell window and keep the window open. The launcher connects the local calculator to this particular JupyterLab session.
+
+```powershell
+& $cm "-DPROJECT=$project" -DACTION=lab -P .\support\windows\Published.cmake
+```
+
+Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
+
+`%USERPROFILE%\KelvinW02\wolfram-02-baroclinic-ocean\build\jupyter\runtime`
+
+Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
+
+Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder.
+
+The heading should end in `02-baroclinic-ocean`. Its opening instructions describe the original Rust project. For this copy keep using the CMake commands printed here for the published lesson.
+
+##### 13. Confirm the calculation language
+
+Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though WolframScript produced the document.
+
+> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+
+##### 14. Produce new answers
+
+Use the fresh copy just imported for this test. Click inside the notebook. Select **Edit > Clear Outputs of All Cells** and then **File > Save Notebook**. Confirm the old answers disappear. Preserve your own work separately before clearing any results.
+
+Choose **Run > Run All Cells**. A star indicates pending work. Wait until the status returns to **Idle**. On the first run, look for 3 code cells numbered 1 through 3 and 19 replies. Select **File > Save Notebook** and wait for saving to finish.
+
+To run one cell at a time, select it and press **Shift+Enter**. Work in order. To recover from an interruption, choose **Kernel > Restart Kernel and Run All Cells**. Save again.
+
+#### Part 11 of 13. Check the answers and the illustrations
+
+##### 15. Read the results in order
+
+Look for **19 replies** across 3 code cells. `let` stores a value and `def` defines a function. Messages ending in `set` or containing `defined` confirm these operations. They count as replies. The 9 numbers below omit those messages and are rounded to six significant digits. For example, the ending `e-05` means multiply by 0.00001.
+
+**Cell 1 / 7 replies**  Reduced gravity in metres per second squared, then speeds in metres per second for a finite and an infinitely deep lower layer.
+
+`0.0287122  2.33566  2.39634`
+
+**Cell 2 / 6 replies**  Upper and lower velocities in metres per second. Adding the velocities weighted by their layer depths gives zero net volume flow per unit width.
+
+`0.0934265  -0.00491718  0`
+
+**Cell 3 / 6 replies**  Equatorial width in kilometres, displacement at that width in metres and travel time across 10,000 kilometres in days.
+
+`318.67  4.85225  49.5537`
+
+> The zero in cell 2 describes a cancellation between two moving layers. Neither layer is at rest.
+
+##### 16. Inspect five pictures and play two videos
+
+**Diagrams**  Locate the interface separating the layers. Compare the arrows showing the effects of rotation north and south of the equator.
+
+**First graph and colour map**  Look for velocities of opposite signs above and below the interface. Locate the blue centre in the map.
+
+**Map video**  The centre changes from blue to red and back to blue over about 49.554 simulated days.
+
+**Second graph and comparison video**  Compare the downward displacement of the interface for upper layers 200 and 2,000 metres thick. The total depth stays fixed.
+
+Press the triangle on each player. Let each run from 0:00 to 0:08. The time printed inside each picture belongs to the model. If a player is blank, open the two files below directly in Edge from File Explorer. The paths start in the generated build folder.
+
+```text
+videos/wave.webm
+videos/profiles.webm
+```
+
+For a missing image, look in `figures` for `geometry.png`, `balance.png` and `field.png` and in `graphs` for `comparison.png` and `profiles.png`. Moving just the notebook breaks the paths to these files.
+
+Students can start with **High-school treatment**. For the mathematical assumptions, derivations and limits, read **Expert treatment**. Both lead to the same **Worked calculations**.
+
+#### Part 12 of 13. Save and verify the experiment
+
+##### 17. Save and shut down
+
+Choose **File > Save Notebook**. Wait for the unsaved indicator to disappear. Select **File > Shut Down** and confirm. Wait for the PowerShell prompt. Closing the browser tab alone leaves the server running.
+
+##### 18. Verify your saved answers and media
+
+In the same window, use the command below. The independent C3 reader compares your saved file with the published document. It allows changes to execution numbers and line formatting. Your cell contents, answers and chosen kernel must agree.
+
+```powershell
+& $cm "-DPROJECT=$project" -DACTION=check -P .\support\windows\Published.cmake
+if ($LASTEXITCODE) { throw 'Publication check failed' }
+```
+
+Require `PASS wolfram 02-baroclinic-ocean including the canonical notebook and 192 frames`. Here canonical means an agreed representation of the same content. Require two 96-frame reports from the scientific checks.
+
+##### Record the experiment before closing Sandbox
+
+Compare the saved answers with the printed numerical results. If they differ, keep a separate copy, confirm the kernel, check the inputs and run the cells in order. A change to a cell does not redraw the published images.
+
+```powershell
+git rev-parse HEAD
+git -C .upstream rev-parse HEAD
+Get-Content "$project\build\verification\comparisons.csv"
+```
+
+> Record both Git identifiers, versions, inputs, results and messages outside the guest. For example, use the Snipping Tool on the host to record the visible results. A save inside Sandbox lasts only until you close Sandbox. Keep the guest open to try the next step.
+
+#### Part 13 of 13. Return within the same Sandbox session
+
+##### 19. Restore the search paths in a new command window
+
+After the server has stopped, open Start inside the same guest, type **Windows PowerShell** and open it under the same account. Each window has its own search paths. Enter these lines one at a time. They make Git, Python, Rust, the movie programs and Microsoft's build tools available again.
+
+```powershell
+$apps = "$env:LOCALAPPDATA\Microsoft"
+$env:Path = "$apps\WindowsApps;$apps\WinGet\Links;C:\Program Files\Git\cmd;$env:Path"
+$env:Path = "$HOME\.cargo\bin;$env:Path"
+$binFF = "$env:LOCALAPPDATA\Programs\ffmpeg\ffmpeg-9.1-full_build\bin"
+if (Test-Path $binFF) { $env:Path = "$binFF;$env:Path" }
+$tools = 'C:\VS\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt'
+$ver = (Get-Content $tools -Raw).Trim()
+$vc = "C:\VS\VC\Tools\MSVC\$ver"
+$bin = "$vc\bin\Hostx64\x64"
+$kit = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c'
+$inc = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0'
+$env:Path = "$bin;$env:Path"
+$env:LIB = "$vc\lib\x64;$kit\ucrt\x64;$kit\um\x64"
+$env:INCLUDE = "$vc\include;$inc\ucrt;$inc\shared;$inc\um;$inc\winrt"
+$env:VCINSTALLDIR = 'C:\VS\VC\'
+$env:VCToolsInstallDir = "$vc\"
+$env:VSCMD_ARG_TGT_ARCH = 'x64'
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = "$bin\link.exe"
+$link = "$bin\link.exe"
+(Get-AuthenticodeSignature $link).Status
+Test-Path "$kit\um\x64\kernel32.lib"
+Test-Path "$kit\ucrt\x64\ucrt.lib"
+Test-Path "$vc\lib\x64\libcmt.lib"
+```
+
+Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+
+##### Open the existing notebook
+
+```powershell
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+Set-Location "$HOME\KelvinW02"
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = 'wolfram-02-baroclinic-ocean'
+& $cm "-DPROJECT=$project" -DACTION=lab -P .\support\windows\Published.cmake
+```
+
+Confirm that the last saved answer is still present. Select **File > Shut Down** and confirm. Wait for PowerShell. Close Sandbox only when you have recorded everything you need outside it. Closing it discards the guest.
+
+<a id="box03C"></a>
+
+### 03 A rotating channel in Sandbox with C3 and CMake
+
+#### Part 1 of 13. Start with an empty Windows desktop
+
+**Nonlinear steepening and solitary Kelvin waves in a rotating channel.**  When does the front of a channel wave steepen, and how fast does a solitary crest travel?
+
+**Your file**  `c3-03-rotating-channel/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+
+##### 1. Prepare the physical computer
+
+**Windows Sandbox** creates a temporary Windows computer called the **guest**. The actual computer is the **host**. Closing Sandbox discards the guest, including the installations, notebook and saved results. Use this procedure for a trial. Keep this manual open on the host.
+
+Use 64-bit Windows 11 Pro, Enterprise or Education on an Intel or AMD x64 processor. Open **Settings > System > About** to check. Allow an internet connection and space for several gigabytes of downloads and builds. For this example we recommend 32 GB of memory on the host so the guest can use 16 GB.
+
+Press **Ctrl+Shift+Esc**. In Task Manager select **Performance > CPU**. Check **Virtualization** is enabled. This processor feature lets a guest run. If disabled, ask the computer administrator to enable it. Save work before changing Windows features.
+
+On the host, search Start for **Turn Windows features on or off**. If **Windows Sandbox** is unchecked, select it, click **OK**, approve installation and restart if prompted. A missing option or a restriction set by your organization requires the administrator's help.
+
+##### Create the launch file on the host
+
+Open Notepad. Enter these lines in a new document. They select software graphics, 16 GB of memory and no microphone or camera. Networking stays on. No host folder is shared. Only copy the commands you intend to run.
+
+```xml
+<Configuration>
+  <VGpu>Disable</VGpu>
+  <MemoryInMB>16384</MemoryInMB>
+  <AudioInput>Disable</AudioInput>
+  <VideoInput>Disable</VideoInput>
+</Configuration>
+```
+
+Select **File > Save As**, select Desktop and **All files**, name it `KelvinC03.wsb` and save. Double-click that file on the host. Approve the Sandbox launch if asked. Wait for the second desktop. If you see text in Notepad instead, check that the file name ends in `.wsb` without `.txt`.
+
+> **Inside the guest**  Open Start there, type **Windows PowerShell** and select **Run as administrator**. Approve if asked. This is the built-in command window. You do not need PowerShell 7. Keep this window open. Enter one command per line and wait for each prompt. Stop on errors. All remaining work takes place inside Sandbox.
+
+#### Part 2 of 13. Install Git and the Microsoft build tools
+
+##### 2. Check the guest and download Git
+
+The account name must be **WDAGUtilityAccount**. If a different name appears, stop and check which desktop you are using. Create an empty folder in the guest. The command `curl.exe` downloads files. A **digital signature** lets Windows check their publisher and whether the signed contents have changed.
+
+```powershell
+whoami
+```
+
+Look for the account name after the backslash. Continue only in the guest.
+
+```powershell
+New-Item -ItemType Directory C:\tools
+Set-Location C:\tools
+$base = 'https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2'
+curl.exe -fL --retry 3 -o gitsetup.exe "$base/Git-2.56.1.2-64-bit.exe"
+$sig = Get-AuthenticodeSignature .\gitsetup.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Require **Valid** and **Johannes Schindelin** before running the installer. Git downloads projects with their revision histories. These settings select the default installation without a series of dialogs.
+
+```powershell
+$opt = '/VERYSILENT /NORESTART /SP- /SUPPRESSMSGBOXES'
+$p = Start-Process .\gitsetup.exe -ArgumentList $opt -Wait -PassThru
+$p.ExitCode
+$env:Path = "C:\Program Files\Git\cmd;$env:Path"
+git --version
+```
+
+Expect exit code **0**, meaning success, and Git version **2.56.1.windows.2**. The **Path** setting lists the folders where this command window looks for programs.
+
+##### Install the x64 Microsoft Visual C++ tools
+
+A **compiler** translates program text to machine instructions. A **linker** joins compiled parts into a program. Microsoft Visual C++ (MSVC) supplies the linker and libraries here. The next commands download Microsoft's Build Tools installer. Require **Valid** and **Microsoft Corporation**.
+
+```powershell
+$base = 'https://download.visualstudio.microsoft.com/download/pr'
+$id = '9c7f87fc-cb71-46b9-8031-d25fdb20ff5a'
+$key = 'dea6ceb162acfebec31d8e3b64f9e6b03dd7383cc43352061ea8d55217a71129'
+curl.exe -fL --retry 3 -o vs_BuildTools.exe "$base/$id/$key/vs_BuildTools.exe"
+$sig = Get-AuthenticodeSignature .\vs_BuildTools.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Read the Build Tools license at the following address. Proceed only if you accept the applicable terms.
+
+https://visualstudio.microsoft.com/license-terms/
+
+```powershell
+$opt = '--quiet --wait --norestart --installPath C:\VS'
+$opt += ' --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64'
+$p = Start-Process .\vs_BuildTools.exe -ArgumentList $opt -Wait -PassThru
+$p.ExitCode
+```
+
+> Allow tens of minutes. A quiet installer can spend several minutes on one file. Wait for **0**. If a restart is required, stop. Closing and relaunching Sandbox loses the installation.
+
+#### Part 3 of 13. Supply the Windows libraries
+
+##### Install the Windows software development kit (SDK) files
+
+A **library** supplies routines for other programs. **Headers** describe how to use them. **NuGet** downloads Microsoft packages containing the SDK libraries and headers. Check the NuGet program first. Require **Valid** and **Microsoft Corporation**.
+
+```powershell
+Set-Location C:\tools
+$url = 'https://dist.nuget.org/win-x86-commandline/latest/nuget.exe'
+curl.exe -fL --retry 3 -o nuget.exe $url
+$sig = Get-AuthenticodeSignature .\nuget.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Install both matching packages. Expect a count of **2**. Each signature check must succeed. After either check, `$LASTEXITCODE` should be **0**.
+
+```powershell
+$name = 'Microsoft.Windows.SDK.CPP.x64'
+$feed = 'https://api.nuget.org/v3/index.json'
+.\nuget.exe install $name -Version 10.0.26100.9457 -Source $feed -OutputDirectory sdk
+$pkg = Get-ChildItem .\sdk -Recurse -Filter *.nupkg
+$pkg.Count
+.\nuget.exe verify -Signatures $pkg[0].FullName
+$LASTEXITCODE
+.\nuget.exe verify -Signatures $pkg[1].FullName
+$LASTEXITCODE
+```
+
+##### Tell this window where to find the linker and libraries
+
+These settings select the installed MSVC version, the x64 tools and the two SDK packages. The final setting tells the Rust build program exactly which linker to use.
+
+```powershell
+$tools = 'C:\VS\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt'
+$ver = (Get-Content $tools -Raw).Trim()
+$vc = "C:\VS\VC\Tools\MSVC\$ver"
+$bin = "$vc\bin\Hostx64\x64"
+$kit = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c'
+$inc = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0'
+$env:Path = "$bin;$env:Path"
+$env:LIB = "$vc\lib\x64;$kit\ucrt\x64;$kit\um\x64"
+$env:INCLUDE = "$vc\include;$inc\ucrt;$inc\shared;$inc\um;$inc\winrt"
+$env:VCINSTALLDIR = 'C:\VS\VC\'
+$env:VCToolsInstallDir = "$vc\"
+$env:VSCMD_ARG_TGT_ARCH = 'x64'
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = "$bin\link.exe"
+$link = "$bin\link.exe"
+(Get-AuthenticodeSignature $link).Status
+Test-Path "$kit\um\x64\kernel32.lib"
+Test-Path "$kit\ucrt\x64\ucrt.lib"
+Test-Path "$vc\lib\x64\libcmt.lib"
+```
+
+> Require **Valid** and three **True** results. Keep this PowerShell window open so it retains the settings.
+
+#### Part 4 of 13. Install Python and Rust
+
+##### Check that the installer finished
+
+The program **vswhere** lists installed Microsoft build tools. Expect `C:\VS`. An empty response means the installation is unavailable. Stop in that case.
+
+```powershell
+$vs = 'C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe'
+$need = 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64'
+& $vs -products '*' -requires $need -property installationPath
+```
+
+##### 3. Install Python without Microsoft Store
+
+Stay in the same guest PowerShell window. The **Python install manager** installs versions of Python. Windows can register its downloaded application package, an **MSIX** file, directly. A double-click may fail in a clean guest because App Installer is missing.
+
+A **SHA-256 hash** is a 64-character fingerprint computed from the bytes in a file. Compare each printed fingerprint with the line below it. Ignore letter case. If any character differs, stop before running that installer.
+
+```powershell
+Set-Location C:\tools
+$url = 'https://www.python.org/ftp/python/pymanager/python-manager-26.5.msix'
+curl.exe -fL --retry 3 -o python-manager.msix $url
+(Get-FileHash .\python-manager.msix).Hash
+```
+
+```text
+D2C237955A362FE6176680F577D0E8BC11FCA75D55CF7905DA6BEA2393139418
+```
+
+Register the package for this guest account. Add the folder containing its commands to the search path. Install Python 3.14 and require a version beginning with **Python 3.14**.
+
+```powershell
+Add-AppxPackage -Path C:\tools\python-manager.msix
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:Path"
+py install 3.14
+py -3.14 --version
+```
+
+##### Install the Microsoft target for Rust
+
+**Rust** is the language used for the calculator and lesson program. A **target** specifies the processor and operating system for the built program and the tools used to link it. **rustup** manages Rust installations. **Cargo** builds and tests Rust programs.
+
+```powershell
+$site = 'https://static.rust-lang.org/rustup/archive/1.29.4/x86_64-pc-windows-msvc'
+curl.exe -fL --retry 3 -o rustup-init.exe "$site/rustup-init.exe"
+(Get-FileHash .\rustup-init.exe).Hash
+```
+
+```text
+0DC87B5146CAE6CC2F7DD73BA0C44D5937CDBB50B3937D6A5BB3B9A8F303876B
+```
+
+After the fingerprint matches, install the stable Rust tools for 64-bit Windows with the MSVC linker. The option `-y` uses the supplied settings without a dialog.
+
+```powershell
+.\rustup-init.exe -y --default-host x86_64-pc-windows-msvc --default-toolchain stable-msvc
+$env:Path = "$HOME\.cargo\bin;$env:Path"
+```
+
+> The Rust installer may warn about missing prerequisites when the Windows libraries were installed separately. Require a successful installation. The test program below must compile, link and run in this same window before you build the calculator.
+
+#### Part 5 of 13. Install the two movie tools
+
+##### 4. Choose exactly one method in the guest
+
+**FFmpeg** reads and decodes video frames. **ffprobe** reports file details. The full Windows package contains both. Method B installs the Windows package manager and was used in this test. Method A works without that manager.
+
+##### A. Download the full ZIP archive
+
+A **ZIP archive** is a file containing compressed files. The address `https://gyan.dev` returns a web page. Saving that page as `ffmpeg.zip` gives an invalid archive. Use the file address below. In a new guest the temporary file and destination folder must both be absent. Stop if either test says **True**.
+
+```powershell
+$zip = "$env:TEMP\ffmpeg.zip"
+$dest = "$env:LOCALAPPDATA\Programs\ffmpeg"
+Test-Path $zip
+Test-Path $dest
+$ProgressPreference = 'SilentlyContinue'
+$base = 'https://github.com/GyanD/codexffmpeg/releases/download/9.1'
+$url = "$base/ffmpeg-9.1-full_build.zip"
+Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $zip
+(Get-FileHash -LiteralPath $zip).Hash
+```
+
+Require this SHA-256 fingerprint before extracting. Wait for extraction to finish without an error before removing the temporary copy. The last line selects the extracted programs for this window.
+
+```text
+F9A83BE8F97B8989A223A15E4AF234ACCD0842BACF7C126AF5A3AAE759785E48
+```
+
+```powershell
+Expand-Archive -Path $zip -DestinationPath $dest -Force
+Remove-Item -LiteralPath $zip
+$binFF = "$env:LOCALAPPDATA\Programs\ffmpeg\ffmpeg-9.1-full_build\bin"
+$env:Path = "$binFF;$env:Path"
+```
+
+Method A is complete. Skip method B. Continue with the tool checks on the next page.
+
+##### B. Alternative using WinGet
+
+**WinGet** is Microsoft's package manager. In the guest administrator window, these lines allow locally installed PowerShell modules for this process, install Microsoft's WinGet module from PowerShell Gallery and repair App Installer for the guest. Require `RemoteSigned` and a WinGet version. If policy blocks this, use method A.
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned -Force
+Get-ExecutionPolicy
+$ProgressPreference = 'SilentlyContinue'
+Install-PackageProvider -Name NuGet -Force
+$module = 'Microsoft.WinGet.Client'
+Install-Module $module -Repository PSGallery -Scope CurrentUser -Force
+Repair-WinGetPackageManager -AllUsers
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:Path"
+winget --version
+winget install --id Gyan.FFmpeg --exact --source winget
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WinGet\Links;$env:Path"
+```
+
+> The option `--exact` requires an exact match. Selecting the `winget` source avoids a separate Microsoft Store agreement prompt. Require successful installation.
+
+#### Part 6 of 13. Verify the tools and obtain the lesson
+
+##### Check both movie programs and the Rust installation
+
+Continue after either movie installation method. Expect version information from both movie programs. For method A both should identify the full build of version 9.1. A later WinGet release may report a different version. Stop if either program is missing.
+
+```powershell
+ffmpeg -version
+ffprobe -version
+rustup toolchain install stable-x86_64-pc-windows-msvc
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+rustc -vV
+cargo --version
+```
+
+Require `host: x86_64-pc-windows-msvc` from the Rust compiler and a version number for Cargo. The tool selection applies to this window.
+
+##### 5. Download the project
+
+`$HOME` is your personal folder. Use a new folder named `KelvinC03` so that your other notebooks stay separate. If it already exists, choose a fresh name and substitute it everywhere in this procedure. Git calls this download a **clone**.
+
+```powershell
+Set-Location "$HOME"
+git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinC03
+Set-Location KelvinC03
+git rev-parse HEAD
+```
+
+Record the long identifier. It identifies the exact project revision for your experiment. Keep all numbered folders and the shared `support` folder together.
+
+##### 6. Check the processor before using the calculator
+
+The Windows calculator needs fused multiply-add, a processor operation that multiplies and adds with one rounding. The first line compiles a small Rust test. The second runs it. Stop if it prints `false`. Use a processor that prints `true`.
+
+```powershell
+'fn main(){println!("{}",std::is_x86_feature_detected!("fma"))}' | rustc - -o fma.exe
+.\fma.exe
+```
+
+> Keep the guest running and use this same PowerShell window. The compiler must find Microsoft's linker and all three libraries. A message about `link.exe` or a missing `.lib` file is a build failure even if Rust installed successfully.
+
+#### Part 7 of 13. Prepare JupyterLab and build posim
+
+##### 7. Install JupyterLab for this copy
+
+A **virtual environment** keeps Python packages in a private folder named `.venv`. The second command selects it for this window. Keep it open until shutdown. Check that the printed Python location includes `KelvinC03\.venv`. The package installer, pip, adds JupyterLab, the kernel support package and the notebook execution tool.
+
+```powershell
+py -3.14 -m venv .venv
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+python -c "import sys; print(sys.executable)"
+python -m pip install jupyterlab ipykernel nbconvert
+python -m pip check
+python -m jupyterlab --version
+```
+
+Expect **No broken requirements found** and a version number. Python runs these packages directly. There is no separate Python compilation step.
+
+##### 8. Build the correct rustSolveIt version
+
+The first two lines download this computer's calculator source into `.upstream`, a separate folder inside your project. Git selects the required folders and the exact tested revision. Run Cargo inside that directory so it reads the required Windows processor settings.
+
+```powershell
+$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+git clone --filter=blob:none --no-checkout "$repo" .upstream
+Set-Location .upstream
+git sparse-checkout set .cargo posim quantum physical_object
+git sparse-checkout add special_functions sundials_rs vendor jupyter
+git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+git rev-parse HEAD
+cargo build --release --locked -p posim
+Set-Location ..
+```
+
+Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+
+> You have compiled the calculator. You will now install the C3 compiler and CMake to create the notebook and its illustrations in the guest. Keep the same PowerShell window open.
+
+#### Part 8 of 13. Install CMake and C3
+
+##### 9. Download the Windows x64 packages
+
+CMake reads the build rules. C3 is the language used for the independent calculation and image checks. These commands install the same versions in each new guest. Work inside the guest administrator window.
+
+```powershell
+Set-Location C:\tools
+$base = 'https://github.com/Kitware/CMake/releases/download/v4.1.2'
+$file = 'cmake-4.1.2-windows-x86_64.zip'
+curl.exe -fL --retry 3 -o $file "$base/$file"
+(Get-FileHash $file).Hash
+```
+
+Stop unless the CMake archive has this SHA-256 fingerprint.
+
+```text
+82730741149681597510A4BC7095DA1460B472DAC24EAF9C23AD7440F47753AB
+```
+
+```powershell
+Expand-Archive -LiteralPath $file -DestinationPath .\cmake-distribution
+$dir = '.\cmake-distribution\cmake-4.1.2-windows-x86_64'
+Copy-Item -LiteralPath $dir -Destination 'C:\Program Files\CMake' -Recurse
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+& $cm --version
+```
+
+Expect CMake 4.1.2. The next download is `c3-windows.zip` for Intel or AMD x64. Files labelled `aarch64` are for Arm processors.
+
+```powershell
+$base = 'https://github.com/c3lang/c3c/releases/download/v0.8.7'
+curl.exe -fL --retry 3 -o c3-x64.zip "$base/c3-windows.zip"
+(Get-FileHash .\c3-x64.zip).Hash
+```
+
+Stop unless the C3 archive has this SHA-256 fingerprint.
+
+```text
+E468785A513925577FAA07B34856E3AEA0CEE7021820AB4F35B220C98722EC63
+```
+
+```powershell
+Expand-Archive -LiteralPath .\c3-x64.zip -DestinationPath .\c3-x64
+$compiler = Get-ChildItem .\c3-x64 -Recurse -File -Filter c3c.exe
+$dir = $compiler.Directory.FullName
+Get-Item "$dir\lib","$dir\c3c_rt"
+Copy-Item -LiteralPath $dir -Destination "$HOME\.c3" -Recurse
+& "$HOME\.c3\c3c.exe" --version
+```
+
+> Expect both directories, C3 version 0.8.7 and the target `x86_64-pc-windows-msvc`. The copy command assumes a new guest with no existing `.c3` folder. Install the tools only once per guest.
+
+#### Part 9 of 13. Prepare this lesson
+
+##### 10. Confirm the working folder and the tools
+
+Stay in PowerShell. A variable starting with `$` stores a value for this window. The `&` sign starts the program named by the following path. Run one line at a time. Stop if a command reports an error.
+
+```powershell
+Set-Location "$HOME\KelvinC03"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\c3-03-rotating-channel'
+& $cm --version
+& "$HOME\.c3\c3c.exe" --version
+Get-Item "$HOME\.c3\lib","$HOME\.c3\c3c_rt"
+Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe
+```
+
+Expect the CMake and C3 versions and the listed files or directories. Here `-P` runs a CMake script. The compiler uses its installed library and built-in linker. The following command only builds the program. It requires no Ninja installation.
+
+```powershell
+& $cm -P "$project\CMakeLists.txt"
+if ($LASTEXITCODE) { throw 'CMake build failed' }
+Get-Item "$project\build\kelvin.exe"
+```
+
+Expect `kelvin.exe`. The option `-DRUN=` followed by an action instructs CMake to run that action after linking. Put the option before `-P`. A missing option builds only. An empty value starts the program with no arguments.
+
+##### 11. Check the model and create the notebook
+
+`tables` compares five calculated tables. `check` verifies the original saved results. `execute` runs new calculations. `media` checks the original artwork and movies. Require 21 replies and 9 numerical comparisons in the execution report.
+
+```powershell
+& $cm '-DRUN=tables' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=check' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=execute' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=media' -P "$project\CMakeLists.txt"
+```
+
+The `build` action replaces the generated notebook and media. Save any existing work separately first. `media-built` checks the new plots and every frame in the new movies.
+
+```powershell
+& $cm '-DRUN=build' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=media-built' -P "$project\CMakeLists.txt"
+Get-Item "$project\build\lesson.ipynb"
+```
+
+> Expect two 96-frame reports and a notebook in this project’s `build` folder. A failed comparison or a missing file must be resolved before opening JupyterLab.
+
+#### Part 10 of 13. Open JupyterLab and run every cell
+
+##### 12. Start the server
+
+A **server** sends the notebook to your browser. Start it from the same PowerShell window and keep the window open. The launcher connects the local calculator to this particular JupyterLab session.
+
+```powershell
+& $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
+```
+
+Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
+
+`%USERPROFILE%\KelvinC03\c3-03-rotating-channel\build\jupyter\runtime`
+
+Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
+
+Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
+
+The heading should end in `03-rotating-channel`. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.
+
+##### 13. Confirm the calculation language
+
+Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though C3 produced the document.
+
+> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+
+##### 14. Produce new answers
+
+Use the fresh copy just built for this test. Click inside the notebook. Select **Edit > Clear Outputs of All Cells** and then **File > Save Notebook**. Confirm the old answers disappear. Preserve your own work separately before clearing any results.
+
+Choose **Run > Run All Cells**. A star indicates pending work. Wait until the status returns to **Idle**. On the first run, look for 3 code cells numbered 1 through 3 and 21 replies. Select **File > Save Notebook** and wait for saving to finish.
+
+To run one cell at a time, select it and press **Shift+Enter**. Work in order. To recover from an interruption, choose **Kernel > Restart Kernel and Run All Cells**. Save again.
+
+#### Part 11 of 13. Check the answers and the illustrations
+
+##### 15. Read the results in order
+
+Look for **21 replies** across 3 code cells. `let` stores a value and `def` defines a function. Messages ending in `set` or containing `defined` confirm these operations. They count as replies. The 9 numbers below omit those messages and are rounded to six significant digits. For example, the ending `e-05` means multiply by 0.00001.
+
+**Cell 1 / 9 replies**  Small-wave speed in metres per second, decay distance in metres and the coefficient of nonlinear steepening per second.
+
+`0.990454  3.96182  12.1549`
+
+**Cell 2 / 5 replies**  Predicted time in seconds until the idealized slope becomes infinite, then the factor by which the slope has grown at 85 percent of that time.
+
+`26.1877  6.66667`
+
+**Cell 3 / 7 replies**  Dispersion coefficient in cubic metres per second, pulse speed in metres per second, length scale in metres and far-wall height in millimetres.
+
+`0.00165076  1.00666  0.638302  2.41446`
+
+> The predicted slope singularity belongs to the steepening calculation. The movie of a solitary pulse includes dispersion.
+
+##### 16. Inspect five pictures and play two videos
+
+**Diagrams**  Identify the two channel walls. Then follow the paths of points with equal surface elevation and see where their spacing narrows.
+
+**First graph and colour map**  Compare the dashed, steeper front with the original curve. Locate the solitary crest in the map.
+
+**Map video**  The solitary crest moves from 2 to 10 metres over 7.947 simulated seconds.
+
+**Second graph and comparison video**  Compare wall heights for initial peaks of 4 and 2 millimetres. The position axis moves with a very small wave.
+
+Press the triangle on each player. Let each run from 0:00 to 0:08. The time printed inside each picture belongs to the model. If a player is blank, open the two files below directly in Edge from File Explorer. The paths start in the generated build folder.
+
+```text
+videos/wave.webm
+videos/profiles.webm
+```
+
+For a missing image, look in `figures` for `geometry.png`, `balance.png` and `field.png` and in `graphs` for `comparison.png` and `profiles.png`. Moving just the notebook breaks the paths to these files.
+
+Students can start with **High-school treatment**. For the mathematical assumptions, derivations and limits, read **Expert treatment**. Both lead to the same **Worked calculations**.
+
+#### Part 12 of 13. Save and verify the experiment
+
+##### 17. Save and shut down
+
+Choose **File > Save Notebook**. Wait for the unsaved indicator to disappear. Select **File > Shut Down** and confirm. Wait for the PowerShell prompt. Closing the browser tab alone leaves the server running.
+
+##### 18. Verify your saved notebook
+
+Run this command at the repository root in the same window. It checks the file you saved, the other 17 generated files and the properties of both videos. It leaves the saved copy unchanged.
+
+```powershell
+$check = '.\support\verification\c3-wolfram\Verify.cmake'
+& $cm "-DPROJECT=c3-03-rotating-channel" -P $check
+if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+```
+
+Expect **PASS c3 03-rotating-channel including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
+
+Repeat the scientific checks on the generated media if necessary. They test both curves and decode every frame in each eight-second video.
+
+```powershell
+& $cm '-DRUN=media-built' -P "$project\CMakeLists.txt"
+```
+
+##### Record the experiment before closing Sandbox
+
+Compare the saved answers with the printed numerical results. If they differ, keep a separate copy, confirm the kernel, check the inputs and run the cells in order. A change to a cell does not redraw the published images.
+
+```powershell
+git rev-parse HEAD
+git -C .upstream rev-parse HEAD
+Get-Content "$project\build\verification\comparisons.csv"
+```
+
+> Record both Git identifiers, versions, inputs, results and messages outside the guest. For example, use the Snipping Tool on the host to record the visible results. A save inside Sandbox lasts only until you close Sandbox. Keep the guest open to try the next step.
+
+#### Part 13 of 13. Return within the same Sandbox session
+
+##### 19. Restore the search paths in a new command window
+
+After the server has stopped, open Start inside the same guest, type **Windows PowerShell** and open it under the same account. Each window has its own search paths. Enter these lines one at a time. They make Git, Python, Rust, the movie programs and Microsoft's build tools available again.
+
+```powershell
+$apps = "$env:LOCALAPPDATA\Microsoft"
+$env:Path = "$apps\WindowsApps;$apps\WinGet\Links;C:\Program Files\Git\cmd;$env:Path"
+$env:Path = "$HOME\.cargo\bin;$env:Path"
+$binFF = "$env:LOCALAPPDATA\Programs\ffmpeg\ffmpeg-9.1-full_build\bin"
+if (Test-Path $binFF) { $env:Path = "$binFF;$env:Path" }
+$tools = 'C:\VS\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt'
+$ver = (Get-Content $tools -Raw).Trim()
+$vc = "C:\VS\VC\Tools\MSVC\$ver"
+$bin = "$vc\bin\Hostx64\x64"
+$kit = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c'
+$inc = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0'
+$env:Path = "$bin;$env:Path"
+$env:LIB = "$vc\lib\x64;$kit\ucrt\x64;$kit\um\x64"
+$env:INCLUDE = "$vc\include;$inc\ucrt;$inc\shared;$inc\um;$inc\winrt"
+$env:VCINSTALLDIR = 'C:\VS\VC\'
+$env:VCToolsInstallDir = "$vc\"
+$env:VSCMD_ARG_TGT_ARCH = 'x64'
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = "$bin\link.exe"
+$link = "$bin\link.exe"
+(Get-AuthenticodeSignature $link).Status
+Test-Path "$kit\um\x64\kernel32.lib"
+Test-Path "$kit\ucrt\x64\ucrt.lib"
+Test-Path "$vc\lib\x64\libcmt.lib"
+```
+
+Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+
+##### Open the existing notebook
+
+```powershell
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+Set-Location "$HOME\KelvinC03"
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\c3-03-rotating-channel'
+& $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
+```
+
+Confirm that the last saved answer is still present. Select **File > Shut Down** and confirm. Wait for PowerShell. Close Sandbox only when you have recorded everything you need outside it. Closing it discards the guest.
+
+<a id="box03W"></a>
+
+### 03 A rotating channel in Sandbox with a Wolfram publication
+
+#### Part 1 of 13. Start with an empty Windows desktop
+
+**Nonlinear steepening and solitary Kelvin waves in a rotating channel.**  When does the front of a channel wave steepen, and how fast does a solitary crest travel?
+
+**Your file**  `wolfram-03-rotating-channel/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+
+##### 1. Prepare the physical computer
+
+**Windows Sandbox** creates a temporary Windows computer called the **guest**. The actual computer is the **host**. Closing Sandbox discards the guest, including the installations, notebook and saved results. Use this procedure for a trial. Keep this manual open on the host.
+
+Use 64-bit Windows 11 Pro, Enterprise or Education on an Intel or AMD x64 processor. Open **Settings > System > About** to check. Allow an internet connection and space for several gigabytes of downloads and builds. For this example we recommend 32 GB of memory on the host so the guest can use 16 GB.
+
+Press **Ctrl+Shift+Esc**. In Task Manager select **Performance > CPU**. Check **Virtualization** is enabled. This processor feature lets a guest run. If disabled, ask the computer administrator to enable it. Save work before changing Windows features.
+
+On the host, search Start for **Turn Windows features on or off**. If **Windows Sandbox** is unchecked, select it, click **OK**, approve installation and restart if prompted. A missing option or a restriction set by your organization requires the administrator's help.
+
+##### Create the launch file on the host
+
+Open Notepad. Enter these lines in a new document. They select software graphics, 16 GB of memory and no microphone or camera. Networking stays on. No host folder is shared. Only copy the commands you intend to run.
+
+```xml
+<Configuration>
+  <VGpu>Disable</VGpu>
+  <MemoryInMB>16384</MemoryInMB>
+  <AudioInput>Disable</AudioInput>
+  <VideoInput>Disable</VideoInput>
+</Configuration>
+```
+
+Select **File > Save As**, select Desktop and **All files**, name it `KelvinW03.wsb` and save. Double-click that file on the host. Approve the Sandbox launch if asked. Wait for the second desktop. If you see text in Notepad instead, check that the file name ends in `.wsb` without `.txt`.
+
+> **Inside the guest**  Open Start there, type **Windows PowerShell** and select **Run as administrator**. Approve if asked. This is the built-in command window. You do not need PowerShell 7. Keep this window open. Enter one command per line and wait for each prompt. Stop on errors. All remaining work takes place inside Sandbox.
+
+#### Part 2 of 13. Install Git and the Microsoft build tools
+
+##### 2. Check the guest and download Git
+
+The account name must be **WDAGUtilityAccount**. If a different name appears, stop and check which desktop you are using. Create an empty folder in the guest. The command `curl.exe` downloads files. A **digital signature** lets Windows check their publisher and whether the signed contents have changed.
+
+```powershell
+whoami
+```
+
+Look for the account name after the backslash. Continue only in the guest.
+
+```powershell
+New-Item -ItemType Directory C:\tools
+Set-Location C:\tools
+$base = 'https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2'
+curl.exe -fL --retry 3 -o gitsetup.exe "$base/Git-2.56.1.2-64-bit.exe"
+$sig = Get-AuthenticodeSignature .\gitsetup.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Require **Valid** and **Johannes Schindelin** before running the installer. Git downloads projects with their revision histories. These settings select the default installation without a series of dialogs.
+
+```powershell
+$opt = '/VERYSILENT /NORESTART /SP- /SUPPRESSMSGBOXES'
+$p = Start-Process .\gitsetup.exe -ArgumentList $opt -Wait -PassThru
+$p.ExitCode
+$env:Path = "C:\Program Files\Git\cmd;$env:Path"
+git --version
+```
+
+Expect exit code **0**, meaning success, and Git version **2.56.1.windows.2**. The **Path** setting lists the folders where this command window looks for programs.
+
+##### Install the x64 Microsoft Visual C++ tools
+
+A **compiler** translates program text to machine instructions. A **linker** joins compiled parts into a program. Microsoft Visual C++ (MSVC) supplies the linker and libraries here. The next commands download Microsoft's Build Tools installer. Require **Valid** and **Microsoft Corporation**.
+
+```powershell
+$base = 'https://download.visualstudio.microsoft.com/download/pr'
+$id = '9c7f87fc-cb71-46b9-8031-d25fdb20ff5a'
+$key = 'dea6ceb162acfebec31d8e3b64f9e6b03dd7383cc43352061ea8d55217a71129'
+curl.exe -fL --retry 3 -o vs_BuildTools.exe "$base/$id/$key/vs_BuildTools.exe"
+$sig = Get-AuthenticodeSignature .\vs_BuildTools.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Read the Build Tools license at the following address. Proceed only if you accept the applicable terms.
+
+https://visualstudio.microsoft.com/license-terms/
+
+```powershell
+$opt = '--quiet --wait --norestart --installPath C:\VS'
+$opt += ' --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64'
+$p = Start-Process .\vs_BuildTools.exe -ArgumentList $opt -Wait -PassThru
+$p.ExitCode
+```
+
+> Allow tens of minutes. A quiet installer can spend several minutes on one file. Wait for **0**. If a restart is required, stop. Closing and relaunching Sandbox loses the installation.
+
+#### Part 3 of 13. Supply the Windows libraries
+
+##### Install the Windows software development kit (SDK) files
+
+A **library** supplies routines for other programs. **Headers** describe how to use them. **NuGet** downloads Microsoft packages containing the SDK libraries and headers. Check the NuGet program first. Require **Valid** and **Microsoft Corporation**.
+
+```powershell
+Set-Location C:\tools
+$url = 'https://dist.nuget.org/win-x86-commandline/latest/nuget.exe'
+curl.exe -fL --retry 3 -o nuget.exe $url
+$sig = Get-AuthenticodeSignature .\nuget.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Install both matching packages. Expect a count of **2**. Each signature check must succeed. After either check, `$LASTEXITCODE` should be **0**.
+
+```powershell
+$name = 'Microsoft.Windows.SDK.CPP.x64'
+$feed = 'https://api.nuget.org/v3/index.json'
+.\nuget.exe install $name -Version 10.0.26100.9457 -Source $feed -OutputDirectory sdk
+$pkg = Get-ChildItem .\sdk -Recurse -Filter *.nupkg
+$pkg.Count
+.\nuget.exe verify -Signatures $pkg[0].FullName
+$LASTEXITCODE
+.\nuget.exe verify -Signatures $pkg[1].FullName
+$LASTEXITCODE
+```
+
+##### Tell this window where to find the linker and libraries
+
+These settings select the installed MSVC version, the x64 tools and the two SDK packages. The final setting tells the Rust build program exactly which linker to use.
+
+```powershell
+$tools = 'C:\VS\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt'
+$ver = (Get-Content $tools -Raw).Trim()
+$vc = "C:\VS\VC\Tools\MSVC\$ver"
+$bin = "$vc\bin\Hostx64\x64"
+$kit = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c'
+$inc = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0'
+$env:Path = "$bin;$env:Path"
+$env:LIB = "$vc\lib\x64;$kit\ucrt\x64;$kit\um\x64"
+$env:INCLUDE = "$vc\include;$inc\ucrt;$inc\shared;$inc\um;$inc\winrt"
+$env:VCINSTALLDIR = 'C:\VS\VC\'
+$env:VCToolsInstallDir = "$vc\"
+$env:VSCMD_ARG_TGT_ARCH = 'x64'
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = "$bin\link.exe"
+$link = "$bin\link.exe"
+(Get-AuthenticodeSignature $link).Status
+Test-Path "$kit\um\x64\kernel32.lib"
+Test-Path "$kit\ucrt\x64\ucrt.lib"
+Test-Path "$vc\lib\x64\libcmt.lib"
+```
+
+> Require **Valid** and three **True** results. Keep this PowerShell window open so it retains the settings.
+
+#### Part 4 of 13. Install Python and Rust
+
+##### Check that the installer finished
+
+The program **vswhere** lists installed Microsoft build tools. Expect `C:\VS`. An empty response means the installation is unavailable. Stop in that case.
+
+```powershell
+$vs = 'C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe'
+$need = 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64'
+& $vs -products '*' -requires $need -property installationPath
+```
+
+##### 3. Install Python without Microsoft Store
+
+Stay in the same guest PowerShell window. The **Python install manager** installs versions of Python. Windows can register its downloaded application package, an **MSIX** file, directly. A double-click may fail in a clean guest because App Installer is missing.
+
+A **SHA-256 hash** is a 64-character fingerprint computed from the bytes in a file. Compare each printed fingerprint with the line below it. Ignore letter case. If any character differs, stop before running that installer.
+
+```powershell
+Set-Location C:\tools
+$url = 'https://www.python.org/ftp/python/pymanager/python-manager-26.5.msix'
+curl.exe -fL --retry 3 -o python-manager.msix $url
+(Get-FileHash .\python-manager.msix).Hash
+```
+
+```text
+D2C237955A362FE6176680F577D0E8BC11FCA75D55CF7905DA6BEA2393139418
+```
+
+Register the package for this guest account. Add the folder containing its commands to the search path. Install Python 3.14 and require a version beginning with **Python 3.14**.
+
+```powershell
+Add-AppxPackage -Path C:\tools\python-manager.msix
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:Path"
+py install 3.14
+py -3.14 --version
+```
+
+##### Install the Microsoft target for Rust
+
+**Rust** is the language used for the calculator and lesson program. A **target** specifies the processor and operating system for the built program and the tools used to link it. **rustup** manages Rust installations. **Cargo** builds and tests Rust programs.
+
+```powershell
+$site = 'https://static.rust-lang.org/rustup/archive/1.29.4/x86_64-pc-windows-msvc'
+curl.exe -fL --retry 3 -o rustup-init.exe "$site/rustup-init.exe"
+(Get-FileHash .\rustup-init.exe).Hash
+```
+
+```text
+0DC87B5146CAE6CC2F7DD73BA0C44D5937CDBB50B3937D6A5BB3B9A8F303876B
+```
+
+After the fingerprint matches, install the stable Rust tools for 64-bit Windows with the MSVC linker. The option `-y` uses the supplied settings without a dialog.
+
+```powershell
+.\rustup-init.exe -y --default-host x86_64-pc-windows-msvc --default-toolchain stable-msvc
+$env:Path = "$HOME\.cargo\bin;$env:Path"
+```
+
+> The Rust installer may warn about missing prerequisites when the Windows libraries were installed separately. Require a successful installation. The test program below must compile, link and run in this same window before you build the calculator.
+
+#### Part 5 of 13. Install the two movie tools
+
+##### 4. Choose exactly one method in the guest
+
+**FFmpeg** reads and decodes video frames. **ffprobe** reports file details. The full Windows package contains both. Method B installs the Windows package manager and was used in this test. Method A works without that manager.
+
+##### A. Download the full ZIP archive
+
+A **ZIP archive** is a file containing compressed files. The address `https://gyan.dev` returns a web page. Saving that page as `ffmpeg.zip` gives an invalid archive. Use the file address below. In a new guest the temporary file and destination folder must both be absent. Stop if either test says **True**.
+
+```powershell
+$zip = "$env:TEMP\ffmpeg.zip"
+$dest = "$env:LOCALAPPDATA\Programs\ffmpeg"
+Test-Path $zip
+Test-Path $dest
+$ProgressPreference = 'SilentlyContinue'
+$base = 'https://github.com/GyanD/codexffmpeg/releases/download/9.1'
+$url = "$base/ffmpeg-9.1-full_build.zip"
+Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $zip
+(Get-FileHash -LiteralPath $zip).Hash
+```
+
+Require this SHA-256 fingerprint before extracting. Wait for extraction to finish without an error before removing the temporary copy. The last line selects the extracted programs for this window.
+
+```text
+F9A83BE8F97B8989A223A15E4AF234ACCD0842BACF7C126AF5A3AAE759785E48
+```
+
+```powershell
+Expand-Archive -Path $zip -DestinationPath $dest -Force
+Remove-Item -LiteralPath $zip
+$binFF = "$env:LOCALAPPDATA\Programs\ffmpeg\ffmpeg-9.1-full_build\bin"
+$env:Path = "$binFF;$env:Path"
+```
+
+Method A is complete. Skip method B. Continue with the tool checks on the next page.
+
+##### B. Alternative using WinGet
+
+**WinGet** is Microsoft's package manager. In the guest administrator window, these lines allow locally installed PowerShell modules for this process, install Microsoft's WinGet module from PowerShell Gallery and repair App Installer for the guest. Require `RemoteSigned` and a WinGet version. If policy blocks this, use method A.
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned -Force
+Get-ExecutionPolicy
+$ProgressPreference = 'SilentlyContinue'
+Install-PackageProvider -Name NuGet -Force
+$module = 'Microsoft.WinGet.Client'
+Install-Module $module -Repository PSGallery -Scope CurrentUser -Force
+Repair-WinGetPackageManager -AllUsers
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:Path"
+winget --version
+winget install --id Gyan.FFmpeg --exact --source winget
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WinGet\Links;$env:Path"
+```
+
+> The option `--exact` requires an exact match. Selecting the `winget` source avoids a separate Microsoft Store agreement prompt. Require successful installation.
+
+#### Part 6 of 13. Verify the tools and obtain the lesson
+
+##### Check both movie programs and the Rust installation
+
+Continue after either movie installation method. Expect version information from both movie programs. For method A both should identify the full build of version 9.1. A later WinGet release may report a different version. Stop if either program is missing.
+
+```powershell
+ffmpeg -version
+ffprobe -version
+rustup toolchain install stable-x86_64-pc-windows-msvc
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+rustc -vV
+cargo --version
+```
+
+Require `host: x86_64-pc-windows-msvc` from the Rust compiler and a version number for Cargo. The tool selection applies to this window.
+
+##### 5. Download the project
+
+`$HOME` is your personal folder. Use a new folder named `KelvinW03` so that your other notebooks stay separate. If it already exists, choose a fresh name and substitute it everywhere in this procedure. Git calls this download a **clone**.
+
+```powershell
+Set-Location "$HOME"
+git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinW03
+Set-Location KelvinW03
+git rev-parse HEAD
+```
+
+Record the long identifier. It identifies the exact project revision for your experiment. Keep all numbered folders and the shared `support` folder together.
+
+##### 6. Check the processor before using the calculator
+
+The Windows calculator needs fused multiply-add, a processor operation that multiplies and adds with one rounding. The first line compiles a small Rust test. The second runs it. Stop if it prints `false`. Use a processor that prints `true`.
+
+```powershell
+'fn main(){println!("{}",std::is_x86_feature_detected!("fma"))}' | rustc - -o fma.exe
+.\fma.exe
+```
+
+> Keep the guest running and use this same PowerShell window. The compiler must find Microsoft's linker and all three libraries. A message about `link.exe` or a missing `.lib` file is a build failure even if Rust installed successfully.
+
+#### Part 7 of 13. Prepare JupyterLab and build posim
+
+##### 7. Install JupyterLab for this copy
+
+A **virtual environment** keeps Python packages in a private folder named `.venv`. The second command selects it for this window. Keep it open until shutdown. Check that the printed Python location includes `KelvinW03\.venv`. The package installer, pip, adds JupyterLab, the kernel support package and the notebook execution tool.
+
+```powershell
+py -3.14 -m venv .venv
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+python -c "import sys; print(sys.executable)"
+python -m pip install jupyterlab ipykernel nbconvert
+python -m pip check
+python -m jupyterlab --version
+```
+
+Expect **No broken requirements found** and a version number. Python runs these packages directly. There is no separate Python compilation step.
+
+##### 8. Build the correct rustSolveIt version
+
+The first two lines download this computer's calculator source into `.upstream`, a separate folder inside your project. Git selects the required folders and the exact tested revision. Run Cargo inside that directory so it reads the required Windows processor settings.
+
+```powershell
+$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+git clone --filter=blob:none --no-checkout "$repo" .upstream
+Set-Location .upstream
+git sparse-checkout set .cargo posim quantum physical_object
+git sparse-checkout add special_functions sundials_rs vendor jupyter
+git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+git rev-parse HEAD
+cargo build --release --locked -p posim
+Set-Location ..
+```
+
+Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+
+> This lesson was prepared by WolframScript on a licensed computer. Its tables, notebook and videos are in the project. You will use the guest calculator to run the cells and a separate C3 calculation to check the pictures. No Wolfram installation or activation is required in the guest.
+
+#### Part 8 of 13. Install CMake and C3
+
+##### 9. Download the Windows x64 packages
+
+CMake reads the build rules. C3 is the language used for the independent calculation and image checks. These commands install the same versions in each new guest. Work inside the guest administrator window.
+
+```powershell
+Set-Location C:\tools
+$base = 'https://github.com/Kitware/CMake/releases/download/v4.1.2'
+$file = 'cmake-4.1.2-windows-x86_64.zip'
+curl.exe -fL --retry 3 -o $file "$base/$file"
+(Get-FileHash $file).Hash
+```
+
+Stop unless the CMake archive has this SHA-256 fingerprint.
+
+```text
+82730741149681597510A4BC7095DA1460B472DAC24EAF9C23AD7440F47753AB
+```
+
+```powershell
+Expand-Archive -LiteralPath $file -DestinationPath .\cmake-distribution
+$dir = '.\cmake-distribution\cmake-4.1.2-windows-x86_64'
+Copy-Item -LiteralPath $dir -Destination 'C:\Program Files\CMake' -Recurse
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+& $cm --version
+```
+
+Expect CMake 4.1.2. The next download is `c3-windows.zip` for Intel or AMD x64. Files labelled `aarch64` are for Arm processors.
+
+```powershell
+$base = 'https://github.com/c3lang/c3c/releases/download/v0.8.7'
+curl.exe -fL --retry 3 -o c3-x64.zip "$base/c3-windows.zip"
+(Get-FileHash .\c3-x64.zip).Hash
+```
+
+Stop unless the C3 archive has this SHA-256 fingerprint.
+
+```text
+E468785A513925577FAA07B34856E3AEA0CEE7021820AB4F35B220C98722EC63
+```
+
+```powershell
+Expand-Archive -LiteralPath .\c3-x64.zip -DestinationPath .\c3-x64
+$compiler = Get-ChildItem .\c3-x64 -Recurse -File -Filter c3c.exe
+$dir = $compiler.Directory.FullName
+Get-Item "$dir\lib","$dir\c3c_rt"
+Copy-Item -LiteralPath $dir -Destination "$HOME\.c3" -Recurse
+& "$HOME\.c3\c3c.exe" --version
+```
+
+> Expect both directories, C3 version 0.8.7 and the target `x86_64-pc-windows-msvc`. The copy command assumes a new guest with no existing `.c3` folder. Install the tools only once per guest.
+
+#### Part 9 of 13. Prepare this lesson
+
+##### 10. Select the published lesson
+
+A publication is a copy of the lesson files created by WolframScript. This archive contains 18 files and a register listing their fingerprints. Use a fresh project copy. Keep the archive and your edited work separate.
+
+```powershell
+Set-Location "$HOME\KelvinW03"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = 'wolfram-03-rotating-channel'
+$archive = ".\support\windows\published\$project.zip"
+(Get-FileHash $archive).Hash
+```
+
+Check the archive against this SHA-256 fingerprint. If it differs, stop and make sure your manual matches your checkout.
+
+```text
+852ACA0263B14D1B9855005C304736FE9B71CE063BA1DC692476F7F24B94B737
+```
+
+The following commands extract those files and check them before use. The import command refuses to replace an existing `build` directory. The option `-P` tells CMake to run the specified script.
+
+```powershell
+$package = "$PWD\publication"
+Expand-Archive -LiteralPath $archive -DestinationPath $package
+$script = '.\support\windows\Published.cmake'
+& $cm "-DPROJECT=$project" -DACTION=import "-DPACKAGE=$package" -P $script
+if ($LASTEXITCODE) { throw 'Import failed' }
+Get-Item "$project\build\lesson.ipynb"
+```
+
+##### 11. Check the publication using the C3 model
+
+Expect the imported notebook and a report covering 18 files. Now compile the corresponding C3 model through CMake. It checks five sets of numbers, the two graphs, the initial map and all frames of both videos. It reads the Wolfram files in their own folder.
+
+```powershell
+& $cm "-DPROJECT=$project" -DACTION=check -P .\support\windows\Published.cmake
+if ($LASTEXITCODE) { throw 'Publication check failed' }
+```
+
+> Require `PASS wolfram 03-rotating-channel` and two 96-frame reports. If a check fails, preserve the output and check the folder names, tool versions and archive fingerprint before starting the notebook.
+
+#### Part 10 of 13. Open JupyterLab and run every cell
+
+##### 12. Start the server
+
+A **server** sends the notebook to your browser. Start it from the same PowerShell window and keep the window open. The launcher connects the local calculator to this particular JupyterLab session.
+
+```powershell
+& $cm "-DPROJECT=$project" -DACTION=lab -P .\support\windows\Published.cmake
+```
+
+Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
+
+`%USERPROFILE%\KelvinW03\wolfram-03-rotating-channel\build\jupyter\runtime`
+
+Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
+
+Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder.
+
+The heading should end in `03-rotating-channel`. Its opening instructions describe the original Rust project. For this copy keep using the CMake commands printed here for the published lesson.
+
+##### 13. Confirm the calculation language
+
+Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though WolframScript produced the document.
+
+> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+
+##### 14. Produce new answers
+
+Use the fresh copy just imported for this test. Click inside the notebook. Select **Edit > Clear Outputs of All Cells** and then **File > Save Notebook**. Confirm the old answers disappear. Preserve your own work separately before clearing any results.
+
+Choose **Run > Run All Cells**. A star indicates pending work. Wait until the status returns to **Idle**. On the first run, look for 3 code cells numbered 1 through 3 and 21 replies. Select **File > Save Notebook** and wait for saving to finish.
+
+To run one cell at a time, select it and press **Shift+Enter**. Work in order. To recover from an interruption, choose **Kernel > Restart Kernel and Run All Cells**. Save again.
+
+#### Part 11 of 13. Check the answers and the illustrations
+
+##### 15. Read the results in order
+
+Look for **21 replies** across 3 code cells. `let` stores a value and `def` defines a function. Messages ending in `set` or containing `defined` confirm these operations. They count as replies. The 9 numbers below omit those messages and are rounded to six significant digits. For example, the ending `e-05` means multiply by 0.00001.
+
+**Cell 1 / 9 replies**  Small-wave speed in metres per second, decay distance in metres and the coefficient of nonlinear steepening per second.
+
+`0.990454  3.96182  12.1549`
+
+**Cell 2 / 5 replies**  Predicted time in seconds until the idealized slope becomes infinite, then the factor by which the slope has grown at 85 percent of that time.
+
+`26.1877  6.66667`
+
+**Cell 3 / 7 replies**  Dispersion coefficient in cubic metres per second, pulse speed in metres per second, length scale in metres and far-wall height in millimetres.
+
+`0.00165076  1.00666  0.638302  2.41446`
+
+> The predicted slope singularity belongs to the steepening calculation. The movie of a solitary pulse includes dispersion.
+
+##### 16. Inspect five pictures and play two videos
+
+**Diagrams**  Identify the two channel walls. Then follow the paths of points with equal surface elevation and see where their spacing narrows.
+
+**First graph and colour map**  Compare the dashed, steeper front with the original curve. Locate the solitary crest in the map.
+
+**Map video**  The solitary crest moves from 2 to 10 metres over 7.947 simulated seconds.
+
+**Second graph and comparison video**  Compare wall heights for initial peaks of 4 and 2 millimetres. The position axis moves with a very small wave.
+
+Press the triangle on each player. Let each run from 0:00 to 0:08. The time printed inside each picture belongs to the model. If a player is blank, open the two files below directly in Edge from File Explorer. The paths start in the generated build folder.
+
+```text
+videos/wave.webm
+videos/profiles.webm
+```
+
+For a missing image, look in `figures` for `geometry.png`, `balance.png` and `field.png` and in `graphs` for `comparison.png` and `profiles.png`. Moving just the notebook breaks the paths to these files.
+
+Students can start with **High-school treatment**. For the mathematical assumptions, derivations and limits, read **Expert treatment**. Both lead to the same **Worked calculations**.
+
+#### Part 12 of 13. Save and verify the experiment
+
+##### 17. Save and shut down
+
+Choose **File > Save Notebook**. Wait for the unsaved indicator to disappear. Select **File > Shut Down** and confirm. Wait for the PowerShell prompt. Closing the browser tab alone leaves the server running.
+
+##### 18. Verify your saved answers and media
+
+In the same window, use the command below. The independent C3 reader compares your saved file with the published document. It allows changes to execution numbers and line formatting. Your cell contents, answers and chosen kernel must agree.
+
+```powershell
+& $cm "-DPROJECT=$project" -DACTION=check -P .\support\windows\Published.cmake
+if ($LASTEXITCODE) { throw 'Publication check failed' }
+```
+
+Require `PASS wolfram 03-rotating-channel including the canonical notebook and 192 frames`. Here canonical means an agreed representation of the same content. Require two 96-frame reports from the scientific checks.
+
+##### Record the experiment before closing Sandbox
+
+Compare the saved answers with the printed numerical results. If they differ, keep a separate copy, confirm the kernel, check the inputs and run the cells in order. A change to a cell does not redraw the published images.
+
+```powershell
+git rev-parse HEAD
+git -C .upstream rev-parse HEAD
+Get-Content "$project\build\verification\comparisons.csv"
+```
+
+> Record both Git identifiers, versions, inputs, results and messages outside the guest. For example, use the Snipping Tool on the host to record the visible results. A save inside Sandbox lasts only until you close Sandbox. Keep the guest open to try the next step.
+
+#### Part 13 of 13. Return within the same Sandbox session
+
+##### 19. Restore the search paths in a new command window
+
+After the server has stopped, open Start inside the same guest, type **Windows PowerShell** and open it under the same account. Each window has its own search paths. Enter these lines one at a time. They make Git, Python, Rust, the movie programs and Microsoft's build tools available again.
+
+```powershell
+$apps = "$env:LOCALAPPDATA\Microsoft"
+$env:Path = "$apps\WindowsApps;$apps\WinGet\Links;C:\Program Files\Git\cmd;$env:Path"
+$env:Path = "$HOME\.cargo\bin;$env:Path"
+$binFF = "$env:LOCALAPPDATA\Programs\ffmpeg\ffmpeg-9.1-full_build\bin"
+if (Test-Path $binFF) { $env:Path = "$binFF;$env:Path" }
+$tools = 'C:\VS\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt'
+$ver = (Get-Content $tools -Raw).Trim()
+$vc = "C:\VS\VC\Tools\MSVC\$ver"
+$bin = "$vc\bin\Hostx64\x64"
+$kit = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c'
+$inc = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0'
+$env:Path = "$bin;$env:Path"
+$env:LIB = "$vc\lib\x64;$kit\ucrt\x64;$kit\um\x64"
+$env:INCLUDE = "$vc\include;$inc\ucrt;$inc\shared;$inc\um;$inc\winrt"
+$env:VCINSTALLDIR = 'C:\VS\VC\'
+$env:VCToolsInstallDir = "$vc\"
+$env:VSCMD_ARG_TGT_ARCH = 'x64'
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = "$bin\link.exe"
+$link = "$bin\link.exe"
+(Get-AuthenticodeSignature $link).Status
+Test-Path "$kit\um\x64\kernel32.lib"
+Test-Path "$kit\ucrt\x64\ucrt.lib"
+Test-Path "$vc\lib\x64\libcmt.lib"
+```
+
+Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+
+##### Open the existing notebook
+
+```powershell
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+Set-Location "$HOME\KelvinW03"
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = 'wolfram-03-rotating-channel'
+& $cm "-DPROJECT=$project" -DACTION=lab -P .\support\windows\Published.cmake
+```
+
+Confirm that the last saved answer is still present. Select **File > Shut Down** and confirm. Wait for PowerShell. Close Sandbox only when you have recorded everything you need outside it. Closing it discards the guest.
+
+<a id="box04C"></a>
+
+### 04 Equatorial waves in Sandbox with C3 and CMake
+
+#### Part 1 of 13. Start with an empty Windows desktop
+
+**Topologically protected equatorial waves.**  How can the crests of a wave move west while a group of waves travels east?
+
+**Your file**  `c3-04-equatorial-topology/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+
+##### 1. Prepare the physical computer
+
+**Windows Sandbox** creates a temporary Windows computer called the **guest**. The actual computer is the **host**. Closing Sandbox discards the guest, including the installations, notebook and saved results. Use this procedure for a trial. Keep this manual open on the host.
+
+Use 64-bit Windows 11 Pro, Enterprise or Education on an Intel or AMD x64 processor. Open **Settings > System > About** to check. Allow an internet connection and space for several gigabytes of downloads and builds. For this example we recommend 32 GB of memory on the host so the guest can use 16 GB.
+
+Press **Ctrl+Shift+Esc**. In Task Manager select **Performance > CPU**. Check **Virtualization** is enabled. This processor feature lets a guest run. If disabled, ask the computer administrator to enable it. Save work before changing Windows features.
+
+On the host, search Start for **Turn Windows features on or off**. If **Windows Sandbox** is unchecked, select it, click **OK**, approve installation and restart if prompted. A missing option or a restriction set by your organization requires the administrator's help.
+
+##### Create the launch file on the host
+
+Open Notepad. Enter these lines in a new document. They select software graphics, 16 GB of memory and no microphone or camera. Networking stays on. No host folder is shared. Only copy the commands you intend to run.
+
+```xml
+<Configuration>
+  <VGpu>Disable</VGpu>
+  <MemoryInMB>16384</MemoryInMB>
+  <AudioInput>Disable</AudioInput>
+  <VideoInput>Disable</VideoInput>
+</Configuration>
+```
+
+Select **File > Save As**, select Desktop and **All files**, name it `KelvinC04.wsb` and save. Double-click that file on the host. Approve the Sandbox launch if asked. Wait for the second desktop. If you see text in Notepad instead, check that the file name ends in `.wsb` without `.txt`.
+
+> **Inside the guest**  Open Start there, type **Windows PowerShell** and select **Run as administrator**. Approve if asked. This is the built-in command window. You do not need PowerShell 7. Keep this window open. Enter one command per line and wait for each prompt. Stop on errors. All remaining work takes place inside Sandbox.
+
+#### Part 2 of 13. Install Git and the Microsoft build tools
+
+##### 2. Check the guest and download Git
+
+The account name must be **WDAGUtilityAccount**. If a different name appears, stop and check which desktop you are using. Create an empty folder in the guest. The command `curl.exe` downloads files. A **digital signature** lets Windows check their publisher and whether the signed contents have changed.
+
+```powershell
+whoami
+```
+
+Look for the account name after the backslash. Continue only in the guest.
+
+```powershell
+New-Item -ItemType Directory C:\tools
+Set-Location C:\tools
+$base = 'https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2'
+curl.exe -fL --retry 3 -o gitsetup.exe "$base/Git-2.56.1.2-64-bit.exe"
+$sig = Get-AuthenticodeSignature .\gitsetup.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Require **Valid** and **Johannes Schindelin** before running the installer. Git downloads projects with their revision histories. These settings select the default installation without a series of dialogs.
+
+```powershell
+$opt = '/VERYSILENT /NORESTART /SP- /SUPPRESSMSGBOXES'
+$p = Start-Process .\gitsetup.exe -ArgumentList $opt -Wait -PassThru
+$p.ExitCode
+$env:Path = "C:\Program Files\Git\cmd;$env:Path"
+git --version
+```
+
+Expect exit code **0**, meaning success, and Git version **2.56.1.windows.2**. The **Path** setting lists the folders where this command window looks for programs.
+
+##### Install the x64 Microsoft Visual C++ tools
+
+A **compiler** translates program text to machine instructions. A **linker** joins compiled parts into a program. Microsoft Visual C++ (MSVC) supplies the linker and libraries here. The next commands download Microsoft's Build Tools installer. Require **Valid** and **Microsoft Corporation**.
+
+```powershell
+$base = 'https://download.visualstudio.microsoft.com/download/pr'
+$id = '9c7f87fc-cb71-46b9-8031-d25fdb20ff5a'
+$key = 'dea6ceb162acfebec31d8e3b64f9e6b03dd7383cc43352061ea8d55217a71129'
+curl.exe -fL --retry 3 -o vs_BuildTools.exe "$base/$id/$key/vs_BuildTools.exe"
+$sig = Get-AuthenticodeSignature .\vs_BuildTools.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Read the Build Tools license at the following address. Proceed only if you accept the applicable terms.
+
+https://visualstudio.microsoft.com/license-terms/
+
+```powershell
+$opt = '--quiet --wait --norestart --installPath C:\VS'
+$opt += ' --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64'
+$p = Start-Process .\vs_BuildTools.exe -ArgumentList $opt -Wait -PassThru
+$p.ExitCode
+```
+
+> Allow tens of minutes. A quiet installer can spend several minutes on one file. Wait for **0**. If a restart is required, stop. Closing and relaunching Sandbox loses the installation.
+
+#### Part 3 of 13. Supply the Windows libraries
+
+##### Install the Windows software development kit (SDK) files
+
+A **library** supplies routines for other programs. **Headers** describe how to use them. **NuGet** downloads Microsoft packages containing the SDK libraries and headers. Check the NuGet program first. Require **Valid** and **Microsoft Corporation**.
+
+```powershell
+Set-Location C:\tools
+$url = 'https://dist.nuget.org/win-x86-commandline/latest/nuget.exe'
+curl.exe -fL --retry 3 -o nuget.exe $url
+$sig = Get-AuthenticodeSignature .\nuget.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Install both matching packages. Expect a count of **2**. Each signature check must succeed. After either check, `$LASTEXITCODE` should be **0**.
+
+```powershell
+$name = 'Microsoft.Windows.SDK.CPP.x64'
+$feed = 'https://api.nuget.org/v3/index.json'
+.\nuget.exe install $name -Version 10.0.26100.9457 -Source $feed -OutputDirectory sdk
+$pkg = Get-ChildItem .\sdk -Recurse -Filter *.nupkg
+$pkg.Count
+.\nuget.exe verify -Signatures $pkg[0].FullName
+$LASTEXITCODE
+.\nuget.exe verify -Signatures $pkg[1].FullName
+$LASTEXITCODE
+```
+
+##### Tell this window where to find the linker and libraries
+
+These settings select the installed MSVC version, the x64 tools and the two SDK packages. The final setting tells the Rust build program exactly which linker to use.
+
+```powershell
+$tools = 'C:\VS\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt'
+$ver = (Get-Content $tools -Raw).Trim()
+$vc = "C:\VS\VC\Tools\MSVC\$ver"
+$bin = "$vc\bin\Hostx64\x64"
+$kit = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c'
+$inc = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0'
+$env:Path = "$bin;$env:Path"
+$env:LIB = "$vc\lib\x64;$kit\ucrt\x64;$kit\um\x64"
+$env:INCLUDE = "$vc\include;$inc\ucrt;$inc\shared;$inc\um;$inc\winrt"
+$env:VCINSTALLDIR = 'C:\VS\VC\'
+$env:VCToolsInstallDir = "$vc\"
+$env:VSCMD_ARG_TGT_ARCH = 'x64'
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = "$bin\link.exe"
+$link = "$bin\link.exe"
+(Get-AuthenticodeSignature $link).Status
+Test-Path "$kit\um\x64\kernel32.lib"
+Test-Path "$kit\ucrt\x64\ucrt.lib"
+Test-Path "$vc\lib\x64\libcmt.lib"
+```
+
+> Require **Valid** and three **True** results. Keep this PowerShell window open so it retains the settings.
+
+#### Part 4 of 13. Install Python and Rust
+
+##### Check that the installer finished
+
+The program **vswhere** lists installed Microsoft build tools. Expect `C:\VS`. An empty response means the installation is unavailable. Stop in that case.
+
+```powershell
+$vs = 'C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe'
+$need = 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64'
+& $vs -products '*' -requires $need -property installationPath
+```
+
+##### 3. Install Python without Microsoft Store
+
+Stay in the same guest PowerShell window. The **Python install manager** installs versions of Python. Windows can register its downloaded application package, an **MSIX** file, directly. A double-click may fail in a clean guest because App Installer is missing.
+
+A **SHA-256 hash** is a 64-character fingerprint computed from the bytes in a file. Compare each printed fingerprint with the line below it. Ignore letter case. If any character differs, stop before running that installer.
+
+```powershell
+Set-Location C:\tools
+$url = 'https://www.python.org/ftp/python/pymanager/python-manager-26.5.msix'
+curl.exe -fL --retry 3 -o python-manager.msix $url
+(Get-FileHash .\python-manager.msix).Hash
+```
+
+```text
+D2C237955A362FE6176680F577D0E8BC11FCA75D55CF7905DA6BEA2393139418
+```
+
+Register the package for this guest account. Add the folder containing its commands to the search path. Install Python 3.14 and require a version beginning with **Python 3.14**.
+
+```powershell
+Add-AppxPackage -Path C:\tools\python-manager.msix
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:Path"
+py install 3.14
+py -3.14 --version
+```
+
+##### Install the Microsoft target for Rust
+
+**Rust** is the language used for the calculator and lesson program. A **target** specifies the processor and operating system for the built program and the tools used to link it. **rustup** manages Rust installations. **Cargo** builds and tests Rust programs.
+
+```powershell
+$site = 'https://static.rust-lang.org/rustup/archive/1.29.4/x86_64-pc-windows-msvc'
+curl.exe -fL --retry 3 -o rustup-init.exe "$site/rustup-init.exe"
+(Get-FileHash .\rustup-init.exe).Hash
+```
+
+```text
+0DC87B5146CAE6CC2F7DD73BA0C44D5937CDBB50B3937D6A5BB3B9A8F303876B
+```
+
+After the fingerprint matches, install the stable Rust tools for 64-bit Windows with the MSVC linker. The option `-y` uses the supplied settings without a dialog.
+
+```powershell
+.\rustup-init.exe -y --default-host x86_64-pc-windows-msvc --default-toolchain stable-msvc
+$env:Path = "$HOME\.cargo\bin;$env:Path"
+```
+
+> The Rust installer may warn about missing prerequisites when the Windows libraries were installed separately. Require a successful installation. The test program below must compile, link and run in this same window before you build the calculator.
+
+#### Part 5 of 13. Install the two movie tools
+
+##### 4. Choose exactly one method in the guest
+
+**FFmpeg** reads and decodes video frames. **ffprobe** reports file details. The full Windows package contains both. Method B installs the Windows package manager and was used in this test. Method A works without that manager.
+
+##### A. Download the full ZIP archive
+
+A **ZIP archive** is a file containing compressed files. The address `https://gyan.dev` returns a web page. Saving that page as `ffmpeg.zip` gives an invalid archive. Use the file address below. In a new guest the temporary file and destination folder must both be absent. Stop if either test says **True**.
+
+```powershell
+$zip = "$env:TEMP\ffmpeg.zip"
+$dest = "$env:LOCALAPPDATA\Programs\ffmpeg"
+Test-Path $zip
+Test-Path $dest
+$ProgressPreference = 'SilentlyContinue'
+$base = 'https://github.com/GyanD/codexffmpeg/releases/download/9.1'
+$url = "$base/ffmpeg-9.1-full_build.zip"
+Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $zip
+(Get-FileHash -LiteralPath $zip).Hash
+```
+
+Require this SHA-256 fingerprint before extracting. Wait for extraction to finish without an error before removing the temporary copy. The last line selects the extracted programs for this window.
+
+```text
+F9A83BE8F97B8989A223A15E4AF234ACCD0842BACF7C126AF5A3AAE759785E48
+```
+
+```powershell
+Expand-Archive -Path $zip -DestinationPath $dest -Force
+Remove-Item -LiteralPath $zip
+$binFF = "$env:LOCALAPPDATA\Programs\ffmpeg\ffmpeg-9.1-full_build\bin"
+$env:Path = "$binFF;$env:Path"
+```
+
+Method A is complete. Skip method B. Continue with the tool checks on the next page.
+
+##### B. Alternative using WinGet
+
+**WinGet** is Microsoft's package manager. In the guest administrator window, these lines allow locally installed PowerShell modules for this process, install Microsoft's WinGet module from PowerShell Gallery and repair App Installer for the guest. Require `RemoteSigned` and a WinGet version. If policy blocks this, use method A.
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned -Force
+Get-ExecutionPolicy
+$ProgressPreference = 'SilentlyContinue'
+Install-PackageProvider -Name NuGet -Force
+$module = 'Microsoft.WinGet.Client'
+Install-Module $module -Repository PSGallery -Scope CurrentUser -Force
+Repair-WinGetPackageManager -AllUsers
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:Path"
+winget --version
+winget install --id Gyan.FFmpeg --exact --source winget
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WinGet\Links;$env:Path"
+```
+
+> The option `--exact` requires an exact match. Selecting the `winget` source avoids a separate Microsoft Store agreement prompt. Require successful installation.
+
+#### Part 6 of 13. Verify the tools and obtain the lesson
+
+##### Check both movie programs and the Rust installation
+
+Continue after either movie installation method. Expect version information from both movie programs. For method A both should identify the full build of version 9.1. A later WinGet release may report a different version. Stop if either program is missing.
+
+```powershell
+ffmpeg -version
+ffprobe -version
+rustup toolchain install stable-x86_64-pc-windows-msvc
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+rustc -vV
+cargo --version
+```
+
+Require `host: x86_64-pc-windows-msvc` from the Rust compiler and a version number for Cargo. The tool selection applies to this window.
+
+##### 5. Download the project
+
+`$HOME` is your personal folder. Use a new folder named `KelvinC04` so that your other notebooks stay separate. If it already exists, choose a fresh name and substitute it everywhere in this procedure. Git calls this download a **clone**.
+
+```powershell
+Set-Location "$HOME"
+git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinC04
+Set-Location KelvinC04
+git rev-parse HEAD
+```
+
+Record the long identifier. It identifies the exact project revision for your experiment. Keep all numbered folders and the shared `support` folder together.
+
+##### 6. Check the processor before using the calculator
+
+The Windows calculator needs fused multiply-add, a processor operation that multiplies and adds with one rounding. The first line compiles a small Rust test. The second runs it. Stop if it prints `false`. Use a processor that prints `true`.
+
+```powershell
+'fn main(){println!("{}",std::is_x86_feature_detected!("fma"))}' | rustc - -o fma.exe
+.\fma.exe
+```
+
+> Keep the guest running and use this same PowerShell window. The compiler must find Microsoft's linker and all three libraries. A message about `link.exe` or a missing `.lib` file is a build failure even if Rust installed successfully.
+
+#### Part 7 of 13. Prepare JupyterLab and build posim
+
+##### 7. Install JupyterLab for this copy
+
+A **virtual environment** keeps Python packages in a private folder named `.venv`. The second command selects it for this window. Keep it open until shutdown. Check that the printed Python location includes `KelvinC04\.venv`. The package installer, pip, adds JupyterLab, the kernel support package and the notebook execution tool.
+
+```powershell
+py -3.14 -m venv .venv
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+python -c "import sys; print(sys.executable)"
+python -m pip install jupyterlab ipykernel nbconvert
+python -m pip check
+python -m jupyterlab --version
+```
+
+Expect **No broken requirements found** and a version number. Python runs these packages directly. There is no separate Python compilation step.
+
+##### 8. Build the correct rustSolveIt version
+
+The first two lines download this computer's calculator source into `.upstream`, a separate folder inside your project. Git selects the required folders and the exact tested revision. Run Cargo inside that directory so it reads the required Windows processor settings.
+
+```powershell
+$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+git clone --filter=blob:none --no-checkout "$repo" .upstream
+Set-Location .upstream
+git sparse-checkout set .cargo posim quantum physical_object
+git sparse-checkout add special_functions sundials_rs vendor jupyter
+git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+git rev-parse HEAD
+cargo build --release --locked -p posim
+Set-Location ..
+```
+
+Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+
+> You have compiled the calculator. You will now install the C3 compiler and CMake to create the notebook and its illustrations in the guest. Keep the same PowerShell window open.
+
+#### Part 8 of 13. Install CMake and C3
+
+##### 9. Download the Windows x64 packages
+
+CMake reads the build rules. C3 is the language used for the independent calculation and image checks. These commands install the same versions in each new guest. Work inside the guest administrator window.
+
+```powershell
+Set-Location C:\tools
+$base = 'https://github.com/Kitware/CMake/releases/download/v4.1.2'
+$file = 'cmake-4.1.2-windows-x86_64.zip'
+curl.exe -fL --retry 3 -o $file "$base/$file"
+(Get-FileHash $file).Hash
+```
+
+Stop unless the CMake archive has this SHA-256 fingerprint.
+
+```text
+82730741149681597510A4BC7095DA1460B472DAC24EAF9C23AD7440F47753AB
+```
+
+```powershell
+Expand-Archive -LiteralPath $file -DestinationPath .\cmake-distribution
+$dir = '.\cmake-distribution\cmake-4.1.2-windows-x86_64'
+Copy-Item -LiteralPath $dir -Destination 'C:\Program Files\CMake' -Recurse
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+& $cm --version
+```
+
+Expect CMake 4.1.2. The next download is `c3-windows.zip` for Intel or AMD x64. Files labelled `aarch64` are for Arm processors.
+
+```powershell
+$base = 'https://github.com/c3lang/c3c/releases/download/v0.8.7'
+curl.exe -fL --retry 3 -o c3-x64.zip "$base/c3-windows.zip"
+(Get-FileHash .\c3-x64.zip).Hash
+```
+
+Stop unless the C3 archive has this SHA-256 fingerprint.
+
+```text
+E468785A513925577FAA07B34856E3AEA0CEE7021820AB4F35B220C98722EC63
+```
+
+```powershell
+Expand-Archive -LiteralPath .\c3-x64.zip -DestinationPath .\c3-x64
+$compiler = Get-ChildItem .\c3-x64 -Recurse -File -Filter c3c.exe
+$dir = $compiler.Directory.FullName
+Get-Item "$dir\lib","$dir\c3c_rt"
+Copy-Item -LiteralPath $dir -Destination "$HOME\.c3" -Recurse
+& "$HOME\.c3\c3c.exe" --version
+```
+
+> Expect both directories, C3 version 0.8.7 and the target `x86_64-pc-windows-msvc`. The copy command assumes a new guest with no existing `.c3` folder. Install the tools only once per guest.
+
+#### Part 9 of 13. Prepare this lesson
+
+##### 10. Confirm the working folder and the tools
+
+Stay in PowerShell. A variable starting with `$` stores a value for this window. The `&` sign starts the program named by the following path. Run one line at a time. Stop if a command reports an error.
+
+```powershell
+Set-Location "$HOME\KelvinC04"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\c3-04-equatorial-topology'
+& $cm --version
+& "$HOME\.c3\c3c.exe" --version
+Get-Item "$HOME\.c3\lib","$HOME\.c3\c3c_rt"
+Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe
+```
+
+Expect the CMake and C3 versions and the listed files or directories. Here `-P` runs a CMake script. The compiler uses its installed library and built-in linker. The following command only builds the program. It requires no Ninja installation.
+
+```powershell
+& $cm -P "$project\CMakeLists.txt"
+if ($LASTEXITCODE) { throw 'CMake build failed' }
+Get-Item "$project\build\kelvin.exe"
+```
+
+Expect `kelvin.exe`. The option `-DRUN=` followed by an action instructs CMake to run that action after linking. Put the option before `-P`. A missing option builds only. An empty value starts the program with no arguments.
+
+##### 11. Check the model and create the notebook
+
+`tables` compares five calculated tables. `check` verifies the original saved results. `execute` runs new calculations. `media` checks the original artwork and movies. Require 14 replies and 9 numerical comparisons in the execution report.
+
+```powershell
+& $cm '-DRUN=tables' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=check' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=execute' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=media' -P "$project\CMakeLists.txt"
+```
+
+The `build` action replaces the generated notebook and media. Save any existing work separately first. `media-built` checks the new plots and every frame in the new movies.
+
+```powershell
+& $cm '-DRUN=build' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=media-built' -P "$project\CMakeLists.txt"
+Get-Item "$project\build\lesson.ipynb"
+```
+
+> Expect two 96-frame reports and a notebook in this project’s `build` folder. A failed comparison or a missing file must be resolved before opening JupyterLab.
+
+#### Part 10 of 13. Open JupyterLab and run every cell
+
+##### 12. Start the server
+
+A **server** sends the notebook to your browser. Start it from the same PowerShell window and keep the window open. The launcher connects the local calculator to this particular JupyterLab session.
+
+```powershell
+& $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
+```
+
+Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
+
+`%USERPROFILE%\KelvinC04\c3-04-equatorial-topology\build\jupyter\runtime`
+
+Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
+
+Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
+
+The heading should end in `04-equatorial-topology`. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.
+
+##### 13. Confirm the calculation language
+
+Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though C3 produced the document.
+
+> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+
+##### 14. Produce new answers
+
+Use the fresh copy just built for this test. Click inside the notebook. Select **Edit > Clear Outputs of All Cells** and then **File > Save Notebook**. Confirm the old answers disappear. Preserve your own work separately before clearing any results.
+
+Choose **Run > Run All Cells**. A star indicates pending work. Wait until the status returns to **Idle**. On the first run, look for 4 code cells numbered 1 through 4 and 14 replies. Select **File > Save Notebook** and wait for saving to finish.
+
+To run one cell at a time, select it and press **Shift+Enter**. Work in order. To recover from an interruption, choose **Kernel > Restart Kernel and Run All Cells**. Save again.
+
+#### Part 11 of 13. Check the answers and the illustrations
+
+##### 15. Read the results in order
+
+Look for **14 replies** across 4 code cells. `let` stores a value and `def` defines a function. Messages ending in `set` or containing `defined` confirm these operations. They count as replies. The 9 numbers below omit those messages and are rounded to six significant digits. For example, the ending `e-05` means multiply by 0.00001.
+
+**Cell 1 / 2 replies**  Positive frequency at the specified point in parameter space, in the chosen frequency units.
+
+`1.73205`
+
+**Cell 2 / 3 replies**  Normalized curvature integral over one hemisphere, then over the entire sphere. The results are approximately one and two.
+
+`1  2`
+
+**Cell 3 / 5 replies**  Kelvin and Yanai angular frequencies, then the Yanai group velocity. The chapter uses scaled quantities without units.
+
+`1  1.61803  0.723607`
+
+**Cell 4 / 4 replies**  Two signed wave numbers at frequency 0.5, then the fraction of Kelvin height remaining one length unit north.
+
+`0.5  -1.5  0.606531`
+
+> The negative second wave number in cell 4 is intentional. It describes westward phase motion at a positive frequency.
+
+##### 16. Inspect five pictures and play two videos
+
+**Diagrams**  Find the sphere of parameters and its poles. In the second diagram locate both crossings of the horizontal frequency line.
+
+**First graph and colour map**  Find the straight Kelvin branch and the curved Yanai branch. In the map locate the central crest at position 4.
+
+**Map video**  The central Kelvin crest travels east from 4 to 8 in four model time units.
+
+**Second graph and comparison video**  The panels compare Kelvin and Yanai crests at the same frequency. Follow individual crests and compare their directions.
+
+Press the triangle on each player. Let each run from 0:00 to 0:08. The time printed inside each picture belongs to the model. If a player is blank, open the two files below directly in Edge from File Explorer. The paths start in the generated build folder.
+
+```text
+videos/wave.webm
+videos/profiles.webm
+```
+
+For a missing image, look in `figures` for `geometry.png`, `balance.png` and `field.png` and in `graphs` for `comparison.png` and `profiles.png`. Moving just the notebook breaks the paths to these files.
+
+Students can start with **High-school treatment**. For the mathematical assumptions, derivations and limits, read **Expert treatment**. Both lead to the same **Worked calculations**.
+
+#### Part 12 of 13. Save and verify the experiment
+
+##### 17. Save and shut down
+
+Choose **File > Save Notebook**. Wait for the unsaved indicator to disappear. Select **File > Shut Down** and confirm. Wait for the PowerShell prompt. Closing the browser tab alone leaves the server running.
+
+##### 18. Verify your saved notebook
+
+Run this command at the repository root in the same window. It checks the file you saved, the other 17 generated files and the properties of both videos. It leaves the saved copy unchanged.
+
+```powershell
+$check = '.\support\verification\c3-wolfram\Verify.cmake'
+& $cm "-DPROJECT=c3-04-equatorial-topology" -P $check
+if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+```
+
+Expect **PASS c3 04-equatorial-topology including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
+
+Repeat the scientific checks on the generated media if necessary. They test both curves and decode every frame in each eight-second video.
+
+```powershell
+& $cm '-DRUN=media-built' -P "$project\CMakeLists.txt"
+```
+
+##### Record the experiment before closing Sandbox
+
+Compare the saved answers with the printed numerical results. If they differ, keep a separate copy, confirm the kernel, check the inputs and run the cells in order. A change to a cell does not redraw the published images.
+
+```powershell
+git rev-parse HEAD
+git -C .upstream rev-parse HEAD
+Get-Content "$project\build\verification\comparisons.csv"
+```
+
+> Record both Git identifiers, versions, inputs, results and messages outside the guest. For example, use the Snipping Tool on the host to record the visible results. A save inside Sandbox lasts only until you close Sandbox. Keep the guest open to try the next step.
+
+#### Part 13 of 13. Return within the same Sandbox session
+
+##### 19. Restore the search paths in a new command window
+
+After the server has stopped, open Start inside the same guest, type **Windows PowerShell** and open it under the same account. Each window has its own search paths. Enter these lines one at a time. They make Git, Python, Rust, the movie programs and Microsoft's build tools available again.
+
+```powershell
+$apps = "$env:LOCALAPPDATA\Microsoft"
+$env:Path = "$apps\WindowsApps;$apps\WinGet\Links;C:\Program Files\Git\cmd;$env:Path"
+$env:Path = "$HOME\.cargo\bin;$env:Path"
+$binFF = "$env:LOCALAPPDATA\Programs\ffmpeg\ffmpeg-9.1-full_build\bin"
+if (Test-Path $binFF) { $env:Path = "$binFF;$env:Path" }
+$tools = 'C:\VS\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt'
+$ver = (Get-Content $tools -Raw).Trim()
+$vc = "C:\VS\VC\Tools\MSVC\$ver"
+$bin = "$vc\bin\Hostx64\x64"
+$kit = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c'
+$inc = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0'
+$env:Path = "$bin;$env:Path"
+$env:LIB = "$vc\lib\x64;$kit\ucrt\x64;$kit\um\x64"
+$env:INCLUDE = "$vc\include;$inc\ucrt;$inc\shared;$inc\um;$inc\winrt"
+$env:VCINSTALLDIR = 'C:\VS\VC\'
+$env:VCToolsInstallDir = "$vc\"
+$env:VSCMD_ARG_TGT_ARCH = 'x64'
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = "$bin\link.exe"
+$link = "$bin\link.exe"
+(Get-AuthenticodeSignature $link).Status
+Test-Path "$kit\um\x64\kernel32.lib"
+Test-Path "$kit\ucrt\x64\ucrt.lib"
+Test-Path "$vc\lib\x64\libcmt.lib"
+```
+
+Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+
+##### Open the existing notebook
+
+```powershell
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+Set-Location "$HOME\KelvinC04"
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\c3-04-equatorial-topology'
+& $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
+```
+
+Confirm that the last saved answer is still present. Select **File > Shut Down** and confirm. Wait for PowerShell. Close Sandbox only when you have recorded everything you need outside it. Closing it discards the guest.
+
+<a id="box04W"></a>
+
+### 04 Equatorial waves in Sandbox with a Wolfram publication
+
+#### Part 1 of 13. Start with an empty Windows desktop
+
+**Topologically protected equatorial waves.**  How can the crests of a wave move west while a group of waves travels east?
+
+**Your file**  `wolfram-04-equatorial-topology/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+
+##### 1. Prepare the physical computer
+
+**Windows Sandbox** creates a temporary Windows computer called the **guest**. The actual computer is the **host**. Closing Sandbox discards the guest, including the installations, notebook and saved results. Use this procedure for a trial. Keep this manual open on the host.
+
+Use 64-bit Windows 11 Pro, Enterprise or Education on an Intel or AMD x64 processor. Open **Settings > System > About** to check. Allow an internet connection and space for several gigabytes of downloads and builds. For this example we recommend 32 GB of memory on the host so the guest can use 16 GB.
+
+Press **Ctrl+Shift+Esc**. In Task Manager select **Performance > CPU**. Check **Virtualization** is enabled. This processor feature lets a guest run. If disabled, ask the computer administrator to enable it. Save work before changing Windows features.
+
+On the host, search Start for **Turn Windows features on or off**. If **Windows Sandbox** is unchecked, select it, click **OK**, approve installation and restart if prompted. A missing option or a restriction set by your organization requires the administrator's help.
+
+##### Create the launch file on the host
+
+Open Notepad. Enter these lines in a new document. They select software graphics, 16 GB of memory and no microphone or camera. Networking stays on. No host folder is shared. Only copy the commands you intend to run.
+
+```xml
+<Configuration>
+  <VGpu>Disable</VGpu>
+  <MemoryInMB>16384</MemoryInMB>
+  <AudioInput>Disable</AudioInput>
+  <VideoInput>Disable</VideoInput>
+</Configuration>
+```
+
+Select **File > Save As**, select Desktop and **All files**, name it `KelvinW04.wsb` and save. Double-click that file on the host. Approve the Sandbox launch if asked. Wait for the second desktop. If you see text in Notepad instead, check that the file name ends in `.wsb` without `.txt`.
+
+> **Inside the guest**  Open Start there, type **Windows PowerShell** and select **Run as administrator**. Approve if asked. This is the built-in command window. You do not need PowerShell 7. Keep this window open. Enter one command per line and wait for each prompt. Stop on errors. All remaining work takes place inside Sandbox.
+
+#### Part 2 of 13. Install Git and the Microsoft build tools
+
+##### 2. Check the guest and download Git
+
+The account name must be **WDAGUtilityAccount**. If a different name appears, stop and check which desktop you are using. Create an empty folder in the guest. The command `curl.exe` downloads files. A **digital signature** lets Windows check their publisher and whether the signed contents have changed.
+
+```powershell
+whoami
+```
+
+Look for the account name after the backslash. Continue only in the guest.
+
+```powershell
+New-Item -ItemType Directory C:\tools
+Set-Location C:\tools
+$base = 'https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2'
+curl.exe -fL --retry 3 -o gitsetup.exe "$base/Git-2.56.1.2-64-bit.exe"
+$sig = Get-AuthenticodeSignature .\gitsetup.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Require **Valid** and **Johannes Schindelin** before running the installer. Git downloads projects with their revision histories. These settings select the default installation without a series of dialogs.
+
+```powershell
+$opt = '/VERYSILENT /NORESTART /SP- /SUPPRESSMSGBOXES'
+$p = Start-Process .\gitsetup.exe -ArgumentList $opt -Wait -PassThru
+$p.ExitCode
+$env:Path = "C:\Program Files\Git\cmd;$env:Path"
+git --version
+```
+
+Expect exit code **0**, meaning success, and Git version **2.56.1.windows.2**. The **Path** setting lists the folders where this command window looks for programs.
+
+##### Install the x64 Microsoft Visual C++ tools
+
+A **compiler** translates program text to machine instructions. A **linker** joins compiled parts into a program. Microsoft Visual C++ (MSVC) supplies the linker and libraries here. The next commands download Microsoft's Build Tools installer. Require **Valid** and **Microsoft Corporation**.
+
+```powershell
+$base = 'https://download.visualstudio.microsoft.com/download/pr'
+$id = '9c7f87fc-cb71-46b9-8031-d25fdb20ff5a'
+$key = 'dea6ceb162acfebec31d8e3b64f9e6b03dd7383cc43352061ea8d55217a71129'
+curl.exe -fL --retry 3 -o vs_BuildTools.exe "$base/$id/$key/vs_BuildTools.exe"
+$sig = Get-AuthenticodeSignature .\vs_BuildTools.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Read the Build Tools license at the following address. Proceed only if you accept the applicable terms.
+
+https://visualstudio.microsoft.com/license-terms/
+
+```powershell
+$opt = '--quiet --wait --norestart --installPath C:\VS'
+$opt += ' --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64'
+$p = Start-Process .\vs_BuildTools.exe -ArgumentList $opt -Wait -PassThru
+$p.ExitCode
+```
+
+> Allow tens of minutes. A quiet installer can spend several minutes on one file. Wait for **0**. If a restart is required, stop. Closing and relaunching Sandbox loses the installation.
+
+#### Part 3 of 13. Supply the Windows libraries
+
+##### Install the Windows software development kit (SDK) files
+
+A **library** supplies routines for other programs. **Headers** describe how to use them. **NuGet** downloads Microsoft packages containing the SDK libraries and headers. Check the NuGet program first. Require **Valid** and **Microsoft Corporation**.
+
+```powershell
+Set-Location C:\tools
+$url = 'https://dist.nuget.org/win-x86-commandline/latest/nuget.exe'
+curl.exe -fL --retry 3 -o nuget.exe $url
+$sig = Get-AuthenticodeSignature .\nuget.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Install both matching packages. Expect a count of **2**. Each signature check must succeed. After either check, `$LASTEXITCODE` should be **0**.
+
+```powershell
+$name = 'Microsoft.Windows.SDK.CPP.x64'
+$feed = 'https://api.nuget.org/v3/index.json'
+.\nuget.exe install $name -Version 10.0.26100.9457 -Source $feed -OutputDirectory sdk
+$pkg = Get-ChildItem .\sdk -Recurse -Filter *.nupkg
+$pkg.Count
+.\nuget.exe verify -Signatures $pkg[0].FullName
+$LASTEXITCODE
+.\nuget.exe verify -Signatures $pkg[1].FullName
+$LASTEXITCODE
+```
+
+##### Tell this window where to find the linker and libraries
+
+These settings select the installed MSVC version, the x64 tools and the two SDK packages. The final setting tells the Rust build program exactly which linker to use.
+
+```powershell
+$tools = 'C:\VS\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt'
+$ver = (Get-Content $tools -Raw).Trim()
+$vc = "C:\VS\VC\Tools\MSVC\$ver"
+$bin = "$vc\bin\Hostx64\x64"
+$kit = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c'
+$inc = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0'
+$env:Path = "$bin;$env:Path"
+$env:LIB = "$vc\lib\x64;$kit\ucrt\x64;$kit\um\x64"
+$env:INCLUDE = "$vc\include;$inc\ucrt;$inc\shared;$inc\um;$inc\winrt"
+$env:VCINSTALLDIR = 'C:\VS\VC\'
+$env:VCToolsInstallDir = "$vc\"
+$env:VSCMD_ARG_TGT_ARCH = 'x64'
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = "$bin\link.exe"
+$link = "$bin\link.exe"
+(Get-AuthenticodeSignature $link).Status
+Test-Path "$kit\um\x64\kernel32.lib"
+Test-Path "$kit\ucrt\x64\ucrt.lib"
+Test-Path "$vc\lib\x64\libcmt.lib"
+```
+
+> Require **Valid** and three **True** results. Keep this PowerShell window open so it retains the settings.
+
+#### Part 4 of 13. Install Python and Rust
+
+##### Check that the installer finished
+
+The program **vswhere** lists installed Microsoft build tools. Expect `C:\VS`. An empty response means the installation is unavailable. Stop in that case.
+
+```powershell
+$vs = 'C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe'
+$need = 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64'
+& $vs -products '*' -requires $need -property installationPath
+```
+
+##### 3. Install Python without Microsoft Store
+
+Stay in the same guest PowerShell window. The **Python install manager** installs versions of Python. Windows can register its downloaded application package, an **MSIX** file, directly. A double-click may fail in a clean guest because App Installer is missing.
+
+A **SHA-256 hash** is a 64-character fingerprint computed from the bytes in a file. Compare each printed fingerprint with the line below it. Ignore letter case. If any character differs, stop before running that installer.
+
+```powershell
+Set-Location C:\tools
+$url = 'https://www.python.org/ftp/python/pymanager/python-manager-26.5.msix'
+curl.exe -fL --retry 3 -o python-manager.msix $url
+(Get-FileHash .\python-manager.msix).Hash
+```
+
+```text
+D2C237955A362FE6176680F577D0E8BC11FCA75D55CF7905DA6BEA2393139418
+```
+
+Register the package for this guest account. Add the folder containing its commands to the search path. Install Python 3.14 and require a version beginning with **Python 3.14**.
+
+```powershell
+Add-AppxPackage -Path C:\tools\python-manager.msix
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:Path"
+py install 3.14
+py -3.14 --version
+```
+
+##### Install the Microsoft target for Rust
+
+**Rust** is the language used for the calculator and lesson program. A **target** specifies the processor and operating system for the built program and the tools used to link it. **rustup** manages Rust installations. **Cargo** builds and tests Rust programs.
+
+```powershell
+$site = 'https://static.rust-lang.org/rustup/archive/1.29.4/x86_64-pc-windows-msvc'
+curl.exe -fL --retry 3 -o rustup-init.exe "$site/rustup-init.exe"
+(Get-FileHash .\rustup-init.exe).Hash
+```
+
+```text
+0DC87B5146CAE6CC2F7DD73BA0C44D5937CDBB50B3937D6A5BB3B9A8F303876B
+```
+
+After the fingerprint matches, install the stable Rust tools for 64-bit Windows with the MSVC linker. The option `-y` uses the supplied settings without a dialog.
+
+```powershell
+.\rustup-init.exe -y --default-host x86_64-pc-windows-msvc --default-toolchain stable-msvc
+$env:Path = "$HOME\.cargo\bin;$env:Path"
+```
+
+> The Rust installer may warn about missing prerequisites when the Windows libraries were installed separately. Require a successful installation. The test program below must compile, link and run in this same window before you build the calculator.
+
+#### Part 5 of 13. Install the two movie tools
+
+##### 4. Choose exactly one method in the guest
+
+**FFmpeg** reads and decodes video frames. **ffprobe** reports file details. The full Windows package contains both. Method B installs the Windows package manager and was used in this test. Method A works without that manager.
+
+##### A. Download the full ZIP archive
+
+A **ZIP archive** is a file containing compressed files. The address `https://gyan.dev` returns a web page. Saving that page as `ffmpeg.zip` gives an invalid archive. Use the file address below. In a new guest the temporary file and destination folder must both be absent. Stop if either test says **True**.
+
+```powershell
+$zip = "$env:TEMP\ffmpeg.zip"
+$dest = "$env:LOCALAPPDATA\Programs\ffmpeg"
+Test-Path $zip
+Test-Path $dest
+$ProgressPreference = 'SilentlyContinue'
+$base = 'https://github.com/GyanD/codexffmpeg/releases/download/9.1'
+$url = "$base/ffmpeg-9.1-full_build.zip"
+Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $zip
+(Get-FileHash -LiteralPath $zip).Hash
+```
+
+Require this SHA-256 fingerprint before extracting. Wait for extraction to finish without an error before removing the temporary copy. The last line selects the extracted programs for this window.
+
+```text
+F9A83BE8F97B8989A223A15E4AF234ACCD0842BACF7C126AF5A3AAE759785E48
+```
+
+```powershell
+Expand-Archive -Path $zip -DestinationPath $dest -Force
+Remove-Item -LiteralPath $zip
+$binFF = "$env:LOCALAPPDATA\Programs\ffmpeg\ffmpeg-9.1-full_build\bin"
+$env:Path = "$binFF;$env:Path"
+```
+
+Method A is complete. Skip method B. Continue with the tool checks on the next page.
+
+##### B. Alternative using WinGet
+
+**WinGet** is Microsoft's package manager. In the guest administrator window, these lines allow locally installed PowerShell modules for this process, install Microsoft's WinGet module from PowerShell Gallery and repair App Installer for the guest. Require `RemoteSigned` and a WinGet version. If policy blocks this, use method A.
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned -Force
+Get-ExecutionPolicy
+$ProgressPreference = 'SilentlyContinue'
+Install-PackageProvider -Name NuGet -Force
+$module = 'Microsoft.WinGet.Client'
+Install-Module $module -Repository PSGallery -Scope CurrentUser -Force
+Repair-WinGetPackageManager -AllUsers
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:Path"
+winget --version
+winget install --id Gyan.FFmpeg --exact --source winget
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WinGet\Links;$env:Path"
+```
+
+> The option `--exact` requires an exact match. Selecting the `winget` source avoids a separate Microsoft Store agreement prompt. Require successful installation.
+
+#### Part 6 of 13. Verify the tools and obtain the lesson
+
+##### Check both movie programs and the Rust installation
+
+Continue after either movie installation method. Expect version information from both movie programs. For method A both should identify the full build of version 9.1. A later WinGet release may report a different version. Stop if either program is missing.
+
+```powershell
+ffmpeg -version
+ffprobe -version
+rustup toolchain install stable-x86_64-pc-windows-msvc
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+rustc -vV
+cargo --version
+```
+
+Require `host: x86_64-pc-windows-msvc` from the Rust compiler and a version number for Cargo. The tool selection applies to this window.
+
+##### 5. Download the project
+
+`$HOME` is your personal folder. Use a new folder named `KelvinW04` so that your other notebooks stay separate. If it already exists, choose a fresh name and substitute it everywhere in this procedure. Git calls this download a **clone**.
+
+```powershell
+Set-Location "$HOME"
+git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinW04
+Set-Location KelvinW04
+git rev-parse HEAD
+```
+
+Record the long identifier. It identifies the exact project revision for your experiment. Keep all numbered folders and the shared `support` folder together.
+
+##### 6. Check the processor before using the calculator
+
+The Windows calculator needs fused multiply-add, a processor operation that multiplies and adds with one rounding. The first line compiles a small Rust test. The second runs it. Stop if it prints `false`. Use a processor that prints `true`.
+
+```powershell
+'fn main(){println!("{}",std::is_x86_feature_detected!("fma"))}' | rustc - -o fma.exe
+.\fma.exe
+```
+
+> Keep the guest running and use this same PowerShell window. The compiler must find Microsoft's linker and all three libraries. A message about `link.exe` or a missing `.lib` file is a build failure even if Rust installed successfully.
+
+#### Part 7 of 13. Prepare JupyterLab and build posim
+
+##### 7. Install JupyterLab for this copy
+
+A **virtual environment** keeps Python packages in a private folder named `.venv`. The second command selects it for this window. Keep it open until shutdown. Check that the printed Python location includes `KelvinW04\.venv`. The package installer, pip, adds JupyterLab, the kernel support package and the notebook execution tool.
+
+```powershell
+py -3.14 -m venv .venv
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+python -c "import sys; print(sys.executable)"
+python -m pip install jupyterlab ipykernel nbconvert
+python -m pip check
+python -m jupyterlab --version
+```
+
+Expect **No broken requirements found** and a version number. Python runs these packages directly. There is no separate Python compilation step.
+
+##### 8. Build the correct rustSolveIt version
+
+The first two lines download this computer's calculator source into `.upstream`, a separate folder inside your project. Git selects the required folders and the exact tested revision. Run Cargo inside that directory so it reads the required Windows processor settings.
+
+```powershell
+$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+git clone --filter=blob:none --no-checkout "$repo" .upstream
+Set-Location .upstream
+git sparse-checkout set .cargo posim quantum physical_object
+git sparse-checkout add special_functions sundials_rs vendor jupyter
+git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+git rev-parse HEAD
+cargo build --release --locked -p posim
+Set-Location ..
+```
+
+Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+
+> This lesson was prepared by WolframScript on a licensed computer. Its tables, notebook and videos are in the project. You will use the guest calculator to run the cells and a separate C3 calculation to check the pictures. No Wolfram installation or activation is required in the guest.
+
+#### Part 8 of 13. Install CMake and C3
+
+##### 9. Download the Windows x64 packages
+
+CMake reads the build rules. C3 is the language used for the independent calculation and image checks. These commands install the same versions in each new guest. Work inside the guest administrator window.
+
+```powershell
+Set-Location C:\tools
+$base = 'https://github.com/Kitware/CMake/releases/download/v4.1.2'
+$file = 'cmake-4.1.2-windows-x86_64.zip'
+curl.exe -fL --retry 3 -o $file "$base/$file"
+(Get-FileHash $file).Hash
+```
+
+Stop unless the CMake archive has this SHA-256 fingerprint.
+
+```text
+82730741149681597510A4BC7095DA1460B472DAC24EAF9C23AD7440F47753AB
+```
+
+```powershell
+Expand-Archive -LiteralPath $file -DestinationPath .\cmake-distribution
+$dir = '.\cmake-distribution\cmake-4.1.2-windows-x86_64'
+Copy-Item -LiteralPath $dir -Destination 'C:\Program Files\CMake' -Recurse
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+& $cm --version
+```
+
+Expect CMake 4.1.2. The next download is `c3-windows.zip` for Intel or AMD x64. Files labelled `aarch64` are for Arm processors.
+
+```powershell
+$base = 'https://github.com/c3lang/c3c/releases/download/v0.8.7'
+curl.exe -fL --retry 3 -o c3-x64.zip "$base/c3-windows.zip"
+(Get-FileHash .\c3-x64.zip).Hash
+```
+
+Stop unless the C3 archive has this SHA-256 fingerprint.
+
+```text
+E468785A513925577FAA07B34856E3AEA0CEE7021820AB4F35B220C98722EC63
+```
+
+```powershell
+Expand-Archive -LiteralPath .\c3-x64.zip -DestinationPath .\c3-x64
+$compiler = Get-ChildItem .\c3-x64 -Recurse -File -Filter c3c.exe
+$dir = $compiler.Directory.FullName
+Get-Item "$dir\lib","$dir\c3c_rt"
+Copy-Item -LiteralPath $dir -Destination "$HOME\.c3" -Recurse
+& "$HOME\.c3\c3c.exe" --version
+```
+
+> Expect both directories, C3 version 0.8.7 and the target `x86_64-pc-windows-msvc`. The copy command assumes a new guest with no existing `.c3` folder. Install the tools only once per guest.
+
+#### Part 9 of 13. Prepare this lesson
+
+##### 10. Select the published lesson
+
+A publication is a copy of the lesson files created by WolframScript. This archive contains 18 files and a register listing their fingerprints. Use a fresh project copy. Keep the archive and your edited work separate.
+
+```powershell
+Set-Location "$HOME\KelvinW04"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = 'wolfram-04-equatorial-topology'
+$archive = ".\support\windows\published\$project.zip"
+(Get-FileHash $archive).Hash
+```
+
+Check the archive against this SHA-256 fingerprint. If it differs, stop and make sure your manual matches your checkout.
+
+```text
+E1D237786D4F730079831E844509863213A0067C9197E82142B82FDC8FD3BA7F
+```
+
+The following commands extract those files and check them before use. The import command refuses to replace an existing `build` directory. The option `-P` tells CMake to run the specified script.
+
+```powershell
+$package = "$PWD\publication"
+Expand-Archive -LiteralPath $archive -DestinationPath $package
+$script = '.\support\windows\Published.cmake'
+& $cm "-DPROJECT=$project" -DACTION=import "-DPACKAGE=$package" -P $script
+if ($LASTEXITCODE) { throw 'Import failed' }
+Get-Item "$project\build\lesson.ipynb"
+```
+
+##### 11. Check the publication using the C3 model
+
+Expect the imported notebook and a report covering 18 files. Now compile the corresponding C3 model through CMake. It checks five sets of numbers, the two graphs, the initial map and all frames of both videos. It reads the Wolfram files in their own folder.
+
+```powershell
+& $cm "-DPROJECT=$project" -DACTION=check -P .\support\windows\Published.cmake
+if ($LASTEXITCODE) { throw 'Publication check failed' }
+```
+
+> Require `PASS wolfram 04-equatorial-topology` and two 96-frame reports. If a check fails, preserve the output and check the folder names, tool versions and archive fingerprint before starting the notebook.
+
+#### Part 10 of 13. Open JupyterLab and run every cell
+
+##### 12. Start the server
+
+A **server** sends the notebook to your browser. Start it from the same PowerShell window and keep the window open. The launcher connects the local calculator to this particular JupyterLab session.
+
+```powershell
+& $cm "-DPROJECT=$project" -DACTION=lab -P .\support\windows\Published.cmake
+```
+
+Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
+
+`%USERPROFILE%\KelvinW04\wolfram-04-equatorial-topology\build\jupyter\runtime`
+
+Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
+
+Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder.
+
+The heading should end in `04-equatorial-topology`. Its opening instructions describe the original Rust project. For this copy keep using the CMake commands printed here for the published lesson.
+
+##### 13. Confirm the calculation language
+
+Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though WolframScript produced the document.
+
+> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+
+##### 14. Produce new answers
+
+Use the fresh copy just imported for this test. Click inside the notebook. Select **Edit > Clear Outputs of All Cells** and then **File > Save Notebook**. Confirm the old answers disappear. Preserve your own work separately before clearing any results.
+
+Choose **Run > Run All Cells**. A star indicates pending work. Wait until the status returns to **Idle**. On the first run, look for 4 code cells numbered 1 through 4 and 14 replies. Select **File > Save Notebook** and wait for saving to finish.
+
+To run one cell at a time, select it and press **Shift+Enter**. Work in order. To recover from an interruption, choose **Kernel > Restart Kernel and Run All Cells**. Save again.
+
+#### Part 11 of 13. Check the answers and the illustrations
+
+##### 15. Read the results in order
+
+Look for **14 replies** across 4 code cells. `let` stores a value and `def` defines a function. Messages ending in `set` or containing `defined` confirm these operations. They count as replies. The 9 numbers below omit those messages and are rounded to six significant digits. For example, the ending `e-05` means multiply by 0.00001.
+
+**Cell 1 / 2 replies**  Positive frequency at the specified point in parameter space, in the chosen frequency units.
+
+`1.73205`
+
+**Cell 2 / 3 replies**  Normalized curvature integral over one hemisphere, then over the entire sphere. The results are approximately one and two.
+
+`1  2`
+
+**Cell 3 / 5 replies**  Kelvin and Yanai angular frequencies, then the Yanai group velocity. The chapter uses scaled quantities without units.
+
+`1  1.61803  0.723607`
+
+**Cell 4 / 4 replies**  Two signed wave numbers at frequency 0.5, then the fraction of Kelvin height remaining one length unit north.
+
+`0.5  -1.5  0.606531`
+
+> The negative second wave number in cell 4 is intentional. It describes westward phase motion at a positive frequency.
+
+##### 16. Inspect five pictures and play two videos
+
+**Diagrams**  Find the sphere of parameters and its poles. In the second diagram locate both crossings of the horizontal frequency line.
+
+**First graph and colour map**  Find the straight Kelvin branch and the curved Yanai branch. In the map locate the central crest at position 4.
+
+**Map video**  The central Kelvin crest travels east from 4 to 8 in four model time units.
+
+**Second graph and comparison video**  The panels compare Kelvin and Yanai crests at the same frequency. Follow individual crests and compare their directions.
+
+Press the triangle on each player. Let each run from 0:00 to 0:08. The time printed inside each picture belongs to the model. If a player is blank, open the two files below directly in Edge from File Explorer. The paths start in the generated build folder.
+
+```text
+videos/wave.webm
+videos/profiles.webm
+```
+
+For a missing image, look in `figures` for `geometry.png`, `balance.png` and `field.png` and in `graphs` for `comparison.png` and `profiles.png`. Moving just the notebook breaks the paths to these files.
+
+Students can start with **High-school treatment**. For the mathematical assumptions, derivations and limits, read **Expert treatment**. Both lead to the same **Worked calculations**.
+
+#### Part 12 of 13. Save and verify the experiment
+
+##### 17. Save and shut down
+
+Choose **File > Save Notebook**. Wait for the unsaved indicator to disappear. Select **File > Shut Down** and confirm. Wait for the PowerShell prompt. Closing the browser tab alone leaves the server running.
+
+##### 18. Verify your saved answers and media
+
+In the same window, use the command below. The independent C3 reader compares your saved file with the published document. It allows changes to execution numbers and line formatting. Your cell contents, answers and chosen kernel must agree.
+
+```powershell
+& $cm "-DPROJECT=$project" -DACTION=check -P .\support\windows\Published.cmake
+if ($LASTEXITCODE) { throw 'Publication check failed' }
+```
+
+Require `PASS wolfram 04-equatorial-topology including the canonical notebook and 192 frames`. Here canonical means an agreed representation of the same content. Require two 96-frame reports from the scientific checks.
+
+##### Record the experiment before closing Sandbox
+
+Compare the saved answers with the printed numerical results. If they differ, keep a separate copy, confirm the kernel, check the inputs and run the cells in order. A change to a cell does not redraw the published images.
+
+```powershell
+git rev-parse HEAD
+git -C .upstream rev-parse HEAD
+Get-Content "$project\build\verification\comparisons.csv"
+```
+
+> Record both Git identifiers, versions, inputs, results and messages outside the guest. For example, use the Snipping Tool on the host to record the visible results. A save inside Sandbox lasts only until you close Sandbox. Keep the guest open to try the next step.
+
+#### Part 13 of 13. Return within the same Sandbox session
+
+##### 19. Restore the search paths in a new command window
+
+After the server has stopped, open Start inside the same guest, type **Windows PowerShell** and open it under the same account. Each window has its own search paths. Enter these lines one at a time. They make Git, Python, Rust, the movie programs and Microsoft's build tools available again.
+
+```powershell
+$apps = "$env:LOCALAPPDATA\Microsoft"
+$env:Path = "$apps\WindowsApps;$apps\WinGet\Links;C:\Program Files\Git\cmd;$env:Path"
+$env:Path = "$HOME\.cargo\bin;$env:Path"
+$binFF = "$env:LOCALAPPDATA\Programs\ffmpeg\ffmpeg-9.1-full_build\bin"
+if (Test-Path $binFF) { $env:Path = "$binFF;$env:Path" }
+$tools = 'C:\VS\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt'
+$ver = (Get-Content $tools -Raw).Trim()
+$vc = "C:\VS\VC\Tools\MSVC\$ver"
+$bin = "$vc\bin\Hostx64\x64"
+$kit = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c'
+$inc = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0'
+$env:Path = "$bin;$env:Path"
+$env:LIB = "$vc\lib\x64;$kit\ucrt\x64;$kit\um\x64"
+$env:INCLUDE = "$vc\include;$inc\ucrt;$inc\shared;$inc\um;$inc\winrt"
+$env:VCINSTALLDIR = 'C:\VS\VC\'
+$env:VCToolsInstallDir = "$vc\"
+$env:VSCMD_ARG_TGT_ARCH = 'x64'
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = "$bin\link.exe"
+$link = "$bin\link.exe"
+(Get-AuthenticodeSignature $link).Status
+Test-Path "$kit\um\x64\kernel32.lib"
+Test-Path "$kit\ucrt\x64\ucrt.lib"
+Test-Path "$vc\lib\x64\libcmt.lib"
+```
+
+Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+
+##### Open the existing notebook
+
+```powershell
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+Set-Location "$HOME\KelvinW04"
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = 'wolfram-04-equatorial-topology'
+& $cm "-DPROJECT=$project" -DACTION=lab -P .\support\windows\Published.cmake
+```
+
+Confirm that the last saved answer is still present. Select **File > Shut Down** and confirm. Wait for PowerShell. Close Sandbox only when you have recorded everything you need outside it. Closing it discards the guest.
+
+<a id="box05C"></a>
+
+### 05 Warming and rainfall in Sandbox with C3 and CMake
+
+#### Part 1 of 13. Start with an empty Windows desktop
+
+**Convectively coupled equatorial Kelvin waves in a warming climate.**  How do different assumptions about atmospheric warming change wave speed and rainfall?
+
+**Your file**  `c3-05-warming-climate/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+
+##### 1. Prepare the physical computer
+
+**Windows Sandbox** creates a temporary Windows computer called the **guest**. The actual computer is the **host**. Closing Sandbox discards the guest, including the installations, notebook and saved results. Use this procedure for a trial. Keep this manual open on the host.
+
+Use 64-bit Windows 11 Pro, Enterprise or Education on an Intel or AMD x64 processor. Open **Settings > System > About** to check. Allow an internet connection and space for several gigabytes of downloads and builds. For this example we recommend 32 GB of memory on the host so the guest can use 16 GB.
+
+Press **Ctrl+Shift+Esc**. In Task Manager select **Performance > CPU**. Check **Virtualization** is enabled. This processor feature lets a guest run. If disabled, ask the computer administrator to enable it. Save work before changing Windows features.
+
+On the host, search Start for **Turn Windows features on or off**. If **Windows Sandbox** is unchecked, select it, click **OK**, approve installation and restart if prompted. A missing option or a restriction set by your organization requires the administrator's help.
+
+##### Create the launch file on the host
+
+Open Notepad. Enter these lines in a new document. They select software graphics, 16 GB of memory and no microphone or camera. Networking stays on. No host folder is shared. Only copy the commands you intend to run.
+
+```xml
+<Configuration>
+  <VGpu>Disable</VGpu>
+  <MemoryInMB>16384</MemoryInMB>
+  <AudioInput>Disable</AudioInput>
+  <VideoInput>Disable</VideoInput>
+</Configuration>
+```
+
+Select **File > Save As**, select Desktop and **All files**, name it `KelvinC05.wsb` and save. Double-click that file on the host. Approve the Sandbox launch if asked. Wait for the second desktop. If you see text in Notepad instead, check that the file name ends in `.wsb` without `.txt`.
+
+> **Inside the guest**  Open Start there, type **Windows PowerShell** and select **Run as administrator**. Approve if asked. This is the built-in command window. You do not need PowerShell 7. Keep this window open. Enter one command per line and wait for each prompt. Stop on errors. All remaining work takes place inside Sandbox.
+
+#### Part 2 of 13. Install Git and the Microsoft build tools
+
+##### 2. Check the guest and download Git
+
+The account name must be **WDAGUtilityAccount**. If a different name appears, stop and check which desktop you are using. Create an empty folder in the guest. The command `curl.exe` downloads files. A **digital signature** lets Windows check their publisher and whether the signed contents have changed.
+
+```powershell
+whoami
+```
+
+Look for the account name after the backslash. Continue only in the guest.
+
+```powershell
+New-Item -ItemType Directory C:\tools
+Set-Location C:\tools
+$base = 'https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2'
+curl.exe -fL --retry 3 -o gitsetup.exe "$base/Git-2.56.1.2-64-bit.exe"
+$sig = Get-AuthenticodeSignature .\gitsetup.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Require **Valid** and **Johannes Schindelin** before running the installer. Git downloads projects with their revision histories. These settings select the default installation without a series of dialogs.
+
+```powershell
+$opt = '/VERYSILENT /NORESTART /SP- /SUPPRESSMSGBOXES'
+$p = Start-Process .\gitsetup.exe -ArgumentList $opt -Wait -PassThru
+$p.ExitCode
+$env:Path = "C:\Program Files\Git\cmd;$env:Path"
+git --version
+```
+
+Expect exit code **0**, meaning success, and Git version **2.56.1.windows.2**. The **Path** setting lists the folders where this command window looks for programs.
+
+##### Install the x64 Microsoft Visual C++ tools
+
+A **compiler** translates program text to machine instructions. A **linker** joins compiled parts into a program. Microsoft Visual C++ (MSVC) supplies the linker and libraries here. The next commands download Microsoft's Build Tools installer. Require **Valid** and **Microsoft Corporation**.
+
+```powershell
+$base = 'https://download.visualstudio.microsoft.com/download/pr'
+$id = '9c7f87fc-cb71-46b9-8031-d25fdb20ff5a'
+$key = 'dea6ceb162acfebec31d8e3b64f9e6b03dd7383cc43352061ea8d55217a71129'
+curl.exe -fL --retry 3 -o vs_BuildTools.exe "$base/$id/$key/vs_BuildTools.exe"
+$sig = Get-AuthenticodeSignature .\vs_BuildTools.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Read the Build Tools license at the following address. Proceed only if you accept the applicable terms.
+
+https://visualstudio.microsoft.com/license-terms/
+
+```powershell
+$opt = '--quiet --wait --norestart --installPath C:\VS'
+$opt += ' --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64'
+$p = Start-Process .\vs_BuildTools.exe -ArgumentList $opt -Wait -PassThru
+$p.ExitCode
+```
+
+> Allow tens of minutes. A quiet installer can spend several minutes on one file. Wait for **0**. If a restart is required, stop. Closing and relaunching Sandbox loses the installation.
+
+#### Part 3 of 13. Supply the Windows libraries
+
+##### Install the Windows software development kit (SDK) files
+
+A **library** supplies routines for other programs. **Headers** describe how to use them. **NuGet** downloads Microsoft packages containing the SDK libraries and headers. Check the NuGet program first. Require **Valid** and **Microsoft Corporation**.
+
+```powershell
+Set-Location C:\tools
+$url = 'https://dist.nuget.org/win-x86-commandline/latest/nuget.exe'
+curl.exe -fL --retry 3 -o nuget.exe $url
+$sig = Get-AuthenticodeSignature .\nuget.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Install both matching packages. Expect a count of **2**. Each signature check must succeed. After either check, `$LASTEXITCODE` should be **0**.
+
+```powershell
+$name = 'Microsoft.Windows.SDK.CPP.x64'
+$feed = 'https://api.nuget.org/v3/index.json'
+.\nuget.exe install $name -Version 10.0.26100.9457 -Source $feed -OutputDirectory sdk
+$pkg = Get-ChildItem .\sdk -Recurse -Filter *.nupkg
+$pkg.Count
+.\nuget.exe verify -Signatures $pkg[0].FullName
+$LASTEXITCODE
+.\nuget.exe verify -Signatures $pkg[1].FullName
+$LASTEXITCODE
+```
+
+##### Tell this window where to find the linker and libraries
+
+These settings select the installed MSVC version, the x64 tools and the two SDK packages. The final setting tells the Rust build program exactly which linker to use.
+
+```powershell
+$tools = 'C:\VS\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt'
+$ver = (Get-Content $tools -Raw).Trim()
+$vc = "C:\VS\VC\Tools\MSVC\$ver"
+$bin = "$vc\bin\Hostx64\x64"
+$kit = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c'
+$inc = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0'
+$env:Path = "$bin;$env:Path"
+$env:LIB = "$vc\lib\x64;$kit\ucrt\x64;$kit\um\x64"
+$env:INCLUDE = "$vc\include;$inc\ucrt;$inc\shared;$inc\um;$inc\winrt"
+$env:VCINSTALLDIR = 'C:\VS\VC\'
+$env:VCToolsInstallDir = "$vc\"
+$env:VSCMD_ARG_TGT_ARCH = 'x64'
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = "$bin\link.exe"
+$link = "$bin\link.exe"
+(Get-AuthenticodeSignature $link).Status
+Test-Path "$kit\um\x64\kernel32.lib"
+Test-Path "$kit\ucrt\x64\ucrt.lib"
+Test-Path "$vc\lib\x64\libcmt.lib"
+```
+
+> Require **Valid** and three **True** results. Keep this PowerShell window open so it retains the settings.
+
+#### Part 4 of 13. Install Python and Rust
+
+##### Check that the installer finished
+
+The program **vswhere** lists installed Microsoft build tools. Expect `C:\VS`. An empty response means the installation is unavailable. Stop in that case.
+
+```powershell
+$vs = 'C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe'
+$need = 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64'
+& $vs -products '*' -requires $need -property installationPath
+```
+
+##### 3. Install Python without Microsoft Store
+
+Stay in the same guest PowerShell window. The **Python install manager** installs versions of Python. Windows can register its downloaded application package, an **MSIX** file, directly. A double-click may fail in a clean guest because App Installer is missing.
+
+A **SHA-256 hash** is a 64-character fingerprint computed from the bytes in a file. Compare each printed fingerprint with the line below it. Ignore letter case. If any character differs, stop before running that installer.
+
+```powershell
+Set-Location C:\tools
+$url = 'https://www.python.org/ftp/python/pymanager/python-manager-26.5.msix'
+curl.exe -fL --retry 3 -o python-manager.msix $url
+(Get-FileHash .\python-manager.msix).Hash
+```
+
+```text
+D2C237955A362FE6176680F577D0E8BC11FCA75D55CF7905DA6BEA2393139418
+```
+
+Register the package for this guest account. Add the folder containing its commands to the search path. Install Python 3.14 and require a version beginning with **Python 3.14**.
+
+```powershell
+Add-AppxPackage -Path C:\tools\python-manager.msix
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:Path"
+py install 3.14
+py -3.14 --version
+```
+
+##### Install the Microsoft target for Rust
+
+**Rust** is the language used for the calculator and lesson program. A **target** specifies the processor and operating system for the built program and the tools used to link it. **rustup** manages Rust installations. **Cargo** builds and tests Rust programs.
+
+```powershell
+$site = 'https://static.rust-lang.org/rustup/archive/1.29.4/x86_64-pc-windows-msvc'
+curl.exe -fL --retry 3 -o rustup-init.exe "$site/rustup-init.exe"
+(Get-FileHash .\rustup-init.exe).Hash
+```
+
+```text
+0DC87B5146CAE6CC2F7DD73BA0C44D5937CDBB50B3937D6A5BB3B9A8F303876B
+```
+
+After the fingerprint matches, install the stable Rust tools for 64-bit Windows with the MSVC linker. The option `-y` uses the supplied settings without a dialog.
+
+```powershell
+.\rustup-init.exe -y --default-host x86_64-pc-windows-msvc --default-toolchain stable-msvc
+$env:Path = "$HOME\.cargo\bin;$env:Path"
+```
+
+> The Rust installer may warn about missing prerequisites when the Windows libraries were installed separately. Require a successful installation. The test program below must compile, link and run in this same window before you build the calculator.
+
+#### Part 5 of 13. Install the two movie tools
+
+##### 4. Choose exactly one method in the guest
+
+**FFmpeg** reads and decodes video frames. **ffprobe** reports file details. The full Windows package contains both. Method B installs the Windows package manager and was used in this test. Method A works without that manager.
+
+##### A. Download the full ZIP archive
+
+A **ZIP archive** is a file containing compressed files. The address `https://gyan.dev` returns a web page. Saving that page as `ffmpeg.zip` gives an invalid archive. Use the file address below. In a new guest the temporary file and destination folder must both be absent. Stop if either test says **True**.
+
+```powershell
+$zip = "$env:TEMP\ffmpeg.zip"
+$dest = "$env:LOCALAPPDATA\Programs\ffmpeg"
+Test-Path $zip
+Test-Path $dest
+$ProgressPreference = 'SilentlyContinue'
+$base = 'https://github.com/GyanD/codexffmpeg/releases/download/9.1'
+$url = "$base/ffmpeg-9.1-full_build.zip"
+Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $zip
+(Get-FileHash -LiteralPath $zip).Hash
+```
+
+Require this SHA-256 fingerprint before extracting. Wait for extraction to finish without an error before removing the temporary copy. The last line selects the extracted programs for this window.
+
+```text
+F9A83BE8F97B8989A223A15E4AF234ACCD0842BACF7C126AF5A3AAE759785E48
+```
+
+```powershell
+Expand-Archive -Path $zip -DestinationPath $dest -Force
+Remove-Item -LiteralPath $zip
+$binFF = "$env:LOCALAPPDATA\Programs\ffmpeg\ffmpeg-9.1-full_build\bin"
+$env:Path = "$binFF;$env:Path"
+```
+
+Method A is complete. Skip method B. Continue with the tool checks on the next page.
+
+##### B. Alternative using WinGet
+
+**WinGet** is Microsoft's package manager. In the guest administrator window, these lines allow locally installed PowerShell modules for this process, install Microsoft's WinGet module from PowerShell Gallery and repair App Installer for the guest. Require `RemoteSigned` and a WinGet version. If policy blocks this, use method A.
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned -Force
+Get-ExecutionPolicy
+$ProgressPreference = 'SilentlyContinue'
+Install-PackageProvider -Name NuGet -Force
+$module = 'Microsoft.WinGet.Client'
+Install-Module $module -Repository PSGallery -Scope CurrentUser -Force
+Repair-WinGetPackageManager -AllUsers
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:Path"
+winget --version
+winget install --id Gyan.FFmpeg --exact --source winget
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WinGet\Links;$env:Path"
+```
+
+> The option `--exact` requires an exact match. Selecting the `winget` source avoids a separate Microsoft Store agreement prompt. Require successful installation.
+
+#### Part 6 of 13. Verify the tools and obtain the lesson
+
+##### Check both movie programs and the Rust installation
+
+Continue after either movie installation method. Expect version information from both movie programs. For method A both should identify the full build of version 9.1. A later WinGet release may report a different version. Stop if either program is missing.
+
+```powershell
+ffmpeg -version
+ffprobe -version
+rustup toolchain install stable-x86_64-pc-windows-msvc
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+rustc -vV
+cargo --version
+```
+
+Require `host: x86_64-pc-windows-msvc` from the Rust compiler and a version number for Cargo. The tool selection applies to this window.
+
+##### 5. Download the project
+
+`$HOME` is your personal folder. Use a new folder named `KelvinC05` so that your other notebooks stay separate. If it already exists, choose a fresh name and substitute it everywhere in this procedure. Git calls this download a **clone**.
+
+```powershell
+Set-Location "$HOME"
+git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinC05
+Set-Location KelvinC05
+git rev-parse HEAD
+```
+
+Record the long identifier. It identifies the exact project revision for your experiment. Keep all numbered folders and the shared `support` folder together.
+
+##### 6. Check the processor before using the calculator
+
+The Windows calculator needs fused multiply-add, a processor operation that multiplies and adds with one rounding. The first line compiles a small Rust test. The second runs it. Stop if it prints `false`. Use a processor that prints `true`.
+
+```powershell
+'fn main(){println!("{}",std::is_x86_feature_detected!("fma"))}' | rustc - -o fma.exe
+.\fma.exe
+```
+
+> Keep the guest running and use this same PowerShell window. The compiler must find Microsoft's linker and all three libraries. A message about `link.exe` or a missing `.lib` file is a build failure even if Rust installed successfully.
+
+#### Part 7 of 13. Prepare JupyterLab and build posim
+
+##### 7. Install JupyterLab for this copy
+
+A **virtual environment** keeps Python packages in a private folder named `.venv`. The second command selects it for this window. Keep it open until shutdown. Check that the printed Python location includes `KelvinC05\.venv`. The package installer, pip, adds JupyterLab, the kernel support package and the notebook execution tool.
+
+```powershell
+py -3.14 -m venv .venv
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+python -c "import sys; print(sys.executable)"
+python -m pip install jupyterlab ipykernel nbconvert
+python -m pip check
+python -m jupyterlab --version
+```
+
+Expect **No broken requirements found** and a version number. Python runs these packages directly. There is no separate Python compilation step.
+
+##### 8. Build the correct rustSolveIt version
+
+The first two lines download this computer's calculator source into `.upstream`, a separate folder inside your project. Git selects the required folders and the exact tested revision. Run Cargo inside that directory so it reads the required Windows processor settings.
+
+```powershell
+$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+git clone --filter=blob:none --no-checkout "$repo" .upstream
+Set-Location .upstream
+git sparse-checkout set .cargo posim quantum physical_object
+git sparse-checkout add special_functions sundials_rs vendor jupyter
+git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+git rev-parse HEAD
+cargo build --release --locked -p posim
+Set-Location ..
+```
+
+Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+
+> You have compiled the calculator. You will now install the C3 compiler and CMake to create the notebook and its illustrations in the guest. Keep the same PowerShell window open.
+
+#### Part 8 of 13. Install CMake and C3
+
+##### 9. Download the Windows x64 packages
+
+CMake reads the build rules. C3 is the language used for the independent calculation and image checks. These commands install the same versions in each new guest. Work inside the guest administrator window.
+
+```powershell
+Set-Location C:\tools
+$base = 'https://github.com/Kitware/CMake/releases/download/v4.1.2'
+$file = 'cmake-4.1.2-windows-x86_64.zip'
+curl.exe -fL --retry 3 -o $file "$base/$file"
+(Get-FileHash $file).Hash
+```
+
+Stop unless the CMake archive has this SHA-256 fingerprint.
+
+```text
+82730741149681597510A4BC7095DA1460B472DAC24EAF9C23AD7440F47753AB
+```
+
+```powershell
+Expand-Archive -LiteralPath $file -DestinationPath .\cmake-distribution
+$dir = '.\cmake-distribution\cmake-4.1.2-windows-x86_64'
+Copy-Item -LiteralPath $dir -Destination 'C:\Program Files\CMake' -Recurse
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+& $cm --version
+```
+
+Expect CMake 4.1.2. The next download is `c3-windows.zip` for Intel or AMD x64. Files labelled `aarch64` are for Arm processors.
+
+```powershell
+$base = 'https://github.com/c3lang/c3c/releases/download/v0.8.7'
+curl.exe -fL --retry 3 -o c3-x64.zip "$base/c3-windows.zip"
+(Get-FileHash .\c3-x64.zip).Hash
+```
+
+Stop unless the C3 archive has this SHA-256 fingerprint.
+
+```text
+E468785A513925577FAA07B34856E3AEA0CEE7021820AB4F35B220C98722EC63
+```
+
+```powershell
+Expand-Archive -LiteralPath .\c3-x64.zip -DestinationPath .\c3-x64
+$compiler = Get-ChildItem .\c3-x64 -Recurse -File -Filter c3c.exe
+$dir = $compiler.Directory.FullName
+Get-Item "$dir\lib","$dir\c3c_rt"
+Copy-Item -LiteralPath $dir -Destination "$HOME\.c3" -Recurse
+& "$HOME\.c3\c3c.exe" --version
+```
+
+> Expect both directories, C3 version 0.8.7 and the target `x86_64-pc-windows-msvc`. The copy command assumes a new guest with no existing `.c3` folder. Install the tools only once per guest.
+
+#### Part 9 of 13. Prepare this lesson
+
+##### 10. Confirm the working folder and the tools
+
+Stay in PowerShell. A variable starting with `$` stores a value for this window. The `&` sign starts the program named by the following path. Run one line at a time. Stop if a command reports an error.
+
+```powershell
+Set-Location "$HOME\KelvinC05"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\c3-05-warming-climate'
+& $cm --version
+& "$HOME\.c3\c3c.exe" --version
+Get-Item "$HOME\.c3\lib","$HOME\.c3\c3c_rt"
+Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe
+```
+
+Expect the CMake and C3 versions and the listed files or directories. Here `-P` runs a CMake script. The compiler uses its installed library and built-in linker. The following command only builds the program. It requires no Ninja installation.
+
+```powershell
+& $cm -P "$project\CMakeLists.txt"
+if ($LASTEXITCODE) { throw 'CMake build failed' }
+Get-Item "$project\build\kelvin.exe"
+```
+
+Expect `kelvin.exe`. The option `-DRUN=` followed by an action instructs CMake to run that action after linking. Put the option before `-P`. A missing option builds only. An empty value starts the program with no arguments.
+
+##### 11. Check the model and create the notebook
+
+`tables` compares five calculated tables. `check` verifies the original saved results. `execute` runs new calculations. `media` checks the original artwork and movies. Require 21 replies and 10 numerical comparisons in the execution report.
+
+```powershell
+& $cm '-DRUN=tables' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=check' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=execute' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=media' -P "$project\CMakeLists.txt"
+```
+
+The `build` action replaces the generated notebook and media. Save any existing work separately first. `media-built` checks the new plots and every frame in the new movies.
+
+```powershell
+& $cm '-DRUN=build' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=media-built' -P "$project\CMakeLists.txt"
+Get-Item "$project\build\lesson.ipynb"
+```
+
+> Expect two 96-frame reports and a notebook in this project’s `build` folder. A failed comparison or a missing file must be resolved before opening JupyterLab.
+
+#### Part 10 of 13. Open JupyterLab and run every cell
+
+##### 12. Start the server
+
+A **server** sends the notebook to your browser. Start it from the same PowerShell window and keep the window open. The launcher connects the local calculator to this particular JupyterLab session.
+
+```powershell
+& $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
+```
+
+Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
+
+`%USERPROFILE%\KelvinC05\c3-05-warming-climate\build\jupyter\runtime`
+
+Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
+
+Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
+
+The heading should end in `05-warming-climate`. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.
+
+##### 13. Confirm the calculation language
+
+Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though C3 produced the document.
+
+> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+
+##### 14. Produce new answers
+
+Use the fresh copy just built for this test. Click inside the notebook. Select **Edit > Clear Outputs of All Cells** and then **File > Save Notebook**. Confirm the old answers disappear. Preserve your own work separately before clearing any results.
+
+Choose **Run > Run All Cells**. A star indicates pending work. Wait until the status returns to **Idle**. On the first run, look for 3 code cells numbered 1 through 3 and 21 replies. Select **File > Save Notebook** and wait for saving to finish.
+
+To run one cell at a time, select it and press **Shift+Enter**. Work in order. To recover from an interruption, choose **Kernel > Restart Kernel and Run All Cells**. Save again.
+
+#### Part 11 of 13. Check the answers and the illustrations
+
+##### 15. Read the results in order
+
+Look for **21 replies** across 3 code cells. `let` stores a value and `def` defines a function. Messages ending in `set` or containing `defined` confirm these operations. They count as replies. The 10 numbers below omit those messages and are rounded to six significant digits. For example, the ending `e-05` means multiply by 0.00001.
+
+**Cell 1 / 5 replies**  Ratio of warm to initial water content under the assumed moisture relation.
+
+`1.26852`
+
+**Cell 2 / 9 replies**  Initial speed and two warm-case speeds in metres per second, then the threshold fractional change in squared dry speed per kelvin.
+
+`15  6.61432  16.1167  0.0503474`
+
+**Cell 3 / 7 replies**  Three peak rainfall departures in millimetres per day, the faster warm-case period in days and the equatorial width in kilometres.
+
+`3.61911  4.59092  3.21364  4.30884  837.095`
+
+> The two warm speeds describe alternative assumptions. Neither is a forecast for a particular year.
+
+##### 16. Inspect five pictures and play two videos
+
+**Diagrams**  Locate winds converging into a region. Then follow the subtraction of the heating contribution from the squared dry speed.
+
+**First graph and colour map**  Two calculated speeds begin together and separate as warming increases. Identify the wetter regions on the map.
+
+**Map video**  The two wet regions travel east. The pattern repeats after 4.309 simulated days.
+
+**Second graph and comparison video**  Compare rainfall departures for two dry-speed assumptions, with wind amplitude and moisture held equal between panels.
+
+Press the triangle on each player. Let each run from 0:00 to 0:08. The time printed inside each picture belongs to the model. If a player is blank, open the two files below directly in Edge from File Explorer. The paths start in the generated build folder.
+
+```text
+videos/wave.webm
+videos/profiles.webm
+```
+
+For a missing image, look in `figures` for `geometry.png`, `balance.png` and `field.png` and in `graphs` for `comparison.png` and `profiles.png`. Moving just the notebook breaks the paths to these files.
+
+Students can start with **High-school treatment**. For the mathematical assumptions, derivations and limits, read **Expert treatment**. Both lead to the same **Worked calculations**.
+
+#### Part 12 of 13. Save and verify the experiment
+
+##### 17. Save and shut down
+
+Choose **File > Save Notebook**. Wait for the unsaved indicator to disappear. Select **File > Shut Down** and confirm. Wait for the PowerShell prompt. Closing the browser tab alone leaves the server running.
+
+##### 18. Verify your saved notebook
+
+Run this command at the repository root in the same window. It checks the file you saved, the other 17 generated files and the properties of both videos. It leaves the saved copy unchanged.
+
+```powershell
+$check = '.\support\verification\c3-wolfram\Verify.cmake'
+& $cm "-DPROJECT=c3-05-warming-climate" -P $check
+if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+```
+
+Expect **PASS c3 05-warming-climate including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
+
+Repeat the scientific checks on the generated media if necessary. They test both curves and decode every frame in each eight-second video.
+
+```powershell
+& $cm '-DRUN=media-built' -P "$project\CMakeLists.txt"
+```
+
+##### Record the experiment before closing Sandbox
+
+Compare the saved answers with the printed numerical results. If they differ, keep a separate copy, confirm the kernel, check the inputs and run the cells in order. A change to a cell does not redraw the published images.
+
+```powershell
+git rev-parse HEAD
+git -C .upstream rev-parse HEAD
+Get-Content "$project\build\verification\comparisons.csv"
+```
+
+> Record both Git identifiers, versions, inputs, results and messages outside the guest. For example, use the Snipping Tool on the host to record the visible results. A save inside Sandbox lasts only until you close Sandbox. Keep the guest open to try the next step.
+
+#### Part 13 of 13. Return within the same Sandbox session
+
+##### 19. Restore the search paths in a new command window
+
+After the server has stopped, open Start inside the same guest, type **Windows PowerShell** and open it under the same account. Each window has its own search paths. Enter these lines one at a time. They make Git, Python, Rust, the movie programs and Microsoft's build tools available again.
+
+```powershell
+$apps = "$env:LOCALAPPDATA\Microsoft"
+$env:Path = "$apps\WindowsApps;$apps\WinGet\Links;C:\Program Files\Git\cmd;$env:Path"
+$env:Path = "$HOME\.cargo\bin;$env:Path"
+$binFF = "$env:LOCALAPPDATA\Programs\ffmpeg\ffmpeg-9.1-full_build\bin"
+if (Test-Path $binFF) { $env:Path = "$binFF;$env:Path" }
+$tools = 'C:\VS\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt'
+$ver = (Get-Content $tools -Raw).Trim()
+$vc = "C:\VS\VC\Tools\MSVC\$ver"
+$bin = "$vc\bin\Hostx64\x64"
+$kit = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c'
+$inc = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0'
+$env:Path = "$bin;$env:Path"
+$env:LIB = "$vc\lib\x64;$kit\ucrt\x64;$kit\um\x64"
+$env:INCLUDE = "$vc\include;$inc\ucrt;$inc\shared;$inc\um;$inc\winrt"
+$env:VCINSTALLDIR = 'C:\VS\VC\'
+$env:VCToolsInstallDir = "$vc\"
+$env:VSCMD_ARG_TGT_ARCH = 'x64'
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = "$bin\link.exe"
+$link = "$bin\link.exe"
+(Get-AuthenticodeSignature $link).Status
+Test-Path "$kit\um\x64\kernel32.lib"
+Test-Path "$kit\ucrt\x64\ucrt.lib"
+Test-Path "$vc\lib\x64\libcmt.lib"
+```
+
+Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+
+##### Open the existing notebook
+
+```powershell
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+Set-Location "$HOME\KelvinC05"
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\c3-05-warming-climate'
+& $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
+```
+
+Confirm that the last saved answer is still present. Select **File > Shut Down** and confirm. Wait for PowerShell. Close Sandbox only when you have recorded everything you need outside it. Closing it discards the guest.
+
+<a id="box05W"></a>
+
+### 05 Warming and rainfall in Sandbox with a Wolfram publication
+
+#### Part 1 of 13. Start with an empty Windows desktop
+
+**Convectively coupled equatorial Kelvin waves in a warming climate.**  How do different assumptions about atmospheric warming change wave speed and rainfall?
+
+**Your file**  `wolfram-05-warming-climate/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+
+##### 1. Prepare the physical computer
+
+**Windows Sandbox** creates a temporary Windows computer called the **guest**. The actual computer is the **host**. Closing Sandbox discards the guest, including the installations, notebook and saved results. Use this procedure for a trial. Keep this manual open on the host.
+
+Use 64-bit Windows 11 Pro, Enterprise or Education on an Intel or AMD x64 processor. Open **Settings > System > About** to check. Allow an internet connection and space for several gigabytes of downloads and builds. For this example we recommend 32 GB of memory on the host so the guest can use 16 GB.
+
+Press **Ctrl+Shift+Esc**. In Task Manager select **Performance > CPU**. Check **Virtualization** is enabled. This processor feature lets a guest run. If disabled, ask the computer administrator to enable it. Save work before changing Windows features.
+
+On the host, search Start for **Turn Windows features on or off**. If **Windows Sandbox** is unchecked, select it, click **OK**, approve installation and restart if prompted. A missing option or a restriction set by your organization requires the administrator's help.
+
+##### Create the launch file on the host
+
+Open Notepad. Enter these lines in a new document. They select software graphics, 16 GB of memory and no microphone or camera. Networking stays on. No host folder is shared. Only copy the commands you intend to run.
+
+```xml
+<Configuration>
+  <VGpu>Disable</VGpu>
+  <MemoryInMB>16384</MemoryInMB>
+  <AudioInput>Disable</AudioInput>
+  <VideoInput>Disable</VideoInput>
+</Configuration>
+```
+
+Select **File > Save As**, select Desktop and **All files**, name it `KelvinW05.wsb` and save. Double-click that file on the host. Approve the Sandbox launch if asked. Wait for the second desktop. If you see text in Notepad instead, check that the file name ends in `.wsb` without `.txt`.
+
+> **Inside the guest**  Open Start there, type **Windows PowerShell** and select **Run as administrator**. Approve if asked. This is the built-in command window. You do not need PowerShell 7. Keep this window open. Enter one command per line and wait for each prompt. Stop on errors. All remaining work takes place inside Sandbox.
+
+#### Part 2 of 13. Install Git and the Microsoft build tools
+
+##### 2. Check the guest and download Git
+
+The account name must be **WDAGUtilityAccount**. If a different name appears, stop and check which desktop you are using. Create an empty folder in the guest. The command `curl.exe` downloads files. A **digital signature** lets Windows check their publisher and whether the signed contents have changed.
+
+```powershell
+whoami
+```
+
+Look for the account name after the backslash. Continue only in the guest.
+
+```powershell
+New-Item -ItemType Directory C:\tools
+Set-Location C:\tools
+$base = 'https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2'
+curl.exe -fL --retry 3 -o gitsetup.exe "$base/Git-2.56.1.2-64-bit.exe"
+$sig = Get-AuthenticodeSignature .\gitsetup.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Require **Valid** and **Johannes Schindelin** before running the installer. Git downloads projects with their revision histories. These settings select the default installation without a series of dialogs.
+
+```powershell
+$opt = '/VERYSILENT /NORESTART /SP- /SUPPRESSMSGBOXES'
+$p = Start-Process .\gitsetup.exe -ArgumentList $opt -Wait -PassThru
+$p.ExitCode
+$env:Path = "C:\Program Files\Git\cmd;$env:Path"
+git --version
+```
+
+Expect exit code **0**, meaning success, and Git version **2.56.1.windows.2**. The **Path** setting lists the folders where this command window looks for programs.
+
+##### Install the x64 Microsoft Visual C++ tools
+
+A **compiler** translates program text to machine instructions. A **linker** joins compiled parts into a program. Microsoft Visual C++ (MSVC) supplies the linker and libraries here. The next commands download Microsoft's Build Tools installer. Require **Valid** and **Microsoft Corporation**.
+
+```powershell
+$base = 'https://download.visualstudio.microsoft.com/download/pr'
+$id = '9c7f87fc-cb71-46b9-8031-d25fdb20ff5a'
+$key = 'dea6ceb162acfebec31d8e3b64f9e6b03dd7383cc43352061ea8d55217a71129'
+curl.exe -fL --retry 3 -o vs_BuildTools.exe "$base/$id/$key/vs_BuildTools.exe"
+$sig = Get-AuthenticodeSignature .\vs_BuildTools.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Read the Build Tools license at the following address. Proceed only if you accept the applicable terms.
+
+https://visualstudio.microsoft.com/license-terms/
+
+```powershell
+$opt = '--quiet --wait --norestart --installPath C:\VS'
+$opt += ' --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64'
+$p = Start-Process .\vs_BuildTools.exe -ArgumentList $opt -Wait -PassThru
+$p.ExitCode
+```
+
+> Allow tens of minutes. A quiet installer can spend several minutes on one file. Wait for **0**. If a restart is required, stop. Closing and relaunching Sandbox loses the installation.
+
+#### Part 3 of 13. Supply the Windows libraries
+
+##### Install the Windows software development kit (SDK) files
+
+A **library** supplies routines for other programs. **Headers** describe how to use them. **NuGet** downloads Microsoft packages containing the SDK libraries and headers. Check the NuGet program first. Require **Valid** and **Microsoft Corporation**.
+
+```powershell
+Set-Location C:\tools
+$url = 'https://dist.nuget.org/win-x86-commandline/latest/nuget.exe'
+curl.exe -fL --retry 3 -o nuget.exe $url
+$sig = Get-AuthenticodeSignature .\nuget.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Install both matching packages. Expect a count of **2**. Each signature check must succeed. After either check, `$LASTEXITCODE` should be **0**.
+
+```powershell
+$name = 'Microsoft.Windows.SDK.CPP.x64'
+$feed = 'https://api.nuget.org/v3/index.json'
+.\nuget.exe install $name -Version 10.0.26100.9457 -Source $feed -OutputDirectory sdk
+$pkg = Get-ChildItem .\sdk -Recurse -Filter *.nupkg
+$pkg.Count
+.\nuget.exe verify -Signatures $pkg[0].FullName
+$LASTEXITCODE
+.\nuget.exe verify -Signatures $pkg[1].FullName
+$LASTEXITCODE
+```
+
+##### Tell this window where to find the linker and libraries
+
+These settings select the installed MSVC version, the x64 tools and the two SDK packages. The final setting tells the Rust build program exactly which linker to use.
+
+```powershell
+$tools = 'C:\VS\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt'
+$ver = (Get-Content $tools -Raw).Trim()
+$vc = "C:\VS\VC\Tools\MSVC\$ver"
+$bin = "$vc\bin\Hostx64\x64"
+$kit = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c'
+$inc = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0'
+$env:Path = "$bin;$env:Path"
+$env:LIB = "$vc\lib\x64;$kit\ucrt\x64;$kit\um\x64"
+$env:INCLUDE = "$vc\include;$inc\ucrt;$inc\shared;$inc\um;$inc\winrt"
+$env:VCINSTALLDIR = 'C:\VS\VC\'
+$env:VCToolsInstallDir = "$vc\"
+$env:VSCMD_ARG_TGT_ARCH = 'x64'
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = "$bin\link.exe"
+$link = "$bin\link.exe"
+(Get-AuthenticodeSignature $link).Status
+Test-Path "$kit\um\x64\kernel32.lib"
+Test-Path "$kit\ucrt\x64\ucrt.lib"
+Test-Path "$vc\lib\x64\libcmt.lib"
+```
+
+> Require **Valid** and three **True** results. Keep this PowerShell window open so it retains the settings.
+
+#### Part 4 of 13. Install Python and Rust
+
+##### Check that the installer finished
+
+The program **vswhere** lists installed Microsoft build tools. Expect `C:\VS`. An empty response means the installation is unavailable. Stop in that case.
+
+```powershell
+$vs = 'C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe'
+$need = 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64'
+& $vs -products '*' -requires $need -property installationPath
+```
+
+##### 3. Install Python without Microsoft Store
+
+Stay in the same guest PowerShell window. The **Python install manager** installs versions of Python. Windows can register its downloaded application package, an **MSIX** file, directly. A double-click may fail in a clean guest because App Installer is missing.
+
+A **SHA-256 hash** is a 64-character fingerprint computed from the bytes in a file. Compare each printed fingerprint with the line below it. Ignore letter case. If any character differs, stop before running that installer.
+
+```powershell
+Set-Location C:\tools
+$url = 'https://www.python.org/ftp/python/pymanager/python-manager-26.5.msix'
+curl.exe -fL --retry 3 -o python-manager.msix $url
+(Get-FileHash .\python-manager.msix).Hash
+```
+
+```text
+D2C237955A362FE6176680F577D0E8BC11FCA75D55CF7905DA6BEA2393139418
+```
+
+Register the package for this guest account. Add the folder containing its commands to the search path. Install Python 3.14 and require a version beginning with **Python 3.14**.
+
+```powershell
+Add-AppxPackage -Path C:\tools\python-manager.msix
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:Path"
+py install 3.14
+py -3.14 --version
+```
+
+##### Install the Microsoft target for Rust
+
+**Rust** is the language used for the calculator and lesson program. A **target** specifies the processor and operating system for the built program and the tools used to link it. **rustup** manages Rust installations. **Cargo** builds and tests Rust programs.
+
+```powershell
+$site = 'https://static.rust-lang.org/rustup/archive/1.29.4/x86_64-pc-windows-msvc'
+curl.exe -fL --retry 3 -o rustup-init.exe "$site/rustup-init.exe"
+(Get-FileHash .\rustup-init.exe).Hash
+```
+
+```text
+0DC87B5146CAE6CC2F7DD73BA0C44D5937CDBB50B3937D6A5BB3B9A8F303876B
+```
+
+After the fingerprint matches, install the stable Rust tools for 64-bit Windows with the MSVC linker. The option `-y` uses the supplied settings without a dialog.
+
+```powershell
+.\rustup-init.exe -y --default-host x86_64-pc-windows-msvc --default-toolchain stable-msvc
+$env:Path = "$HOME\.cargo\bin;$env:Path"
+```
+
+> The Rust installer may warn about missing prerequisites when the Windows libraries were installed separately. Require a successful installation. The test program below must compile, link and run in this same window before you build the calculator.
+
+#### Part 5 of 13. Install the two movie tools
+
+##### 4. Choose exactly one method in the guest
+
+**FFmpeg** reads and decodes video frames. **ffprobe** reports file details. The full Windows package contains both. Method B installs the Windows package manager and was used in this test. Method A works without that manager.
+
+##### A. Download the full ZIP archive
+
+A **ZIP archive** is a file containing compressed files. The address `https://gyan.dev` returns a web page. Saving that page as `ffmpeg.zip` gives an invalid archive. Use the file address below. In a new guest the temporary file and destination folder must both be absent. Stop if either test says **True**.
+
+```powershell
+$zip = "$env:TEMP\ffmpeg.zip"
+$dest = "$env:LOCALAPPDATA\Programs\ffmpeg"
+Test-Path $zip
+Test-Path $dest
+$ProgressPreference = 'SilentlyContinue'
+$base = 'https://github.com/GyanD/codexffmpeg/releases/download/9.1'
+$url = "$base/ffmpeg-9.1-full_build.zip"
+Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $zip
+(Get-FileHash -LiteralPath $zip).Hash
+```
+
+Require this SHA-256 fingerprint before extracting. Wait for extraction to finish without an error before removing the temporary copy. The last line selects the extracted programs for this window.
+
+```text
+F9A83BE8F97B8989A223A15E4AF234ACCD0842BACF7C126AF5A3AAE759785E48
+```
+
+```powershell
+Expand-Archive -Path $zip -DestinationPath $dest -Force
+Remove-Item -LiteralPath $zip
+$binFF = "$env:LOCALAPPDATA\Programs\ffmpeg\ffmpeg-9.1-full_build\bin"
+$env:Path = "$binFF;$env:Path"
+```
+
+Method A is complete. Skip method B. Continue with the tool checks on the next page.
+
+##### B. Alternative using WinGet
+
+**WinGet** is Microsoft's package manager. In the guest administrator window, these lines allow locally installed PowerShell modules for this process, install Microsoft's WinGet module from PowerShell Gallery and repair App Installer for the guest. Require `RemoteSigned` and a WinGet version. If policy blocks this, use method A.
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned -Force
+Get-ExecutionPolicy
+$ProgressPreference = 'SilentlyContinue'
+Install-PackageProvider -Name NuGet -Force
+$module = 'Microsoft.WinGet.Client'
+Install-Module $module -Repository PSGallery -Scope CurrentUser -Force
+Repair-WinGetPackageManager -AllUsers
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:Path"
+winget --version
+winget install --id Gyan.FFmpeg --exact --source winget
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WinGet\Links;$env:Path"
+```
+
+> The option `--exact` requires an exact match. Selecting the `winget` source avoids a separate Microsoft Store agreement prompt. Require successful installation.
+
+#### Part 6 of 13. Verify the tools and obtain the lesson
+
+##### Check both movie programs and the Rust installation
+
+Continue after either movie installation method. Expect version information from both movie programs. For method A both should identify the full build of version 9.1. A later WinGet release may report a different version. Stop if either program is missing.
+
+```powershell
+ffmpeg -version
+ffprobe -version
+rustup toolchain install stable-x86_64-pc-windows-msvc
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+rustc -vV
+cargo --version
+```
+
+Require `host: x86_64-pc-windows-msvc` from the Rust compiler and a version number for Cargo. The tool selection applies to this window.
+
+##### 5. Download the project
+
+`$HOME` is your personal folder. Use a new folder named `KelvinW05` so that your other notebooks stay separate. If it already exists, choose a fresh name and substitute it everywhere in this procedure. Git calls this download a **clone**.
+
+```powershell
+Set-Location "$HOME"
+git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinW05
+Set-Location KelvinW05
+git rev-parse HEAD
+```
+
+Record the long identifier. It identifies the exact project revision for your experiment. Keep all numbered folders and the shared `support` folder together.
+
+##### 6. Check the processor before using the calculator
+
+The Windows calculator needs fused multiply-add, a processor operation that multiplies and adds with one rounding. The first line compiles a small Rust test. The second runs it. Stop if it prints `false`. Use a processor that prints `true`.
+
+```powershell
+'fn main(){println!("{}",std::is_x86_feature_detected!("fma"))}' | rustc - -o fma.exe
+.\fma.exe
+```
+
+> Keep the guest running and use this same PowerShell window. The compiler must find Microsoft's linker and all three libraries. A message about `link.exe` or a missing `.lib` file is a build failure even if Rust installed successfully.
+
+#### Part 7 of 13. Prepare JupyterLab and build posim
+
+##### 7. Install JupyterLab for this copy
+
+A **virtual environment** keeps Python packages in a private folder named `.venv`. The second command selects it for this window. Keep it open until shutdown. Check that the printed Python location includes `KelvinW05\.venv`. The package installer, pip, adds JupyterLab, the kernel support package and the notebook execution tool.
+
+```powershell
+py -3.14 -m venv .venv
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+python -c "import sys; print(sys.executable)"
+python -m pip install jupyterlab ipykernel nbconvert
+python -m pip check
+python -m jupyterlab --version
+```
+
+Expect **No broken requirements found** and a version number. Python runs these packages directly. There is no separate Python compilation step.
+
+##### 8. Build the correct rustSolveIt version
+
+The first two lines download this computer's calculator source into `.upstream`, a separate folder inside your project. Git selects the required folders and the exact tested revision. Run Cargo inside that directory so it reads the required Windows processor settings.
+
+```powershell
+$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+git clone --filter=blob:none --no-checkout "$repo" .upstream
+Set-Location .upstream
+git sparse-checkout set .cargo posim quantum physical_object
+git sparse-checkout add special_functions sundials_rs vendor jupyter
+git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+git rev-parse HEAD
+cargo build --release --locked -p posim
+Set-Location ..
+```
+
+Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+
+> This lesson was prepared by WolframScript on a licensed computer. Its tables, notebook and videos are in the project. You will use the guest calculator to run the cells and a separate C3 calculation to check the pictures. No Wolfram installation or activation is required in the guest.
+
+#### Part 8 of 13. Install CMake and C3
+
+##### 9. Download the Windows x64 packages
+
+CMake reads the build rules. C3 is the language used for the independent calculation and image checks. These commands install the same versions in each new guest. Work inside the guest administrator window.
+
+```powershell
+Set-Location C:\tools
+$base = 'https://github.com/Kitware/CMake/releases/download/v4.1.2'
+$file = 'cmake-4.1.2-windows-x86_64.zip'
+curl.exe -fL --retry 3 -o $file "$base/$file"
+(Get-FileHash $file).Hash
+```
+
+Stop unless the CMake archive has this SHA-256 fingerprint.
+
+```text
+82730741149681597510A4BC7095DA1460B472DAC24EAF9C23AD7440F47753AB
+```
+
+```powershell
+Expand-Archive -LiteralPath $file -DestinationPath .\cmake-distribution
+$dir = '.\cmake-distribution\cmake-4.1.2-windows-x86_64'
+Copy-Item -LiteralPath $dir -Destination 'C:\Program Files\CMake' -Recurse
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+& $cm --version
+```
+
+Expect CMake 4.1.2. The next download is `c3-windows.zip` for Intel or AMD x64. Files labelled `aarch64` are for Arm processors.
+
+```powershell
+$base = 'https://github.com/c3lang/c3c/releases/download/v0.8.7'
+curl.exe -fL --retry 3 -o c3-x64.zip "$base/c3-windows.zip"
+(Get-FileHash .\c3-x64.zip).Hash
+```
+
+Stop unless the C3 archive has this SHA-256 fingerprint.
+
+```text
+E468785A513925577FAA07B34856E3AEA0CEE7021820AB4F35B220C98722EC63
+```
+
+```powershell
+Expand-Archive -LiteralPath .\c3-x64.zip -DestinationPath .\c3-x64
+$compiler = Get-ChildItem .\c3-x64 -Recurse -File -Filter c3c.exe
+$dir = $compiler.Directory.FullName
+Get-Item "$dir\lib","$dir\c3c_rt"
+Copy-Item -LiteralPath $dir -Destination "$HOME\.c3" -Recurse
+& "$HOME\.c3\c3c.exe" --version
+```
+
+> Expect both directories, C3 version 0.8.7 and the target `x86_64-pc-windows-msvc`. The copy command assumes a new guest with no existing `.c3` folder. Install the tools only once per guest.
+
+#### Part 9 of 13. Prepare this lesson
+
+##### 10. Select the published lesson
+
+A publication is a copy of the lesson files created by WolframScript. This archive contains 18 files and a register listing their fingerprints. Use a fresh project copy. Keep the archive and your edited work separate.
+
+```powershell
+Set-Location "$HOME\KelvinW05"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = 'wolfram-05-warming-climate'
+$archive = ".\support\windows\published\$project.zip"
+(Get-FileHash $archive).Hash
+```
+
+Check the archive against this SHA-256 fingerprint. If it differs, stop and make sure your manual matches your checkout.
+
+```text
+F6A74F2B85985049932B3A2C0E9779AF4C9E3017B4C7B9CA6CD171B2C5124A2B
+```
+
+The following commands extract those files and check them before use. The import command refuses to replace an existing `build` directory. The option `-P` tells CMake to run the specified script.
+
+```powershell
+$package = "$PWD\publication"
+Expand-Archive -LiteralPath $archive -DestinationPath $package
+$script = '.\support\windows\Published.cmake'
+& $cm "-DPROJECT=$project" -DACTION=import "-DPACKAGE=$package" -P $script
+if ($LASTEXITCODE) { throw 'Import failed' }
+Get-Item "$project\build\lesson.ipynb"
+```
+
+##### 11. Check the publication using the C3 model
+
+Expect the imported notebook and a report covering 18 files. Now compile the corresponding C3 model through CMake. It checks five sets of numbers, the two graphs, the initial map and all frames of both videos. It reads the Wolfram files in their own folder.
+
+```powershell
+& $cm "-DPROJECT=$project" -DACTION=check -P .\support\windows\Published.cmake
+if ($LASTEXITCODE) { throw 'Publication check failed' }
+```
+
+> Require `PASS wolfram 05-warming-climate` and two 96-frame reports. If a check fails, preserve the output and check the folder names, tool versions and archive fingerprint before starting the notebook.
+
+#### Part 10 of 13. Open JupyterLab and run every cell
+
+##### 12. Start the server
+
+A **server** sends the notebook to your browser. Start it from the same PowerShell window and keep the window open. The launcher connects the local calculator to this particular JupyterLab session.
+
+```powershell
+& $cm "-DPROJECT=$project" -DACTION=lab -P .\support\windows\Published.cmake
+```
+
+Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
+
+`%USERPROFILE%\KelvinW05\wolfram-05-warming-climate\build\jupyter\runtime`
+
+Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
+
+Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder.
+
+The heading should end in `05-warming-climate`. Its opening instructions describe the original Rust project. For this copy keep using the CMake commands printed here for the published lesson.
+
+##### 13. Confirm the calculation language
+
+Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though WolframScript produced the document.
+
+> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+
+##### 14. Produce new answers
+
+Use the fresh copy just imported for this test. Click inside the notebook. Select **Edit > Clear Outputs of All Cells** and then **File > Save Notebook**. Confirm the old answers disappear. Preserve your own work separately before clearing any results.
+
+Choose **Run > Run All Cells**. A star indicates pending work. Wait until the status returns to **Idle**. On the first run, look for 3 code cells numbered 1 through 3 and 21 replies. Select **File > Save Notebook** and wait for saving to finish.
+
+To run one cell at a time, select it and press **Shift+Enter**. Work in order. To recover from an interruption, choose **Kernel > Restart Kernel and Run All Cells**. Save again.
+
+#### Part 11 of 13. Check the answers and the illustrations
+
+##### 15. Read the results in order
+
+Look for **21 replies** across 3 code cells. `let` stores a value and `def` defines a function. Messages ending in `set` or containing `defined` confirm these operations. They count as replies. The 10 numbers below omit those messages and are rounded to six significant digits. For example, the ending `e-05` means multiply by 0.00001.
+
+**Cell 1 / 5 replies**  Ratio of warm to initial water content under the assumed moisture relation.
+
+`1.26852`
+
+**Cell 2 / 9 replies**  Initial speed and two warm-case speeds in metres per second, then the threshold fractional change in squared dry speed per kelvin.
+
+`15  6.61432  16.1167  0.0503474`
+
+**Cell 3 / 7 replies**  Three peak rainfall departures in millimetres per day, the faster warm-case period in days and the equatorial width in kilometres.
+
+`3.61911  4.59092  3.21364  4.30884  837.095`
+
+> The two warm speeds describe alternative assumptions. Neither is a forecast for a particular year.
+
+##### 16. Inspect five pictures and play two videos
+
+**Diagrams**  Locate winds converging into a region. Then follow the subtraction of the heating contribution from the squared dry speed.
+
+**First graph and colour map**  Two calculated speeds begin together and separate as warming increases. Identify the wetter regions on the map.
+
+**Map video**  The two wet regions travel east. The pattern repeats after 4.309 simulated days.
+
+**Second graph and comparison video**  Compare rainfall departures for two dry-speed assumptions, with wind amplitude and moisture held equal between panels.
+
+Press the triangle on each player. Let each run from 0:00 to 0:08. The time printed inside each picture belongs to the model. If a player is blank, open the two files below directly in Edge from File Explorer. The paths start in the generated build folder.
+
+```text
+videos/wave.webm
+videos/profiles.webm
+```
+
+For a missing image, look in `figures` for `geometry.png`, `balance.png` and `field.png` and in `graphs` for `comparison.png` and `profiles.png`. Moving just the notebook breaks the paths to these files.
+
+Students can start with **High-school treatment**. For the mathematical assumptions, derivations and limits, read **Expert treatment**. Both lead to the same **Worked calculations**.
+
+#### Part 12 of 13. Save and verify the experiment
+
+##### 17. Save and shut down
+
+Choose **File > Save Notebook**. Wait for the unsaved indicator to disappear. Select **File > Shut Down** and confirm. Wait for the PowerShell prompt. Closing the browser tab alone leaves the server running.
+
+##### 18. Verify your saved answers and media
+
+In the same window, use the command below. The independent C3 reader compares your saved file with the published document. It allows changes to execution numbers and line formatting. Your cell contents, answers and chosen kernel must agree.
+
+```powershell
+& $cm "-DPROJECT=$project" -DACTION=check -P .\support\windows\Published.cmake
+if ($LASTEXITCODE) { throw 'Publication check failed' }
+```
+
+Require `PASS wolfram 05-warming-climate including the canonical notebook and 192 frames`. Here canonical means an agreed representation of the same content. Require two 96-frame reports from the scientific checks.
+
+##### Record the experiment before closing Sandbox
+
+Compare the saved answers with the printed numerical results. If they differ, keep a separate copy, confirm the kernel, check the inputs and run the cells in order. A change to a cell does not redraw the published images.
+
+```powershell
+git rev-parse HEAD
+git -C .upstream rev-parse HEAD
+Get-Content "$project\build\verification\comparisons.csv"
+```
+
+> Record both Git identifiers, versions, inputs, results and messages outside the guest. For example, use the Snipping Tool on the host to record the visible results. A save inside Sandbox lasts only until you close Sandbox. Keep the guest open to try the next step.
+
+#### Part 13 of 13. Return within the same Sandbox session
+
+##### 19. Restore the search paths in a new command window
+
+After the server has stopped, open Start inside the same guest, type **Windows PowerShell** and open it under the same account. Each window has its own search paths. Enter these lines one at a time. They make Git, Python, Rust, the movie programs and Microsoft's build tools available again.
+
+```powershell
+$apps = "$env:LOCALAPPDATA\Microsoft"
+$env:Path = "$apps\WindowsApps;$apps\WinGet\Links;C:\Program Files\Git\cmd;$env:Path"
+$env:Path = "$HOME\.cargo\bin;$env:Path"
+$binFF = "$env:LOCALAPPDATA\Programs\ffmpeg\ffmpeg-9.1-full_build\bin"
+if (Test-Path $binFF) { $env:Path = "$binFF;$env:Path" }
+$tools = 'C:\VS\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt'
+$ver = (Get-Content $tools -Raw).Trim()
+$vc = "C:\VS\VC\Tools\MSVC\$ver"
+$bin = "$vc\bin\Hostx64\x64"
+$kit = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c'
+$inc = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0'
+$env:Path = "$bin;$env:Path"
+$env:LIB = "$vc\lib\x64;$kit\ucrt\x64;$kit\um\x64"
+$env:INCLUDE = "$vc\include;$inc\ucrt;$inc\shared;$inc\um;$inc\winrt"
+$env:VCINSTALLDIR = 'C:\VS\VC\'
+$env:VCToolsInstallDir = "$vc\"
+$env:VSCMD_ARG_TGT_ARCH = 'x64'
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = "$bin\link.exe"
+$link = "$bin\link.exe"
+(Get-AuthenticodeSignature $link).Status
+Test-Path "$kit\um\x64\kernel32.lib"
+Test-Path "$kit\ucrt\x64\ucrt.lib"
+Test-Path "$vc\lib\x64\libcmt.lib"
+```
+
+Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+
+##### Open the existing notebook
+
+```powershell
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+Set-Location "$HOME\KelvinW05"
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = 'wolfram-05-warming-climate'
+& $cm "-DPROJECT=$project" -DACTION=lab -P .\support\windows\Published.cmake
+```
+
+Confirm that the last saved answer is still present. Select **File > Shut Down** and confirm. Wait for PowerShell. Close Sandbox only when you have recorded everything you need outside it. Closing it discards the guest.
+
+<a id="box06C"></a>
+
+### 06 Fjords and lakes in Sandbox with C3 and CMake
+
+#### Part 1 of 13. Start with an empty Windows desktop
+
+**Internal Kelvin waves, mean currents and mixing in fjords and lakes.**  How much of a wave's energy is lost along a shore, and what can that imply for currents and mixing?
+
+**Your file**  `c3-06-fjords-lakes/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+
+##### 1. Prepare the physical computer
+
+**Windows Sandbox** creates a temporary Windows computer called the **guest**. The actual computer is the **host**. Closing Sandbox discards the guest, including the installations, notebook and saved results. Use this procedure for a trial. Keep this manual open on the host.
+
+Use 64-bit Windows 11 Pro, Enterprise or Education on an Intel or AMD x64 processor. Open **Settings > System > About** to check. Allow an internet connection and space for several gigabytes of downloads and builds. For this example we recommend 32 GB of memory on the host so the guest can use 16 GB.
+
+Press **Ctrl+Shift+Esc**. In Task Manager select **Performance > CPU**. Check **Virtualization** is enabled. This processor feature lets a guest run. If disabled, ask the computer administrator to enable it. Save work before changing Windows features.
+
+On the host, search Start for **Turn Windows features on or off**. If **Windows Sandbox** is unchecked, select it, click **OK**, approve installation and restart if prompted. A missing option or a restriction set by your organization requires the administrator's help.
+
+##### Create the launch file on the host
+
+Open Notepad. Enter these lines in a new document. They select software graphics, 16 GB of memory and no microphone or camera. Networking stays on. No host folder is shared. Only copy the commands you intend to run.
+
+```xml
+<Configuration>
+  <VGpu>Disable</VGpu>
+  <MemoryInMB>16384</MemoryInMB>
+  <AudioInput>Disable</AudioInput>
+  <VideoInput>Disable</VideoInput>
+</Configuration>
+```
+
+Select **File > Save As**, select Desktop and **All files**, name it `KelvinC06.wsb` and save. Double-click that file on the host. Approve the Sandbox launch if asked. Wait for the second desktop. If you see text in Notepad instead, check that the file name ends in `.wsb` without `.txt`.
+
+> **Inside the guest**  Open Start there, type **Windows PowerShell** and select **Run as administrator**. Approve if asked. This is the built-in command window. You do not need PowerShell 7. Keep this window open. Enter one command per line and wait for each prompt. Stop on errors. All remaining work takes place inside Sandbox.
+
+#### Part 2 of 13. Install Git and the Microsoft build tools
+
+##### 2. Check the guest and download Git
+
+The account name must be **WDAGUtilityAccount**. If a different name appears, stop and check which desktop you are using. Create an empty folder in the guest. The command `curl.exe` downloads files. A **digital signature** lets Windows check their publisher and whether the signed contents have changed.
+
+```powershell
+whoami
+```
+
+Look for the account name after the backslash. Continue only in the guest.
+
+```powershell
+New-Item -ItemType Directory C:\tools
+Set-Location C:\tools
+$base = 'https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2'
+curl.exe -fL --retry 3 -o gitsetup.exe "$base/Git-2.56.1.2-64-bit.exe"
+$sig = Get-AuthenticodeSignature .\gitsetup.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Require **Valid** and **Johannes Schindelin** before running the installer. Git downloads projects with their revision histories. These settings select the default installation without a series of dialogs.
+
+```powershell
+$opt = '/VERYSILENT /NORESTART /SP- /SUPPRESSMSGBOXES'
+$p = Start-Process .\gitsetup.exe -ArgumentList $opt -Wait -PassThru
+$p.ExitCode
+$env:Path = "C:\Program Files\Git\cmd;$env:Path"
+git --version
+```
+
+Expect exit code **0**, meaning success, and Git version **2.56.1.windows.2**. The **Path** setting lists the folders where this command window looks for programs.
+
+##### Install the x64 Microsoft Visual C++ tools
+
+A **compiler** translates program text to machine instructions. A **linker** joins compiled parts into a program. Microsoft Visual C++ (MSVC) supplies the linker and libraries here. The next commands download Microsoft's Build Tools installer. Require **Valid** and **Microsoft Corporation**.
+
+```powershell
+$base = 'https://download.visualstudio.microsoft.com/download/pr'
+$id = '9c7f87fc-cb71-46b9-8031-d25fdb20ff5a'
+$key = 'dea6ceb162acfebec31d8e3b64f9e6b03dd7383cc43352061ea8d55217a71129'
+curl.exe -fL --retry 3 -o vs_BuildTools.exe "$base/$id/$key/vs_BuildTools.exe"
+$sig = Get-AuthenticodeSignature .\vs_BuildTools.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Read the Build Tools license at the following address. Proceed only if you accept the applicable terms.
+
+https://visualstudio.microsoft.com/license-terms/
+
+```powershell
+$opt = '--quiet --wait --norestart --installPath C:\VS'
+$opt += ' --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64'
+$p = Start-Process .\vs_BuildTools.exe -ArgumentList $opt -Wait -PassThru
+$p.ExitCode
+```
+
+> Allow tens of minutes. A quiet installer can spend several minutes on one file. Wait for **0**. If a restart is required, stop. Closing and relaunching Sandbox loses the installation.
+
+#### Part 3 of 13. Supply the Windows libraries
+
+##### Install the Windows software development kit (SDK) files
+
+A **library** supplies routines for other programs. **Headers** describe how to use them. **NuGet** downloads Microsoft packages containing the SDK libraries and headers. Check the NuGet program first. Require **Valid** and **Microsoft Corporation**.
+
+```powershell
+Set-Location C:\tools
+$url = 'https://dist.nuget.org/win-x86-commandline/latest/nuget.exe'
+curl.exe -fL --retry 3 -o nuget.exe $url
+$sig = Get-AuthenticodeSignature .\nuget.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Install both matching packages. Expect a count of **2**. Each signature check must succeed. After either check, `$LASTEXITCODE` should be **0**.
+
+```powershell
+$name = 'Microsoft.Windows.SDK.CPP.x64'
+$feed = 'https://api.nuget.org/v3/index.json'
+.\nuget.exe install $name -Version 10.0.26100.9457 -Source $feed -OutputDirectory sdk
+$pkg = Get-ChildItem .\sdk -Recurse -Filter *.nupkg
+$pkg.Count
+.\nuget.exe verify -Signatures $pkg[0].FullName
+$LASTEXITCODE
+.\nuget.exe verify -Signatures $pkg[1].FullName
+$LASTEXITCODE
+```
+
+##### Tell this window where to find the linker and libraries
+
+These settings select the installed MSVC version, the x64 tools and the two SDK packages. The final setting tells the Rust build program exactly which linker to use.
+
+```powershell
+$tools = 'C:\VS\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt'
+$ver = (Get-Content $tools -Raw).Trim()
+$vc = "C:\VS\VC\Tools\MSVC\$ver"
+$bin = "$vc\bin\Hostx64\x64"
+$kit = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c'
+$inc = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0'
+$env:Path = "$bin;$env:Path"
+$env:LIB = "$vc\lib\x64;$kit\ucrt\x64;$kit\um\x64"
+$env:INCLUDE = "$vc\include;$inc\ucrt;$inc\shared;$inc\um;$inc\winrt"
+$env:VCINSTALLDIR = 'C:\VS\VC\'
+$env:VCToolsInstallDir = "$vc\"
+$env:VSCMD_ARG_TGT_ARCH = 'x64'
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = "$bin\link.exe"
+$link = "$bin\link.exe"
+(Get-AuthenticodeSignature $link).Status
+Test-Path "$kit\um\x64\kernel32.lib"
+Test-Path "$kit\ucrt\x64\ucrt.lib"
+Test-Path "$vc\lib\x64\libcmt.lib"
+```
+
+> Require **Valid** and three **True** results. Keep this PowerShell window open so it retains the settings.
+
+#### Part 4 of 13. Install Python and Rust
+
+##### Check that the installer finished
+
+The program **vswhere** lists installed Microsoft build tools. Expect `C:\VS`. An empty response means the installation is unavailable. Stop in that case.
+
+```powershell
+$vs = 'C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe'
+$need = 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64'
+& $vs -products '*' -requires $need -property installationPath
+```
+
+##### 3. Install Python without Microsoft Store
+
+Stay in the same guest PowerShell window. The **Python install manager** installs versions of Python. Windows can register its downloaded application package, an **MSIX** file, directly. A double-click may fail in a clean guest because App Installer is missing.
+
+A **SHA-256 hash** is a 64-character fingerprint computed from the bytes in a file. Compare each printed fingerprint with the line below it. Ignore letter case. If any character differs, stop before running that installer.
+
+```powershell
+Set-Location C:\tools
+$url = 'https://www.python.org/ftp/python/pymanager/python-manager-26.5.msix'
+curl.exe -fL --retry 3 -o python-manager.msix $url
+(Get-FileHash .\python-manager.msix).Hash
+```
+
+```text
+D2C237955A362FE6176680F577D0E8BC11FCA75D55CF7905DA6BEA2393139418
+```
+
+Register the package for this guest account. Add the folder containing its commands to the search path. Install Python 3.14 and require a version beginning with **Python 3.14**.
+
+```powershell
+Add-AppxPackage -Path C:\tools\python-manager.msix
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:Path"
+py install 3.14
+py -3.14 --version
+```
+
+##### Install the Microsoft target for Rust
+
+**Rust** is the language used for the calculator and lesson program. A **target** specifies the processor and operating system for the built program and the tools used to link it. **rustup** manages Rust installations. **Cargo** builds and tests Rust programs.
+
+```powershell
+$site = 'https://static.rust-lang.org/rustup/archive/1.29.4/x86_64-pc-windows-msvc'
+curl.exe -fL --retry 3 -o rustup-init.exe "$site/rustup-init.exe"
+(Get-FileHash .\rustup-init.exe).Hash
+```
+
+```text
+0DC87B5146CAE6CC2F7DD73BA0C44D5937CDBB50B3937D6A5BB3B9A8F303876B
+```
+
+After the fingerprint matches, install the stable Rust tools for 64-bit Windows with the MSVC linker. The option `-y` uses the supplied settings without a dialog.
+
+```powershell
+.\rustup-init.exe -y --default-host x86_64-pc-windows-msvc --default-toolchain stable-msvc
+$env:Path = "$HOME\.cargo\bin;$env:Path"
+```
+
+> The Rust installer may warn about missing prerequisites when the Windows libraries were installed separately. Require a successful installation. The test program below must compile, link and run in this same window before you build the calculator.
+
+#### Part 5 of 13. Install the two movie tools
+
+##### 4. Choose exactly one method in the guest
+
+**FFmpeg** reads and decodes video frames. **ffprobe** reports file details. The full Windows package contains both. Method B installs the Windows package manager and was used in this test. Method A works without that manager.
+
+##### A. Download the full ZIP archive
+
+A **ZIP archive** is a file containing compressed files. The address `https://gyan.dev` returns a web page. Saving that page as `ffmpeg.zip` gives an invalid archive. Use the file address below. In a new guest the temporary file and destination folder must both be absent. Stop if either test says **True**.
+
+```powershell
+$zip = "$env:TEMP\ffmpeg.zip"
+$dest = "$env:LOCALAPPDATA\Programs\ffmpeg"
+Test-Path $zip
+Test-Path $dest
+$ProgressPreference = 'SilentlyContinue'
+$base = 'https://github.com/GyanD/codexffmpeg/releases/download/9.1'
+$url = "$base/ffmpeg-9.1-full_build.zip"
+Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $zip
+(Get-FileHash -LiteralPath $zip).Hash
+```
+
+Require this SHA-256 fingerprint before extracting. Wait for extraction to finish without an error before removing the temporary copy. The last line selects the extracted programs for this window.
+
+```text
+F9A83BE8F97B8989A223A15E4AF234ACCD0842BACF7C126AF5A3AAE759785E48
+```
+
+```powershell
+Expand-Archive -Path $zip -DestinationPath $dest -Force
+Remove-Item -LiteralPath $zip
+$binFF = "$env:LOCALAPPDATA\Programs\ffmpeg\ffmpeg-9.1-full_build\bin"
+$env:Path = "$binFF;$env:Path"
+```
+
+Method A is complete. Skip method B. Continue with the tool checks on the next page.
+
+##### B. Alternative using WinGet
+
+**WinGet** is Microsoft's package manager. In the guest administrator window, these lines allow locally installed PowerShell modules for this process, install Microsoft's WinGet module from PowerShell Gallery and repair App Installer for the guest. Require `RemoteSigned` and a WinGet version. If policy blocks this, use method A.
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned -Force
+Get-ExecutionPolicy
+$ProgressPreference = 'SilentlyContinue'
+Install-PackageProvider -Name NuGet -Force
+$module = 'Microsoft.WinGet.Client'
+Install-Module $module -Repository PSGallery -Scope CurrentUser -Force
+Repair-WinGetPackageManager -AllUsers
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:Path"
+winget --version
+winget install --id Gyan.FFmpeg --exact --source winget
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WinGet\Links;$env:Path"
+```
+
+> The option `--exact` requires an exact match. Selecting the `winget` source avoids a separate Microsoft Store agreement prompt. Require successful installation.
+
+#### Part 6 of 13. Verify the tools and obtain the lesson
+
+##### Check both movie programs and the Rust installation
+
+Continue after either movie installation method. Expect version information from both movie programs. For method A both should identify the full build of version 9.1. A later WinGet release may report a different version. Stop if either program is missing.
+
+```powershell
+ffmpeg -version
+ffprobe -version
+rustup toolchain install stable-x86_64-pc-windows-msvc
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+rustc -vV
+cargo --version
+```
+
+Require `host: x86_64-pc-windows-msvc` from the Rust compiler and a version number for Cargo. The tool selection applies to this window.
+
+##### 5. Download the project
+
+`$HOME` is your personal folder. Use a new folder named `KelvinC06` so that your other notebooks stay separate. If it already exists, choose a fresh name and substitute it everywhere in this procedure. Git calls this download a **clone**.
+
+```powershell
+Set-Location "$HOME"
+git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinC06
+Set-Location KelvinC06
+git rev-parse HEAD
+```
+
+Record the long identifier. It identifies the exact project revision for your experiment. Keep all numbered folders and the shared `support` folder together.
+
+##### 6. Check the processor before using the calculator
+
+The Windows calculator needs fused multiply-add, a processor operation that multiplies and adds with one rounding. The first line compiles a small Rust test. The second runs it. Stop if it prints `false`. Use a processor that prints `true`.
+
+```powershell
+'fn main(){println!("{}",std::is_x86_feature_detected!("fma"))}' | rustc - -o fma.exe
+.\fma.exe
+```
+
+> Keep the guest running and use this same PowerShell window. The compiler must find Microsoft's linker and all three libraries. A message about `link.exe` or a missing `.lib` file is a build failure even if Rust installed successfully.
+
+#### Part 7 of 13. Prepare JupyterLab and build posim
+
+##### 7. Install JupyterLab for this copy
+
+A **virtual environment** keeps Python packages in a private folder named `.venv`. The second command selects it for this window. Keep it open until shutdown. Check that the printed Python location includes `KelvinC06\.venv`. The package installer, pip, adds JupyterLab, the kernel support package and the notebook execution tool.
+
+```powershell
+py -3.14 -m venv .venv
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+python -c "import sys; print(sys.executable)"
+python -m pip install jupyterlab ipykernel nbconvert
+python -m pip check
+python -m jupyterlab --version
+```
+
+Expect **No broken requirements found** and a version number. Python runs these packages directly. There is no separate Python compilation step.
+
+##### 8. Build the correct rustSolveIt version
+
+The first two lines download this computer's calculator source into `.upstream`, a separate folder inside your project. Git selects the required folders and the exact tested revision. Run Cargo inside that directory so it reads the required Windows processor settings.
+
+```powershell
+$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+git clone --filter=blob:none --no-checkout "$repo" .upstream
+Set-Location .upstream
+git sparse-checkout set .cargo posim quantum physical_object
+git sparse-checkout add special_functions sundials_rs vendor jupyter
+git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+git rev-parse HEAD
+cargo build --release --locked -p posim
+Set-Location ..
+```
+
+Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+
+> You have compiled the calculator. You will now install the C3 compiler and CMake to create the notebook and its illustrations in the guest. Keep the same PowerShell window open.
+
+#### Part 8 of 13. Install CMake and C3
+
+##### 9. Download the Windows x64 packages
+
+CMake reads the build rules. C3 is the language used for the independent calculation and image checks. These commands install the same versions in each new guest. Work inside the guest administrator window.
+
+```powershell
+Set-Location C:\tools
+$base = 'https://github.com/Kitware/CMake/releases/download/v4.1.2'
+$file = 'cmake-4.1.2-windows-x86_64.zip'
+curl.exe -fL --retry 3 -o $file "$base/$file"
+(Get-FileHash $file).Hash
+```
+
+Stop unless the CMake archive has this SHA-256 fingerprint.
+
+```text
+82730741149681597510A4BC7095DA1460B472DAC24EAF9C23AD7440F47753AB
+```
+
+```powershell
+Expand-Archive -LiteralPath $file -DestinationPath .\cmake-distribution
+$dir = '.\cmake-distribution\cmake-4.1.2-windows-x86_64'
+Copy-Item -LiteralPath $dir -Destination 'C:\Program Files\CMake' -Recurse
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+& $cm --version
+```
+
+Expect CMake 4.1.2. The next download is `c3-windows.zip` for Intel or AMD x64. Files labelled `aarch64` are for Arm processors.
+
+```powershell
+$base = 'https://github.com/c3lang/c3c/releases/download/v0.8.7'
+curl.exe -fL --retry 3 -o c3-x64.zip "$base/c3-windows.zip"
+(Get-FileHash .\c3-x64.zip).Hash
+```
+
+Stop unless the C3 archive has this SHA-256 fingerprint.
+
+```text
+E468785A513925577FAA07B34856E3AEA0CEE7021820AB4F35B220C98722EC63
+```
+
+```powershell
+Expand-Archive -LiteralPath .\c3-x64.zip -DestinationPath .\c3-x64
+$compiler = Get-ChildItem .\c3-x64 -Recurse -File -Filter c3c.exe
+$dir = $compiler.Directory.FullName
+Get-Item "$dir\lib","$dir\c3c_rt"
+Copy-Item -LiteralPath $dir -Destination "$HOME\.c3" -Recurse
+& "$HOME\.c3\c3c.exe" --version
+```
+
+> Expect both directories, C3 version 0.8.7 and the target `x86_64-pc-windows-msvc`. The copy command assumes a new guest with no existing `.c3` folder. Install the tools only once per guest.
+
+#### Part 9 of 13. Prepare this lesson
+
+##### 10. Confirm the working folder and the tools
+
+Stay in PowerShell. A variable starting with `$` stores a value for this window. The `&` sign starts the program named by the following path. Run one line at a time. Stop if a command reports an error.
+
+```powershell
+Set-Location "$HOME\KelvinC06"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\c3-06-fjords-lakes'
+& $cm --version
+& "$HOME\.c3\c3c.exe" --version
+Get-Item "$HOME\.c3\lib","$HOME\.c3\c3c_rt"
+Get-Item .\.upstream\target\release\posim.exe, .\.venv\Scripts\python.exe
+```
+
+Expect the CMake and C3 versions and the listed files or directories. Here `-P` runs a CMake script. The compiler uses its installed library and built-in linker. The following command only builds the program. It requires no Ninja installation.
+
+```powershell
+& $cm -P "$project\CMakeLists.txt"
+if ($LASTEXITCODE) { throw 'CMake build failed' }
+Get-Item "$project\build\kelvin.exe"
+```
+
+Expect `kelvin.exe`. The option `-DRUN=` followed by an action instructs CMake to run that action after linking. Put the option before `-P`. A missing option builds only. An empty value starts the program with no arguments.
+
+##### 11. Check the model and create the notebook
+
+`tables` compares five calculated tables. `check` verifies the original saved results. `execute` runs new calculations. `media` checks the original artwork and movies. Require 33 replies and 16 numerical comparisons in the execution report.
+
+```powershell
+& $cm '-DRUN=tables' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=check' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=execute' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=media' -P "$project\CMakeLists.txt"
+```
+
+The `build` action replaces the generated notebook and media. Save any existing work separately first. `media-built` checks the new plots and every frame in the new movies.
+
+```powershell
+& $cm '-DRUN=build' -P "$project\CMakeLists.txt"
+& $cm '-DRUN=media-built' -P "$project\CMakeLists.txt"
+Get-Item "$project\build\lesson.ipynb"
+```
+
+> Expect two 96-frame reports and a notebook in this project’s `build` folder. A failed comparison or a missing file must be resolved before opening JupyterLab.
+
+#### Part 10 of 13. Open JupyterLab and run every cell
+
+##### 12. Start the server
+
+A **server** sends the notebook to your browser. Start it from the same PowerShell window and keep the window open. The launcher connects the local calculator to this particular JupyterLab session.
+
+```powershell
+& $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
+```
+
+Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
+
+`%USERPROFILE%\KelvinC06\c3-06-fjords-lakes\build\jupyter\runtime`
+
+Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
+
+Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
+
+The heading should end in `06-fjords-lakes`. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.
+
+##### 13. Confirm the calculation language
+
+Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though C3 produced the document.
+
+> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+
+##### 14. Produce new answers
+
+Use the fresh copy just built for this test. Click inside the notebook. Select **Edit > Clear Outputs of All Cells** and then **File > Save Notebook**. Confirm the old answers disappear. Preserve your own work separately before clearing any results.
+
+Choose **Run > Run All Cells**. A star indicates pending work. Wait until the status returns to **Idle**. On the first run, look for 4 code cells numbered 1 through 4 and 33 replies. Select **File > Save Notebook** and wait for saving to finish.
+
+To run one cell at a time, select it and press **Shift+Enter**. Work in order. To recover from an interruption, choose **Kernel > Restart Kernel and Run All Cells**. Save again.
+
+#### Part 11 of 13. Check the answers and the illustrations
+
+##### 15. Read the results in order
+
+Look for **33 replies** across 4 code cells. `let` stores a value and `def` defines a function. Messages ending in `set` or containing `defined` confirm these operations. They count as replies. The 16 numbers below omit those messages and are rounded to six significant digits. For example, the ending `e-05` means multiply by 0.00001.
+
+**Cell 1 / 7 replies**  Fjord and lake speeds in metres per second, then their respective offshore decay distances in kilometres.
+
+`0.6  0.282843  5  2.82843`
+
+**Cell 2 / 9 replies**  Two source energies in joules per square metre followed by two local loss rates in watts per square metre.
+
+`23.0625  1.8  0.000691875  1.69706e-05`
+
+**Cell 3 / 8 replies**  Mean source currents in millimetres per second, first in the fjord and then in the lake.
+
+`6.075  0.648`
+
+**Cell 4 / 9 replies**  Two dissipation rates in watts per kilogram, two diffusivities in square metres per second and two fractions of energy flux lost over 40 kilometres.
+
+`6.99565e-08  3.53148e-09  5.59652e-06  2.82519e-07  0.864665  0.736403`
+
+> The last two numbers are the fractions lost in the fjord and lake, respectively. The final value is about 73.64 percent.
+
+##### 16. Inspect five pictures and play two videos
+
+**Diagrams**  Identify the shorelines in both basins. Trace the division of incoming wave power between the current and other losses.
+
+**First graph and colour map**  Both currents decrease along the shore. Identify the stronger fjord current and the red band in the map.
+
+**Map video**  The red band travels inland and weakens over a simulated 12-hour cycle.
+
+**Second graph and comparison video**  Compare the downward displacement relative to its source value. Watch the lake wave approach the source again.
+
+Press the triangle on each player. Let each run from 0:00 to 0:08. The time printed inside each picture belongs to the model. If a player is blank, open the two files below directly in Edge from File Explorer. The paths start in the generated build folder.
+
+```text
+videos/wave.webm
+videos/profiles.webm
+```
+
+For a missing image, look in `figures` for `geometry.png`, `balance.png` and `field.png` and in `graphs` for `comparison.png` and `profiles.png`. Moving just the notebook breaks the paths to these files.
+
+Students can start with **High-school treatment**. For the mathematical assumptions, derivations and limits, read **Expert treatment**. Both lead to the same **Worked calculations**.
+
+#### Part 12 of 13. Save and verify the experiment
+
+##### 17. Save and shut down
+
+Choose **File > Save Notebook**. Wait for the unsaved indicator to disappear. Select **File > Shut Down** and confirm. Wait for the PowerShell prompt. Closing the browser tab alone leaves the server running.
+
+##### 18. Verify your saved notebook
+
+Run this command at the repository root in the same window. It checks the file you saved, the other 17 generated files and the properties of both videos. It leaves the saved copy unchanged.
+
+```powershell
+$check = '.\support\verification\c3-wolfram\Verify.cmake'
+& $cm "-DPROJECT=c3-06-fjords-lakes" -P $check
+if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
+```
+
+Expect **PASS c3 06-fjords-lakes including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
+
+Repeat the scientific checks on the generated media if necessary. They test both curves and decode every frame in each eight-second video.
+
+```powershell
+& $cm '-DRUN=media-built' -P "$project\CMakeLists.txt"
+```
+
+##### Record the experiment before closing Sandbox
+
+Compare the saved answers with the printed numerical results. If they differ, keep a separate copy, confirm the kernel, check the inputs and run the cells in order. A change to a cell does not redraw the published images.
+
+```powershell
+git rev-parse HEAD
+git -C .upstream rev-parse HEAD
+Get-Content "$project\build\verification\comparisons.csv"
+```
+
+> Record both Git identifiers, versions, inputs, results and messages outside the guest. For example, use the Snipping Tool on the host to record the visible results. A save inside Sandbox lasts only until you close Sandbox. Keep the guest open to try the next step.
+
+#### Part 13 of 13. Return within the same Sandbox session
+
+##### 19. Restore the search paths in a new command window
+
+After the server has stopped, open Start inside the same guest, type **Windows PowerShell** and open it under the same account. Each window has its own search paths. Enter these lines one at a time. They make Git, Python, Rust, the movie programs and Microsoft's build tools available again.
+
+```powershell
+$apps = "$env:LOCALAPPDATA\Microsoft"
+$env:Path = "$apps\WindowsApps;$apps\WinGet\Links;C:\Program Files\Git\cmd;$env:Path"
+$env:Path = "$HOME\.cargo\bin;$env:Path"
+$binFF = "$env:LOCALAPPDATA\Programs\ffmpeg\ffmpeg-9.1-full_build\bin"
+if (Test-Path $binFF) { $env:Path = "$binFF;$env:Path" }
+$tools = 'C:\VS\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt'
+$ver = (Get-Content $tools -Raw).Trim()
+$vc = "C:\VS\VC\Tools\MSVC\$ver"
+$bin = "$vc\bin\Hostx64\x64"
+$kit = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c'
+$inc = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0'
+$env:Path = "$bin;$env:Path"
+$env:LIB = "$vc\lib\x64;$kit\ucrt\x64;$kit\um\x64"
+$env:INCLUDE = "$vc\include;$inc\ucrt;$inc\shared;$inc\um;$inc\winrt"
+$env:VCINSTALLDIR = 'C:\VS\VC\'
+$env:VCToolsInstallDir = "$vc\"
+$env:VSCMD_ARG_TGT_ARCH = 'x64'
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = "$bin\link.exe"
+$link = "$bin\link.exe"
+(Get-AuthenticodeSignature $link).Status
+Test-Path "$kit\um\x64\kernel32.lib"
+Test-Path "$kit\ucrt\x64\ucrt.lib"
+Test-Path "$vc\lib\x64\libcmt.lib"
+```
+
+Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+
+##### Open the existing notebook
+
+```powershell
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+Set-Location "$HOME\KelvinC06"
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = '.\c3-06-fjords-lakes'
+& $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
+```
+
+Confirm that the last saved answer is still present. Select **File > Shut Down** and confirm. Wait for PowerShell. Close Sandbox only when you have recorded everything you need outside it. Closing it discards the guest.
+
+<a id="box06W"></a>
+
+### 06 Fjords and lakes in Sandbox with a Wolfram publication
+
+#### Part 1 of 13. Start with an empty Windows desktop
+
+**Internal Kelvin waves, mean currents and mixing in fjords and lakes.**  How much of a wave's energy is lost along a shore, and what can that imply for currents and mixing?
+
+**Your file**  `wolfram-06-fjords-lakes/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+
+##### 1. Prepare the physical computer
+
+**Windows Sandbox** creates a temporary Windows computer called the **guest**. The actual computer is the **host**. Closing Sandbox discards the guest, including the installations, notebook and saved results. Use this procedure for a trial. Keep this manual open on the host.
+
+Use 64-bit Windows 11 Pro, Enterprise or Education on an Intel or AMD x64 processor. Open **Settings > System > About** to check. Allow an internet connection and space for several gigabytes of downloads and builds. For this example we recommend 32 GB of memory on the host so the guest can use 16 GB.
+
+Press **Ctrl+Shift+Esc**. In Task Manager select **Performance > CPU**. Check **Virtualization** is enabled. This processor feature lets a guest run. If disabled, ask the computer administrator to enable it. Save work before changing Windows features.
+
+On the host, search Start for **Turn Windows features on or off**. If **Windows Sandbox** is unchecked, select it, click **OK**, approve installation and restart if prompted. A missing option or a restriction set by your organization requires the administrator's help.
+
+##### Create the launch file on the host
+
+Open Notepad. Enter these lines in a new document. They select software graphics, 16 GB of memory and no microphone or camera. Networking stays on. No host folder is shared. Only copy the commands you intend to run.
+
+```xml
+<Configuration>
+  <VGpu>Disable</VGpu>
+  <MemoryInMB>16384</MemoryInMB>
+  <AudioInput>Disable</AudioInput>
+  <VideoInput>Disable</VideoInput>
+</Configuration>
+```
+
+Select **File > Save As**, select Desktop and **All files**, name it `KelvinW06.wsb` and save. Double-click that file on the host. Approve the Sandbox launch if asked. Wait for the second desktop. If you see text in Notepad instead, check that the file name ends in `.wsb` without `.txt`.
+
+> **Inside the guest**  Open Start there, type **Windows PowerShell** and select **Run as administrator**. Approve if asked. This is the built-in command window. You do not need PowerShell 7. Keep this window open. Enter one command per line and wait for each prompt. Stop on errors. All remaining work takes place inside Sandbox.
+
+#### Part 2 of 13. Install Git and the Microsoft build tools
+
+##### 2. Check the guest and download Git
+
+The account name must be **WDAGUtilityAccount**. If a different name appears, stop and check which desktop you are using. Create an empty folder in the guest. The command `curl.exe` downloads files. A **digital signature** lets Windows check their publisher and whether the signed contents have changed.
+
+```powershell
+whoami
+```
+
+Look for the account name after the backslash. Continue only in the guest.
+
+```powershell
+New-Item -ItemType Directory C:\tools
+Set-Location C:\tools
+$base = 'https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2'
+curl.exe -fL --retry 3 -o gitsetup.exe "$base/Git-2.56.1.2-64-bit.exe"
+$sig = Get-AuthenticodeSignature .\gitsetup.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Require **Valid** and **Johannes Schindelin** before running the installer. Git downloads projects with their revision histories. These settings select the default installation without a series of dialogs.
+
+```powershell
+$opt = '/VERYSILENT /NORESTART /SP- /SUPPRESSMSGBOXES'
+$p = Start-Process .\gitsetup.exe -ArgumentList $opt -Wait -PassThru
+$p.ExitCode
+$env:Path = "C:\Program Files\Git\cmd;$env:Path"
+git --version
+```
+
+Expect exit code **0**, meaning success, and Git version **2.56.1.windows.2**. The **Path** setting lists the folders where this command window looks for programs.
+
+##### Install the x64 Microsoft Visual C++ tools
+
+A **compiler** translates program text to machine instructions. A **linker** joins compiled parts into a program. Microsoft Visual C++ (MSVC) supplies the linker and libraries here. The next commands download Microsoft's Build Tools installer. Require **Valid** and **Microsoft Corporation**.
+
+```powershell
+$base = 'https://download.visualstudio.microsoft.com/download/pr'
+$id = '9c7f87fc-cb71-46b9-8031-d25fdb20ff5a'
+$key = 'dea6ceb162acfebec31d8e3b64f9e6b03dd7383cc43352061ea8d55217a71129'
+curl.exe -fL --retry 3 -o vs_BuildTools.exe "$base/$id/$key/vs_BuildTools.exe"
+$sig = Get-AuthenticodeSignature .\vs_BuildTools.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Read the Build Tools license at the following address. Proceed only if you accept the applicable terms.
+
+https://visualstudio.microsoft.com/license-terms/
+
+```powershell
+$opt = '--quiet --wait --norestart --installPath C:\VS'
+$opt += ' --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64'
+$p = Start-Process .\vs_BuildTools.exe -ArgumentList $opt -Wait -PassThru
+$p.ExitCode
+```
+
+> Allow tens of minutes. A quiet installer can spend several minutes on one file. Wait for **0**. If a restart is required, stop. Closing and relaunching Sandbox loses the installation.
+
+#### Part 3 of 13. Supply the Windows libraries
+
+##### Install the Windows software development kit (SDK) files
+
+A **library** supplies routines for other programs. **Headers** describe how to use them. **NuGet** downloads Microsoft packages containing the SDK libraries and headers. Check the NuGet program first. Require **Valid** and **Microsoft Corporation**.
+
+```powershell
+Set-Location C:\tools
+$url = 'https://dist.nuget.org/win-x86-commandline/latest/nuget.exe'
+curl.exe -fL --retry 3 -o nuget.exe $url
+$sig = Get-AuthenticodeSignature .\nuget.exe
+$sig.Status
+$sig.SignerCertificate.Subject
+```
+
+Install both matching packages. Expect a count of **2**. Each signature check must succeed. After either check, `$LASTEXITCODE` should be **0**.
+
+```powershell
+$name = 'Microsoft.Windows.SDK.CPP.x64'
+$feed = 'https://api.nuget.org/v3/index.json'
+.\nuget.exe install $name -Version 10.0.26100.9457 -Source $feed -OutputDirectory sdk
+$pkg = Get-ChildItem .\sdk -Recurse -Filter *.nupkg
+$pkg.Count
+.\nuget.exe verify -Signatures $pkg[0].FullName
+$LASTEXITCODE
+.\nuget.exe verify -Signatures $pkg[1].FullName
+$LASTEXITCODE
+```
+
+##### Tell this window where to find the linker and libraries
+
+These settings select the installed MSVC version, the x64 tools and the two SDK packages. The final setting tells the Rust build program exactly which linker to use.
+
+```powershell
+$tools = 'C:\VS\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt'
+$ver = (Get-Content $tools -Raw).Trim()
+$vc = "C:\VS\VC\Tools\MSVC\$ver"
+$bin = "$vc\bin\Hostx64\x64"
+$kit = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c'
+$inc = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0'
+$env:Path = "$bin;$env:Path"
+$env:LIB = "$vc\lib\x64;$kit\ucrt\x64;$kit\um\x64"
+$env:INCLUDE = "$vc\include;$inc\ucrt;$inc\shared;$inc\um;$inc\winrt"
+$env:VCINSTALLDIR = 'C:\VS\VC\'
+$env:VCToolsInstallDir = "$vc\"
+$env:VSCMD_ARG_TGT_ARCH = 'x64'
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = "$bin\link.exe"
+$link = "$bin\link.exe"
+(Get-AuthenticodeSignature $link).Status
+Test-Path "$kit\um\x64\kernel32.lib"
+Test-Path "$kit\ucrt\x64\ucrt.lib"
+Test-Path "$vc\lib\x64\libcmt.lib"
+```
+
+> Require **Valid** and three **True** results. Keep this PowerShell window open so it retains the settings.
+
+#### Part 4 of 13. Install Python and Rust
+
+##### Check that the installer finished
+
+The program **vswhere** lists installed Microsoft build tools. Expect `C:\VS`. An empty response means the installation is unavailable. Stop in that case.
+
+```powershell
+$vs = 'C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe'
+$need = 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64'
+& $vs -products '*' -requires $need -property installationPath
+```
+
+##### 3. Install Python without Microsoft Store
+
+Stay in the same guest PowerShell window. The **Python install manager** installs versions of Python. Windows can register its downloaded application package, an **MSIX** file, directly. A double-click may fail in a clean guest because App Installer is missing.
+
+A **SHA-256 hash** is a 64-character fingerprint computed from the bytes in a file. Compare each printed fingerprint with the line below it. Ignore letter case. If any character differs, stop before running that installer.
+
+```powershell
+Set-Location C:\tools
+$url = 'https://www.python.org/ftp/python/pymanager/python-manager-26.5.msix'
+curl.exe -fL --retry 3 -o python-manager.msix $url
+(Get-FileHash .\python-manager.msix).Hash
+```
+
+```text
+D2C237955A362FE6176680F577D0E8BC11FCA75D55CF7905DA6BEA2393139418
+```
+
+Register the package for this guest account. Add the folder containing its commands to the search path. Install Python 3.14 and require a version beginning with **Python 3.14**.
+
+```powershell
+Add-AppxPackage -Path C:\tools\python-manager.msix
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:Path"
+py install 3.14
+py -3.14 --version
+```
+
+##### Install the Microsoft target for Rust
+
+**Rust** is the language used for the calculator and lesson program. A **target** specifies the processor and operating system for the built program and the tools used to link it. **rustup** manages Rust installations. **Cargo** builds and tests Rust programs.
+
+```powershell
+$site = 'https://static.rust-lang.org/rustup/archive/1.29.4/x86_64-pc-windows-msvc'
+curl.exe -fL --retry 3 -o rustup-init.exe "$site/rustup-init.exe"
+(Get-FileHash .\rustup-init.exe).Hash
+```
+
+```text
+0DC87B5146CAE6CC2F7DD73BA0C44D5937CDBB50B3937D6A5BB3B9A8F303876B
+```
+
+After the fingerprint matches, install the stable Rust tools for 64-bit Windows with the MSVC linker. The option `-y` uses the supplied settings without a dialog.
+
+```powershell
+.\rustup-init.exe -y --default-host x86_64-pc-windows-msvc --default-toolchain stable-msvc
+$env:Path = "$HOME\.cargo\bin;$env:Path"
+```
+
+> The Rust installer may warn about missing prerequisites when the Windows libraries were installed separately. Require a successful installation. The test program below must compile, link and run in this same window before you build the calculator.
+
+#### Part 5 of 13. Install the two movie tools
+
+##### 4. Choose exactly one method in the guest
+
+**FFmpeg** reads and decodes video frames. **ffprobe** reports file details. The full Windows package contains both. Method B installs the Windows package manager and was used in this test. Method A works without that manager.
+
+##### A. Download the full ZIP archive
+
+A **ZIP archive** is a file containing compressed files. The address `https://gyan.dev` returns a web page. Saving that page as `ffmpeg.zip` gives an invalid archive. Use the file address below. In a new guest the temporary file and destination folder must both be absent. Stop if either test says **True**.
+
+```powershell
+$zip = "$env:TEMP\ffmpeg.zip"
+$dest = "$env:LOCALAPPDATA\Programs\ffmpeg"
+Test-Path $zip
+Test-Path $dest
+$ProgressPreference = 'SilentlyContinue'
+$base = 'https://github.com/GyanD/codexffmpeg/releases/download/9.1'
+$url = "$base/ffmpeg-9.1-full_build.zip"
+Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $zip
+(Get-FileHash -LiteralPath $zip).Hash
+```
+
+Require this SHA-256 fingerprint before extracting. Wait for extraction to finish without an error before removing the temporary copy. The last line selects the extracted programs for this window.
+
+```text
+F9A83BE8F97B8989A223A15E4AF234ACCD0842BACF7C126AF5A3AAE759785E48
+```
+
+```powershell
+Expand-Archive -Path $zip -DestinationPath $dest -Force
+Remove-Item -LiteralPath $zip
+$binFF = "$env:LOCALAPPDATA\Programs\ffmpeg\ffmpeg-9.1-full_build\bin"
+$env:Path = "$binFF;$env:Path"
+```
+
+Method A is complete. Skip method B. Continue with the tool checks on the next page.
+
+##### B. Alternative using WinGet
+
+**WinGet** is Microsoft's package manager. In the guest administrator window, these lines allow locally installed PowerShell modules for this process, install Microsoft's WinGet module from PowerShell Gallery and repair App Installer for the guest. Require `RemoteSigned` and a WinGet version. If policy blocks this, use method A.
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned -Force
+Get-ExecutionPolicy
+$ProgressPreference = 'SilentlyContinue'
+Install-PackageProvider -Name NuGet -Force
+$module = 'Microsoft.WinGet.Client'
+Install-Module $module -Repository PSGallery -Scope CurrentUser -Force
+Repair-WinGetPackageManager -AllUsers
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WindowsApps;$env:Path"
+winget --version
+winget install --id Gyan.FFmpeg --exact --source winget
+$env:Path = "$env:LOCALAPPDATA\Microsoft\WinGet\Links;$env:Path"
+```
+
+> The option `--exact` requires an exact match. Selecting the `winget` source avoids a separate Microsoft Store agreement prompt. Require successful installation.
+
+#### Part 6 of 13. Verify the tools and obtain the lesson
+
+##### Check both movie programs and the Rust installation
+
+Continue after either movie installation method. Expect version information from both movie programs. For method A both should identify the full build of version 9.1. A later WinGet release may report a different version. Stop if either program is missing.
+
+```powershell
+ffmpeg -version
+ffprobe -version
+rustup toolchain install stable-x86_64-pc-windows-msvc
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+rustc -vV
+cargo --version
+```
+
+Require `host: x86_64-pc-windows-msvc` from the Rust compiler and a version number for Cargo. The tool selection applies to this window.
+
+##### 5. Download the project
+
+`$HOME` is your personal folder. Use a new folder named `KelvinW06` so that your other notebooks stay separate. If it already exists, choose a fresh name and substitute it everywhere in this procedure. Git calls this download a **clone**.
+
+```powershell
+Set-Location "$HOME"
+git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinW06
+Set-Location KelvinW06
+git rev-parse HEAD
+```
+
+Record the long identifier. It identifies the exact project revision for your experiment. Keep all numbered folders and the shared `support` folder together.
+
+##### 6. Check the processor before using the calculator
+
+The Windows calculator needs fused multiply-add, a processor operation that multiplies and adds with one rounding. The first line compiles a small Rust test. The second runs it. Stop if it prints `false`. Use a processor that prints `true`.
+
+```powershell
+'fn main(){println!("{}",std::is_x86_feature_detected!("fma"))}' | rustc - -o fma.exe
+.\fma.exe
+```
+
+> Keep the guest running and use this same PowerShell window. The compiler must find Microsoft's linker and all three libraries. A message about `link.exe` or a missing `.lib` file is a build failure even if Rust installed successfully.
+
+#### Part 7 of 13. Prepare JupyterLab and build posim
+
+##### 7. Install JupyterLab for this copy
+
+A **virtual environment** keeps Python packages in a private folder named `.venv`. The second command selects it for this window. Keep it open until shutdown. Check that the printed Python location includes `KelvinW06\.venv`. The package installer, pip, adds JupyterLab, the kernel support package and the notebook execution tool.
+
+```powershell
+py -3.14 -m venv .venv
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+python -c "import sys; print(sys.executable)"
+python -m pip install jupyterlab ipykernel nbconvert
+python -m pip check
+python -m jupyterlab --version
+```
+
+Expect **No broken requirements found** and a version number. Python runs these packages directly. There is no separate Python compilation step.
+
+##### 8. Build the correct rustSolveIt version
+
+The first two lines download this computer's calculator source into `.upstream`, a separate folder inside your project. Git selects the required folders and the exact tested revision. Run Cargo inside that directory so it reads the required Windows processor settings.
+
+```powershell
+$repo = 'https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git'
+git clone --filter=blob:none --no-checkout "$repo" .upstream
+Set-Location .upstream
+git sparse-checkout set .cargo posim quantum physical_object
+git sparse-checkout add special_functions sundials_rs vendor jupyter
+git checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+git rev-parse HEAD
+cargo build --release --locked -p posim
+Set-Location ..
+```
+
+Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+
+> This lesson was prepared by WolframScript on a licensed computer. Its tables, notebook and videos are in the project. You will use the guest calculator to run the cells and a separate C3 calculation to check the pictures. No Wolfram installation or activation is required in the guest.
+
+#### Part 8 of 13. Install CMake and C3
+
+##### 9. Download the Windows x64 packages
+
+CMake reads the build rules. C3 is the language used for the independent calculation and image checks. These commands install the same versions in each new guest. Work inside the guest administrator window.
+
+```powershell
+Set-Location C:\tools
+$base = 'https://github.com/Kitware/CMake/releases/download/v4.1.2'
+$file = 'cmake-4.1.2-windows-x86_64.zip'
+curl.exe -fL --retry 3 -o $file "$base/$file"
+(Get-FileHash $file).Hash
+```
+
+Stop unless the CMake archive has this SHA-256 fingerprint.
+
+```text
+82730741149681597510A4BC7095DA1460B472DAC24EAF9C23AD7440F47753AB
+```
+
+```powershell
+Expand-Archive -LiteralPath $file -DestinationPath .\cmake-distribution
+$dir = '.\cmake-distribution\cmake-4.1.2-windows-x86_64'
+Copy-Item -LiteralPath $dir -Destination 'C:\Program Files\CMake' -Recurse
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+& $cm --version
+```
+
+Expect CMake 4.1.2. The next download is `c3-windows.zip` for Intel or AMD x64. Files labelled `aarch64` are for Arm processors.
+
+```powershell
+$base = 'https://github.com/c3lang/c3c/releases/download/v0.8.7'
+curl.exe -fL --retry 3 -o c3-x64.zip "$base/c3-windows.zip"
+(Get-FileHash .\c3-x64.zip).Hash
+```
+
+Stop unless the C3 archive has this SHA-256 fingerprint.
+
+```text
+E468785A513925577FAA07B34856E3AEA0CEE7021820AB4F35B220C98722EC63
+```
+
+```powershell
+Expand-Archive -LiteralPath .\c3-x64.zip -DestinationPath .\c3-x64
+$compiler = Get-ChildItem .\c3-x64 -Recurse -File -Filter c3c.exe
+$dir = $compiler.Directory.FullName
+Get-Item "$dir\lib","$dir\c3c_rt"
+Copy-Item -LiteralPath $dir -Destination "$HOME\.c3" -Recurse
+& "$HOME\.c3\c3c.exe" --version
+```
+
+> Expect both directories, C3 version 0.8.7 and the target `x86_64-pc-windows-msvc`. The copy command assumes a new guest with no existing `.c3` folder. Install the tools only once per guest.
+
+#### Part 9 of 13. Prepare this lesson
+
+##### 10. Select the published lesson
+
+A publication is a copy of the lesson files created by WolframScript. This archive contains 18 files and a register listing their fingerprints. Use a fresh project copy. Keep the archive and your edited work separate.
+
+```powershell
+Set-Location "$HOME\KelvinW06"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = 'wolfram-06-fjords-lakes'
+$archive = ".\support\windows\published\$project.zip"
+(Get-FileHash $archive).Hash
+```
+
+Check the archive against this SHA-256 fingerprint. If it differs, stop and make sure your manual matches your checkout.
+
+```text
+B1B3211761E4F00FF180E02B35559D853E6AC23A419A7814644EEA1010D36524
+```
+
+The following commands extract those files and check them before use. The import command refuses to replace an existing `build` directory. The option `-P` tells CMake to run the specified script.
+
+```powershell
+$package = "$PWD\publication"
+Expand-Archive -LiteralPath $archive -DestinationPath $package
+$script = '.\support\windows\Published.cmake'
+& $cm "-DPROJECT=$project" -DACTION=import "-DPACKAGE=$package" -P $script
+if ($LASTEXITCODE) { throw 'Import failed' }
+Get-Item "$project\build\lesson.ipynb"
+```
+
+##### 11. Check the publication using the C3 model
+
+Expect the imported notebook and a report covering 18 files. Now compile the corresponding C3 model through CMake. It checks five sets of numbers, the two graphs, the initial map and all frames of both videos. It reads the Wolfram files in their own folder.
+
+```powershell
+& $cm "-DPROJECT=$project" -DACTION=check -P .\support\windows\Published.cmake
+if ($LASTEXITCODE) { throw 'Publication check failed' }
+```
+
+> Require `PASS wolfram 06-fjords-lakes` and two 96-frame reports. If a check fails, preserve the output and check the folder names, tool versions and archive fingerprint before starting the notebook.
+
+#### Part 10 of 13. Open JupyterLab and run every cell
+
+##### 12. Start the server
+
+A **server** sends the notebook to your browser. Start it from the same PowerShell window and keep the window open. The launcher connects the local calculator to this particular JupyterLab session.
+
+```powershell
+& $cm "-DPROJECT=$project" -DACTION=lab -P .\support\windows\Published.cmake
+```
+
+Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
+
+`%USERPROFILE%\KelvinW06\wolfram-06-fjords-lakes\build\jupyter\runtime`
+
+Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
+
+Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder.
+
+The heading should end in `06-fjords-lakes`. Its opening instructions describe the original Rust project. For this copy keep using the CMake commands printed here for the published lesson.
+
+##### 13. Confirm the calculation language
+
+Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though WolframScript produced the document.
+
+> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+
+##### 14. Produce new answers
+
+Use the fresh copy just imported for this test. Click inside the notebook. Select **Edit > Clear Outputs of All Cells** and then **File > Save Notebook**. Confirm the old answers disappear. Preserve your own work separately before clearing any results.
+
+Choose **Run > Run All Cells**. A star indicates pending work. Wait until the status returns to **Idle**. On the first run, look for 4 code cells numbered 1 through 4 and 33 replies. Select **File > Save Notebook** and wait for saving to finish.
+
+To run one cell at a time, select it and press **Shift+Enter**. Work in order. To recover from an interruption, choose **Kernel > Restart Kernel and Run All Cells**. Save again.
+
+#### Part 11 of 13. Check the answers and the illustrations
+
+##### 15. Read the results in order
+
+Look for **33 replies** across 4 code cells. `let` stores a value and `def` defines a function. Messages ending in `set` or containing `defined` confirm these operations. They count as replies. The 16 numbers below omit those messages and are rounded to six significant digits. For example, the ending `e-05` means multiply by 0.00001.
+
+**Cell 1 / 7 replies**  Fjord and lake speeds in metres per second, then their respective offshore decay distances in kilometres.
+
+`0.6  0.282843  5  2.82843`
+
+**Cell 2 / 9 replies**  Two source energies in joules per square metre followed by two local loss rates in watts per square metre.
+
+`23.0625  1.8  0.000691875  1.69706e-05`
+
+**Cell 3 / 8 replies**  Mean source currents in millimetres per second, first in the fjord and then in the lake.
+
+`6.075  0.648`
+
+**Cell 4 / 9 replies**  Two dissipation rates in watts per kilogram, two diffusivities in square metres per second and two fractions of energy flux lost over 40 kilometres.
+
+`6.99565e-08  3.53148e-09  5.59652e-06  2.82519e-07  0.864665  0.736403`
+
+> The last two numbers are the fractions lost in the fjord and lake, respectively. The final value is about 73.64 percent.
+
+##### 16. Inspect five pictures and play two videos
+
+**Diagrams**  Identify the shorelines in both basins. Trace the division of incoming wave power between the current and other losses.
+
+**First graph and colour map**  Both currents decrease along the shore. Identify the stronger fjord current and the red band in the map.
+
+**Map video**  The red band travels inland and weakens over a simulated 12-hour cycle.
+
+**Second graph and comparison video**  Compare the downward displacement relative to its source value. Watch the lake wave approach the source again.
+
+Press the triangle on each player. Let each run from 0:00 to 0:08. The time printed inside each picture belongs to the model. If a player is blank, open the two files below directly in Edge from File Explorer. The paths start in the generated build folder.
+
+```text
+videos/wave.webm
+videos/profiles.webm
+```
+
+For a missing image, look in `figures` for `geometry.png`, `balance.png` and `field.png` and in `graphs` for `comparison.png` and `profiles.png`. Moving just the notebook breaks the paths to these files.
+
+Students can start with **High-school treatment**. For the mathematical assumptions, derivations and limits, read **Expert treatment**. Both lead to the same **Worked calculations**.
+
+#### Part 12 of 13. Save and verify the experiment
+
+##### 17. Save and shut down
+
+Choose **File > Save Notebook**. Wait for the unsaved indicator to disappear. Select **File > Shut Down** and confirm. Wait for the PowerShell prompt. Closing the browser tab alone leaves the server running.
+
+##### 18. Verify your saved answers and media
+
+In the same window, use the command below. The independent C3 reader compares your saved file with the published document. It allows changes to execution numbers and line formatting. Your cell contents, answers and chosen kernel must agree.
+
+```powershell
+& $cm "-DPROJECT=$project" -DACTION=check -P .\support\windows\Published.cmake
+if ($LASTEXITCODE) { throw 'Publication check failed' }
+```
+
+Require `PASS wolfram 06-fjords-lakes including the canonical notebook and 192 frames`. Here canonical means an agreed representation of the same content. Require two 96-frame reports from the scientific checks.
+
+##### Record the experiment before closing Sandbox
+
+Compare the saved answers with the printed numerical results. If they differ, keep a separate copy, confirm the kernel, check the inputs and run the cells in order. A change to a cell does not redraw the published images.
+
+```powershell
+git rev-parse HEAD
+git -C .upstream rev-parse HEAD
+Get-Content "$project\build\verification\comparisons.csv"
+```
+
+> Record both Git identifiers, versions, inputs, results and messages outside the guest. For example, use the Snipping Tool on the host to record the visible results. A save inside Sandbox lasts only until you close Sandbox. Keep the guest open to try the next step.
+
+#### Part 13 of 13. Return within the same Sandbox session
+
+##### 19. Restore the search paths in a new command window
+
+After the server has stopped, open Start inside the same guest, type **Windows PowerShell** and open it under the same account. Each window has its own search paths. Enter these lines one at a time. They make Git, Python, Rust, the movie programs and Microsoft's build tools available again.
+
+```powershell
+$apps = "$env:LOCALAPPDATA\Microsoft"
+$env:Path = "$apps\WindowsApps;$apps\WinGet\Links;C:\Program Files\Git\cmd;$env:Path"
+$env:Path = "$HOME\.cargo\bin;$env:Path"
+$binFF = "$env:LOCALAPPDATA\Programs\ffmpeg\ffmpeg-9.1-full_build\bin"
+if (Test-Path $binFF) { $env:Path = "$binFF;$env:Path" }
+$tools = 'C:\VS\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt'
+$ver = (Get-Content $tools -Raw).Trim()
+$vc = "C:\VS\VC\Tools\MSVC\$ver"
+$bin = "$vc\bin\Hostx64\x64"
+$kit = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c'
+$inc = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0'
+$env:Path = "$bin;$env:Path"
+$env:LIB = "$vc\lib\x64;$kit\ucrt\x64;$kit\um\x64"
+$env:INCLUDE = "$vc\include;$inc\ucrt;$inc\shared;$inc\um;$inc\winrt"
+$env:VCINSTALLDIR = 'C:\VS\VC\'
+$env:VCToolsInstallDir = "$vc\"
+$env:VSCMD_ARG_TGT_ARCH = 'x64'
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = "$bin\link.exe"
+$link = "$bin\link.exe"
+(Get-AuthenticodeSignature $link).Status
+Test-Path "$kit\um\x64\kernel32.lib"
+Test-Path "$kit\ucrt\x64\ucrt.lib"
+Test-Path "$vc\lib\x64\libcmt.lib"
+```
+
+Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+
+##### Open the existing notebook
+
+```powershell
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+Set-Location "$HOME\KelvinW06"
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+$cm = 'C:\Program Files\CMake\bin\cmake.exe'
+$project = 'wolfram-06-fjords-lakes'
+& $cm "-DPROJECT=$project" -DACTION=lab -P .\support\windows\Published.cmake
+```
+
+Confirm that the last saved answer is still present. Select **File > Shut Down** and confirm. Wait for PowerShell. Close Sandbox only when you have recorded everything you need outside it. Closing it discards the guest.

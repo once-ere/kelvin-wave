@@ -131,6 +131,13 @@ fn void publish(String action)
     if (action=="tables") return;
     if (action=="diagrams") { diagrams(); return; }
     if (action=="media-built") { audit_media(output("").trim_right("/")); return; }
+    // A Wolfram publication from another computer retains its own graphs
+    // and movies. Check them against this lesson's C3 equations in place.
+    if (action=="media-wolfram")
+    {
+        audit_media(string::tformat("wolfram-%s/build", STUDY));
+        return;
+    }
     if (action=="media") { audit_media(STUDY); return; }
     require(action=="check" || action=="execute" || action=="lab" || action=="build","unknown action");
     String chapter=read_text(source("chapter.md"));

@@ -3,6 +3,8 @@
 // --manual PROJECT exercises the printed Windows commands for a fresh build.
 // --fallback PROJECT tests the local HTML launch file after a successful run.
 // --practice PROJECT also checks Shift+Enter and kernel restart on a copy.
+// Add --sandbox for the test guest. Add --published only for a Wolfram
+// publication imported from a separately licensed computer.
 // Run only on a disposable checkout. The interface clears and saves outputs.
 'use strict';
 const fs = require('node:fs');
@@ -19,6 +21,8 @@ const root = path.resolve(process.argv[2] || '.');
 const practice = process.argv[3] === '--practice';
 const fallback = practice || process.argv[3] === '--fallback';
 const manual = fallback || process.argv[3] === '--manual';
+const sandbox = process.argv.includes('--sandbox');
+const published = process.argv.includes('--published');
 const originals = process.argv[3] === '--originals';
 const evidence = path.join(root,'support/target/windows-browser');
 const sha = f => createHash('sha256').update(fs.readFileSync(f)).digest('hex');
@@ -32,37 +36,74 @@ const lessons = ['01-shallow-water','02-baroclinic-ocean','03-rotating-channel',
 const targets = originals ? lessons : lessons.flatMap(study => Object.keys(programs).map(lang => lang+'-'+study));
 const command = (exe,args,cwd=root) => execFileSync(exe,args,{cwd,encoding:'utf8',windowsHide:true}).trim();
 
+// Recreate the guest's tool paths in the second PowerShell process.
+// The Windows SDK packages were installed separately from MSVC.
+const sandboxPaths=String.raw`
+$apps = "$env:LOCALAPPDATA\Microsoft"
+$env:Path = "$apps\WindowsApps;$apps\WinGet\Links;C:\Program Files\Git\cmd;$env:Path"
+$env:Path = "$HOME\.cargo\bin;$env:Path"
+$binFF = "$env:LOCALAPPDATA\Programs\ffmpeg\ffmpeg-9.1-full_build\bin"
+if (Test-Path $binFF) { $env:Path = "$binFF;$env:Path" }
+$tools = 'C:\VS\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt'
+$ver = (Get-Content $tools -Raw).Trim()
+$vc = "C:\VS\VC\Tools\MSVC\$ver"
+$bin = "$vc\bin\Hostx64\x64"
+$kit = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c'
+$inc = 'C:\tools\sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0'
+$env:Path = "$bin;$env:Path"
+$env:LIB = "$vc\lib\x64;$kit\ucrt\x64;$kit\um\x64"
+$env:INCLUDE = "$vc\include;$inc\ucrt;$inc\shared;$inc\um;$inc\winrt"
+$env:VCINSTALLDIR = 'C:\VS\VC\'
+$env:VCToolsInstallDir = "$vc\"
+$env:VSCMD_ARG_TGT_ARCH = 'x64'
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = "$bin\link.exe"
+$link = "$bin\link.exe"
+(Get-AuthenticodeSignature $link).Status
+Test-Path "$kit\um\x64\kernel32.lib"
+Test-Path "$kit\ucrt\x64\ucrt.lib"
+Test-Path "$vc\lib\x64\libcmt.lib"
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+`.trim().split(/\r?\n/);
+
 // Use only known project names, never execute instructions scraped from a
 // document. The test compares these fixed commands to the printed manual.
 function manualLauncher(project,config,reopen) {
     const c3=project.startsWith('c3-');
     const folder='Kelvin'+(c3?'C':'W')+project.split('-')[1];
     assert.equal(root.toLowerCase(),path.join(process.env.USERPROFILE,folder).toLowerCase());
-    const tool=c3?'$cm':'$ws';
-    const setup=tool+" = '"+programs[c3?'c3':'wolfram']+"'";
+    const tool=c3||published?'$cm':'$ws';
+    const setup=tool+" = '"+programs[c3||published?'c3':'wolfram']+"'";
+    const transferred=a=>'& $cm "-DPROJECT=$project" -DACTION='+a+' -P .\\support\\windows\\Published.cmake';
     const action=a=>c3 ? "& $cm '-DRUN="+a+"' -P \"$project\\CMakeLists.txt\"" :
         '& $ws -script "$project\\main.wls" '+a;
     const lines=[
         "$ErrorActionPreference = 'Stop'",
+        ...(sandbox && reopen ? sandboxPaths : []),
         'Set-Location "$HOME\\'+folder+'"',
         '$env:Path = "$PWD\\.venv\\Scripts;$env:Path"',
         setup,
-        "$project = '.\\"+project+"'",
+        "$project = '"+(published?'':'.\\')+project+"'",
     ];
-    if(!c3 && !reopen) lines.push("$cm = '"+programs.c3+"'");
-    lines.push(action('lab'),"if ($LASTEXITCODE) { throw 'Launcher failed' }");
+    if(!c3 && !reopen && !published) lines.push("$cm = '"+programs.c3+"'");
+    lines.push(published?transferred('lab'):action('lab'),"if ($LASTEXITCODE) { throw 'Launcher failed' }");
     // After File > Shut Down the prompt returns in the same window. Verify
     // the copy just saved there, then open a second PowerShell for step 19.
-    if(!reopen) lines.push(
+    if(!reopen && published) lines.push(transferred('check'),"if ($LASTEXITCODE) { throw 'Publication check failed' }");
+    if(!reopen && !published) lines.push(
         "$check = '.\\support\\verification\\c3-wolfram\\Verify.cmake'",
         '& $cm "-DPROJECT='+project+'" -P $check',
         "if ($LASTEXITCODE) { throw 'Saved lesson check failed' }",
         action('media-built'),
         "if ($LASTEXITCODE) { throw 'Media check failed' }"
     );
+    if(sandbox && !reopen) lines.push(
+        'git rev-parse HEAD',
+        'git -C .upstream rev-parse HEAD',
+        'Get-Content "$project\\build\\verification\\comparisons.csv"'
+    );
     const file=path.join(config,'lesson.ps1');
     fs.writeFileSync(file,lines.join('\r\n')+'\r\n');
-    return ['-NoProfile','-NonInteractive','-File',file];
+    return ['-NoProfile','-NonInteractive',...(sandbox?['-ExecutionPolicy','RemoteSigned']:[]),'-File',file];
 }
 
 async function checkReopened(page,answer) {
@@ -282,7 +323,8 @@ async function run(browser, project, machine, previous=null) {
         await page.locator('.jp-Dialog button').filter({hasText:/^Shut Down$/}).click();
         await waitFor(()=>child.exitCode!==null,'launcher shutdown',manual ? 150000 : 45000);
         assert.equal(await closed,0);
-        if(!originals) assert.ok(log.includes('PASS '+study+': '+counts.replies+' replies'));
+        if(published) assert.ok(log.includes('PASS published lesson '+study+' closed'));
+        else if(!originals) assert.ok(log.includes('PASS '+study+': '+counts.replies+' replies'));
         assert.ok(!/Traceback \(most recent call last\)|Fatal Python error|Exception ignored|^\[E /m.test(log));
         assert.ok(!fs.readdirSync(rt).some(n=>/^(jpserver-|kernel-)/.test(n)));
         checkSave(original,read(file));
@@ -298,6 +340,12 @@ async function run(browser, project, machine, previous=null) {
             assert.ok(log.includes('PASS '+lang+' '+study+' including the canonical notebook and 192 frames'));
             assert.ok(log.includes('96 frames, 16767 sites each') && log.includes('96 frames, minimum hits'));
             info.verifiedAfterSave=true;
+            if(sandbox) {
+                assert.ok(log.includes(machine.revision));
+                assert.ok(log.includes('266393f94aeae2f2bdc30c1062e0d3b69052a5ae'));
+                assert.ok(log.includes('absolute_difference'));
+                info.publication=published?'imported Wolfram publication':'built in Sandbox';
+            }
         }
         if(previous) {
             assert.equal(info.saved,previous.saved,'The second launch changed the saved notebook');
@@ -323,10 +371,12 @@ async function main() {
     assert.equal(process.platform,'win32');
     assert.ok(process.argv[2] && path.resolve(__dirname,'../..').toLowerCase()!==root.toLowerCase(),
         'Give the separate disposable checkout as the first argument');
-    const chosen=process.argv.slice(originals || manual ? 4 : 3);
+    const chosen=process.argv.slice(originals || manual ? 4 : 3).filter(x=>!['--sandbox','--published'].includes(x));
     const list=chosen.length ? chosen : targets;
     assert.ok(list.every(name=>targets.includes(name)));
     if(manual) assert.equal(list.length,1,'Use --manual with one project in its own fresh manual checkout');
+    if(sandbox) assert.ok(manual && process.env.USERNAME==='WDAGUtilityAccount','Sandbox account required');
+    if(published) assert.ok(manual && list[0].startsWith('wolfram-'),'Expected a published Wolfram lesson');
     fs.mkdirSync(evidence,{recursive:true});
     const browser=await chromium.launch({channel:manual?'msedge':'chrome',headless:false,timeout:45000});
     try {

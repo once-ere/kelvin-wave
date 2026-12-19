@@ -1,5 +1,7 @@
 # Running the Kelvin-wave projects in C3 and Wolfram Language
 
+**Clean Windows Sandbox.** Use the [Sandbox procedures](instructions.md#sandbox-publications) on pages 261–417 for a temporary guest without developer tools. The guest compiles C3 with CMake. A licensed computer produced the six [Wolfram archives](support/windows/published/README.md). A student can run their cells in the guest with posim and verify the images against the C3 calculations without installing Wolfram. The ordinary Windows WolframScript procedures below cover rebuilding with a local activation.
+
 For a first installation, select a language and lesson in the [Windows 11 table](instructions.md#windows-11-lessons-built-with-c3-or-wolframscript) or open page 176 of the [printable instructions](instructions.pdf). Each procedure includes the Rust calculator, the Python environment, the publisher, execution in JupyterLab and the expected answers. The original lessons use Rust and Python on pages 2–175.
 
 The [interactive JupyterLab results](support/verification/interactive-4847bf0/README.md) include screenshots from both versions of each lesson. Open the project instructions in the table before launching JupyterLab. Each publisher creates `build/lesson.ipynb` and the posim kernel runs its calculations. Follow the selected project's instructions for saving and checking that copy.
