@@ -1,0 +1,35 @@
+name: Check the manual's posim registration
+on: workflow_dispatch
+permissions:
+  contents: read
+
+jobs:
+  register:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-26.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Register in a fresh environment and run every lesson without launcher overrides
+        shell: bash
+        run: |
+          set -eu
+          date -u
+          echo 'Check the printed installation and reopen commands. Work deadline 300 seconds.'
+          python3 - <<'PY'
+          import os, signal, subprocess, sys, time
+          print('Start', int(time.time()), 'deadline', int(time.time())+300, flush=True)
+          job = subprocess.Popen(['bash','support/test_registration.sh'], start_new_session=True)
+          try:
+              sys.exit(job.wait(timeout=300))
+          except subprocess.TimeoutExpired:
+              os.killpg(job.pid, signal.SIGKILL)
+              job.wait()
+              sys.exit('FAIL at the work time limit')
+          PY
+          date -u
