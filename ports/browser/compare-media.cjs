@@ -7,7 +7,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const {createHash} = require('node:crypto');
-const {execFileSync} = require('node:child_process');
+const {decode} = require('./frames.cjs');
 
 const base = path.resolve(__dirname, '../..');
 const args = process.argv.slice(2);
@@ -39,27 +39,6 @@ function trackIdentifiersOnly(a, b) {
         from = start + 8;
     }
     return a.subarray(from).equals(b.subarray(from));
-}
-
-// Decode both copies even when the encoded files are identical. FFmpeg
-// computes a separate digest for each uncompressed RGB picture. Each
-// output row contains stream, decoding time, display time, duration,
-// byte count and digest. Reject a missing, extra or truncated picture.
-function decode(file, count) {
-    const report = execFileSync('ffmpeg', ['-nostdin', '-v', 'error', '-xerror',
-        '-threads', '1', '-filter_threads', '1', '-i', file, '-map', '0:v:0',
-        '-pix_fmt', 'rgb24', '-fps_mode', 'passthrough', '-threads', '1',
-        '-f', 'framehash', '-hash', 'sha256', '-'], {encoding:'utf8', windowsHide:true});
-    assert.match(report, /^#dimensions 0: 1000x560\r?$/m, file);
-    const rows = report.trim().split(/\r?\n/).filter(line => !line.startsWith('#'));
-    assert.equal(rows.length, count, file);
-    return rows.map((row, index) => {
-        const columns = row.split(',').map(s => s.trim());
-        assert.equal(columns.length, 6, file);
-        assert.deepEqual(columns.slice(0, 5).map(Number), [0, index, index, 1, 1000*560*3], file);
-        assert.match(columns[5], /^[0-9a-f]{64}$/, file);
-        return columns[5];
-    });
 }
 
 for (const subject of subjects) {

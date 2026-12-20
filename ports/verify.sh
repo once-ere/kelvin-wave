@@ -3,6 +3,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 unset CARGO_TARGET_DIR CARGO_BUILD_TARGET
+edition=${1:-rust}
+case "$edition" in
+  rust|c3|wolframscript) ;;
+  *) echo 'Choose rust, c3 or wolframscript.' >&2; exit 1 ;;
+esac
 test -x .upstream/target/release/posim || {
   echo "Run bash ports/engine.sh first." >&2
   exit 1
@@ -14,12 +19,16 @@ lessons=(01-shallow-water 02-baroclinic-ocean 03-rotating-channel
 for lesson in "${lessons[@]}"; do
   (
     cd "$lesson/rust"
-    echo "Checking $lesson"
+    echo "Checking $lesson/$edition"
     cargo build --release --locked
     cargo test --release --locked
+    # The executable contains this subject's equations. Read the selected
+    # edition's own register, notebook, script, figures and movies.
+    bin="$PWD/target/release/${lesson#*-}"
+    cd "../$edition"
     for action in check execute media; do
-      cargo run --release --locked -- "$action"
+      "$bin" "$action"
     done
   )
 done
-echo "PASS  All six lessons passed the saved, fresh execution and media checks."
+echo "PASS  All six $edition lessons passed the saved, fresh execution and media checks."

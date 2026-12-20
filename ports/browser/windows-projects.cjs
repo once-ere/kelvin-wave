@@ -1,4 +1,6 @@
-// Windows browser regression for Rust, C3 and WolframScript.
+// Browser regression for Rust, C3 and WolframScript. The Windows
+// launchers and the native Unix reader exercise the same browser actions.
+// On macOS and Linux use: node ports/browser/windows-projects.cjs . --native EDITION
 // The Sandbox manual also accepts --manual 01-shallow-water/rust.
 // Pass --originals after the checkout to run the six Rust lessons instead.
 // For a local desktop build, add --reopen after the optional --originals.
@@ -27,13 +29,14 @@ const root = path.resolve(process.argv[2] || '.');
 const practice = process.argv[3] === '--practice';
 const fallback = practice || process.argv[3] === '--fallback';
 const manual = fallback || process.argv[3] === '--manual';
-const desktopReopen = process.argv.includes('--reopen');
+const native = process.argv[3] === '--native';
+const desktopReopen = native || process.argv.includes('--reopen');
 const sandbox = process.argv.includes('--sandbox');
 const published = process.argv.includes('--published');
 const currentShell = process.argv.includes('--current-shell');
 const originals = process.argv[3] === '--originals' ||
     (manual && sandbox && process.argv[4]?.endsWith('/rust'));
-const evidence = path.join(root,'support/target/windows-browser');
+const evidence = path.join(root,'support/target',native?'native-browser':'windows-browser');
 const sha = f => createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 const read = f => JSON.parse(fs.readFileSync(f,'utf8'));
 const programs = {
@@ -209,11 +212,11 @@ async function practiceCells(page,address,dir,original,menu,save,progress,eviden
     }
 }
 
-async function run(browser, project, machine, previous=null) {
+async function run(browser, project, machine, previous=null, local=null) {
     const [study,lang]=project.split('/');
     // Keep evidence names flat while the lesson folders follow the subject.
     const label=study+'-'+lang;
-    const dir=originals ? path.join(root,project) : path.join(root,project,'build');
+    const dir=native ? local.dir : originals ? path.join(root,project) : path.join(root,project,'build');
     const file=path.join(dir,'lesson.ipynb');
     // Read the original from Git before clearing a working copy. Comparing
     // the file to itself would silently permit clearing a student's edits.
@@ -226,7 +229,7 @@ async function run(browser, project, machine, previous=null) {
     const original=JSON.parse(reference.toString('utf8'));
     assert.equal(original.metadata.kernelspec.name,'posim');
     assert.equal(sha(file),previous ? previous.saved : digest,'Use a fresh copy. Never clear an edited notebook.');
-    const rt=path.join(dir,originals ? 'target/jupyter/runtime' : 'jupyter/runtime');
+    const rt=path.join(dir,originals || native ? 'target/jupyter/runtime' : 'jupyter/runtime');
     const records=()=>fs.existsSync(rt) ? fs.readdirSync(rt).filter(n=>/^jpserver-\d+\.json$/.test(n)) : [];
     assert.equal(records().length,0,'Close the previous server before testing');
     const config=fs.mkdtempSync(path.join(evidence,'config-'));
@@ -236,7 +239,7 @@ async function run(browser, project, machine, previous=null) {
         }));
     }
     // Use a fresh browser context as the only client of this server.
-    const args=manual ? manualLauncher(project,config,Boolean(previous)) :
+    const args=native ? ['lab'] : manual ? manualLauncher(project,config,Boolean(previous)) :
         originals ? ['run','--release','--locked','--','lab'] :
         lang==='c3' ? ['-DRUN=lab','-P','.\\'+project+'\\CMakeLists.txt'] :
         ['-script','.\\'+project+'\\main.wls','lab'];
@@ -256,8 +259,8 @@ async function run(browser, project, machine, previous=null) {
         }
     }
     const attached=currentShell && !previous;
-    const child=attached ? null : spawn(manual ? 'powershell.exe' : originals ? 'cargo' : programs[lang],args,{
-        cwd:originals ? dir : root,env,windowsHide:true,stdio:['ignore','pipe','pipe']
+    const child=attached ? null : spawn(native ? local.bin : manual ? 'powershell.exe' : originals ? 'cargo' : programs[lang],args,{
+        cwd:originals || native ? dir : root,env,detached:native,windowsHide:true,stdio:['ignore','pipe','pipe']
     });
     const closed=child && new Promise(resolve=>child.once('close',resolve));
     let log='',address,secret,stage;
@@ -372,7 +375,8 @@ async function run(browser, project, machine, previous=null) {
             await waitFor(()=>child.exitCode!==null,'launcher shutdown',manual ? 150000 : 45000);
             assert.equal(await closed,0);
         }
-        if(published) assert.ok(log.includes('PASS published lesson '+study+' closed'));
+        if(native) assert.match(log,/shutdown request/);
+        else if(published) assert.ok(log.includes('PASS published lesson '+study+' closed'));
         else if(!originals) assert.ok(log.includes('PASS '+study+': '+counts.replies+' replies'));
         if(sandbox && previous) {
             // On the final page of each Sandbox procedure the new shell
@@ -384,9 +388,10 @@ async function run(browser, project, machine, previous=null) {
         assert.ok(!fs.readdirSync(rt).some(n=>/^(jpserver-|kernel-)/.test(n)));
         checkSave(original,read(file));
         const info={project,machine,...counts,kernel,media,shutdown:'clean',original:digest,saved:sha(file)};
-        if(originals) {
+        if(originals || native) {
             progress('checking the JupyterLab save with the Rust lesson');
-            info.check=command('cargo',['run','--release','--locked','--','check'],dir);
+            info.check=native ? command(local.bin,['check'],dir) :
+                command('cargo',['run','--release','--locked','--','check'],dir);
             assert.ok(info.check.includes(counts.replies+' posim outputs match the saved notebook'));
             assert.match(info.check,/PASS +\d+ numerical comparisons and project file checks/);
             assert.equal(sha(file),info.saved);
@@ -437,9 +442,11 @@ async function run(browser, project, machine, previous=null) {
             await fetch(address+'/api/shutdown',{method:'POST',redirect:'error',
                 headers:{Authorization:'token '+secret},signal:AbortSignal.timeout(4000)}).catch(()=>{});
         }
+        if(native && stillRunning) await require('./lessons.cjs').stopFailedServer(child,closed);
     }
 }
 async function main() {
+    if(native) return require('./native.cjs').testEditions(root,evidence,lessons,process.argv[4],run);
     assert.equal(process.platform,'win32');
     assert.ok(process.argv[2] && path.resolve(__dirname,'../..').toLowerCase()!==root.toLowerCase(),
         'Give the separate disposable checkout as the first argument');

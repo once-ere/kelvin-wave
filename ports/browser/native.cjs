@@ -1,0 +1,102 @@
+// Use the host platform's rustSolveIt and an isolated copy of the selected
+// publication. Publishers are not needed to execute their posim notebooks.
+'use strict';
+const assert = require('node:assert/strict');
+const {execFileSync} = require('node:child_process');
+const {createHash} = require('node:crypto');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const {chromium} = require('playwright-core');
+const {testCleanup} = require('./lessons.cjs');
+const {decode} = require('./frames.cjs');
+const digest = file => createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+const call = (cwd, program, ...args) => execFileSync(program, args, {
+    cwd, encoding:'utf8', timeout:120000
+}).trim();
+
+// Never copy a previous session's server credentials or a local build.
+function prepare(root, project) {
+    const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'kelvin-native-'));
+    fs.symlinkSync(path.join(root,'.upstream'), path.join(workspace,'.upstream'), 'dir');
+    const dir = path.join(workspace, project);
+    fs.mkdirSync(path.dirname(dir));
+    fs.cpSync(path.join(root,project),dir,{
+        recursive:true,
+        filter:file=>!['build','target','.ipynb_checkpoints'].includes(path.basename(file))
+    });
+    const study = project.split('/')[0];
+    return {dir, bin:path.join(root,study,'rust/target/release',study.slice(3))};
+}
+
+async function testEditions(root, evidence, subjects, language, run) {
+    const platform = call(root,'uname','-sm');
+    assert.ok(['Darwin arm64','Linux x86_64'].includes(platform),platform);
+    assert.ok(['rust','c3','wolframscript'].includes(language),'Choose rust, c3 or wolframscript');
+    fs.mkdirSync(evidence,{recursive:true});
+    await testCleanup();
+    const browser = await chromium.launch({headless:false,timeout:45000});
+    const attempts = [];
+    try {
+        const machine = {
+            revision:call(root,'git','rev-parse','HEAD'),platform,
+            os:process.platform==='darwin' ? call(root,'sw_vers','-productVersion') :
+                fs.readFileSync('/etc/os-release','utf8').match(/^PRETTY_NAME=(.*)$/m)[1].replaceAll('"',''),
+            engine:call(root,'git','-C','.upstream','rev-parse','HEAD'),
+            calculator:digest(path.join(root,'.upstream/target/release/posim')),
+            python:call(root,'python3','-V'),rust:call(root,'rustc','-V'),
+            lab:call(root,'python3','-m','jupyterlab','--version'),
+            browser:browser.version(),playwright:require('playwright-core/package.json').version,
+            ffmpeg:call(root,'ffmpeg','-version').split('\n')[0],node:process.version
+        };
+        console.log(machine);
+        for (const subject of subjects) {
+            const project = subject+'/'+language;
+            const label = subject+'-'+language;
+            // Repeat only an incomplete browser observation. A content,
+            // kernel, numerical or model mismatch must fail immediately.
+            for (let attempt=1; attempt<=3; attempt++) {
+                const local = prepare(root,project);
+                const file = path.join(local.dir,'lesson.ipynb');
+                const entry = {project,attempt,start:new Date().toISOString()};
+                attempts.push(entry);
+                try {
+                    const model = call(local.dir,local.bin,'media');
+                    assert.match(model,/96 frames, 16767 sites per frame/);
+                    assert.match(model,/minima across 96 frames/);
+                    const first = await run(browser,project,machine,null,local);
+                    await run(browser,project,machine,first,local);
+                    assert.equal(digest(file),first.saved);
+                    assert.equal(first.practice.shiftEnter,first.codeCells);
+                    assert.equal(first.practice.restartAndRunAll,first.codeCells);
+                    first.model = model;
+                    first.executable = digest(local.bin);
+                    for (const item of first.media) {
+                        const folder = item.encoded ? 'videos' :
+                            ['comparison.png','profiles.png'].includes(item.name) ? 'graphs':'figures';
+                        const asset = path.join(local.dir,folder,item.name);
+                        assert.equal(digest(asset),item.sha256);
+                        item.rgb = decode(asset,item.encoded || 1);
+                    }
+                    fs.copyFileSync(file,path.join(evidence,label+'-saved.ipynb'));
+                    fs.writeFileSync(path.join(evidence,label+'.json'),JSON.stringify(first,null,2)+'\n');
+                    entry.result='passed';
+                    break;
+                } catch(error) {
+                    const incomplete = String(error).match(/Incomplete playback (\{.*\})/);
+                    entry.result = incomplete ? 'incomplete playback':'failed';
+                    if (!incomplete || attempt===3) throw error;
+                    entry.playback = JSON.parse(incomplete[1]);
+                    console.warn('Repeating',project,'after',entry.playback.times.length,'reported times');
+                } finally {
+                    entry.end=new Date().toISOString();
+                    fs.writeFileSync(path.join(evidence,language+'-attempts.json'),JSON.stringify(attempts,null,2)+'\n');
+                }
+            }
+        }
+    } finally {
+        await browser.close();
+    }
+}
+
+module.exports = {testEditions};

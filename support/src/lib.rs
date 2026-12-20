@@ -79,14 +79,102 @@ fn inventory(root: &Path) -> String {
         .collect()
 }
 
+// The C3 and WolframScript publications contain the same notebook and
+// posim script, but have their own tables, image files and registers.
+// Never replace them with Rust's files. The shared reader runs the native
+// calculator and compares the answers against the lesson's equations.
+fn check_publication(root: &Path, study: &Study, live: bool) {
+    let expected = [
+        "calculations/experiment.csv",
+        "calculations/field.csv",
+        "calculations/graph.csv",
+        "calculations/profiles.csv",
+        "calculations/scalars.csv",
+        "claims/README.md",
+        "figures/balance.png",
+        "figures/field.png",
+        "figures/geometry.png",
+        "graphs/comparison.png",
+        "graphs/profiles.png",
+        "hypotheses/README.md",
+        "lesson.ipynb",
+        "lesson.posim",
+        "verification/comparisons.csv",
+        "verification/transcript.txt",
+        "videos/profiles.webm",
+        "videos/wave.webm",
+    ];
+    let register = fs::read_to_string(root.join("verification/SHA256SUMS")).unwrap();
+    let mut lines = register.lines().collect::<Vec<_>>();
+    assert_eq!(lines.len(), expected.len());
+    for file in expected {
+        let mut bytes = fs::read(root.join(file)).unwrap();
+        if file == "lesson.ipynb" {
+            bytes = notebook::canonical_saved(&bytes).into_bytes();
+        }
+        let entry = format!("{:x}  {file}", Sha256::digest(bytes));
+        let i = lines
+            .iter()
+            .position(|s| *s == entry)
+            .unwrap_or_else(|| panic!("publication mismatch in {file}"));
+        lines.swap_remove(i);
+    }
+    let compare = |name: &str, reference: &str| {
+        let bytes = fs::read(root.join(name)).unwrap();
+        if name == "verification/comparisons.csv" {
+            // The publishers use different numerical formats and headers.
+            // Compare both numerical columns with the Rust computation.
+            let text = String::from_utf8(bytes).unwrap();
+            let rows = text.lines().skip(1).collect::<Vec<_>>();
+            assert_eq!(rows.len(), study.results.len());
+            for (row, (quantity, value)) in rows.iter().zip(&study.results) {
+                let columns = row.split(',').collect::<Vec<_>>();
+                assert_eq!(columns.len(), 4);
+                assert_eq!(columns[0].trim_matches('"'), *quantity);
+                for raw in &columns[1..3] {
+                    let number = raw.parse::<f64>().unwrap();
+                    assert!(
+                        (number - value).abs() <= 1e-15 + 1e-10 * value.abs(),
+                        "{quantity}"
+                    );
+                }
+            }
+        } else {
+            let text = if name == "lesson.ipynb" {
+                notebook::canonical_saved(&bytes)
+            } else {
+                String::from_utf8(bytes).unwrap()
+            };
+            assert!(text == reference, "mismatch in {name}");
+        }
+    };
+    notebook::verify(
+        root,
+        study,
+        include_str!("../start.md"),
+        false,
+        live,
+        &compare,
+    );
+    println!(
+        "PASS  {} numerical comparisons and project file checks",
+        study.results.len()
+    );
+}
+
 /// Each lesson defines the parameters and equations for its second movie.
 pub fn run_with_profiles(study: Study, profiles: Profiles) {
     let root = std::env::current_dir().unwrap();
+    let action = std::env::args().nth(1).unwrap_or_else(|| "check".into());
+    let published = matches!(
+        root.file_name().and_then(|s| s.to_str()),
+        Some("c3" | "wolframscript")
+    ) && root.join("lesson.ipynb").is_file()
+        && root.join("lesson.posim").is_file();
     assert!(
-        root.join("chapter.md").exists(),
+        root.join("chapter.md").is_file() || published,
         "run in the individual study folder"
     );
-    let action = std::env::args().nth(1).unwrap_or_else(|| "check".into());
     if action == "lab" {
         notebook::lab(&root);
         return;
@@ -94,6 +182,14 @@ pub fn run_with_profiles(study: Study, profiles: Profiles) {
     if action == "media" {
         draw::audit::verify(&study.graph, &study.map);
         profiles.verify();
+        return;
+    }
+    if published {
+        assert!(
+            matches!(action.as_str(), "check" | "execute"),
+            "use check, execute, media or lab in a published edition"
+        );
+        check_publication(&root, &study, action == "execute");
         return;
     }
     assert!(

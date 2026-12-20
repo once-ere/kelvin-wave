@@ -9,6 +9,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [macos-15, ubuntu-24.04, ubuntu-26.04]
+        edition: [rust, c3, wolframscript]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 50
     defaults:
@@ -16,6 +17,7 @@ jobs:
         shell: bash
     env:
       RUSTUP_TOOLCHAIN: stable
+      EDITION: ${{ matrix.edition }}
       PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: '120000'
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -55,31 +57,33 @@ jobs:
           node -v
           npm ci --prefix ports/browser --ignore-scripts --no-audit --no-fund
           ports/browser/node_modules/.bin/playwright-core install chromium
-      - name: Build native programs and verify all 42 published visuals
+      - name: Build native calculator and check this edition's six lessons and 42 visuals
         run: |
           . .venv/bin/activate
           bash ports/engine.sh
-          bash ports/verify.sh
+          bash ports/verify.sh "$EDITION"
           file .upstream/target/release/posim
           for lesson in 0[1-6]-*; do file "$lesson/rust/target/release/${lesson#*-}"; done
           git diff --exit-code --stat
-      - name: Run, save, scroll, play and shut down in Chromium
+      - name: Execute, play both movies, reopen, run individual cells and restart in Chromium
         run: |
           . .venv/bin/activate
           if [[ "$RUNNER_OS" == macOS ]]; then
             # Keep the temporary Mac's graphical session awake during playback.
-            caffeinate -di node ports/browser/lessons.cjs
+            caffeinate -di node ports/browser/windows-projects.cjs . --native "$EDITION"
           else
-            xvfb-run -a -s "-screen 0 1920x1200x24" node ports/browser/lessons.cjs
+            xvfb-run -a -s "-screen 0 1920x1200x24" node ports/browser/windows-projects.cjs . --native "$EDITION"
           fi
           git diff --exit-code --stat
       - name: Retain only browser measurements and notebook views
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: lessons-${{ matrix.os }}
+          name: lessons-${{ matrix.os }}-${{ matrix.edition }}
           path: |
-            support/target/browser-evidence/*.json
-            support/target/browser-evidence/*.png
+            support/target/native-browser/*.json
+            support/target/native-browser/*.png
+            support/target/native-browser/*-saved.ipynb
+            support/target/native-browser/*-practice.ipynb
           if-no-files-found: warn
           retention-days: 14

@@ -412,7 +412,7 @@ async function main() {
         clearTimeout(quit);
     }
 }
-module.exports = {waitFor, checkSave, inspectMedia};
+module.exports = {waitFor, checkSave, inspectMedia, stopFailedServer, testCleanup};
 if (require.main === module) main().then(() => {
     // Success already requires the server, kernel and browser to exit.
     // If the event loop still has active work, report it explicitly.
