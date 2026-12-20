@@ -3,10 +3,10 @@ on:
   workflow_dispatch:
     inputs:
       suite:
-        description: Run all 18 notebooks or compare the Gemini calculators with Notebook 01
+        description: Run 18 notebooks, compare the calculators or rehearse the guest installer
         type: choice
         default: lessons
-        options: [lessons, calculators]
+        options: [lessons, calculators, guest-script]
 permissions:
   contents: read
 
@@ -81,7 +81,27 @@ jobs:
           # /usr/bin/git and clang are macOS launchers, not a working compiler.
           echo 'PASS no selected Xcode or Command Line Tools'
           BASH
+      - name: Rehearse the guest script on a previously provisioned Mac
+        if: inputs.suite == 'guest-script'
+        run: |
+          /bin/bash "$RUNNER_TEMP/standard-shell" -s -- "$GITHUB_SHA" "$RUNNER_ENVIRONMENT" "$GITHUB_REPOSITORY" "$GITHUB_ACTIONS" <<'BASH'
+          export GITHUB_SHA="$1" RUNNER_ENVIRONMENT="$2" GITHUB_REPOSITORY="$3" GITHUB_ACTIONS="$4"
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/once-ere/kelvin-wave/$1/ports/m5-mac/install.sh" -o "$TMPDIR/install.sh"
+          /bin/bash "$TMPDIR/install.sh" --rehearsal
+          BASH
+      - name: Keep only the selected evidence from a successful rehearsal
+        if: success() && inputs.suite == 'guest-script'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: guest-script-reinstallation
+          path: |
+            /Users/runner/Kelvin-Verification/attempt.*/evidence.zip
+            /Users/runner/Kelvin-Verification/attempt.*/archive.sha256
+            ${{ runner.temp }}/before.txt
+          if-no-files-found: error
+          retention-days: 14
       - name: Download the Apple command line tools and install Homebrew
+        if: inputs.suite != 'guest-script'
         timeout-minutes: 18
         run: |
           /bin/bash "$RUNNER_TEMP/standard-shell" -s <<'BASH'
@@ -105,6 +125,7 @@ jobs:
           ffmpeg -version | sed -n '1p'
           BASH
       - name: Install Rust, clone main, install JupyterLab and run the selected tests
+        if: inputs.suite != 'guest-script'
         env:
           SUITE: ${{ inputs.suite }}
         run: |
@@ -114,7 +135,7 @@ jobs:
           /bin/bash "$TMPDIR/lessons.sh" "$1" "$2"
           BASH
       - name: Run the 18 notebooks with JupyterLab menus and players
-        if: inputs.suite != 'calculators'
+        if: inputs.suite == 'lessons'
         run: |
           mkdir -p "$HOME/kelvin-wave/support/target/native-browser"
           cp "$RUNNER_TEMP/before.txt" "$HOME/kelvin-wave/support/target/native-browser/initial.txt"
@@ -123,7 +144,7 @@ jobs:
           /bin/bash "$HOME/kelvin-wave/ports/clean-install/inspect.sh"
           BASH
       - name: Preserve measurements and browser views
-        if: always() && inputs.suite != 'calculators'
+        if: always() && inputs.suite == 'lessons'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: lessons-macos-15
