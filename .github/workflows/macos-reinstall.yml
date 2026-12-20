@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       suite:
-        description: Run all six lessons or compare the Gemini calculators with Notebook 01
+        description: Run all 18 notebooks or compare the Gemini calculators with Notebook 01
         type: choice
         default: lessons
         options: [lessons, calculators]
@@ -113,9 +113,11 @@ jobs:
           curl -fsSL --retry 3 "https://raw.githubusercontent.com/once-ere/kelvin-wave/$1/ports/clean-install/student.sh" -o "$TMPDIR/lessons.sh"
           /bin/bash "$TMPDIR/lessons.sh" "$1" "$2"
           BASH
-      - name: Use the guide's Cargo commands, JupyterLab menus and players
+      - name: Run the 18 notebooks with JupyterLab menus and players
         if: inputs.suite != 'calculators'
         run: |
+          mkdir -p "$HOME/kelvin-wave/support/target/native-browser"
+          cp "$RUNNER_TEMP/before.txt" "$HOME/kelvin-wave/support/target/native-browser/initial.txt"
           /bin/bash "$RUNNER_TEMP/standard-shell" -s <<'BASH'
           eval "$(/opt/homebrew/bin/brew shellenv)"
           /bin/bash "$HOME/kelvin-wave/ports/clean-install/inspect.sh"
@@ -126,8 +128,11 @@ jobs:
         with:
           name: lessons-macos-15
           path: |
-            /Users/runner/kelvin-wave/support/target/browser-evidence/*.json
-            /Users/runner/kelvin-wave/support/target/browser-evidence/*.png
+            /Users/runner/kelvin-wave/support/target/native-browser/initial.txt
+            /Users/runner/kelvin-wave/support/target/native-browser/*.json
+            /Users/runner/kelvin-wave/support/target/native-browser/*.png
+            /Users/runner/kelvin-wave/support/target/native-browser/*-saved.ipynb
+            /Users/runner/kelvin-wave/support/target/native-browser/*-practice.ipynb
           retention-days: 14
       - name: Collect the initial Mac inventory and calculator reports
         if: always() && inputs.suite == 'calculators'

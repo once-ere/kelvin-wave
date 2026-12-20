@@ -26,7 +26,17 @@ function prepare(root, project) {
         filter:file=>!['build','target','.ipynb_checkpoints'].includes(path.basename(file))
     });
     const study = project.split('/')[0];
-    return {dir, bin:path.join(root,study,'rust/target/release',study.slice(3))};
+    // Follow the exact row in step 6. Link only the compiled reader into
+    // this disposable copy. Each lesson keeps its own Jupyter files.
+    const guide = fs.readFileSync(path.join(root,'ports/README.md'),'utf8');
+    const rows = guide.split('\n').filter(line=>line.includes('`cd "$HOME/kelvin-wave/'+project+'"`'));
+    assert.equal(rows.length,1,'Missing or duplicate launch row for '+project);
+    const relative = rows[0].match(/`reader=([^`]+)`/)[1];
+    assert.equal(relative,'../rust/target/release/'+study.slice(3));
+    const bin = path.resolve(dir,relative);
+    fs.mkdirSync(path.dirname(bin),{recursive:true});
+    fs.symlinkSync(path.join(root,study,'rust/target/release',study.slice(3)),bin);
+    return {dir,bin,relative};
 }
 
 async function testEditions(root, evidence, subjects, language, run) {
@@ -62,10 +72,17 @@ async function testEditions(root, evidence, subjects, language, run) {
                 const entry = {project,attempt,start:new Date().toISOString()};
                 attempts.push(entry);
                 try {
+                    const initial = call(local.dir,local.bin,'check');
+                    const first = await run(browser,project,machine,null,local);
+                    // The desktop guide calls check (in run), execute and
+                    // media on the saved copy before the second launch.
+                    const fresh = call(local.dir,local.bin,'execute');
+                    assert.ok(fresh.includes(first.replies+' posim outputs match the freshly executed notebook'));
+                    assert.equal(digest(file),first.saved);
                     const model = call(local.dir,local.bin,'media');
                     assert.match(model,/96 frames, 16767 sites per frame/);
                     assert.match(model,/minima across 96 frames/);
-                    const first = await run(browser,project,machine,null,local);
+                    first.guide = {reader:local.relative,initial,fresh};
                     await run(browser,project,machine,first,local);
                     assert.equal(digest(file),first.saved);
                     assert.equal(first.practice.shiftEnter,first.codeCells);

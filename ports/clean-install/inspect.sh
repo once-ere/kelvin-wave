@@ -29,13 +29,20 @@ tar -xf "$tools/$archive" -C "$tools" --strip-components=1
 export PATH="$tools/bin:$PATH"
 node --version
 npm ci --prefix ports/browser --ignore-scripts --no-audit --no-fund
-export KELVIN_GUIDE_TEST=1 PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT=120000
+export PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT=120000
 pw=ports/browser/node_modules/.bin/playwright-core
 if [[ "$(uname)" == Darwin ]]; then
   "$pw" install chromium
-  caffeinate -di node ports/browser/lessons.cjs
+  display=(caffeinate -di)
 else
   "$pw" install --with-deps chromium
-  xvfb-run -a -s "-screen 0 1920x1200x24" node ports/browser/lessons.cjs
+  display=(xvfb-run -a -s "-screen 0 1920x1200x24")
 fi
+# Use one installation and one display at a time. Keep the evidence for
+# the other editions even if an earlier edition fails, and fail the job.
+result=0
+for edition in rust c3 wolframscript; do
+  "${display[@]}" node ports/browser/windows-projects.cjs . --native "$edition" || result=1
+done
 git diff --exit-code --stat
+exit "$result"

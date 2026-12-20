@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       suite:
-        description: Run all six lessons or compare the Gemini calculators with Notebook 01
+        description: Run all 18 notebooks or compare the Gemini calculators with Notebook 01
         type: choice
         default: lessons
         options: [lessons, calculators]
@@ -24,12 +24,18 @@ jobs:
       - name: Boot a verified Ubuntu Minimal disk on the host
         run: bash ports/clean-install/boot-ubuntu.sh "${{ matrix.release }}"
       - name: Prove the initial state and install the guide's Ubuntu packages
-        run: ssh -F "$VM_WORK/ssh.conf" guest bash -s -- "${{ matrix.release }}" < ports/clean-install/ubuntu.sh
+        run: |
+          set -o pipefail
+          mkdir -p evidence
+          ssh -F "$VM_WORK/ssh.conf" guest bash -s -- "${{ matrix.release }}" < ports/clean-install/ubuntu.sh |
+            tee "$VM_WORK/install.log"
+          sed -n '1,/^PASS empty development environment$/p' "$VM_WORK/install.log" > evidence/initial.txt
+          grep -qx 'PASS empty development environment' evidence/initial.txt
       - name: Install Rust, clone main, install JupyterLab and run the selected tests in the guest
         env:
           SUITE: ${{ inputs.suite }}
         run: ssh -F "$VM_WORK/ssh.conf" guest bash -s -- "$GITHUB_SHA" "$SUITE" < ports/clean-install/student.sh
-      - name: Use the guide's Cargo commands, JupyterLab menus and players
+      - name: Run the 18 notebooks with JupyterLab menus and players
         if: inputs.suite != 'calculators'
         run: ssh -F "$VM_WORK/ssh.conf" guest bash -s < ports/clean-install/inspect.sh
       - name: Copy package lists and test reports out of the guest
@@ -41,12 +47,14 @@ jobs:
           ssh -F "$VM_WORK/ssh.conf" guest 'test -f before.tsv' || exit 0
           scp -F "$VM_WORK/ssh.conf" guest:before.tsv evidence/
           scp -F "$VM_WORK/ssh.conf" guest:after.tsv evidence/
+          ssh -F "$VM_WORK/ssh.conf" guest 'dpkg-query -W' > evidence/final.tsv
           if [[ "$SUITE" == calculators ]]; then
             scp -F "$VM_WORK/ssh.conf" 'guest:kelvin-wave/support/target/calculator-evidence/*' evidence/
             exit 0
           fi
-          scp -F "$VM_WORK/ssh.conf" 'guest:kelvin-wave/support/target/browser-evidence/*.png' evidence/
-          scp -F "$VM_WORK/ssh.conf" 'guest:kelvin-wave/support/target/browser-evidence/*.json' evidence/
+          for pattern in '*.json' '*.png' '*-saved.ipynb' '*-practice.ipynb'; do
+            scp -F "$VM_WORK/ssh.conf" "guest:kelvin-wave/support/target/native-browser/$pattern" evidence/
+          done
       - name: Preserve evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

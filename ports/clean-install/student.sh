@@ -36,6 +36,13 @@ bash ports/engine.sh
 if [[ "$suite" == calculators ]]; then
   bash gemini/check-install.sh
 else
-  bash ports/verify.sh
+  # Step 5 builds the six readers and checks each publication in its own
+  # directory. Run all three commands on this one installation.
+  bash ports/verify.sh rust
+  bash ports/verify.sh c3
+  bash ports/verify.sh wolframscript
+  git rev-parse HEAD
+  git -C .upstream rev-parse HEAD
+  python3 -m jupyterlab --version
 fi
 git diff --exit-code --stat
