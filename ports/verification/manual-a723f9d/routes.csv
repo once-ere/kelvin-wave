@@ -1,0 +1,49 @@
+first_page,last_page,route,file,lines,registration_page,reopen_page,execution
+2,7,Windows 11,01-shallow-water/rust/lesson.ipynb,53,4,7,Windows desktop
+8,13,Apple silicon macOS,01-shallow-water/rust/lesson.ipynb,61,10,13,Unix
+14,19,Ubuntu Linux,01-shallow-water/rust/lesson.ipynb,61,16,19,Unix
+20,25,Windows 11,02-baroclinic-ocean/rust/lesson.ipynb,53,22,25,Windows desktop
+26,31,Apple silicon macOS,02-baroclinic-ocean/rust/lesson.ipynb,61,28,31,Unix
+32,37,Ubuntu Linux,02-baroclinic-ocean/rust/lesson.ipynb,61,34,37,Unix
+38,43,Windows 11,03-rotating-channel/rust/lesson.ipynb,53,40,43,Windows desktop
+44,49,Apple silicon macOS,03-rotating-channel/rust/lesson.ipynb,61,46,49,Unix
+50,55,Ubuntu Linux,03-rotating-channel/rust/lesson.ipynb,61,52,55,Unix
+56,61,Windows 11,04-equatorial-topology/rust/lesson.ipynb,53,58,61,Windows desktop
+62,67,Apple silicon macOS,04-equatorial-topology/rust/lesson.ipynb,61,64,67,Unix
+68,73,Ubuntu Linux,04-equatorial-topology/rust/lesson.ipynb,61,70,73,Unix
+74,79,Windows 11,05-warming-climate/rust/lesson.ipynb,53,76,79,Windows desktop
+80,85,Apple silicon macOS,05-warming-climate/rust/lesson.ipynb,61,82,85,Unix
+86,91,Ubuntu Linux,05-warming-climate/rust/lesson.ipynb,61,88,91,Unix
+92,97,Windows 11,06-fjords-lakes/rust/lesson.ipynb,53,94,97,Windows desktop
+98,103,Apple silicon macOS,06-fjords-lakes/rust/lesson.ipynb,61,100,103,Unix
+104,109,Ubuntu Linux,06-fjords-lakes/rust/lesson.ipynb,61,106,109,Unix
+110,120,Windows Sandbox,01-shallow-water/rust/lesson.ipynb,178,116,120,Sandbox
+121,131,Windows Sandbox,02-baroclinic-ocean/rust/lesson.ipynb,178,127,131,Sandbox
+132,142,Windows Sandbox,03-rotating-channel/rust/lesson.ipynb,178,138,142,Sandbox
+143,153,Windows Sandbox,04-equatorial-topology/rust/lesson.ipynb,178,149,153,Sandbox
+154,164,Windows Sandbox,05-warming-climate/rust/lesson.ipynb,178,160,164,Sandbox
+165,175,Windows Sandbox,06-fjords-lakes/rust/lesson.ipynb,178,171,175,Sandbox
+177,183,Windows 11 / C3,01-shallow-water/c3/build/lesson.ipynb,64,179,183,Windows desktop
+184,190,Windows 11 / WolframScript,01-shallow-water/wolframscript/build/lesson.ipynb,61,186,190,Windows desktop
+191,197,Windows 11 / C3,02-baroclinic-ocean/c3/build/lesson.ipynb,64,193,197,Windows desktop
+198,204,Windows 11 / WolframScript,02-baroclinic-ocean/wolframscript/build/lesson.ipynb,61,200,204,Windows desktop
+205,211,Windows 11 / C3,03-rotating-channel/c3/build/lesson.ipynb,64,207,211,Windows desktop
+212,218,Windows 11 / WolframScript,03-rotating-channel/wolframscript/build/lesson.ipynb,61,214,218,Windows desktop
+219,225,Windows 11 / C3,04-equatorial-topology/c3/build/lesson.ipynb,64,221,225,Windows desktop
+226,232,Windows 11 / WolframScript,04-equatorial-topology/wolframscript/build/lesson.ipynb,61,228,232,Windows desktop
+233,239,Windows 11 / C3,05-warming-climate/c3/build/lesson.ipynb,64,235,239,Windows desktop
+240,246,Windows 11 / WolframScript,05-warming-climate/wolframscript/build/lesson.ipynb,61,242,246,Windows desktop
+247,253,Windows 11 / C3,06-fjords-lakes/c3/build/lesson.ipynb,64,249,253,Windows desktop
+254,260,Windows 11 / WolframScript,06-fjords-lakes/wolframscript/build/lesson.ipynb,61,256,260,Windows desktop
+262,274,Sandbox / C3 with CMake,01-shallow-water/c3/build/lesson.ipynb,214,268,274,Sandbox
+275,287,Sandbox / Wolfram publication,01-shallow-water/wolframscript/build/lesson.ipynb,209,281,287,Sandbox
+288,300,Sandbox / C3 with CMake,02-baroclinic-ocean/c3/build/lesson.ipynb,214,294,300,Sandbox
+301,313,Sandbox / Wolfram publication,02-baroclinic-ocean/wolframscript/build/lesson.ipynb,209,307,313,Sandbox
+314,326,Sandbox / C3 with CMake,03-rotating-channel/c3/build/lesson.ipynb,214,320,326,Sandbox
+327,339,Sandbox / Wolfram publication,03-rotating-channel/wolframscript/build/lesson.ipynb,209,333,339,Sandbox
+340,352,Sandbox / C3 with CMake,04-equatorial-topology/c3/build/lesson.ipynb,214,346,352,Sandbox
+353,365,Sandbox / Wolfram publication,04-equatorial-topology/wolframscript/build/lesson.ipynb,209,359,365,Sandbox
+366,378,Sandbox / C3 with CMake,05-warming-climate/c3/build/lesson.ipynb,214,372,378,Sandbox
+379,391,Sandbox / Wolfram publication,05-warming-climate/wolframscript/build/lesson.ipynb,209,385,391,Sandbox
+392,404,Sandbox / C3 with CMake,06-fjords-lakes/c3/build/lesson.ipynb,214,398,404,Sandbox
+405,417,Sandbox / Wolfram publication,06-fjords-lakes/wolframscript/build/lesson.ipynb,209,411,417,Sandbox

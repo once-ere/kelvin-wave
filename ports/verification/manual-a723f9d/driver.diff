@@ -1,0 +1,88 @@
+--- ports/browser/windows-projects.cjs
++++ tmp/manual-posim/ui.cjs
+@@ -25,3 +25,3 @@
+-const {chromium} = require('playwright-core');
+-const {waitFor, checkSave, inspectMedia} = require('./lessons.cjs');
+-const {serverReady} = require('./readiness.cjs');
++const {chromium} = require('../../ports/browser/node_modules/playwright-core');
++const {waitFor, checkSave, inspectMedia} = require('../../ports/browser/lessons.cjs');
++const {serverReady} = require('../../ports/browser/readiness.cjs');
+@@ -39 +39 @@
+-    (manual && sandbox && process.argv[4]?.endsWith('/rust'));
++    (manual && process.argv[4]?.endsWith('/rust'));
+@@ -84,50 +84,2 @@
+-    const c3=project.endsWith('/c3');
+-    const folder='Kelvin'+(originals?'':c3?'C':'W')+project.slice(0,2);
+-    assert.equal(root.toLowerCase(),path.join(process.env.USERPROFILE,folder).toLowerCase());
+-    if(originals) {
+-        // The first launch uses the student's PowerShell session. After
+-        // shutdown the last PDF page has to work in a new PowerShell.
+-        assert.ok(currentShell || reopen, 'Start the Rust test with current-shell.ps1');
+-        if(!reopen) return [];
+-        const lines=["$ErrorActionPreference = 'Stop'", ...sandboxPaths,
+-            'Set-Location "$HOME\\'+folder+'"',
+-            '$env:Path = "$PWD\\.venv\\Scripts;$env:Path"',
+-            'Set-Location '+project, 'cargo run --release --locked -- lab',
+-            "if ($LASTEXITCODE) { throw 'Launcher failed' }"];
+-        const file=path.join(config,'lesson.ps1');
+-        fs.writeFileSync(file,lines.join('\r\n')+'\r\n');
+-        return ['-NoProfile','-NonInteractive','-ExecutionPolicy','RemoteSigned','-File',file];
+-    }
+-    const tool=c3||published?'$cm':'$ws';
+-    const setup=tool+" = '"+programs[c3||published?'c3':'wolframscript']+"'";
+-    const transferred=a=>'& $cm "-DPROJECT=$project" -DACTION='+a+' -P .\\support\\windows\\Published.cmake';
+-    const action=a=>c3 ? "& $cm '-DRUN="+a+"' -P \"$project\\CMakeLists.txt\"" :
+-        '& $ws -script "$project\\main.wls" '+a;
+-    const lines=[
+-        "$ErrorActionPreference = 'Stop'",
+-        ...(sandbox && reopen ? sandboxPaths : []),
+-        'Set-Location "$HOME\\'+folder+'"',
+-        '$env:Path = "$PWD\\.venv\\Scripts;$env:Path"',
+-        setup,
+-        "$project = '"+(published?'':'.\\')+project+"'",
+-    ];
+-    if(!c3 && !reopen && !published) lines.push("$cm = '"+programs.c3+"'");
+-    lines.push(published?transferred('lab'):action('lab'),"if ($LASTEXITCODE) { throw 'Launcher failed' }");
+-    // After File > Shut Down the prompt returns in the same window. Verify
+-    // the copy just saved there, then open a second PowerShell for step 19.
+-    if(!reopen && published) lines.push(transferred('check'),"if ($LASTEXITCODE) { throw 'Publication check failed' }");
+-    if(!reopen && !published) lines.push(
+-        "$check = '.\\support\\verification\\c3-wolfram\\Verify.cmake'",
+-        '& $cm "-DPROJECT='+project+'" -P $check',
+-        "if ($LASTEXITCODE) { throw 'Saved lesson check failed' }",
+-        action('media-built'),
+-        "if ($LASTEXITCODE) { throw 'Media check failed' }"
+-    );
+-    if(sandbox && !reopen) lines.push(
+-        'git rev-parse HEAD',
+-        'git -C .upstream rev-parse HEAD',
+-        'Get-Content "$project\\build\\verification\\comparisons.csv"'
+-    );
+-    const file=path.join(config,'lesson.ps1');
+-    fs.writeFileSync(file,lines.join('\r\n')+'\r\n');
+-    return ['-NoProfile','-NonInteractive',...(sandbox?['-ExecutionPolicy','RemoteSigned']:[]),'-File',file];
++    const file=path.join(__dirname,(reopen?'reopen-':'open-')+path.basename(root).slice(4)+'.ps1');
++    return ['-NoProfile','-NonInteractive','-File',file];
+@@ -269 +221 @@
+-    if(originals) env.PATH=path.join(root,'.venv','Scripts')+path.delimiter+process.env.PATH;
++    if(!manual && originals) env.PATH=path.join(root,'.venv','Scripts')+path.delimiter+process.env.PATH;
+@@ -401 +353 @@
+-        if(practice || (desktopReopen && previous)) previous.practice=await practiceCells(page,address,dir,original,menu,save,progress,
++        if(previous) previous.practice=await practiceCells(page,address,dir,original,menu,save,progress,
+@@ -412,0 +365,4 @@
++        }
++        if(previous) {
++            assert.ok(log.includes('PASS  posim (physical_object)'));
++            assert.ok(log.includes('kernels\\posim') && log.includes('kernels\\python3'));
+@@ -482 +438 @@
+-        if(native && stillRunning) await require('./lessons.cjs').stopFailedServer(child,closed);
++        if(native && stillRunning) await require('../../ports/browser/lessons.cjs').stopFailedServer(child,closed);
+@@ -489 +445 @@
+-        return require('./native.cjs').testEditions(root,evidence,selected,process.argv[4],run);
++        return require('../../ports/browser/native.cjs').testEditions(root,evidence,selected,process.argv[4],run);
+@@ -504 +460 @@
+-    const browser=await chromium.launch({channel:manual?'msedge':'chrome',headless:false,timeout:45000});
++    const browser=await chromium.launch({channel:manual?'msedge':'chrome',headless:true,timeout:45000});
+@@ -507 +463 @@
+-            playwright:require('playwright-core/package.json').version,
++            playwright:require('../../ports/browser/node_modules/playwright-core/package.json').version,

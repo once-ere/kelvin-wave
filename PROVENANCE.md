@@ -1,5 +1,49 @@
 # Provenance and reproduction
 
+## Testing the printed posim registration instructions
+
+**20 December 2026.** A kernel runs a notebook's calculation cells. Registration supplies the instructions that JupyterLab needs to start that kernel. A server supplies the browser page. Its list of available kernels, the active kernel and the name saved in a notebook are three distinct observations. I checked all three.
+
+**What changed.** Each of the 18 lessons now includes registration after building the calculator and again when reopening a saved copy. This applies to every operating system covered by that lesson. The [manual index](instructions.md) and the [page list](ports/verification/manual-a723f9d/routes.csv) identify the procedures. Manual revision `d59f6e73a656e40b7c9874efc986086df8cb62a0` contains the Markdown, LaTeX and PDF. All student notebooks remained unchanged in the original working folder.
+
+**GUIDE-50649092111-1. PASS.** All 5,406 printed lines in the 48 procedures matched the Markdown and LaTeX command blocks. I compared all command blocks, including repeated lines, filenames and configuration text, in order. Both registration steps and the instructions for switching kernels appear in every procedure. The first draft ran to 422 pages. Shortening repeated explanations restored the original 417 pages. The first line counter expected 294 Windows Rust lines. The extra four commands per procedure bring that count to 318. The updated checker requires each pair in its correct position. I rendered all pages, checked margins and inspected the layout. The [claims ledger](ports/verification/manual-a723f9d/claims.csv) records the tests. Independent review is pending.
+
+**Windows setup.** I used the local Intel Core Ultra 9 275HX computer with Windows 11 x64 build 26300. It already had developer tools. I created 18 new Git downloads in unused folders named KT20 followed by R, C or W and the two-digit lesson number. These letters identify Rust, C3 and WolframScript in the test records. The existing Kelvin folders were left alone. Each checkout used `a723f9d109bbec25ddbc973ad4d518159af30e7f`. The new manual and tests were developed against that input. Windows used [rustSolveIt](https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0/tree/266393f94aeae2f2bdc30c1062e0d3b69052a5ae) at `266393f94aeae2f2bdc30c1062e0d3b69052a5ae`.
+
+**GUIDE-50649092111-2. PASS.** All 18 Windows installations built posim and listed both required kernels. I ran 990 applicable PowerShell lines in the order printed, with the fresh folder names. Each of the 18 procedures omitted the two conditional installation commands for Python and FFmpeg after confirming their versions. I used separate processes for installation, calculator build, lesson build, launch and reopening. I restored the same folder and environment settings at each boundary. The [commands](ports/verification/manual-a723f9d/commands.json) include extra checks for error exits. The [stage record](ports/verification/manual-a723f9d/stages.csv) gives the actual start, end, deadline and outcome. Each process tree had a 325-second work limit within 360 seconds. The longest single invocation took 147.314 seconds. Repeated checks finished within their original deadlines.
+
+**Tools.** Git 2.51.2.windows.1, Python 3.14.5, JupyterLab 4.7.0, Rust and Cargo 1.100.1 with the Microsoft x64 target, CMake 4.1.2, C3 0.8.7, local licensed Wolfram 15.0.1, FFmpeg and ffprobe 8.1.1. The 25 Cargo tests passed. Each C3 lesson built through CMake. All six WolframScript publishers ran locally. The [Windows results](ports/verification/manual-a723f9d/windows.csv) include 177 numerical comparisons. A separate in-memory execution for each environment used the registered kernel without launcher settings.
+
+**Reproducing the registration.** After the printed build, run these commands from the folder containing `.venv` in ordinary Windows PowerShell. Expect **PASS**, then both **posim** and **python3** inside that folder. Repeat in a new window before reopening.
+
+~~~powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+~~~
+
+### Browser results and independent checks
+
+**GUIDE-50649092111-3. PASS.** All 18 Windows notebooks ran with posim and returned 366 matching replies across 60 cells. Node.js 24.13.0 and Playwright 1.66.1 operated the JupyterLab menus in Edge 159.0.4402.72 without a visible window. The [driver changes](ports/verification/manual-a723f9d/driver.diff) show how the test used the printed launch commands, checked the second kernel list and ran the keyboard exercise. The lesson server opened the Rust copy or the newly generated C3 or WolframScript copy. I cleared old results, ran every cell, saved, verified the active session, shut down and verified the saved file in a second server. The practice copy ran one cell at a time, then again after restarting the kernel. The [archive](ports/verification/manual-a723f9d/sessions.zip) contains 18 browser reports and 36 saved notebooks. I omitted a generic guest label from local Rust reports. All tests here ran on the Windows host.
+
+**First attempts that failed.** The [failure record](ports/verification/manual-a723f9d/failures.json) preserves three failures. C3 lesson 04 reopened with all 14 replies, but its log recorded a communication socket error during the restart exercise. Repeating the reopening and keyboard exercise separately passed, including a clean shutdown. The underlying cause is unresolved. In Rust and C3 lesson 06 the comparison videos both reached eight seconds with only 81 distinct frame times reported. The requirement was at least 90. Repeating both browser tests under lighter load passed without changing the requirement. These observations do not establish the cause of the earlier gaps.
+
+**Playback and file checks.** All 36 diagrams, 36 graphs and 18 maps matched their displayed pixels. The 36 videos finished in eight seconds each. The [accepted playbacks](ports/verification/manual-a723f9d/media.csv) contained 3,416 distinct frame times summed across the players. Edge reported nine dropped frames across four playbacks. A frame is one video picture. A missed browser notification is separate from a recorded drop. FFmpeg decoded every file independently, yielding 96 [frame fingerprints](ports/verification/manual-a723f9d/frames.csv) per movie. A SHA-256 fingerprint is a value computed from bytes. For a video, set `$file` to its full path and run this command in PowerShell.
+
+~~~powershell
+ffmpeg -nostdin -v error -xerror -threads 1 -filter_threads 1 -i "$file" -map 0:v:0 -pix_fmt rgb24 -fps_mode passthrough -threads 1 -f framehash -hash sha256 -
+~~~
+
+**GUIDE-50649092111-4. PASS.** Each native system ran all 18 notebooks with 366 matching replies using the installed kernel. The [two GitHub jobs](https://github.com/once-ere/kelvin-wave/actions/runs/50649092111) ran at revision `919b91b8380fa9d98028bc89e5f88f6354295ba2` on Apple silicon macOS 15.8.3 with Python 3.13.17 and Ubuntu 26.04.1 x86-64 with Python 3.14.4. Both used Rust 1.100.1 and JupyterLab 4.7.0. In fresh environments I used the pinned platform sources from `ports/engine.sh` and ran these commands twice.
+
+~~~bash
+.venv/bin/python3 support/register_posim.py
+.venv/bin/python3 -m jupyter kernelspec list
+~~~
+
+**Scope.** The [native results](ports/verification/manual-a723f9d/native.csv) came from the Jupyter execution library without a browser. The jobs took 84 and 88 seconds. To repeat from an authorized checkout with the GitHub command line installed, run `gh workflow run posim-registration.yml --ref main`. The Windows Sandbox procedures received line checks only. Fresh operating system installations and interactive Mac and Ubuntu browser sessions were **NOT RUN** in this test.
+
+**Read back the evidence.** From the repository root with Python 3.14.5, Pillow 12.2.0 and the PDF text extractor `pdftotext` available, run `python ports/verification/manual-a723f9d/check.py`. Expect three **PASS** lines. To reproduce the PDF from the root with MiKTeX, run `pdflatex -interaction=nonstopmode -halt-on-error instructions.tex` twice. The test used the additional output option `--output-directory=tmp/pdfs/manual-posim` for temporary files.
+
 ## Why JupyterLab offered only Python and No Kernel
 
 **Windows 11, 20 December 2026.** A notebook is a file containing text, pictures and blocks of code called cells. A kernel is the program that runs the cells. All 18 lessons use the same calculator, `posim`. Rust, C3 and WolframScript identify the programs that produced the lessons. Those names do not determine which kernel to choose.
