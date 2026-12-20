@@ -149,7 +149,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Compile, link and test this lesson
 
@@ -173,7 +182,7 @@ cargo run --release --locked -- lab
 
 #### 10. Wait for the lesson window
 
-Cargo starts a **server**, a program that sends the lesson to your browser. The lesson launcher gives this server the posim kernel and the path to your compiled calculator. Leave the command window running. A separate, ordinary JupyterLab session may offer only Python.
+Cargo starts a **server**, a program that sends the lesson to the browser. Leave the command window open. A server started with another Python installation may have a different kernel list.
 
 Wait for a local browser address to appear in the command window. If the browser does not open or displays a connection error, wait for startup to finish. Copy the complete address beginning `http://localhost:` or `http://127.0.0.1:` into Edge. Include the entire login token if shown. The token grants access to your session. Keep it private.
 
@@ -183,11 +192,11 @@ If a blank page or disabled Run menu persists, select the lesson tab, refresh th
 
 #### 11. Confirm the calculator
 
-Look at the notebook's upper right corner. If asked to select a kernel, choose **posim (physical_object)** and confirm. If **Python** is displayed, click that name and select **posim (physical_object)**. Wait for **Idle**, which means ready for input.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-If posim is missing, use **File > Shut Down** and confirm in this lesson's server. Wait for the prompt, then repeat the `lab` command from this lesson folder. If it remains missing, check for `jupyter/kernelspec/kernel.json` in `.upstream` and confirm that you started the project launcher.
+Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window.
 
-**If a previously saved copy selects Python**  Opening a notebook directly can show old answers even with the wrong kernel. If the earlier check says `select the posim kernel`, use the `lab` command here, change the kernel, run every cell, save and shut down. Then repeat both checks. Changing the kernel name alone cannot verify the answers.
+**Verify the change.** Old answers can remain visible under Python. Clear and rerun as described below. Save, shut down and repeat the checks. Reopen the saved lesson and verify the kernel name and answers again.
 
 #### 12. Replace the displayed answers with a new run
 
@@ -265,10 +274,14 @@ Expect **14 posim outputs match** and **PASS** for 6 comparisons from each of th
 
 Open a new PowerShell window under the same account. Run these commands one at a time. They select the tools and private packages you already installed, then open this lesson.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```powershell
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\Kelvin01"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 Set-Location 01-shallow-water/rust
 cargo run --release --locked -- lab
 ```
@@ -411,7 +424,16 @@ cargo build --release --locked -p posim
 cd ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```bash
+.venv/bin/python3 support/register_posim.py
+.venv/bin/python3 -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Compile, link and test this lesson
 
@@ -435,7 +457,7 @@ cargo run --release --locked -- lab
 
 #### 10. Wait for the lesson window
 
-Cargo starts a **server**, a program that sends the lesson to your browser. The lesson launcher gives this server the posim kernel and the path to your compiled calculator. Leave the command window running. A separate, ordinary JupyterLab session may offer only Python.
+Cargo starts a **server**, a program that sends the lesson to the browser. Leave the command window open. A server started with another Python installation may have a different kernel list.
 
 Wait for a local browser address to appear in the command window. If the browser does not open or displays a connection error, wait for startup to finish. Copy the complete address beginning `http://localhost:` or `http://127.0.0.1:` into Chrome. Include the entire login token if shown. The token grants access to your session. Keep it private.
 
@@ -445,11 +467,11 @@ If a blank page or disabled Run menu persists, select the lesson tab, refresh th
 
 #### 11. Confirm the calculator
 
-Look at the notebook's upper right corner. If asked to select a kernel, choose **posim (physical_object)** and confirm. If **Python** is displayed, click that name and select **posim (physical_object)**. Wait for **Idle**, which means ready for input.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-If posim is missing, use **File > Shut Down** and confirm in this lesson's server. Wait for the prompt, then repeat the `lab` command from this lesson folder. If it remains missing, check for `jupyter/kernelspec/kernel.json` in `.upstream` and confirm that you started the project launcher.
+Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window.
 
-**If a previously saved copy selects Python**  Opening a notebook directly can show old answers even with the wrong kernel. If the earlier check says `select the posim kernel`, use the `lab` command here, change the kernel, run every cell, save and shut down. Then repeat both checks. Changing the kernel name alone cannot verify the answers.
+**Verify the change.** Old answers can remain visible under Python. Clear and rerun as described below. Save, shut down and repeat the checks. Reopen the saved lesson and verify the kernel name and answers again.
 
 #### 12. Replace the displayed answers with a new run
 
@@ -527,12 +549,16 @@ Expect **14 posim outputs match** and **PASS** for 6 comparisons from each of th
 
 Open a new Terminal window under the same account. Run these commands one at a time. They select the tools and private packages you already installed, then open this lesson.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```bash
 eval "$(/opt/homebrew/bin/brew shellenv)"
 . "$HOME/.cargo/env"
 export RUSTUP_TOOLCHAIN=stable
 cd "$HOME/Kelvin01"
 . .venv/bin/activate
+.venv/bin/python3 support/register_posim.py
+.venv/bin/python3 -m jupyter kernelspec list
 cd 01-shallow-water/rust
 cargo run --release --locked -- lab
 ```
@@ -660,7 +686,16 @@ cargo build --release --locked -p posim
 cd ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```bash
+.venv/bin/python3 support/register_posim.py
+.venv/bin/python3 -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 8. Compile, link and test this lesson
 
@@ -684,7 +719,7 @@ cargo run --release --locked -- lab
 
 #### 9. Wait for the lesson window
 
-Cargo starts a **server**, a program that sends the lesson to your browser. The lesson launcher gives this server the posim kernel and the path to your compiled calculator. Leave the command window running. A separate, ordinary JupyterLab session may offer only Python.
+Cargo starts a **server**, a program that sends the lesson to the browser. Leave the command window open. A server started with another Python installation may have a different kernel list.
 
 Wait for a local browser address to appear in the command window. If the browser does not open or displays a connection error, wait for startup to finish. Copy the complete address beginning `http://localhost:` or `http://127.0.0.1:` into Firefox. Include the entire login token if shown. The token grants access to your session. Keep it private.
 
@@ -694,11 +729,11 @@ If a blank page or disabled Run menu persists, select the lesson tab, refresh th
 
 #### 10. Confirm the calculator
 
-Look at the notebook's upper right corner. If asked to select a kernel, choose **posim (physical_object)** and confirm. If **Python** is displayed, click that name and select **posim (physical_object)**. Wait for **Idle**, which means ready for input.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-If posim is missing, use **File > Shut Down** and confirm in this lesson's server. Wait for the prompt, then repeat the `lab` command from this lesson folder. If it remains missing, check for `jupyter/kernelspec/kernel.json` in `.upstream` and confirm that you started the project launcher.
+Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window.
 
-**If a previously saved copy selects Python**  Opening a notebook directly can show old answers even with the wrong kernel. If the earlier check says `select the posim kernel`, use the `lab` command here, change the kernel, run every cell, save and shut down. Then repeat both checks. Changing the kernel name alone cannot verify the answers.
+**Verify the change.** Old answers can remain visible under Python. Clear and rerun as described below. Save, shut down and repeat the checks. Reopen the saved lesson and verify the kernel name and answers again.
 
 #### 11. Replace the displayed answers with a new run
 
@@ -776,11 +811,15 @@ Expect **14 posim outputs match** and **PASS** for 6 comparisons from each of th
 
 Open a new Terminal window under the same account. Run these commands one at a time. They select the tools and private packages you already installed, then open this lesson.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```bash
 . "$HOME/.cargo/env"
 export RUSTUP_TOOLCHAIN=stable
 cd "$HOME/Kelvin01"
 . .venv/bin/activate
+.venv/bin/python3 support/register_posim.py
+.venv/bin/python3 -m jupyter kernelspec list
 cd 01-shallow-water/rust
 cargo run --release --locked -- lab
 ```
@@ -915,7 +954,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Compile, link and test this lesson
 
@@ -939,7 +987,7 @@ cargo run --release --locked -- lab
 
 #### 10. Wait for the lesson window
 
-Cargo starts a **server**, a program that sends the lesson to your browser. The lesson launcher gives this server the posim kernel and the path to your compiled calculator. Leave the command window running. A separate, ordinary JupyterLab session may offer only Python.
+Cargo starts a **server**, a program that sends the lesson to the browser. Leave the command window open. A server started with another Python installation may have a different kernel list.
 
 Wait for a local browser address to appear in the command window. If the browser does not open or displays a connection error, wait for startup to finish. Copy the complete address beginning `http://localhost:` or `http://127.0.0.1:` into Edge. Include the entire login token if shown. The token grants access to your session. Keep it private.
 
@@ -949,11 +997,11 @@ If a blank page or disabled Run menu persists, select the lesson tab, refresh th
 
 #### 11. Confirm the calculator
 
-Look at the notebook's upper right corner. If asked to select a kernel, choose **posim (physical_object)** and confirm. If **Python** is displayed, click that name and select **posim (physical_object)**. Wait for **Idle**, which means ready for input.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-If posim is missing, use **File > Shut Down** and confirm in this lesson's server. Wait for the prompt, then repeat the `lab` command from this lesson folder. If it remains missing, check for `jupyter/kernelspec/kernel.json` in `.upstream` and confirm that you started the project launcher.
+Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window.
 
-**If a previously saved copy selects Python**  Opening a notebook directly can show old answers even with the wrong kernel. If the earlier check says `select the posim kernel`, use the `lab` command here, change the kernel, run every cell, save and shut down. Then repeat both checks. Changing the kernel name alone cannot verify the answers.
+**Verify the change.** Old answers can remain visible under Python. Clear and rerun as described below. Save, shut down and repeat the checks. Reopen the saved lesson and verify the kernel name and answers again.
 
 #### 12. Replace the displayed answers with a new run
 
@@ -1031,10 +1079,14 @@ Expect **19 posim outputs match** and **PASS** for 9 comparisons from each of th
 
 Open a new PowerShell window under the same account. Run these commands one at a time. They select the tools and private packages you already installed, then open this lesson.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```powershell
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\Kelvin02"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 Set-Location 02-baroclinic-ocean/rust
 cargo run --release --locked -- lab
 ```
@@ -1177,7 +1229,16 @@ cargo build --release --locked -p posim
 cd ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```bash
+.venv/bin/python3 support/register_posim.py
+.venv/bin/python3 -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Compile, link and test this lesson
 
@@ -1201,7 +1262,7 @@ cargo run --release --locked -- lab
 
 #### 10. Wait for the lesson window
 
-Cargo starts a **server**, a program that sends the lesson to your browser. The lesson launcher gives this server the posim kernel and the path to your compiled calculator. Leave the command window running. A separate, ordinary JupyterLab session may offer only Python.
+Cargo starts a **server**, a program that sends the lesson to the browser. Leave the command window open. A server started with another Python installation may have a different kernel list.
 
 Wait for a local browser address to appear in the command window. If the browser does not open or displays a connection error, wait for startup to finish. Copy the complete address beginning `http://localhost:` or `http://127.0.0.1:` into Chrome. Include the entire login token if shown. The token grants access to your session. Keep it private.
 
@@ -1211,11 +1272,11 @@ If a blank page or disabled Run menu persists, select the lesson tab, refresh th
 
 #### 11. Confirm the calculator
 
-Look at the notebook's upper right corner. If asked to select a kernel, choose **posim (physical_object)** and confirm. If **Python** is displayed, click that name and select **posim (physical_object)**. Wait for **Idle**, which means ready for input.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-If posim is missing, use **File > Shut Down** and confirm in this lesson's server. Wait for the prompt, then repeat the `lab` command from this lesson folder. If it remains missing, check for `jupyter/kernelspec/kernel.json` in `.upstream` and confirm that you started the project launcher.
+Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window.
 
-**If a previously saved copy selects Python**  Opening a notebook directly can show old answers even with the wrong kernel. If the earlier check says `select the posim kernel`, use the `lab` command here, change the kernel, run every cell, save and shut down. Then repeat both checks. Changing the kernel name alone cannot verify the answers.
+**Verify the change.** Old answers can remain visible under Python. Clear and rerun as described below. Save, shut down and repeat the checks. Reopen the saved lesson and verify the kernel name and answers again.
 
 #### 12. Replace the displayed answers with a new run
 
@@ -1293,12 +1354,16 @@ Expect **19 posim outputs match** and **PASS** for 9 comparisons from each of th
 
 Open a new Terminal window under the same account. Run these commands one at a time. They select the tools and private packages you already installed, then open this lesson.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```bash
 eval "$(/opt/homebrew/bin/brew shellenv)"
 . "$HOME/.cargo/env"
 export RUSTUP_TOOLCHAIN=stable
 cd "$HOME/Kelvin02"
 . .venv/bin/activate
+.venv/bin/python3 support/register_posim.py
+.venv/bin/python3 -m jupyter kernelspec list
 cd 02-baroclinic-ocean/rust
 cargo run --release --locked -- lab
 ```
@@ -1426,7 +1491,16 @@ cargo build --release --locked -p posim
 cd ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```bash
+.venv/bin/python3 support/register_posim.py
+.venv/bin/python3 -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 8. Compile, link and test this lesson
 
@@ -1450,7 +1524,7 @@ cargo run --release --locked -- lab
 
 #### 9. Wait for the lesson window
 
-Cargo starts a **server**, a program that sends the lesson to your browser. The lesson launcher gives this server the posim kernel and the path to your compiled calculator. Leave the command window running. A separate, ordinary JupyterLab session may offer only Python.
+Cargo starts a **server**, a program that sends the lesson to the browser. Leave the command window open. A server started with another Python installation may have a different kernel list.
 
 Wait for a local browser address to appear in the command window. If the browser does not open or displays a connection error, wait for startup to finish. Copy the complete address beginning `http://localhost:` or `http://127.0.0.1:` into Firefox. Include the entire login token if shown. The token grants access to your session. Keep it private.
 
@@ -1460,11 +1534,11 @@ If a blank page or disabled Run menu persists, select the lesson tab, refresh th
 
 #### 10. Confirm the calculator
 
-Look at the notebook's upper right corner. If asked to select a kernel, choose **posim (physical_object)** and confirm. If **Python** is displayed, click that name and select **posim (physical_object)**. Wait for **Idle**, which means ready for input.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-If posim is missing, use **File > Shut Down** and confirm in this lesson's server. Wait for the prompt, then repeat the `lab` command from this lesson folder. If it remains missing, check for `jupyter/kernelspec/kernel.json` in `.upstream` and confirm that you started the project launcher.
+Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window.
 
-**If a previously saved copy selects Python**  Opening a notebook directly can show old answers even with the wrong kernel. If the earlier check says `select the posim kernel`, use the `lab` command here, change the kernel, run every cell, save and shut down. Then repeat both checks. Changing the kernel name alone cannot verify the answers.
+**Verify the change.** Old answers can remain visible under Python. Clear and rerun as described below. Save, shut down and repeat the checks. Reopen the saved lesson and verify the kernel name and answers again.
 
 #### 11. Replace the displayed answers with a new run
 
@@ -1542,11 +1616,15 @@ Expect **19 posim outputs match** and **PASS** for 9 comparisons from each of th
 
 Open a new Terminal window under the same account. Run these commands one at a time. They select the tools and private packages you already installed, then open this lesson.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```bash
 . "$HOME/.cargo/env"
 export RUSTUP_TOOLCHAIN=stable
 cd "$HOME/Kelvin02"
 . .venv/bin/activate
+.venv/bin/python3 support/register_posim.py
+.venv/bin/python3 -m jupyter kernelspec list
 cd 02-baroclinic-ocean/rust
 cargo run --release --locked -- lab
 ```
@@ -1681,7 +1759,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Compile, link and test this lesson
 
@@ -1705,7 +1792,7 @@ cargo run --release --locked -- lab
 
 #### 10. Wait for the lesson window
 
-Cargo starts a **server**, a program that sends the lesson to your browser. The lesson launcher gives this server the posim kernel and the path to your compiled calculator. Leave the command window running. A separate, ordinary JupyterLab session may offer only Python.
+Cargo starts a **server**, a program that sends the lesson to the browser. Leave the command window open. A server started with another Python installation may have a different kernel list.
 
 Wait for a local browser address to appear in the command window. If the browser does not open or displays a connection error, wait for startup to finish. Copy the complete address beginning `http://localhost:` or `http://127.0.0.1:` into Edge. Include the entire login token if shown. The token grants access to your session. Keep it private.
 
@@ -1715,11 +1802,11 @@ If a blank page or disabled Run menu persists, select the lesson tab, refresh th
 
 #### 11. Confirm the calculator
 
-Look at the notebook's upper right corner. If asked to select a kernel, choose **posim (physical_object)** and confirm. If **Python** is displayed, click that name and select **posim (physical_object)**. Wait for **Idle**, which means ready for input.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-If posim is missing, use **File > Shut Down** and confirm in this lesson's server. Wait for the prompt, then repeat the `lab` command from this lesson folder. If it remains missing, check for `jupyter/kernelspec/kernel.json` in `.upstream` and confirm that you started the project launcher.
+Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window.
 
-**If a previously saved copy selects Python**  Opening a notebook directly can show old answers even with the wrong kernel. If the earlier check says `select the posim kernel`, use the `lab` command here, change the kernel, run every cell, save and shut down. Then repeat both checks. Changing the kernel name alone cannot verify the answers.
+**Verify the change.** Old answers can remain visible under Python. Clear and rerun as described below. Save, shut down and repeat the checks. Reopen the saved lesson and verify the kernel name and answers again.
 
 #### 12. Replace the displayed answers with a new run
 
@@ -1797,10 +1884,14 @@ Expect **21 posim outputs match** and **PASS** for 9 comparisons from each of th
 
 Open a new PowerShell window under the same account. Run these commands one at a time. They select the tools and private packages you already installed, then open this lesson.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```powershell
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\Kelvin03"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 Set-Location 03-rotating-channel/rust
 cargo run --release --locked -- lab
 ```
@@ -1943,7 +2034,16 @@ cargo build --release --locked -p posim
 cd ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```bash
+.venv/bin/python3 support/register_posim.py
+.venv/bin/python3 -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Compile, link and test this lesson
 
@@ -1967,7 +2067,7 @@ cargo run --release --locked -- lab
 
 #### 10. Wait for the lesson window
 
-Cargo starts a **server**, a program that sends the lesson to your browser. The lesson launcher gives this server the posim kernel and the path to your compiled calculator. Leave the command window running. A separate, ordinary JupyterLab session may offer only Python.
+Cargo starts a **server**, a program that sends the lesson to the browser. Leave the command window open. A server started with another Python installation may have a different kernel list.
 
 Wait for a local browser address to appear in the command window. If the browser does not open or displays a connection error, wait for startup to finish. Copy the complete address beginning `http://localhost:` or `http://127.0.0.1:` into Chrome. Include the entire login token if shown. The token grants access to your session. Keep it private.
 
@@ -1977,11 +2077,11 @@ If a blank page or disabled Run menu persists, select the lesson tab, refresh th
 
 #### 11. Confirm the calculator
 
-Look at the notebook's upper right corner. If asked to select a kernel, choose **posim (physical_object)** and confirm. If **Python** is displayed, click that name and select **posim (physical_object)**. Wait for **Idle**, which means ready for input.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-If posim is missing, use **File > Shut Down** and confirm in this lesson's server. Wait for the prompt, then repeat the `lab` command from this lesson folder. If it remains missing, check for `jupyter/kernelspec/kernel.json` in `.upstream` and confirm that you started the project launcher.
+Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window.
 
-**If a previously saved copy selects Python**  Opening a notebook directly can show old answers even with the wrong kernel. If the earlier check says `select the posim kernel`, use the `lab` command here, change the kernel, run every cell, save and shut down. Then repeat both checks. Changing the kernel name alone cannot verify the answers.
+**Verify the change.** Old answers can remain visible under Python. Clear and rerun as described below. Save, shut down and repeat the checks. Reopen the saved lesson and verify the kernel name and answers again.
 
 #### 12. Replace the displayed answers with a new run
 
@@ -2059,12 +2159,16 @@ Expect **21 posim outputs match** and **PASS** for 9 comparisons from each of th
 
 Open a new Terminal window under the same account. Run these commands one at a time. They select the tools and private packages you already installed, then open this lesson.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```bash
 eval "$(/opt/homebrew/bin/brew shellenv)"
 . "$HOME/.cargo/env"
 export RUSTUP_TOOLCHAIN=stable
 cd "$HOME/Kelvin03"
 . .venv/bin/activate
+.venv/bin/python3 support/register_posim.py
+.venv/bin/python3 -m jupyter kernelspec list
 cd 03-rotating-channel/rust
 cargo run --release --locked -- lab
 ```
@@ -2192,7 +2296,16 @@ cargo build --release --locked -p posim
 cd ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```bash
+.venv/bin/python3 support/register_posim.py
+.venv/bin/python3 -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 8. Compile, link and test this lesson
 
@@ -2216,7 +2329,7 @@ cargo run --release --locked -- lab
 
 #### 9. Wait for the lesson window
 
-Cargo starts a **server**, a program that sends the lesson to your browser. The lesson launcher gives this server the posim kernel and the path to your compiled calculator. Leave the command window running. A separate, ordinary JupyterLab session may offer only Python.
+Cargo starts a **server**, a program that sends the lesson to the browser. Leave the command window open. A server started with another Python installation may have a different kernel list.
 
 Wait for a local browser address to appear in the command window. If the browser does not open or displays a connection error, wait for startup to finish. Copy the complete address beginning `http://localhost:` or `http://127.0.0.1:` into Firefox. Include the entire login token if shown. The token grants access to your session. Keep it private.
 
@@ -2226,11 +2339,11 @@ If a blank page or disabled Run menu persists, select the lesson tab, refresh th
 
 #### 10. Confirm the calculator
 
-Look at the notebook's upper right corner. If asked to select a kernel, choose **posim (physical_object)** and confirm. If **Python** is displayed, click that name and select **posim (physical_object)**. Wait for **Idle**, which means ready for input.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-If posim is missing, use **File > Shut Down** and confirm in this lesson's server. Wait for the prompt, then repeat the `lab` command from this lesson folder. If it remains missing, check for `jupyter/kernelspec/kernel.json` in `.upstream` and confirm that you started the project launcher.
+Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window.
 
-**If a previously saved copy selects Python**  Opening a notebook directly can show old answers even with the wrong kernel. If the earlier check says `select the posim kernel`, use the `lab` command here, change the kernel, run every cell, save and shut down. Then repeat both checks. Changing the kernel name alone cannot verify the answers.
+**Verify the change.** Old answers can remain visible under Python. Clear and rerun as described below. Save, shut down and repeat the checks. Reopen the saved lesson and verify the kernel name and answers again.
 
 #### 11. Replace the displayed answers with a new run
 
@@ -2308,11 +2421,15 @@ Expect **21 posim outputs match** and **PASS** for 9 comparisons from each of th
 
 Open a new Terminal window under the same account. Run these commands one at a time. They select the tools and private packages you already installed, then open this lesson.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```bash
 . "$HOME/.cargo/env"
 export RUSTUP_TOOLCHAIN=stable
 cd "$HOME/Kelvin03"
 . .venv/bin/activate
+.venv/bin/python3 support/register_posim.py
+.venv/bin/python3 -m jupyter kernelspec list
 cd 03-rotating-channel/rust
 cargo run --release --locked -- lab
 ```
@@ -2447,7 +2564,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Compile, link and test this lesson
 
@@ -2471,7 +2597,7 @@ cargo run --release --locked -- lab
 
 #### 10. Wait for the lesson window
 
-Cargo starts a **server**, a program that sends the lesson to your browser. The lesson launcher gives this server the posim kernel and the path to your compiled calculator. Leave the command window running. A separate, ordinary JupyterLab session may offer only Python.
+Cargo starts a **server**, a program that sends the lesson to the browser. Leave the command window open. A server started with another Python installation may have a different kernel list.
 
 Wait for a local browser address to appear in the command window. If the browser does not open or displays a connection error, wait for startup to finish. Copy the complete address beginning `http://localhost:` or `http://127.0.0.1:` into Edge. Include the entire login token if shown. The token grants access to your session. Keep it private.
 
@@ -2481,11 +2607,11 @@ If a blank page or disabled Run menu persists, select the lesson tab, refresh th
 
 #### 11. Confirm the calculator
 
-Look at the notebook's upper right corner. If asked to select a kernel, choose **posim (physical_object)** and confirm. If **Python** is displayed, click that name and select **posim (physical_object)**. Wait for **Idle**, which means ready for input.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-If posim is missing, use **File > Shut Down** and confirm in this lesson's server. Wait for the prompt, then repeat the `lab` command from this lesson folder. If it remains missing, check for `jupyter/kernelspec/kernel.json` in `.upstream` and confirm that you started the project launcher.
+Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window.
 
-**If a previously saved copy selects Python**  Opening a notebook directly can show old answers even with the wrong kernel. If the earlier check says `select the posim kernel`, use the `lab` command here, change the kernel, run every cell, save and shut down. Then repeat both checks. Changing the kernel name alone cannot verify the answers.
+**Verify the change.** Old answers can remain visible under Python. Clear and rerun as described below. Save, shut down and repeat the checks. Reopen the saved lesson and verify the kernel name and answers again.
 
 #### 12. Replace the displayed answers with a new run
 
@@ -2567,10 +2693,14 @@ Expect **14 posim outputs match** and **PASS** for 9 comparisons from each of th
 
 Open a new PowerShell window under the same account. Run these commands one at a time. They select the tools and private packages you already installed, then open this lesson.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```powershell
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\Kelvin04"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 Set-Location 04-equatorial-topology/rust
 cargo run --release --locked -- lab
 ```
@@ -2713,7 +2843,16 @@ cargo build --release --locked -p posim
 cd ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```bash
+.venv/bin/python3 support/register_posim.py
+.venv/bin/python3 -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Compile, link and test this lesson
 
@@ -2737,7 +2876,7 @@ cargo run --release --locked -- lab
 
 #### 10. Wait for the lesson window
 
-Cargo starts a **server**, a program that sends the lesson to your browser. The lesson launcher gives this server the posim kernel and the path to your compiled calculator. Leave the command window running. A separate, ordinary JupyterLab session may offer only Python.
+Cargo starts a **server**, a program that sends the lesson to the browser. Leave the command window open. A server started with another Python installation may have a different kernel list.
 
 Wait for a local browser address to appear in the command window. If the browser does not open or displays a connection error, wait for startup to finish. Copy the complete address beginning `http://localhost:` or `http://127.0.0.1:` into Chrome. Include the entire login token if shown. The token grants access to your session. Keep it private.
 
@@ -2747,11 +2886,11 @@ If a blank page or disabled Run menu persists, select the lesson tab, refresh th
 
 #### 11. Confirm the calculator
 
-Look at the notebook's upper right corner. If asked to select a kernel, choose **posim (physical_object)** and confirm. If **Python** is displayed, click that name and select **posim (physical_object)**. Wait for **Idle**, which means ready for input.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-If posim is missing, use **File > Shut Down** and confirm in this lesson's server. Wait for the prompt, then repeat the `lab` command from this lesson folder. If it remains missing, check for `jupyter/kernelspec/kernel.json` in `.upstream` and confirm that you started the project launcher.
+Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window.
 
-**If a previously saved copy selects Python**  Opening a notebook directly can show old answers even with the wrong kernel. If the earlier check says `select the posim kernel`, use the `lab` command here, change the kernel, run every cell, save and shut down. Then repeat both checks. Changing the kernel name alone cannot verify the answers.
+**Verify the change.** Old answers can remain visible under Python. Clear and rerun as described below. Save, shut down and repeat the checks. Reopen the saved lesson and verify the kernel name and answers again.
 
 #### 12. Replace the displayed answers with a new run
 
@@ -2833,12 +2972,16 @@ Expect **14 posim outputs match** and **PASS** for 9 comparisons from each of th
 
 Open a new Terminal window under the same account. Run these commands one at a time. They select the tools and private packages you already installed, then open this lesson.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```bash
 eval "$(/opt/homebrew/bin/brew shellenv)"
 . "$HOME/.cargo/env"
 export RUSTUP_TOOLCHAIN=stable
 cd "$HOME/Kelvin04"
 . .venv/bin/activate
+.venv/bin/python3 support/register_posim.py
+.venv/bin/python3 -m jupyter kernelspec list
 cd 04-equatorial-topology/rust
 cargo run --release --locked -- lab
 ```
@@ -2966,7 +3109,16 @@ cargo build --release --locked -p posim
 cd ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```bash
+.venv/bin/python3 support/register_posim.py
+.venv/bin/python3 -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 8. Compile, link and test this lesson
 
@@ -2990,7 +3142,7 @@ cargo run --release --locked -- lab
 
 #### 9. Wait for the lesson window
 
-Cargo starts a **server**, a program that sends the lesson to your browser. The lesson launcher gives this server the posim kernel and the path to your compiled calculator. Leave the command window running. A separate, ordinary JupyterLab session may offer only Python.
+Cargo starts a **server**, a program that sends the lesson to the browser. Leave the command window open. A server started with another Python installation may have a different kernel list.
 
 Wait for a local browser address to appear in the command window. If the browser does not open or displays a connection error, wait for startup to finish. Copy the complete address beginning `http://localhost:` or `http://127.0.0.1:` into Firefox. Include the entire login token if shown. The token grants access to your session. Keep it private.
 
@@ -3000,11 +3152,11 @@ If a blank page or disabled Run menu persists, select the lesson tab, refresh th
 
 #### 10. Confirm the calculator
 
-Look at the notebook's upper right corner. If asked to select a kernel, choose **posim (physical_object)** and confirm. If **Python** is displayed, click that name and select **posim (physical_object)**. Wait for **Idle**, which means ready for input.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-If posim is missing, use **File > Shut Down** and confirm in this lesson's server. Wait for the prompt, then repeat the `lab` command from this lesson folder. If it remains missing, check for `jupyter/kernelspec/kernel.json` in `.upstream` and confirm that you started the project launcher.
+Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window.
 
-**If a previously saved copy selects Python**  Opening a notebook directly can show old answers even with the wrong kernel. If the earlier check says `select the posim kernel`, use the `lab` command here, change the kernel, run every cell, save and shut down. Then repeat both checks. Changing the kernel name alone cannot verify the answers.
+**Verify the change.** Old answers can remain visible under Python. Clear and rerun as described below. Save, shut down and repeat the checks. Reopen the saved lesson and verify the kernel name and answers again.
 
 #### 11. Replace the displayed answers with a new run
 
@@ -3086,11 +3238,15 @@ Expect **14 posim outputs match** and **PASS** for 9 comparisons from each of th
 
 Open a new Terminal window under the same account. Run these commands one at a time. They select the tools and private packages you already installed, then open this lesson.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```bash
 . "$HOME/.cargo/env"
 export RUSTUP_TOOLCHAIN=stable
 cd "$HOME/Kelvin04"
 . .venv/bin/activate
+.venv/bin/python3 support/register_posim.py
+.venv/bin/python3 -m jupyter kernelspec list
 cd 04-equatorial-topology/rust
 cargo run --release --locked -- lab
 ```
@@ -3225,7 +3381,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Compile, link and test this lesson
 
@@ -3249,7 +3414,7 @@ cargo run --release --locked -- lab
 
 #### 10. Wait for the lesson window
 
-Cargo starts a **server**, a program that sends the lesson to your browser. The lesson launcher gives this server the posim kernel and the path to your compiled calculator. Leave the command window running. A separate, ordinary JupyterLab session may offer only Python.
+Cargo starts a **server**, a program that sends the lesson to the browser. Leave the command window open. A server started with another Python installation may have a different kernel list.
 
 Wait for a local browser address to appear in the command window. If the browser does not open or displays a connection error, wait for startup to finish. Copy the complete address beginning `http://localhost:` or `http://127.0.0.1:` into Edge. Include the entire login token if shown. The token grants access to your session. Keep it private.
 
@@ -3259,11 +3424,11 @@ If a blank page or disabled Run menu persists, select the lesson tab, refresh th
 
 #### 11. Confirm the calculator
 
-Look at the notebook's upper right corner. If asked to select a kernel, choose **posim (physical_object)** and confirm. If **Python** is displayed, click that name and select **posim (physical_object)**. Wait for **Idle**, which means ready for input.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-If posim is missing, use **File > Shut Down** and confirm in this lesson's server. Wait for the prompt, then repeat the `lab` command from this lesson folder. If it remains missing, check for `jupyter/kernelspec/kernel.json` in `.upstream` and confirm that you started the project launcher.
+Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window.
 
-**If a previously saved copy selects Python**  Opening a notebook directly can show old answers even with the wrong kernel. If the earlier check says `select the posim kernel`, use the `lab` command here, change the kernel, run every cell, save and shut down. Then repeat both checks. Changing the kernel name alone cannot verify the answers.
+**Verify the change.** Old answers can remain visible under Python. Clear and rerun as described below. Save, shut down and repeat the checks. Reopen the saved lesson and verify the kernel name and answers again.
 
 #### 12. Replace the displayed answers with a new run
 
@@ -3341,10 +3506,14 @@ Expect **21 posim outputs match** and **PASS** for 10 comparisons from each of t
 
 Open a new PowerShell window under the same account. Run these commands one at a time. They select the tools and private packages you already installed, then open this lesson.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```powershell
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\Kelvin05"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 Set-Location 05-warming-climate/rust
 cargo run --release --locked -- lab
 ```
@@ -3487,7 +3656,16 @@ cargo build --release --locked -p posim
 cd ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```bash
+.venv/bin/python3 support/register_posim.py
+.venv/bin/python3 -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Compile, link and test this lesson
 
@@ -3511,7 +3689,7 @@ cargo run --release --locked -- lab
 
 #### 10. Wait for the lesson window
 
-Cargo starts a **server**, a program that sends the lesson to your browser. The lesson launcher gives this server the posim kernel and the path to your compiled calculator. Leave the command window running. A separate, ordinary JupyterLab session may offer only Python.
+Cargo starts a **server**, a program that sends the lesson to the browser. Leave the command window open. A server started with another Python installation may have a different kernel list.
 
 Wait for a local browser address to appear in the command window. If the browser does not open or displays a connection error, wait for startup to finish. Copy the complete address beginning `http://localhost:` or `http://127.0.0.1:` into Chrome. Include the entire login token if shown. The token grants access to your session. Keep it private.
 
@@ -3521,11 +3699,11 @@ If a blank page or disabled Run menu persists, select the lesson tab, refresh th
 
 #### 11. Confirm the calculator
 
-Look at the notebook's upper right corner. If asked to select a kernel, choose **posim (physical_object)** and confirm. If **Python** is displayed, click that name and select **posim (physical_object)**. Wait for **Idle**, which means ready for input.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-If posim is missing, use **File > Shut Down** and confirm in this lesson's server. Wait for the prompt, then repeat the `lab` command from this lesson folder. If it remains missing, check for `jupyter/kernelspec/kernel.json` in `.upstream` and confirm that you started the project launcher.
+Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window.
 
-**If a previously saved copy selects Python**  Opening a notebook directly can show old answers even with the wrong kernel. If the earlier check says `select the posim kernel`, use the `lab` command here, change the kernel, run every cell, save and shut down. Then repeat both checks. Changing the kernel name alone cannot verify the answers.
+**Verify the change.** Old answers can remain visible under Python. Clear and rerun as described below. Save, shut down and repeat the checks. Reopen the saved lesson and verify the kernel name and answers again.
 
 #### 12. Replace the displayed answers with a new run
 
@@ -3603,12 +3781,16 @@ Expect **21 posim outputs match** and **PASS** for 10 comparisons from each of t
 
 Open a new Terminal window under the same account. Run these commands one at a time. They select the tools and private packages you already installed, then open this lesson.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```bash
 eval "$(/opt/homebrew/bin/brew shellenv)"
 . "$HOME/.cargo/env"
 export RUSTUP_TOOLCHAIN=stable
 cd "$HOME/Kelvin05"
 . .venv/bin/activate
+.venv/bin/python3 support/register_posim.py
+.venv/bin/python3 -m jupyter kernelspec list
 cd 05-warming-climate/rust
 cargo run --release --locked -- lab
 ```
@@ -3736,7 +3918,16 @@ cargo build --release --locked -p posim
 cd ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```bash
+.venv/bin/python3 support/register_posim.py
+.venv/bin/python3 -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 8. Compile, link and test this lesson
 
@@ -3760,7 +3951,7 @@ cargo run --release --locked -- lab
 
 #### 9. Wait for the lesson window
 
-Cargo starts a **server**, a program that sends the lesson to your browser. The lesson launcher gives this server the posim kernel and the path to your compiled calculator. Leave the command window running. A separate, ordinary JupyterLab session may offer only Python.
+Cargo starts a **server**, a program that sends the lesson to the browser. Leave the command window open. A server started with another Python installation may have a different kernel list.
 
 Wait for a local browser address to appear in the command window. If the browser does not open or displays a connection error, wait for startup to finish. Copy the complete address beginning `http://localhost:` or `http://127.0.0.1:` into Firefox. Include the entire login token if shown. The token grants access to your session. Keep it private.
 
@@ -3770,11 +3961,11 @@ If a blank page or disabled Run menu persists, select the lesson tab, refresh th
 
 #### 10. Confirm the calculator
 
-Look at the notebook's upper right corner. If asked to select a kernel, choose **posim (physical_object)** and confirm. If **Python** is displayed, click that name and select **posim (physical_object)**. Wait for **Idle**, which means ready for input.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-If posim is missing, use **File > Shut Down** and confirm in this lesson's server. Wait for the prompt, then repeat the `lab` command from this lesson folder. If it remains missing, check for `jupyter/kernelspec/kernel.json` in `.upstream` and confirm that you started the project launcher.
+Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window.
 
-**If a previously saved copy selects Python**  Opening a notebook directly can show old answers even with the wrong kernel. If the earlier check says `select the posim kernel`, use the `lab` command here, change the kernel, run every cell, save and shut down. Then repeat both checks. Changing the kernel name alone cannot verify the answers.
+**Verify the change.** Old answers can remain visible under Python. Clear and rerun as described below. Save, shut down and repeat the checks. Reopen the saved lesson and verify the kernel name and answers again.
 
 #### 11. Replace the displayed answers with a new run
 
@@ -3852,11 +4043,15 @@ Expect **21 posim outputs match** and **PASS** for 10 comparisons from each of t
 
 Open a new Terminal window under the same account. Run these commands one at a time. They select the tools and private packages you already installed, then open this lesson.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```bash
 . "$HOME/.cargo/env"
 export RUSTUP_TOOLCHAIN=stable
 cd "$HOME/Kelvin05"
 . .venv/bin/activate
+.venv/bin/python3 support/register_posim.py
+.venv/bin/python3 -m jupyter kernelspec list
 cd 05-warming-climate/rust
 cargo run --release --locked -- lab
 ```
@@ -3991,7 +4186,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Compile, link and test this lesson
 
@@ -4015,7 +4219,7 @@ cargo run --release --locked -- lab
 
 #### 10. Wait for the lesson window
 
-Cargo starts a **server**, a program that sends the lesson to your browser. The lesson launcher gives this server the posim kernel and the path to your compiled calculator. Leave the command window running. A separate, ordinary JupyterLab session may offer only Python.
+Cargo starts a **server**, a program that sends the lesson to the browser. Leave the command window open. A server started with another Python installation may have a different kernel list.
 
 Wait for a local browser address to appear in the command window. If the browser does not open or displays a connection error, wait for startup to finish. Copy the complete address beginning `http://localhost:` or `http://127.0.0.1:` into Edge. Include the entire login token if shown. The token grants access to your session. Keep it private.
 
@@ -4025,11 +4229,11 @@ If a blank page or disabled Run menu persists, select the lesson tab, refresh th
 
 #### 11. Confirm the calculator
 
-Look at the notebook's upper right corner. If asked to select a kernel, choose **posim (physical_object)** and confirm. If **Python** is displayed, click that name and select **posim (physical_object)**. Wait for **Idle**, which means ready for input.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-If posim is missing, use **File > Shut Down** and confirm in this lesson's server. Wait for the prompt, then repeat the `lab` command from this lesson folder. If it remains missing, check for `jupyter/kernelspec/kernel.json` in `.upstream` and confirm that you started the project launcher.
+Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window.
 
-**If a previously saved copy selects Python**  Opening a notebook directly can show old answers even with the wrong kernel. If the earlier check says `select the posim kernel`, use the `lab` command here, change the kernel, run every cell, save and shut down. Then repeat both checks. Changing the kernel name alone cannot verify the answers.
+**Verify the change.** Old answers can remain visible under Python. Clear and rerun as described below. Save, shut down and repeat the checks. Reopen the saved lesson and verify the kernel name and answers again.
 
 #### 12. Replace the displayed answers with a new run
 
@@ -4111,10 +4315,14 @@ Expect **33 posim outputs match** and **PASS** for 16 comparisons from each of t
 
 Open a new PowerShell window under the same account. Run these commands one at a time. They select the tools and private packages you already installed, then open this lesson.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```powershell
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\Kelvin06"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 Set-Location 06-fjords-lakes/rust
 cargo run --release --locked -- lab
 ```
@@ -4257,7 +4465,16 @@ cargo build --release --locked -p posim
 cd ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```bash
+.venv/bin/python3 support/register_posim.py
+.venv/bin/python3 -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Compile, link and test this lesson
 
@@ -4281,7 +4498,7 @@ cargo run --release --locked -- lab
 
 #### 10. Wait for the lesson window
 
-Cargo starts a **server**, a program that sends the lesson to your browser. The lesson launcher gives this server the posim kernel and the path to your compiled calculator. Leave the command window running. A separate, ordinary JupyterLab session may offer only Python.
+Cargo starts a **server**, a program that sends the lesson to the browser. Leave the command window open. A server started with another Python installation may have a different kernel list.
 
 Wait for a local browser address to appear in the command window. If the browser does not open or displays a connection error, wait for startup to finish. Copy the complete address beginning `http://localhost:` or `http://127.0.0.1:` into Chrome. Include the entire login token if shown. The token grants access to your session. Keep it private.
 
@@ -4291,11 +4508,11 @@ If a blank page or disabled Run menu persists, select the lesson tab, refresh th
 
 #### 11. Confirm the calculator
 
-Look at the notebook's upper right corner. If asked to select a kernel, choose **posim (physical_object)** and confirm. If **Python** is displayed, click that name and select **posim (physical_object)**. Wait for **Idle**, which means ready for input.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-If posim is missing, use **File > Shut Down** and confirm in this lesson's server. Wait for the prompt, then repeat the `lab` command from this lesson folder. If it remains missing, check for `jupyter/kernelspec/kernel.json` in `.upstream` and confirm that you started the project launcher.
+Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window.
 
-**If a previously saved copy selects Python**  Opening a notebook directly can show old answers even with the wrong kernel. If the earlier check says `select the posim kernel`, use the `lab` command here, change the kernel, run every cell, save and shut down. Then repeat both checks. Changing the kernel name alone cannot verify the answers.
+**Verify the change.** Old answers can remain visible under Python. Clear and rerun as described below. Save, shut down and repeat the checks. Reopen the saved lesson and verify the kernel name and answers again.
 
 #### 12. Replace the displayed answers with a new run
 
@@ -4377,12 +4594,16 @@ Expect **33 posim outputs match** and **PASS** for 16 comparisons from each of t
 
 Open a new Terminal window under the same account. Run these commands one at a time. They select the tools and private packages you already installed, then open this lesson.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```bash
 eval "$(/opt/homebrew/bin/brew shellenv)"
 . "$HOME/.cargo/env"
 export RUSTUP_TOOLCHAIN=stable
 cd "$HOME/Kelvin06"
 . .venv/bin/activate
+.venv/bin/python3 support/register_posim.py
+.venv/bin/python3 -m jupyter kernelspec list
 cd 06-fjords-lakes/rust
 cargo run --release --locked -- lab
 ```
@@ -4510,7 +4731,16 @@ cargo build --release --locked -p posim
 cd ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```bash
+.venv/bin/python3 support/register_posim.py
+.venv/bin/python3 -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 8. Compile, link and test this lesson
 
@@ -4534,7 +4764,7 @@ cargo run --release --locked -- lab
 
 #### 9. Wait for the lesson window
 
-Cargo starts a **server**, a program that sends the lesson to your browser. The lesson launcher gives this server the posim kernel and the path to your compiled calculator. Leave the command window running. A separate, ordinary JupyterLab session may offer only Python.
+Cargo starts a **server**, a program that sends the lesson to the browser. Leave the command window open. A server started with another Python installation may have a different kernel list.
 
 Wait for a local browser address to appear in the command window. If the browser does not open or displays a connection error, wait for startup to finish. Copy the complete address beginning `http://localhost:` or `http://127.0.0.1:` into Firefox. Include the entire login token if shown. The token grants access to your session. Keep it private.
 
@@ -4544,11 +4774,11 @@ If a blank page or disabled Run menu persists, select the lesson tab, refresh th
 
 #### 10. Confirm the calculator
 
-Look at the notebook's upper right corner. If asked to select a kernel, choose **posim (physical_object)** and confirm. If **Python** is displayed, click that name and select **posim (physical_object)**. Wait for **Idle**, which means ready for input.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-If posim is missing, use **File > Shut Down** and confirm in this lesson's server. Wait for the prompt, then repeat the `lab` command from this lesson folder. If it remains missing, check for `jupyter/kernelspec/kernel.json` in `.upstream` and confirm that you started the project launcher.
+Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window.
 
-**If a previously saved copy selects Python**  Opening a notebook directly can show old answers even with the wrong kernel. If the earlier check says `select the posim kernel`, use the `lab` command here, change the kernel, run every cell, save and shut down. Then repeat both checks. Changing the kernel name alone cannot verify the answers.
+**Verify the change.** Old answers can remain visible under Python. Clear and rerun as described below. Save, shut down and repeat the checks. Reopen the saved lesson and verify the kernel name and answers again.
 
 #### 11. Replace the displayed answers with a new run
 
@@ -4630,11 +4860,15 @@ Expect **33 posim outputs match** and **PASS** for 16 comparisons from each of t
 
 Open a new Terminal window under the same account. Run these commands one at a time. They select the tools and private packages you already installed, then open this lesson.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```bash
 . "$HOME/.cargo/env"
 export RUSTUP_TOOLCHAIN=stable
 cd "$HOME/Kelvin06"
 . .venv/bin/activate
+.venv/bin/python3 support/register_posim.py
+.venv/bin/python3 -m jupyter kernelspec list
 cd 06-fjords-lakes/rust
 cargo run --release --locked -- lab
 ```
@@ -4993,7 +5227,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Compile, link and test this lesson
 
@@ -5017,7 +5260,7 @@ cargo run --release --locked -- lab
 
 #### 10. Wait for the lesson window
 
-Cargo starts a **server**, a program that sends the lesson to your browser. The lesson launcher gives this server the posim kernel and the path to your compiled calculator. Leave the command window running. A separate, ordinary JupyterLab session may offer only Python.
+Cargo starts a **server**, a program that sends the lesson to the browser. Leave the command window open. A server started with another Python installation may have a different kernel list.
 
 Wait for a local browser address to appear in the command window. If the browser does not open or displays a connection error, wait for startup to finish. Copy the complete address beginning `http://localhost:` or `http://127.0.0.1:` into Edge. Include the entire login token if shown. The token grants access to your session. Keep it private.
 
@@ -5027,11 +5270,11 @@ If a blank page or disabled Run menu persists, select the lesson tab, refresh th
 
 #### 11. Confirm the calculator
 
-Look at the notebook's upper right corner. If asked to select a kernel, choose **posim (physical_object)** and confirm. If **Python** is displayed, click that name and select **posim (physical_object)**. Wait for **Idle**, which means ready for input.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-If posim is missing, use **File > Shut Down** and confirm in this lesson's server. Wait for the prompt, then repeat the `lab` command from this lesson folder. If it remains missing, check for `jupyter/kernelspec/kernel.json` in `.upstream` and confirm that you started the project launcher.
+Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window.
 
-**If a previously saved copy selects Python**  Opening a notebook directly can show old answers even with the wrong kernel. If the earlier check says `select the posim kernel`, use the `lab` command here, change the kernel, run every cell, save and shut down. Then repeat both checks. Changing the kernel name alone cannot verify the answers.
+**Verify the change.** Old answers can remain visible under Python. Clear and rerun as described below. Save, shut down and repeat the checks. Reopen the saved lesson and verify the kernel name and answers again.
 
 #### 12. Replace the displayed answers with a new run
 
@@ -5149,14 +5392,18 @@ Test-Path "$kit\ucrt\x64\ucrt.lib"
 Test-Path "$vc\lib\x64\libcmt.lib"
 ```
 
-Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+Require **Valid** and three **True** values. Check the paths if these fail. A new Sandbox requires a fresh installation.
 
 #### Select the private Python packages and open the lesson
+
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
 
 ```powershell
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\Kelvin01"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 Set-Location 01-shallow-water/rust
 cargo run --release --locked -- lab
 ```
@@ -5515,7 +5762,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Compile, link and test this lesson
 
@@ -5539,7 +5795,7 @@ cargo run --release --locked -- lab
 
 #### 10. Wait for the lesson window
 
-Cargo starts a **server**, a program that sends the lesson to your browser. The lesson launcher gives this server the posim kernel and the path to your compiled calculator. Leave the command window running. A separate, ordinary JupyterLab session may offer only Python.
+Cargo starts a **server**, a program that sends the lesson to the browser. Leave the command window open. A server started with another Python installation may have a different kernel list.
 
 Wait for a local browser address to appear in the command window. If the browser does not open or displays a connection error, wait for startup to finish. Copy the complete address beginning `http://localhost:` or `http://127.0.0.1:` into Edge. Include the entire login token if shown. The token grants access to your session. Keep it private.
 
@@ -5549,11 +5805,11 @@ If a blank page or disabled Run menu persists, select the lesson tab, refresh th
 
 #### 11. Confirm the calculator
 
-Look at the notebook's upper right corner. If asked to select a kernel, choose **posim (physical_object)** and confirm. If **Python** is displayed, click that name and select **posim (physical_object)**. Wait for **Idle**, which means ready for input.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-If posim is missing, use **File > Shut Down** and confirm in this lesson's server. Wait for the prompt, then repeat the `lab` command from this lesson folder. If it remains missing, check for `jupyter/kernelspec/kernel.json` in `.upstream` and confirm that you started the project launcher.
+Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window.
 
-**If a previously saved copy selects Python**  Opening a notebook directly can show old answers even with the wrong kernel. If the earlier check says `select the posim kernel`, use the `lab` command here, change the kernel, run every cell, save and shut down. Then repeat both checks. Changing the kernel name alone cannot verify the answers.
+**Verify the change.** Old answers can remain visible under Python. Clear and rerun as described below. Save, shut down and repeat the checks. Reopen the saved lesson and verify the kernel name and answers again.
 
 #### 12. Replace the displayed answers with a new run
 
@@ -5671,14 +5927,18 @@ Test-Path "$kit\ucrt\x64\ucrt.lib"
 Test-Path "$vc\lib\x64\libcmt.lib"
 ```
 
-Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+Require **Valid** and three **True** values. Check the paths if these fail. A new Sandbox requires a fresh installation.
 
 #### Select the private Python packages and open the lesson
+
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
 
 ```powershell
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\Kelvin02"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 Set-Location 02-baroclinic-ocean/rust
 cargo run --release --locked -- lab
 ```
@@ -6037,7 +6297,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Compile, link and test this lesson
 
@@ -6061,7 +6330,7 @@ cargo run --release --locked -- lab
 
 #### 10. Wait for the lesson window
 
-Cargo starts a **server**, a program that sends the lesson to your browser. The lesson launcher gives this server the posim kernel and the path to your compiled calculator. Leave the command window running. A separate, ordinary JupyterLab session may offer only Python.
+Cargo starts a **server**, a program that sends the lesson to the browser. Leave the command window open. A server started with another Python installation may have a different kernel list.
 
 Wait for a local browser address to appear in the command window. If the browser does not open or displays a connection error, wait for startup to finish. Copy the complete address beginning `http://localhost:` or `http://127.0.0.1:` into Edge. Include the entire login token if shown. The token grants access to your session. Keep it private.
 
@@ -6071,11 +6340,11 @@ If a blank page or disabled Run menu persists, select the lesson tab, refresh th
 
 #### 11. Confirm the calculator
 
-Look at the notebook's upper right corner. If asked to select a kernel, choose **posim (physical_object)** and confirm. If **Python** is displayed, click that name and select **posim (physical_object)**. Wait for **Idle**, which means ready for input.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-If posim is missing, use **File > Shut Down** and confirm in this lesson's server. Wait for the prompt, then repeat the `lab` command from this lesson folder. If it remains missing, check for `jupyter/kernelspec/kernel.json` in `.upstream` and confirm that you started the project launcher.
+Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window.
 
-**If a previously saved copy selects Python**  Opening a notebook directly can show old answers even with the wrong kernel. If the earlier check says `select the posim kernel`, use the `lab` command here, change the kernel, run every cell, save and shut down. Then repeat both checks. Changing the kernel name alone cannot verify the answers.
+**Verify the change.** Old answers can remain visible under Python. Clear and rerun as described below. Save, shut down and repeat the checks. Reopen the saved lesson and verify the kernel name and answers again.
 
 #### 12. Replace the displayed answers with a new run
 
@@ -6193,14 +6462,18 @@ Test-Path "$kit\ucrt\x64\ucrt.lib"
 Test-Path "$vc\lib\x64\libcmt.lib"
 ```
 
-Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+Require **Valid** and three **True** values. Check the paths if these fail. A new Sandbox requires a fresh installation.
 
 #### Select the private Python packages and open the lesson
+
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
 
 ```powershell
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\Kelvin03"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 Set-Location 03-rotating-channel/rust
 cargo run --release --locked -- lab
 ```
@@ -6559,7 +6832,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Compile, link and test this lesson
 
@@ -6583,7 +6865,7 @@ cargo run --release --locked -- lab
 
 #### 10. Wait for the lesson window
 
-Cargo starts a **server**, a program that sends the lesson to your browser. The lesson launcher gives this server the posim kernel and the path to your compiled calculator. Leave the command window running. A separate, ordinary JupyterLab session may offer only Python.
+Cargo starts a **server**, a program that sends the lesson to the browser. Leave the command window open. A server started with another Python installation may have a different kernel list.
 
 Wait for a local browser address to appear in the command window. If the browser does not open or displays a connection error, wait for startup to finish. Copy the complete address beginning `http://localhost:` or `http://127.0.0.1:` into Edge. Include the entire login token if shown. The token grants access to your session. Keep it private.
 
@@ -6593,11 +6875,11 @@ If a blank page or disabled Run menu persists, select the lesson tab, refresh th
 
 #### 11. Confirm the calculator
 
-Look at the notebook's upper right corner. If asked to select a kernel, choose **posim (physical_object)** and confirm. If **Python** is displayed, click that name and select **posim (physical_object)**. Wait for **Idle**, which means ready for input.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-If posim is missing, use **File > Shut Down** and confirm in this lesson's server. Wait for the prompt, then repeat the `lab` command from this lesson folder. If it remains missing, check for `jupyter/kernelspec/kernel.json` in `.upstream` and confirm that you started the project launcher.
+Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window.
 
-**If a previously saved copy selects Python**  Opening a notebook directly can show old answers even with the wrong kernel. If the earlier check says `select the posim kernel`, use the `lab` command here, change the kernel, run every cell, save and shut down. Then repeat both checks. Changing the kernel name alone cannot verify the answers.
+**Verify the change.** Old answers can remain visible under Python. Clear and rerun as described below. Save, shut down and repeat the checks. Reopen the saved lesson and verify the kernel name and answers again.
 
 #### 12. Replace the displayed answers with a new run
 
@@ -6719,14 +7001,18 @@ Test-Path "$kit\ucrt\x64\ucrt.lib"
 Test-Path "$vc\lib\x64\libcmt.lib"
 ```
 
-Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+Require **Valid** and three **True** values. Check the paths if these fail. A new Sandbox requires a fresh installation.
 
 #### Select the private Python packages and open the lesson
+
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
 
 ```powershell
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\Kelvin04"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 Set-Location 04-equatorial-topology/rust
 cargo run --release --locked -- lab
 ```
@@ -7085,7 +7371,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Compile, link and test this lesson
 
@@ -7109,7 +7404,7 @@ cargo run --release --locked -- lab
 
 #### 10. Wait for the lesson window
 
-Cargo starts a **server**, a program that sends the lesson to your browser. The lesson launcher gives this server the posim kernel and the path to your compiled calculator. Leave the command window running. A separate, ordinary JupyterLab session may offer only Python.
+Cargo starts a **server**, a program that sends the lesson to the browser. Leave the command window open. A server started with another Python installation may have a different kernel list.
 
 Wait for a local browser address to appear in the command window. If the browser does not open or displays a connection error, wait for startup to finish. Copy the complete address beginning `http://localhost:` or `http://127.0.0.1:` into Edge. Include the entire login token if shown. The token grants access to your session. Keep it private.
 
@@ -7119,11 +7414,11 @@ If a blank page or disabled Run menu persists, select the lesson tab, refresh th
 
 #### 11. Confirm the calculator
 
-Look at the notebook's upper right corner. If asked to select a kernel, choose **posim (physical_object)** and confirm. If **Python** is displayed, click that name and select **posim (physical_object)**. Wait for **Idle**, which means ready for input.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-If posim is missing, use **File > Shut Down** and confirm in this lesson's server. Wait for the prompt, then repeat the `lab` command from this lesson folder. If it remains missing, check for `jupyter/kernelspec/kernel.json` in `.upstream` and confirm that you started the project launcher.
+Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window.
 
-**If a previously saved copy selects Python**  Opening a notebook directly can show old answers even with the wrong kernel. If the earlier check says `select the posim kernel`, use the `lab` command here, change the kernel, run every cell, save and shut down. Then repeat both checks. Changing the kernel name alone cannot verify the answers.
+**Verify the change.** Old answers can remain visible under Python. Clear and rerun as described below. Save, shut down and repeat the checks. Reopen the saved lesson and verify the kernel name and answers again.
 
 #### 12. Replace the displayed answers with a new run
 
@@ -7241,14 +7536,18 @@ Test-Path "$kit\ucrt\x64\ucrt.lib"
 Test-Path "$vc\lib\x64\libcmt.lib"
 ```
 
-Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+Require **Valid** and three **True** values. Check the paths if these fail. A new Sandbox requires a fresh installation.
 
 #### Select the private Python packages and open the lesson
+
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
 
 ```powershell
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\Kelvin05"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 Set-Location 05-warming-climate/rust
 cargo run --release --locked -- lab
 ```
@@ -7607,7 +7906,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Compile, link and test this lesson
 
@@ -7631,7 +7939,7 @@ cargo run --release --locked -- lab
 
 #### 10. Wait for the lesson window
 
-Cargo starts a **server**, a program that sends the lesson to your browser. The lesson launcher gives this server the posim kernel and the path to your compiled calculator. Leave the command window running. A separate, ordinary JupyterLab session may offer only Python.
+Cargo starts a **server**, a program that sends the lesson to the browser. Leave the command window open. A server started with another Python installation may have a different kernel list.
 
 Wait for a local browser address to appear in the command window. If the browser does not open or displays a connection error, wait for startup to finish. Copy the complete address beginning `http://localhost:` or `http://127.0.0.1:` into Edge. Include the entire login token if shown. The token grants access to your session. Keep it private.
 
@@ -7641,11 +7949,11 @@ If a blank page or disabled Run menu persists, select the lesson tab, refresh th
 
 #### 11. Confirm the calculator
 
-Look at the notebook's upper right corner. If asked to select a kernel, choose **posim (physical_object)** and confirm. If **Python** is displayed, click that name and select **posim (physical_object)**. Wait for **Idle**, which means ready for input.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-If posim is missing, use **File > Shut Down** and confirm in this lesson's server. Wait for the prompt, then repeat the `lab` command from this lesson folder. If it remains missing, check for `jupyter/kernelspec/kernel.json` in `.upstream` and confirm that you started the project launcher.
+Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window.
 
-**If a previously saved copy selects Python**  Opening a notebook directly can show old answers even with the wrong kernel. If the earlier check says `select the posim kernel`, use the `lab` command here, change the kernel, run every cell, save and shut down. Then repeat both checks. Changing the kernel name alone cannot verify the answers.
+**Verify the change.** Old answers can remain visible under Python. Clear and rerun as described below. Save, shut down and repeat the checks. Reopen the saved lesson and verify the kernel name and answers again.
 
 #### 12. Replace the displayed answers with a new run
 
@@ -7767,14 +8075,18 @@ Test-Path "$kit\ucrt\x64\ucrt.lib"
 Test-Path "$vc\lib\x64\libcmt.lib"
 ```
 
-Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+Require **Valid** and three **True** values. Check the paths if these fail. A new Sandbox requires a fresh installation.
 
 #### Select the private Python packages and open the lesson
+
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
 
 ```powershell
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\Kelvin06"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 Set-Location 06-fjords-lakes/rust
 cargo run --release --locked -- lab
 ```
@@ -7928,7 +8240,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Install the project tools
 
@@ -8009,9 +8330,9 @@ The heading should end in `01-shallow-water`. Its first cell explains all three 
 
 #### 13. Confirm the calculation language
 
-Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though C3 produced the document.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+> Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window. Saved numbers alone do not prove execution.
 
 #### 14. Produce new answers
 
@@ -8090,9 +8411,13 @@ Repeat the scientific checks on the generated media if necessary. They test both
 
 In a new ordinary PowerShell window, enter each line. This starts the existing lesson. Repeating the `build` action would replace it.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```powershell
 Set-Location "$HOME\KelvinC01"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
 $project = '.\01-shallow-water/c3'
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
@@ -8226,7 +8551,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Install the project tools
 
@@ -8299,9 +8633,9 @@ The heading should end in `01-shallow-water`. Its first cell explains all three 
 
 #### 13. Confirm the calculation language
 
-Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though WolframScript produced the document.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+> Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window. Saved numbers alone do not prove execution.
 
 #### 14. Produce new answers
 
@@ -8380,9 +8714,13 @@ Repeat the scientific checks on the generated media if necessary. They test both
 
 In a new ordinary PowerShell window, enter each line. This starts the existing lesson. Repeating the `build` action would replace it.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```powershell
 Set-Location "$HOME\KelvinW01"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 $ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
 $project = '.\01-shallow-water/wolframscript'
 & $ws -script "$project\main.wls" lab
@@ -8516,7 +8854,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Install the project tools
 
@@ -8597,9 +8944,9 @@ The heading should end in `02-baroclinic-ocean`. Its first cell explains all thr
 
 #### 13. Confirm the calculation language
 
-Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though C3 produced the document.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+> Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window. Saved numbers alone do not prove execution.
 
 #### 14. Produce new answers
 
@@ -8678,9 +9025,13 @@ Repeat the scientific checks on the generated media if necessary. They test both
 
 In a new ordinary PowerShell window, enter each line. This starts the existing lesson. Repeating the `build` action would replace it.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```powershell
 Set-Location "$HOME\KelvinC02"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
 $project = '.\02-baroclinic-ocean/c3'
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
@@ -8814,7 +9165,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Install the project tools
 
@@ -8887,9 +9247,9 @@ The heading should end in `02-baroclinic-ocean`. Its first cell explains all thr
 
 #### 13. Confirm the calculation language
 
-Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though WolframScript produced the document.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+> Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window. Saved numbers alone do not prove execution.
 
 #### 14. Produce new answers
 
@@ -8968,9 +9328,13 @@ Repeat the scientific checks on the generated media if necessary. They test both
 
 In a new ordinary PowerShell window, enter each line. This starts the existing lesson. Repeating the `build` action would replace it.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```powershell
 Set-Location "$HOME\KelvinW02"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 $ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
 $project = '.\02-baroclinic-ocean/wolframscript'
 & $ws -script "$project\main.wls" lab
@@ -9104,7 +9468,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Install the project tools
 
@@ -9185,9 +9558,9 @@ The heading should end in `03-rotating-channel`. Its first cell explains all thr
 
 #### 13. Confirm the calculation language
 
-Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though C3 produced the document.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+> Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window. Saved numbers alone do not prove execution.
 
 #### 14. Produce new answers
 
@@ -9266,9 +9639,13 @@ Repeat the scientific checks on the generated media if necessary. They test both
 
 In a new ordinary PowerShell window, enter each line. This starts the existing lesson. Repeating the `build` action would replace it.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```powershell
 Set-Location "$HOME\KelvinC03"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
 $project = '.\03-rotating-channel/c3'
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
@@ -9402,7 +9779,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Install the project tools
 
@@ -9475,9 +9861,9 @@ The heading should end in `03-rotating-channel`. Its first cell explains all thr
 
 #### 13. Confirm the calculation language
 
-Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though WolframScript produced the document.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+> Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window. Saved numbers alone do not prove execution.
 
 #### 14. Produce new answers
 
@@ -9556,9 +9942,13 @@ Repeat the scientific checks on the generated media if necessary. They test both
 
 In a new ordinary PowerShell window, enter each line. This starts the existing lesson. Repeating the `build` action would replace it.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```powershell
 Set-Location "$HOME\KelvinW03"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 $ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
 $project = '.\03-rotating-channel/wolframscript'
 & $ws -script "$project\main.wls" lab
@@ -9692,7 +10082,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Install the project tools
 
@@ -9773,9 +10172,9 @@ The heading should end in `04-equatorial-topology`. Its first cell explains all 
 
 #### 13. Confirm the calculation language
 
-Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though C3 produced the document.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+> Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window. Saved numbers alone do not prove execution.
 
 #### 14. Produce new answers
 
@@ -9858,9 +10257,13 @@ Repeat the scientific checks on the generated media if necessary. They test both
 
 In a new ordinary PowerShell window, enter each line. This starts the existing lesson. Repeating the `build` action would replace it.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```powershell
 Set-Location "$HOME\KelvinC04"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
 $project = '.\04-equatorial-topology/c3'
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
@@ -9994,7 +10397,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Install the project tools
 
@@ -10067,9 +10479,9 @@ The heading should end in `04-equatorial-topology`. Its first cell explains all 
 
 #### 13. Confirm the calculation language
 
-Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though WolframScript produced the document.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+> Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window. Saved numbers alone do not prove execution.
 
 #### 14. Produce new answers
 
@@ -10152,9 +10564,13 @@ Repeat the scientific checks on the generated media if necessary. They test both
 
 In a new ordinary PowerShell window, enter each line. This starts the existing lesson. Repeating the `build` action would replace it.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```powershell
 Set-Location "$HOME\KelvinW04"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 $ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
 $project = '.\04-equatorial-topology/wolframscript'
 & $ws -script "$project\main.wls" lab
@@ -10288,7 +10704,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Install the project tools
 
@@ -10369,9 +10794,9 @@ The heading should end in `05-warming-climate`. Its first cell explains all thre
 
 #### 13. Confirm the calculation language
 
-Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though C3 produced the document.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+> Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window. Saved numbers alone do not prove execution.
 
 #### 14. Produce new answers
 
@@ -10450,9 +10875,13 @@ Repeat the scientific checks on the generated media if necessary. They test both
 
 In a new ordinary PowerShell window, enter each line. This starts the existing lesson. Repeating the `build` action would replace it.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```powershell
 Set-Location "$HOME\KelvinC05"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
 $project = '.\05-warming-climate/c3'
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
@@ -10586,7 +11015,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Install the project tools
 
@@ -10659,9 +11097,9 @@ The heading should end in `05-warming-climate`. Its first cell explains all thre
 
 #### 13. Confirm the calculation language
 
-Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though WolframScript produced the document.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+> Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window. Saved numbers alone do not prove execution.
 
 #### 14. Produce new answers
 
@@ -10740,9 +11178,13 @@ Repeat the scientific checks on the generated media if necessary. They test both
 
 In a new ordinary PowerShell window, enter each line. This starts the existing lesson. Repeating the `build` action would replace it.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```powershell
 Set-Location "$HOME\KelvinW05"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 $ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
 $project = '.\05-warming-climate/wolframscript'
 & $ws -script "$project\main.wls" lab
@@ -10876,7 +11318,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Install the project tools
 
@@ -10957,9 +11408,9 @@ The heading should end in `06-fjords-lakes`. Its first cell explains all three i
 
 #### 13. Confirm the calculation language
 
-Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though C3 produced the document.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+> Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window. Saved numbers alone do not prove execution.
 
 #### 14. Produce new answers
 
@@ -11042,9 +11493,13 @@ Repeat the scientific checks on the generated media if necessary. They test both
 
 In a new ordinary PowerShell window, enter each line. This starts the existing lesson. Repeating the `build` action would replace it.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```powershell
 Set-Location "$HOME\KelvinC06"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
 $project = '.\06-fjords-lakes/c3'
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
@@ -11178,7 +11633,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 #### 9. Install the project tools
 
@@ -11251,9 +11715,9 @@ The heading should end in `06-fjords-lakes`. Its first cell explains all three i
 
 #### 13. Confirm the calculation language
 
-Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though WolframScript produced the document.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+> Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window. Saved numbers alone do not prove execution.
 
 #### 14. Produce new answers
 
@@ -11336,9 +11800,13 @@ Repeat the scientific checks on the generated media if necessary. They test both
 
 In a new ordinary PowerShell window, enter each line. This starts the existing lesson. Repeating the `build` action would replace it.
 
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
+
 ```powershell
 Set-Location "$HOME\KelvinW06"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 $ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
 $project = '.\06-fjords-lakes/wolframscript'
 & $ws -script "$project\main.wls" lab
@@ -11721,7 +12189,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 > You have compiled the calculator. You will now install the C3 compiler and CMake to create the notebook and its illustrations in the guest. Keep the same PowerShell window open.
 
@@ -11847,9 +12324,9 @@ The heading should end in `01-shallow-water`. Its first cell explains all three 
 
 ##### 13. Confirm the calculation language
 
-Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though C3 produced the document.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+> Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window. Saved numbers alone do not prove execution.
 
 ##### 14. Produce new answers
 
@@ -11968,14 +12445,18 @@ Test-Path "$kit\ucrt\x64\ucrt.lib"
 Test-Path "$vc\lib\x64\libcmt.lib"
 ```
 
-Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+Require **Valid** and three **True** values. Check the paths if these fail. A new Sandbox requires a fresh installation.
 
 ##### Open the existing notebook
+
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
 
 ```powershell
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\KelvinC01"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
 $project = '.\01-shallow-water/c3'
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
@@ -12329,7 +12810,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 > This lesson was prepared by WolframScript on a licensed computer. Its tables, notebook and videos are in the project. You will use the guest calculator to run the cells and a separate C3 calculation to check the pictures. No Wolfram installation or activation is required in the guest.
 
@@ -12450,9 +12940,9 @@ The heading should end in `01-shallow-water`. Its first cell explains all three 
 
 ##### 13. Confirm the calculation language
 
-Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though WolframScript produced the document.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+> Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window. Saved numbers alone do not prove execution.
 
 ##### 14. Produce new answers
 
@@ -12564,14 +13054,18 @@ Test-Path "$kit\ucrt\x64\ucrt.lib"
 Test-Path "$vc\lib\x64\libcmt.lib"
 ```
 
-Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+Require **Valid** and three **True** values. Check the paths if these fail. A new Sandbox requires a fresh installation.
 
 ##### Open the existing notebook
+
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
 
 ```powershell
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\KelvinW01"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
 $project = '01-shallow-water/wolframscript'
 & $cm "-DPROJECT=$project" -DACTION=lab -P .\support\windows\Published.cmake
@@ -12925,7 +13419,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 > You have compiled the calculator. You will now install the C3 compiler and CMake to create the notebook and its illustrations in the guest. Keep the same PowerShell window open.
 
@@ -13051,9 +13554,9 @@ The heading should end in `02-baroclinic-ocean`. Its first cell explains all thr
 
 ##### 13. Confirm the calculation language
 
-Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though C3 produced the document.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+> Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window. Saved numbers alone do not prove execution.
 
 ##### 14. Produce new answers
 
@@ -13172,14 +13675,18 @@ Test-Path "$kit\ucrt\x64\ucrt.lib"
 Test-Path "$vc\lib\x64\libcmt.lib"
 ```
 
-Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+Require **Valid** and three **True** values. Check the paths if these fail. A new Sandbox requires a fresh installation.
 
 ##### Open the existing notebook
+
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
 
 ```powershell
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\KelvinC02"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
 $project = '.\02-baroclinic-ocean/c3'
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
@@ -13533,7 +14040,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 > This lesson was prepared by WolframScript on a licensed computer. Its tables, notebook and videos are in the project. You will use the guest calculator to run the cells and a separate C3 calculation to check the pictures. No Wolfram installation or activation is required in the guest.
 
@@ -13654,9 +14170,9 @@ The heading should end in `02-baroclinic-ocean`. Its first cell explains all thr
 
 ##### 13. Confirm the calculation language
 
-Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though WolframScript produced the document.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+> Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window. Saved numbers alone do not prove execution.
 
 ##### 14. Produce new answers
 
@@ -13768,14 +14284,18 @@ Test-Path "$kit\ucrt\x64\ucrt.lib"
 Test-Path "$vc\lib\x64\libcmt.lib"
 ```
 
-Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+Require **Valid** and three **True** values. Check the paths if these fail. A new Sandbox requires a fresh installation.
 
 ##### Open the existing notebook
+
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
 
 ```powershell
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\KelvinW02"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
 $project = '02-baroclinic-ocean/wolframscript'
 & $cm "-DPROJECT=$project" -DACTION=lab -P .\support\windows\Published.cmake
@@ -14129,7 +14649,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 > You have compiled the calculator. You will now install the C3 compiler and CMake to create the notebook and its illustrations in the guest. Keep the same PowerShell window open.
 
@@ -14255,9 +14784,9 @@ The heading should end in `03-rotating-channel`. Its first cell explains all thr
 
 ##### 13. Confirm the calculation language
 
-Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though C3 produced the document.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+> Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window. Saved numbers alone do not prove execution.
 
 ##### 14. Produce new answers
 
@@ -14376,14 +14905,18 @@ Test-Path "$kit\ucrt\x64\ucrt.lib"
 Test-Path "$vc\lib\x64\libcmt.lib"
 ```
 
-Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+Require **Valid** and three **True** values. Check the paths if these fail. A new Sandbox requires a fresh installation.
 
 ##### Open the existing notebook
+
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
 
 ```powershell
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\KelvinC03"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
 $project = '.\03-rotating-channel/c3'
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
@@ -14737,7 +15270,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 > This lesson was prepared by WolframScript on a licensed computer. Its tables, notebook and videos are in the project. You will use the guest calculator to run the cells and a separate C3 calculation to check the pictures. No Wolfram installation or activation is required in the guest.
 
@@ -14858,9 +15400,9 @@ The heading should end in `03-rotating-channel`. Its first cell explains all thr
 
 ##### 13. Confirm the calculation language
 
-Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though WolframScript produced the document.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+> Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window. Saved numbers alone do not prove execution.
 
 ##### 14. Produce new answers
 
@@ -14972,14 +15514,18 @@ Test-Path "$kit\ucrt\x64\ucrt.lib"
 Test-Path "$vc\lib\x64\libcmt.lib"
 ```
 
-Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+Require **Valid** and three **True** values. Check the paths if these fail. A new Sandbox requires a fresh installation.
 
 ##### Open the existing notebook
+
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
 
 ```powershell
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\KelvinW03"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
 $project = '03-rotating-channel/wolframscript'
 & $cm "-DPROJECT=$project" -DACTION=lab -P .\support\windows\Published.cmake
@@ -15333,7 +15879,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 > You have compiled the calculator. You will now install the C3 compiler and CMake to create the notebook and its illustrations in the guest. Keep the same PowerShell window open.
 
@@ -15459,9 +16014,9 @@ The heading should end in `04-equatorial-topology`. Its first cell explains all 
 
 ##### 13. Confirm the calculation language
 
-Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though C3 produced the document.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+> Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window. Saved numbers alone do not prove execution.
 
 ##### 14. Produce new answers
 
@@ -15584,14 +16139,18 @@ Test-Path "$kit\ucrt\x64\ucrt.lib"
 Test-Path "$vc\lib\x64\libcmt.lib"
 ```
 
-Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+Require **Valid** and three **True** values. Check the paths if these fail. A new Sandbox requires a fresh installation.
 
 ##### Open the existing notebook
+
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
 
 ```powershell
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\KelvinC04"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
 $project = '.\04-equatorial-topology/c3'
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
@@ -15945,7 +16504,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 > This lesson was prepared by WolframScript on a licensed computer. Its tables, notebook and videos are in the project. You will use the guest calculator to run the cells and a separate C3 calculation to check the pictures. No Wolfram installation or activation is required in the guest.
 
@@ -16066,9 +16634,9 @@ The heading should end in `04-equatorial-topology`. Its first cell explains all 
 
 ##### 13. Confirm the calculation language
 
-Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though WolframScript produced the document.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+> Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window. Saved numbers alone do not prove execution.
 
 ##### 14. Produce new answers
 
@@ -16184,14 +16752,18 @@ Test-Path "$kit\ucrt\x64\ucrt.lib"
 Test-Path "$vc\lib\x64\libcmt.lib"
 ```
 
-Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+Require **Valid** and three **True** values. Check the paths if these fail. A new Sandbox requires a fresh installation.
 
 ##### Open the existing notebook
+
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
 
 ```powershell
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\KelvinW04"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
 $project = '04-equatorial-topology/wolframscript'
 & $cm "-DPROJECT=$project" -DACTION=lab -P .\support\windows\Published.cmake
@@ -16545,7 +17117,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 > You have compiled the calculator. You will now install the C3 compiler and CMake to create the notebook and its illustrations in the guest. Keep the same PowerShell window open.
 
@@ -16671,9 +17252,9 @@ The heading should end in `05-warming-climate`. Its first cell explains all thre
 
 ##### 13. Confirm the calculation language
 
-Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though C3 produced the document.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+> Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window. Saved numbers alone do not prove execution.
 
 ##### 14. Produce new answers
 
@@ -16792,14 +17373,18 @@ Test-Path "$kit\ucrt\x64\ucrt.lib"
 Test-Path "$vc\lib\x64\libcmt.lib"
 ```
 
-Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+Require **Valid** and three **True** values. Check the paths if these fail. A new Sandbox requires a fresh installation.
 
 ##### Open the existing notebook
+
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
 
 ```powershell
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\KelvinC05"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
 $project = '.\05-warming-climate/c3'
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
@@ -17153,7 +17738,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 > This lesson was prepared by WolframScript on a licensed computer. Its tables, notebook and videos are in the project. You will use the guest calculator to run the cells and a separate C3 calculation to check the pictures. No Wolfram installation or activation is required in the guest.
 
@@ -17274,9 +17868,9 @@ The heading should end in `05-warming-climate`. Its first cell explains all thre
 
 ##### 13. Confirm the calculation language
 
-Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though WolframScript produced the document.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+> Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window. Saved numbers alone do not prove execution.
 
 ##### 14. Produce new answers
 
@@ -17388,14 +17982,18 @@ Test-Path "$kit\ucrt\x64\ucrt.lib"
 Test-Path "$vc\lib\x64\libcmt.lib"
 ```
 
-Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+Require **Valid** and three **True** values. Check the paths if these fail. A new Sandbox requires a fresh installation.
 
 ##### Open the existing notebook
+
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
 
 ```powershell
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\KelvinW05"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
 $project = '05-warming-climate/wolframscript'
 & $cm "-DPROJECT=$project" -DACTION=lab -P .\support\windows\Published.cmake
@@ -17749,7 +18347,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 > You have compiled the calculator. You will now install the C3 compiler and CMake to create the notebook and its illustrations in the guest. Keep the same PowerShell window open.
 
@@ -17875,9 +18482,9 @@ The heading should end in `06-fjords-lakes`. Its first cell explains all three i
 
 ##### 13. Confirm the calculation language
 
-Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though C3 produced the document.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+> Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window. Saved numbers alone do not prove execution.
 
 ##### 14. Produce new answers
 
@@ -18000,14 +18607,18 @@ Test-Path "$kit\ucrt\x64\ucrt.lib"
 Test-Path "$vc\lib\x64\libcmt.lib"
 ```
 
-Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+Require **Valid** and three **True** values. Check the paths if these fail. A new Sandbox requires a fresh installation.
 
 ##### Open the existing notebook
+
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
 
 ```powershell
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\KelvinC06"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
 $project = '.\06-fjords-lakes/c3'
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
@@ -18361,7 +18972,16 @@ cargo build --release --locked -p posim
 Set-Location ..
 ```
 
-Check that Git prints the identifier after `--detach` and Cargo prints **Finished**. This selects a fixed revision. `-p posim` selects the calculator. `--release` requests optimization and `--locked` requires the dependency versions in `Cargo.lock`. The two dots return to the parent folder.
+Check the Git revision and Cargo's **Finished** message. `-p posim` selects the calculator. `--release` optimizes it. `--locked` uses `Cargo.lock`. The two dots return to the project folder.
+
+**Register and verify posim.** Registration tells JupyterLab how to start this calculator. In the folder containing `.venv`, run both lines.
+
+```powershell
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+```
+
+Expect **PASS** and entries for `posim` and `python3` under this `.venv`. Stop on errors. Check the folder and build. Keep any conflicting registration intact.
 
 > This lesson was prepared by WolframScript on a licensed computer. Its tables, notebook and videos are in the project. You will use the guest calculator to run the cells and a separate C3 calculation to check the pictures. No Wolfram installation or activation is required in the guest.
 
@@ -18482,9 +19102,9 @@ The heading should end in `06-fjords-lakes`. Its first cell explains all three i
 
 ##### 13. Confirm the calculation language
 
-Look for **posim (physical_object)** at the upper right. If necessary, click the name, choose that kernel and wait for **Idle**. If it is missing, shut down this session and start again with the command above. The source uses posim instructions even though WolframScript produced the document.
+In the upper right, check for **posim (physical_object)**. If prompted, choose it and click **Select**. To switch from Python or No Kernel, choose **Kernel > Change Kernel...**, choose **posim (physical_object)** and click **Select**. Wait for **Idle**, meaning ready.
 
-> Python runs JupyterLab. A Python kernel will reject posim instructions such as `let`. Saved numbers can remain visible even when the wrong kernel is selected.
+> Only Python and **No Kernel** available? Choose **No Kernel** for reading. Protect any edits. Use **File > Shut Down** on your lesson server, confirm and wait for the prompt. Follow the final part of this procedure to register again and reopen in a new window. Saved numbers alone do not prove execution.
 
 ##### 14. Produce new answers
 
@@ -18600,14 +19220,18 @@ Test-Path "$kit\ucrt\x64\ucrt.lib"
 Test-Path "$vc\lib\x64\libcmt.lib"
 ```
 
-Require **Valid** and three **True** values. If any check fails, verify that you are still inside the original Sandbox and that the paths refer to the installed tools. A fresh Sandbox requires a fresh installation.
+Require **Valid** and three **True** values. Check the paths if these fail. A new Sandbox requires a fresh installation.
 
 ##### Open the existing notebook
+
+Require **PASS**, `posim` and `python3` again. After reopening, verify **posim (physical_object)** and the saved answers.
 
 ```powershell
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\KelvinW06"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
 $project = '06-fjords-lakes/wolframscript'
 & $cm "-DPROJECT=$project" -DACTION=lab -P .\support\windows\Published.cmake

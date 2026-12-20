@@ -76,6 +76,17 @@ for (const [i,section] of md.entries()) {
     // Include the two video filenames on the desktop answer pages too.
     const ps=[...section.matchAll(/\x60{3}(?:powershell|text|xml)\n([\s\S]*?)\n\x60{3}/g)]
         .flatMap(b=>b[1].split('\n'));
+    const register = String.raw`.\.venv\Scripts\python.exe support\windows\register_posim.py`;
+    const list = String.raw`.\.venv\Scripts\python.exe -m jupyter kernelspec list`;
+    const positions = ps.flatMap((line,k) => line===register ? [k] : []);
+    assert.equal(positions.length,2,project);
+    const [first,again] = positions;
+    assert.equal(ps[first-2],'cargo build --release --locked -p posim',project);
+    assert.equal(ps[first-1],'Set-Location ..',project);
+    assert.equal(ps[first+1],list,project);
+    assert.equal(ps[again+1],list,project);
+    assert.ok(book[sandbox?6:2].includes(register) && book.at(-1).includes(register),project);
+    assert.ok(launch.includes('Change Kernel...') && launch.includes('No Kernel'),project);
     const verbatim=[...tex[i].matchAll(/\\begin\{Verbatim\}\n([\s\S]*?)\n\\end\{Verbatim\}/g)]
         .flatMap(b=>b[1].split('\n'));
     assert.deepEqual(ps,verbatim,project);
@@ -121,5 +132,7 @@ for (const [i,section] of md.entries()) {
     console.log('PASS',project,ps.length,'lines,',observed,'replies');
 }
 assert.deepEqual([cells,replies,numbers],rust?[20,122,59]:[40,244,118]);
-assert.equal(commands,rust?(sandbox?1044:294):sandbox?2490:702);
+// Two command pairs per route, first after the build, then on return.
+const priorLines = rust ? (sandbox ? 1044 : 294) : sandbox ? 2490 : 702;
+assert.equal(commands,priorLines + 4 * count);
 console.log({lines:commands,cells,replies,numbers,saved,sandbox,rust});
