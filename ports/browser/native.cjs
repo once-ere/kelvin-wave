@@ -71,7 +71,9 @@ async function testEditions(root, evidence, subjects, language, run) {
             revision:call(root,'git','rev-parse','HEAD'),platform,
             os:process.platform==='darwin' ? call(root,'sw_vers','-productVersion') :
                 fs.readFileSync('/etc/os-release','utf8').match(/^PRETTY_NAME=(.*)$/m)[1].replaceAll('"',''),
-            engine:call(root,'git','-C','.upstream','rev-parse','HEAD'),
+            // The staged runner received the checked binary and its revision
+            // together, without the build runner's private Git directory.
+            engine:process.env.KELVIN_STAGED_ENGINE || call(root,'git','-C','.upstream','rev-parse','HEAD'),
             calculator:digest(path.join(root,'.upstream/target/release/posim')),
             python:call(root,'python3','-V'),rust:call(root,'rustc','-V'),
             lab:call(root,'python3','-m','jupyterlab','--version'),

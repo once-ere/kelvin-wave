@@ -1,0 +1,70 @@
+name: One timed Mac stage
+description: Check input provenance and retain a separate output before the runner is released
+inputs:
+  stage:
+    description: Unique stage and artifact name
+    required: true
+  purpose:
+    description: Intended result of this job
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Record the command and time budget
+      shell: bash
+      env:
+        STAGE: ${{ inputs.stage }}
+        PURPOSE: ${{ inputs.purpose }}
+      run: |
+        set -euo pipefail
+        mkdir record
+        test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+        test "$(uname -sm)" = "Darwin arm64"
+        t=$(date +%s)
+        {
+          echo "bash ports/m5-mac/bounded.sh $STAGE"
+          echo "$PURPOSE"
+          echo "Revision $GITHUB_SHA"
+          date -u -r "$t" '+Start %Y-%m-%dT%H:%M:%SZ'
+          date -u -r "$((t+300))" '+Work deadline %Y-%m-%dT%H:%M:%SZ'
+          echo "Whole job limit 360 seconds from runner start including checkout and upload"
+          sw_vers
+          uname -sm
+        } | tee "record/$STAGE.txt"
+        echo "STAGE_START=$t" >> "$GITHUB_ENV"
+    - name: Retrieve only dependencies from this run
+      if: inputs.stage != 'engine' && !startsWith(inputs.stage, 'readers-')
+      uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+      with:
+        pattern: ${{ inputs.stage == 'archive' && '*' || startsWith(inputs.stage, 'publishers-') && 'build-engine' || 'build-*' }}
+        path: incoming
+        merge-multiple: true
+    - name: Execute inside the remaining budget
+      shell: bash
+      env:
+        STAGE: ${{ inputs.stage }}
+      run: |
+        set -euo pipefail
+        python3 - "$STAGE" <<'PY'
+        import os, signal, subprocess, sys, time
+        # The enclosing Actions timeout also covers detached browser processes.
+        remaining = 300 - (time.time() - int(os.environ["STAGE_START"]))
+        if remaining <= 0:
+            sys.exit("No work time remains")
+        job = subprocess.Popen(["bash", "ports/m5-mac/bounded.sh", sys.argv[1]], start_new_session=True)
+        try:
+            sys.exit(job.wait(timeout=remaining))
+        except subprocess.TimeoutExpired:
+            os.killpg(job.pid, signal.SIGKILL)
+            job.wait()
+            sys.exit("FAIL: stopped at the work deadline")
+        PY
+        date -u '+Completed %Y-%m-%dT%H:%M:%SZ' >> "record/$STAGE.txt"
+    - name: Keep this stage's evidence even if another stage fails
+      if: always()
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: ${{ (inputs.stage == 'engine' || startsWith(inputs.stage, 'readers-') || startsWith(inputs.stage, 'publishers-')) && format('build-{0}', inputs.stage) || inputs.stage }}
+        path: record/
+        if-no-files-found: error
+        retention-days: 14

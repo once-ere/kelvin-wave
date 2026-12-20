@@ -29,7 +29,11 @@ for font in Arial 'Arial Bold'; do
 done
 export SDKROOT="$(xcrun --sdk macosx --show-sdk-path)"
 test -d "$SDKROOT"
-for project in 0[1-6]-*/c3; do
+# A bounded build can publish one specified pair. The guest defaults to all six.
+if [[ $# == 0 ]]; then set -- 0[1-6]-*; fi
+for subject in "$@"; do
+    [[ "$subject" =~ ^0[1-6]-[a-z-]+$ ]]
+    project="$subject/c3"
     echo "Configuring $project"
     cmake -S "$project" -B "$project/build/cmake" -G "Unix Makefiles"
     cmake --build "$project/build/cmake" --target kelvin

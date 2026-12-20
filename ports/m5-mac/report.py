@@ -123,7 +123,7 @@ def sheet(raw, lesson, destination):
     page.save(destination, quality=91, subsampling=0)
 
 
-def collect(root, raw, dest, revision, *, rebuild=None):
+def collect(root, raw, dest, revision, *, rebuild=None, distributed=False):
     """Read this run only. Never walk the private Jupyter configuration tree."""
     with (root / "ports/verification/first-install-66c79bf/decoded.csv").open(encoding="utf-8") as f:
         reference = {(r["project"], r["file"], int(r["picture"])): r["rgb24_sha256"]
@@ -151,7 +151,7 @@ def collect(root, raw, dest, revision, *, rebuild=None):
                 attempts.append((project, number, e["start"], e["end"], e["result"]))
             report = raw / (tag + ".json")
             info = load(report)
-            machine = machine or info["machine"]
+            machine = info["machine"] if distributed else machine or info["machine"]
             require(info["project"] == project and info["machine"] == machine
                     and machine["platform"] == "Darwin arm64" and machine["revision"] == revision
                     and machine["engine"] == ENGINE, project + " configuration")

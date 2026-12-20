@@ -477,7 +477,11 @@ async function run(browser, project, machine, previous=null, local=null) {
     }
 }
 async function main() {
-    if(native) return require('./native.cjs').testEditions(root,evidence,lessons,process.argv[4],run);
+    if(native) {
+        const selected=process.argv.length > 5 ? process.argv.slice(5) : lessons;
+        assert.ok(selected.every(name=>lessons.includes(name)) && new Set(selected).size===selected.length);
+        return require('./native.cjs').testEditions(root,evidence,selected,process.argv[4],run);
+    }
     assert.equal(process.platform,'win32');
     assert.ok(process.argv[2] && path.resolve(__dirname,'../..').toLowerCase()!==root.toLowerCase(),
         'Give the separate disposable checkout as the first argument');
