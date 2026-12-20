@@ -24,6 +24,7 @@ const {setTimeout: sleep} = require('node:timers/promises');
 const assert = require('node:assert/strict');
 const {chromium} = require('playwright-core');
 const {waitFor, checkSave, inspectMedia} = require('./lessons.cjs');
+const {serverReady} = require('./readiness.cjs');
 
 const root = path.resolve(process.argv[2] || '.');
 const practice = process.argv[3] === '--practice';
@@ -321,6 +322,11 @@ async function run(browser, project, machine, previous=null, local=null) {
         assert.ok(server.token && Number.isInteger(server.port));
         secret=server.token;
         address='http://127.0.0.1:'+server.port;
+        progress('waiting for the Jupyter server to accept requests');
+        await waitFor(()=>{
+            if(child && child.exitCode!==null) throw Error('Launcher exited before serving Jupyter');
+            return serverReady(server.port);
+        },'Jupyter version endpoint',15000);
         progress('opening lesson.ipynb');
         if(fallback || attached) {
             // Open the file for this server only. Never print or copy its private URL.

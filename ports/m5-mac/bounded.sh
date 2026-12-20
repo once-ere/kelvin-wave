@@ -95,6 +95,7 @@ case "$stage" in
     save_bundle "${files[@]}"
     ;;
   wolframscript-*|rust-*|c3-*)
+    node --test ports/browser/readiness.test.cjs
     restore engine
     restore "readers-$pair"
     edition=${stage%-*}
