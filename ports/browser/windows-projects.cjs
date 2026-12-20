@@ -149,7 +149,7 @@ async function checkReopened(page,answer) {
 
 // Use a new sibling of lesson.ipynb so the optional exercise can save its
 // own outputs without replacing the student's answers or breaking media links.
-async function practiceCells(page,address,dir,original,menu,save,progress,evidenceName) {
+async function practiceCells(page,address,dir,original,menu,save,progress,evidenceName,cleanup) {
     const filename='practice-'+require('node:crypto').randomUUID()+'.ipynb';
     const copy=path.join(dir,filename);
     const codes=original.cells.filter(c=>c.cell_type==='code');
@@ -207,8 +207,25 @@ async function practiceCells(page,address,dir,original,menu,save,progress,eviden
         fs.copyFileSync(copy,evidenceName);
         return {shiftEnter:codes.length,restartAndRunAll:codes.length};
     } finally {
-        // Only this test's exclusively created temporary file.
-        fs.unlinkSync(copy);
+        // Do not remove a notebook while a live server can still autosave
+        // it. The caller owns only this exclusively created practice file.
+        cleanup.push(copy);
+    }
+}
+
+// Never dump the server log. It can contain signed launch URLs, tokens or
+// local paths. Report only the category and any Python exception class.
+function checkServerLog(log) {
+    const markers = [
+        ['Python traceback', /Traceback \(most recent call last\)/],
+        ['fatal Python error', /Fatal Python error/],
+        ['ignored exception', /Exception ignored/],
+        ['Jupyter error log', /^\[E /m]
+    ];
+    const failures = markers.filter(([,pattern])=>pattern.test(log)).map(([name])=>name);
+    if (failures.length) {
+        const classes = [...log.matchAll(/^([A-Za-z][\w.]*(?:Error|Exception)):/gm)].map(m=>m[1]);
+        throw Error('Server log failed checks ('+[...new Set([...failures,...classes])].join(', ')+')');
     }
 }
 
@@ -263,6 +280,7 @@ async function run(browser, project, machine, previous=null, local=null) {
         cwd:originals || native ? dir : root,env,detached:native,windowsHide:true,stdio:['ignore','pipe','pipe']
     });
     const closed=child && new Promise(resolve=>child.once('close',resolve));
+    const cleanup=[];
     let log='',address,secret,stage;
     if(child) {
         for (const stream of [child.stdout,child.stderr]) stream.on('data',v=>{log+=String(v);});
@@ -372,7 +390,7 @@ async function run(browser, project, machine, previous=null, local=null) {
             if(manual) await save();
         }
         if(practice || (desktopReopen && previous)) previous.practice=await practiceCells(page,address,dir,original,menu,save,progress,
-            path.join(evidence,label+'-practice.ipynb'));
+            path.join(evidence,label+'-practice.ipynb'),cleanup);
         progress('File > Shut Down');
         await menu('File',/^Shut Down(?:…|\.\.\.)?$/);
         await page.locator('.jp-Dialog button').filter({hasText:/^Shut Down$/}).click();
@@ -393,8 +411,9 @@ async function run(browser, project, machine, previous=null, local=null) {
             assert.match(log,/^Valid\s+True\s+True\s+True\s*$/m,'Expected a valid linker and three library files');
             console.log(project,'reopen linker Valid, library checks True True True');
         }
-        assert.ok(!/Traceback \(most recent call last\)|Fatal Python error|Exception ignored|^\[E /m.test(log));
+        checkServerLog(log);
         assert.ok(!fs.readdirSync(rt).some(n=>/^(jpserver-|kernel-)/.test(n)));
+        for (const temporary of cleanup) fs.unlinkSync(temporary);
         checkSave(original,read(file));
         const info={project,machine,...counts,kernel,media,shutdown:'clean',original:digest,saved:sha(file)};
         if(originals || native) {
