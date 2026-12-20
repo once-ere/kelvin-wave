@@ -1,0 +1,28 @@
+In[1]:= let depth = 40
+Out[1]= depth set
+In[2]:= let gravity = 9.81
+Out[2]= gravity set
+In[3]:= let rotation = 0.0001
+Out[3]= rotation set
+In[4]:= let wavelength = 400000
+Out[4]= wavelength set
+In[5]:= let speed = sqrt(gravity*depth)
+Out[5]= speed set
+In[6]:= let radius = speed/rotation
+Out[6]= radius set
+In[7]:= speed
+Out[7]= 19.809088823063014
+In[8]:= radius/1000
+Out[8]= 198.09088823063013
+In[9]:= wavelength/speed/3600
+Out[9]= 5.609097526068358
+In[10]:= let amplitude = 0.20
+Out[10]= amplitude set
+In[11]:= def height(east,north,seconds) { amplitude*exp(-north/radius)*cos(2*pi*(east-speed*seconds)/wavelength) }
+Out[11]= function height(3 parameter(s)) defined — 1 body line(s)
+In[12]:= height(0,radius,0)
+Out[12]= 0.07357588823428847
+In[13]:= speed*height(0,0,0)/depth
+Out[13]= 0.09904544411531507
+In[14]:= 1-exp(-2)
+Out[14]= 0.8646647167633873

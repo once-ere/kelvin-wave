@@ -61,8 +61,8 @@ publish[action_]:=Module[{chapter,cells,script,log,answers,numbers,v,section,con
  If[MemberQ[{"execute","build"},action],execute[cells,answers]];
  If[action==="build",write[target["lesson.ipynb"],canonicalSaved[target["fresh.ipynb"]]];
   diagrams[];renderMedia[];manifest[out]];
- If[action==="lab",kernelSetup[];If[!FileExistsQ[target["lesson.ipynb"]],copyTo[book,target["lesson.ipynb"]]];
-   Do[If[!FileExistsQ[target[g]],copyTo[source[g],target[g]]],{g,mediaNames}];
+ If[action==="lab",kernelSetup[];If[!FileExistsQ[target["lesson.ipynb"]],copyTo[FileNameJoin[{port,"lesson.ipynb"}],target["lesson.ipynb"]]];
+   Do[If[!FileExistsQ[target[g]],copyTo[FileNameJoin[{port,g}],target[g]]],{g,mediaNames}];
    Print["Starting JupyterLab. Use File > Shut Down to return."];
    need[RunProcess[{python,"-m","jupyterlab","--LabApp.workspaces_dir="<>target["jupyter/workspaces"],
     "--ServerApp.root_dir="<>out,target["lesson.ipynb"]},"ExitCode",ProcessDirectory->out]===0,"Lab failed"]];

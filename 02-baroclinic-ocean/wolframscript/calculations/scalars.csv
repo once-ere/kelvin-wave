@@ -1,0 +1,10 @@
+quantity,value
+"reduced_gravity_m_s2",0.02871219512195122
+"speed_m_s",2.3356620203211618
+"deep_limit_m_s",2.3963386706369874
+"upper_m_s",0.09342648081284648
+"lower_m_s",-0.00491718320067613
+"net_transport_m2_s",0
+"width_km",318.6699273898609
+"depression_at_width_m",4.852245277701067
+"transit_days",49.553719559487455

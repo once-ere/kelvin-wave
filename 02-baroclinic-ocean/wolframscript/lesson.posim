@@ -1,0 +1,19 @@
+let upper = 200
+let lower = 3800
+let reduced = 9.81*3/1025
+let speed = sqrt(reduced*upper*lower/(upper+lower))
+reduced
+speed
+sqrt(reduced*upper)
+let displacement = 8
+let topflow = speed*displacement/upper
+let bottomflow = -speed*displacement/lower
+topflow
+bottomflow
+upper*topflow+lower*bottomflow
+let gradient = 2.3e-11
+let width = sqrt(speed/gradient)
+def envelope(north) { displacement*exp(-north*north/(2*width*width)) }
+width/1000
+envelope(width)
+10000000/speed/86400

@@ -1,0 +1,21 @@
+let depth = 0.1
+let span = 2
+let speed = sqrt(9.81*depth)
+let radius = speed/0.25
+let ratio = span/radius
+let alpha = speed*(1-exp(-3*ratio))/(depth*(1-exp(-2*ratio)))
+speed
+radius
+alpha
+let amplitude = 0.004
+let wavenumber = 2*pi/8
+let crossing = 1/(alpha*amplitude*wavenumber)
+crossing
+1/(1-0.85)
+let dispersion = speed*depth*depth/6
+let pulse_speed = speed+alpha*amplitude/3
+let pulse_length = sqrt(12*dispersion/(alpha*amplitude))
+dispersion
+pulse_speed
+pulse_length
+1000*amplitude*exp(-ratio)

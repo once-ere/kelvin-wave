@@ -1,0 +1,38 @@
+In[1]:= let upper = 200
+Out[1]= upper set
+In[2]:= let lower = 3800
+Out[2]= lower set
+In[3]:= let reduced = 9.81*3/1025
+Out[3]= reduced set
+In[4]:= let speed = sqrt(reduced*upper*lower/(upper+lower))
+Out[4]= speed set
+In[5]:= reduced
+Out[5]= 0.02871219512195122
+In[6]:= speed
+Out[6]= 2.3356620203211618
+In[7]:= sqrt(reduced*upper)
+Out[7]= 2.3963386706369874
+In[8]:= let displacement = 8
+Out[8]= displacement set
+In[9]:= let topflow = speed*displacement/upper
+Out[9]= topflow set
+In[10]:= let bottomflow = -speed*displacement/lower
+Out[10]= bottomflow set
+In[11]:= topflow
+Out[11]= 0.09342648081284648
+In[12]:= bottomflow
+Out[12]= -0.00491718320067613
+In[13]:= upper*topflow+lower*bottomflow
+Out[13]= 0
+In[14]:= let gradient = 2.3e-11
+Out[14]= gradient set
+In[15]:= let width = sqrt(speed/gradient)
+Out[15]= width set
+In[16]:= def envelope(north) { displacement*exp(-north*north/(2*width*width)) }
+Out[16]= function envelope(1 parameter(s)) defined — 1 body line(s)
+In[17]:= width/1000
+Out[17]= 318.66992738986085
+In[18]:= envelope(width)
+Out[18]= 4.852245277701067
+In[19]:= 10000000/speed/86400
+Out[19]= 49.55371955948746

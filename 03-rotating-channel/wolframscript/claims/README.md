@@ -1,0 +1,3 @@
+# Claims
+
+The pulse solves the projected dispersive equation exactly. Here $A/H=0.04$ and $H/\ell=0.157$. Neglect of higher powers of these ratios and of other transverse modes limits the physical interpretation. [Fedorov and Melville](https://airsea.ucsd.edu/wp-content/uploads/sites/10/2019/06/1995_FEDOROV_MELVILLE-JOURNAL_OF_PHYSICAL_OCEANOGRAPHY_vol_25.pdf) examined rotational effects on breaking. [Renouard, Tómasson and Melville](https://airsea.ucsd.edu/wp-content/uploads/sites/10/2019/06/1993_Renouard_Tomasson_Melville-Physics_of_Fluids_vol_5.pdf) examined internal waves and transfer to other channel modes. Our one-layer calculation excludes such transfers. A permanent solitary wave of the full rotating system cannot be inferred.

@@ -1,0 +1,11 @@
+quantity,value
+moisture_ratio,1.268519651393e+00
+baseline_m_s,1.500000000000e+01
+fixed_dry_m_s,6.614320472268e+00
+increasing_dry_m_s,1.611673773783e+01
+threshold_per_K,5.034743463615e-02
+baseline_rain_mm_day,3.619114736935e+00
+warm_rain_mm_day,4.590918164448e+00
+warm_weak_wind_mm_day,3.213642715113e+00
+warm_period_days,4.308840013042e+00
+width_km,8.370948140632e+02

@@ -1,0 +1,3 @@
+# Claims
+
+This is a sensitivity experiment with prescribed wind amplitudes. [Chien and colleagues](https://doi.org/10.1029/2024MS004378) found about 7.1% faster propagation and 4.7% smaller wave amplitude per kelvin in their simulations of an ocean-covered planet. Their interpretation involves interactions between vertical patterns of motion. [Bartana and colleagues](https://doi.org/10.5194/egusphere-egu22-1083) reported increased power in Kelvin-wave ranges of frequency and wavenumber in climate simulations. Power measures contributions to variability in the chosen field. Upper-level wind, emitted radiation and peak rain departure are different measurements. Neither study determines $b$ or $U$ for this example.

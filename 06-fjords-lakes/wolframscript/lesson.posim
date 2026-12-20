@@ -1,0 +1,33 @@
+def internal(reduced,top,bottom) { sqrt(reduced*top*bottom/(top+bottom)) }
+let fjord = internal(0.02,20,180)
+let lake = internal(0.01,10,40)
+fjord
+lake
+fjord/0.00012/1000
+lake/0.0001/1000
+def wave_energy(density,reduced,amplitude) { density*reduced*amplitude*amplitude/2 }
+let fjord_energy = wave_energy(1025,0.02,1.5)
+let lake_energy = wave_energy(1000,0.01,0.6)
+let fjord_loss = 2*fjord*fjord_energy/40000
+let lake_loss = 2*lake*lake_energy/60000
+fjord_energy
+lake_energy
+fjord_loss
+lake_loss
+let share = 0.5
+let dragtime = 86400
+let fjord_force = share*fjord_loss/fjord
+let lake_force = share*lake_loss/lake
+let fjord_mean = fjord_force*dragtime/(1025*8)
+let lake_mean = lake_force*dragtime/(1000*4)
+1000*fjord_mean
+1000*lake_mean
+let mixing_ratio = 0.2
+let fjord_heat = (fjord_loss-fjord_force*fjord_mean)/(1025*8*(1+mixing_ratio))
+let lake_heat = (lake_loss-lake_force*lake_mean)/(1000*4*(1+mixing_ratio))
+fjord_heat
+lake_heat
+mixing_ratio*fjord_heat/(0.02/8)
+mixing_ratio*lake_heat/(0.01/4)
+1-exp(-2*40000/40000)
+1-exp(-2*40000/60000)

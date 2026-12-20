@@ -1,0 +1,10 @@
+quantity,value
+"linear_speed_m_s",0.9904544411531507
+"radius_m",3.961817764612603
+"nonlinearity_per_s",12.15491678410732
+"crossing_s",26.187747052286216
+"steepening_factor",6.666666666666666
+"dispersion_m3_s",0.0016507574019219181
+"pulse_speed_m_s",1.0066609968652938
+"pulse_scale_m",0.6383020791534872
+"far_wall_peak_mm",2.4144598168787583

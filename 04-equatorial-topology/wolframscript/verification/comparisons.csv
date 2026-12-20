@@ -1,0 +1,11 @@
+quantity,posim,wolfram,absolute_difference
+"positive_frequency",1.7320508075688772,1.7320508075688772,0
+"north_to_equator_flux",0.9999999999999999,1,1.1102230246251565e-16
+"full_charge",2,1.999999999999994,5.995204332975845e-15
+"kelvin_frequency",1,1,0
+"yanai_frequency",1.618033988749895,1.618033988749895,0
+"yanai_group_speed",0.7236067977499789,0.7236067977499789,0
+"kelvin_crossing",0.5,0.5,0
+"yanai_crossing",-1.5,-1.5,0
+"amplitude_at_unit_latitude",0.6065306597126334,0.6065306597126334,0
+

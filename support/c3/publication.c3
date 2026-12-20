@@ -167,8 +167,8 @@ fn void publish(String action)
     if (action=="lab")
     {
         setup_kernel();
-        if (!file::exists(output("lesson.ipynb"))) copy_file(source_book(STUDY),output("lesson.ipynb"));
-        foreach (f : MEDIA) if (!file::exists(output(f))) copy_file(source(f),output(f));
+        if (!file::exists(output("lesson.ipynb"))) copy_file(PORT.tconcat("/lesson.ipynb"),output("lesson.ipynb"));
+        foreach (f : MEDIA) if (!file::exists(output(f))) copy_file(string::tformat("%s/%s",PORT,f),output(f));
         require(run({python(),"-m","jupyterlab","--LabApp.workspaces_dir=".tconcat(absolute(output("jupyter/workspaces"))),
             "--ServerApp.root_dir=".tconcat(absolute(output("").trim_right("/"))),absolute(output("lesson.ipynb"))})==0,"Lab");
     }

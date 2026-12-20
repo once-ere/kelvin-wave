@@ -1,0 +1,3 @@
+# Hypothesis
+
+At fixed wavelength the ratio of warm to initial peak rain departures is $Q U_{\rm warm}/U_{\rm initial}$. Thus the peak decreases for a wind ratio below $1/Q\simeq0.7883$. The [153 combinations](calculations/experiment.csv) vary temperature, dry response and wind. The variance, the mean squared departure over a cycle, is half the squared peak since $\sin^2 q=(1-\cos 2q)/2$ and the cosine averages to zero. Rust checks that identity with 256 evenly spaced phases, the convergence sign, the thermal derivative and the speed threshold. See the [calculator comparisons](verification/comparisons.csv).

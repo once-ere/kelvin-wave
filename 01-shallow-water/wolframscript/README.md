@@ -1,6 +1,6 @@
 # Shallow water in Wolfram Language
 
-Original source `01-shallow-water/Cargo.toml`.
+Original source `01-shallow-water/rust/Cargo.toml`.
 
 Compute the wave speed, the distance over which the amplitude falls to a fraction 1/e of its coastal value, the energy fraction and three equation residuals at six spatial resolutions.
 
@@ -18,17 +18,17 @@ Expect the local Windows version. The `-script` option reads `main.wls` and pass
 
 ## Run this project
 
-This needs the original local calculator at `.upstream\target\release\posim.exe` and the project Python environment at `.venv\Scripts\python.exe`. The Windows WolframScript procedure for lesson 01 in the repository's `instructions.pdf` includes installation and execution. If you have already prepared this checkout, remain at its root. The media commands need local FFmpeg and FFprobe on PATH, with drawtext, librav1e, and Windows Arial available. Close any previous run in this project first. The source notebook in the numbered folder must use posim. Preserve edited files and use a fresh checkout if the source selects Python. Open PowerShell. Enter each line separately. Change only the first path if you stored the checkout elsewhere. Stop on an error.
+This needs the original local calculator at `.upstream\target\release\posim.exe` and the project Python environment at `.venv\Scripts\python.exe`. The Windows WolframScript procedure for lesson 01 in the repository's `instructions.pdf` includes installation and execution. If you have already prepared this checkout, remain at its root. The media commands need local FFmpeg and FFprobe on PATH, with drawtext, librav1e, and Windows Arial available. Close any previous run in this project first. The reference notebook in the sibling rust folder must use posim. Preserve edited files and use a fresh checkout if the source selects Python. Open PowerShell. Enter each line separately. Change only the first path if you stored the checkout elsewhere. Stop on an error.
 
 ```powershell
 Set-Location -LiteralPath 'D:\Developer\github\kelvin-wave'
-& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\wolfram-01-shallow-water\main.wls tables
-& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\wolfram-01-shallow-water\main.wls check
-& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\wolfram-01-shallow-water\main.wls execute
-& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\wolfram-01-shallow-water\main.wls media
-& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\wolfram-01-shallow-water\main.wls build
-& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\wolfram-01-shallow-water\main.wls media-built
-& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\wolfram-01-shallow-water\main.wls lab
+& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\01-shallow-water/wolframscript\main.wls tables
+& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\01-shallow-water/wolframscript\main.wls check
+& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\01-shallow-water/wolframscript\main.wls execute
+& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\01-shallow-water/wolframscript\main.wls media
+& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\01-shallow-water/wolframscript\main.wls build
+& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\01-shallow-water/wolframscript\main.wls media-built
+& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\01-shallow-water/wolframscript\main.wls lab
 ```
 
 ## Results in command order
@@ -37,7 +37,7 @@ Set-Location -LiteralPath 'D:\Developer\github\kelvin-wave'
 2. `check` also verifies the original file list, notebook contents and local calculator transcript. The notebook must be saved with the posim kernel and executed results.
 3. `execute` generates a new notebook from the chapter and runs it with the local Jupyter kernel. Expect 14 replies and 6 numerical comparisons.
 4. `media` checks the original plots and every frame of both movies.
-5. `build` publishes under `wolfram-01-shallow-water/build`. It replaces generated files there. Save your own edits elsewhere first. Expect a notebook, script, five tables, claims, hypothesis, three figures, two graphs, two eight-second videos and verification files.
+5. `build` publishes under `01-shallow-water/wolframscript/build`. It replaces generated files there. Save your own edits elsewhere first. Expect a notebook, script, five tables, claims, hypothesis, three figures, two graphs, two eight-second videos and verification files.
 6. `media-built` checks the generated plots and movies. Each video has 96 frames. A mean absolute error of 5 colour levels or more in any map frame fails.
 7. `lab` starts a local JupyterLab server. Leave PowerShell open. Finish the following steps in the browser before entering another command.
 
@@ -54,9 +54,9 @@ The published notebook includes instructions for the original Rust project. In t
 7. In the same PowerShell window, from the repository root, enter this command to check the copy you actually saved.
 
 ```powershell
-& 'C:\Program Files\CMake\bin\cmake.exe' '-DPROJECT=wolfram-01-shallow-water' -P .\support\verification\c3-wolfram\Verify.cmake
+& 'C:\Program Files\CMake\bin\cmake.exe' '-DPROJECT=01-shallow-water/wolframscript' -P .\support\verification\c3-wolfram\Verify.cmake
 ```
 
-Expect `PASS wolfram 01-shallow-water including the canonical notebook and 192 frames`. Here **canonical** means that the checker converts Jupyter's alternate ways of saving the same text and its session counters to one consistent representation in memory. It checks the lesson text, code, answers and kernel against the published record. The other 17 files must still match the generated file list. Use `media-built` for the additional pixel and motion checks.
+Expect `PASS wolframscript 01-shallow-water including the canonical notebook and 192 frames`. Here **canonical** means that the checker converts Jupyter's alternate ways of saving the same text and its session counters to one consistent representation in memory. It checks the lesson text, code, answers and kernel against the published record. The other 17 files must still match the generated file list. Use `media-built` for the additional pixel and motion checks.
 
-The earlier `check` command uses the original published inputs. The command above checks `wolfram-01-shallow-water/build/lesson.ipynb`. Keep your saved work before repeating `build` because that command replaces the generated lesson. If the checker reports a difference, inspect the saved copy first.
+The earlier `check` command uses the original published inputs. The command above checks `01-shallow-water/wolframscript/build/lesson.ipynb`. Keep your saved work before repeating `build` because that command replaces the generated lesson. If the checker reports a difference, inspect the saved copy first.

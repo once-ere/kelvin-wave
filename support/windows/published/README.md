@@ -1,6 +1,6 @@
 # Published Wolfram lessons for Windows Sandbox
 
-The six ZIP files in this directory are lesson data. A licensed Windows computer ran the six WolframScript publishers at [be9a162](https://github.com/once-ere/kelvin-wave/tree/be9a1620507cf7c4ddc68c4b0ae557ef5e495fb0). Each archive contains 18 files and a list of their SHA-256 fingerprints. These are the notebook, calculator script, claims and hypotheses, five tables, two verification reports, five pictures and two videos. The archive contains no Wolfram installation, activation data, Python environment, Jupyter server credentials or compiler.
+The six publication.zip files in the numbered wolframscript folders are lesson data. A licensed Windows computer ran the six WolframScript publishers at [be9a162](https://github.com/once-ere/kelvin-wave/tree/be9a1620507cf7c4ddc68c4b0ae557ef5e495fb0). Each archive contains 18 files and a list of their SHA-256 fingerprints. These are the notebook, calculator script, claims and hypotheses, five tables, two verification reports, five pictures and two videos. The archive contains no Wolfram installation, activation data, Python environment, Jupyter server credentials or compiler.
 
 ## Running a lesson
 
@@ -14,19 +14,19 @@ Use the desktop procedure on pages 176–260 to install the tools, compile posim
 
 | Lesson | Project folder |
 |---|---|
-| 01 | `wolfram-01-shallow-water` |
-| 02 | `wolfram-02-baroclinic-ocean` |
-| 03 | `wolfram-03-rotating-channel` |
-| 04 | `wolfram-04-equatorial-topology` |
-| 05 | `wolfram-05-warming-climate` |
-| 06 | `wolfram-06-fjords-lakes` |
+| 01 | `01-shallow-water/wolframscript` |
+| 02 | `02-baroclinic-ocean/wolframscript` |
+| 03 | `03-rotating-channel/wolframscript` |
+| 04 | `04-equatorial-topology/wolframscript` |
+| 05 | `05-warming-climate/wolframscript` |
+| 06 | `06-fjords-lakes/wolframscript` |
 
 For example, the following commands export a fresh copy of lesson 01. Use a new output folder each time. The export checks the publication, copies only the [fixed file list](../../verification/c3-wolfram/Files.cmake) and includes the register.
 
 ```powershell
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = 'wolfram-01-shallow-water'
-$package = "$HOME\Desktop\$project"
+$project = '01-shallow-water/wolframscript'
+$package = "$HOME\Desktop\KelvinW01-export"
 & $cm "-DPROJECT=$project" -DACTION=export "-DPACKAGE=$package" -P .\support\windows\Published.cmake
 if ($LASTEXITCODE) { throw 'Export failed' }
 Compress-Archive -Path "$package\*" -DestinationPath "$package.zip"

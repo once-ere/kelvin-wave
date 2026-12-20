@@ -47,7 +47,7 @@ for (const [i,section] of md.entries()) {
     assert.ok(launch.includes('jpserver-file-to-run-'));
     for(const option of ['--detach','--locked','--release']) assert.ok(book[sandbox?6:2].includes(' '+option+' '));
     if(sandbox && i%2){
-        const data=fs.readFileSync(path.join('support','windows','published','wolfram-'+study+'.zip'));
+        const data=fs.readFileSync(path.join(project,'publication.zip'));
         const digest=createHash('sha256').update(data).digest('hex').toUpperCase();
         assert.ok(section.includes(digest) && book[8].includes(digest),'Archive mismatch '+project);
     }

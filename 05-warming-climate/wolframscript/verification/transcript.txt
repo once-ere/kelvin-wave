@@ -1,0 +1,42 @@
+In[1]:= let initial = 300
+Out[1]= initial set
+In[2]:= let warming = 4
+Out[2]= warming set
+In[3]:= def moisture(change) { exp(2500000/461*(1/initial-1/(initial+change))) }
+Out[3]= function moisture(1 parameter(s)) defined — 1 body line(s)
+In[4]:= let factor = moisture(warming)
+Out[4]= factor set
+In[5]:= factor
+Out[5]= 1.268519651392789
+In[6]:= let water = 40
+Out[6]= water set
+In[7]:= let heating = 16.875
+Out[7]= heating set
+In[8]:= let dry = 900
+Out[8]= dry set
+In[9]:= def coupled(change,response) { sqrt(dry*(1+response*change)-heating*water*moisture(change)) }
+Out[9]= function coupled(2 parameter(s)) defined — 1 body line(s)
+In[10]:= coupled(0,0)
+Out[10]= 15
+In[11]:= coupled(warming,0)
+Out[11]= 6.614320472268293
+In[12]:= let fast = coupled(warming,0.06)
+Out[12]= fast set
+In[13]:= fast
+Out[13]= 16.116737737826085
+In[14]:= heating*water*(factor-1)/(dry*warming)
+Out[14]= 0.050347434636147936
+In[15]:= let wavelength = 6000000
+Out[15]= wavelength set
+In[16]:= def rain(change,wind) { 86400*water*moisture(change)*2*pi*wind/wavelength }
+Out[16]= function rain(2 parameter(s)) defined — 1 body line(s)
+In[17]:= rain(0,1)
+Out[17]= 3.6191147369354417
+In[18]:= rain(warming,1)
+Out[18]= 4.590918164447851
+In[19]:= rain(warming,0.7)
+Out[19]= 3.2136427151134956
+In[20]:= wavelength/fast/86400
+Out[20]= 4.308840013041715
+In[21]:= sqrt(fast/2.3e-11)/1000
+Out[21]= 837.0948140632391

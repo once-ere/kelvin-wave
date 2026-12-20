@@ -1,0 +1,14 @@
+def frequency(east,north,rotation) { sqrt(east*east+north*north+rotation*rotation) }
+frequency(1,1,1)
+def flux(angle) { 1-cos(angle) }
+flux(pi/2)
+flux(pi)
+def kelvin(k) { k }
+def yanai(k) { (k+sqrt(k*k+4))/2 }
+kelvin(1)
+yanai(1)
+yanai(1)/(2*yanai(1)-1)
+let level = 0.5
+level
+level-1/level
+exp(-0.5)

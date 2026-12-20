@@ -1,0 +1,42 @@
+In[1]:= let depth = 0.1
+Out[1]= depth set
+In[2]:= let span = 2
+Out[2]= span set
+In[3]:= let speed = sqrt(9.81*depth)
+Out[3]= speed set
+In[4]:= let radius = speed/0.25
+Out[4]= radius set
+In[5]:= let ratio = span/radius
+Out[5]= ratio set
+In[6]:= let alpha = speed*(1-exp(-3*ratio))/(depth*(1-exp(-2*ratio)))
+Out[6]= alpha set
+In[7]:= speed
+Out[7]= 0.9904544411531507
+In[8]:= radius
+Out[8]= 3.961817764612603
+In[9]:= alpha
+Out[9]= 12.154916784107321
+In[10]:= let amplitude = 0.004
+Out[10]= amplitude set
+In[11]:= let wavenumber = 2*pi/8
+Out[11]= wavenumber set
+In[12]:= let crossing = 1/(alpha*amplitude*wavenumber)
+Out[12]= crossing set
+In[13]:= crossing
+Out[13]= 26.18774705228621
+In[14]:= 1/(1-0.85)
+Out[14]= 6.666666666666666
+In[15]:= let dispersion = speed*depth*depth/6
+Out[15]= dispersion set
+In[16]:= let pulse_speed = speed+alpha*amplitude/3
+Out[16]= pulse_speed set
+In[17]:= let pulse_length = sqrt(12*dispersion/(alpha*amplitude))
+Out[17]= pulse_length set
+In[18]:= dispersion
+Out[18]= 0.001650757401921918
+In[19]:= pulse_speed
+Out[19]= 1.0066609968652938
+In[20]:= pulse_length
+Out[20]= 0.6383020791534871
+In[21]:= 1000*amplitude*exp(-ratio)
+Out[21]= 2.4144598168787583

@@ -1,0 +1,14 @@
+let depth = 40
+let gravity = 9.81
+let rotation = 0.0001
+let wavelength = 400000
+let speed = sqrt(gravity*depth)
+let radius = speed/rotation
+speed
+radius/1000
+wavelength/speed/3600
+let amplitude = 0.20
+def height(east,north,seconds) { amplitude*exp(-north/radius)*cos(2*pi*(east-speed*seconds)/wavelength) }
+height(0,radius,0)
+speed*height(0,0,0)/depth
+1-exp(-2)
