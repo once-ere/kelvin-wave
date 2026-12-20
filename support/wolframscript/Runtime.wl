@@ -18,9 +18,11 @@ call[command_,cwd_:Automatic] := Module[{p,received,attempt,limit},
  need[!StringContainsQ[p["StandardError"],"Fatal Python error:"|"Assertion failed:"|
   "Windows fatal exception:"|"Exception ignored in atexit callback"],"shutdown failure"];
  (* On Windows RunProcess returns the UTF-8 bytes as individual characters. *)
- StringReplace[FromCharacterCode[ToCharacterCode[p["StandardOutput"]],"UTF8"],"\r\n"->"\n"]];
-engine=path[".upstream","target","release","posim.exe"];
-python=path[".venv","Scripts","python.exe"];
+ StringReplace[If[windows,FromCharacterCode[ToCharacterCode[p["StandardOutput"]],"UTF8"],
+   p["StandardOutput"]],"\r\n"->"\n"]];
+windows=($OperatingSystem==="Windows");
+engine=path[".upstream","target","release",If[windows,"posim.exe","posim"]];
+python=If[windows,path[".venv","Scripts","python.exe"],path[".venv","bin","python3"]];
 sourceBook[study_]:=With[{s=Environment["KELVIN_REFERENCE"]},If[StringQ[s]&&s!="",
  FileNameJoin[{s,study,"rust","lesson.ipynb"}],path[study,"rust","lesson.ipynb"]]];
 bookCells[file_]:=Module[{b=Import[file,"RawJSON"]},

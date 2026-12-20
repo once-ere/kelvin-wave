@@ -64,7 +64,12 @@ auditMedia[folder_]:=Module[{files=FileNameJoin[{folder,#}]&/@mediaNames},
 (* All data marks come from the equations. FFmpeg typesets the fixed captions,
    adds the time label and encodes the resulting images and movies. *)
 inkTeal={0,111,119};inkRed={182,64,39};gridColour={211,223,223};
+(* The bundled caption templates also contain the Windows font path.
+   Rewrite a private copy so FFmpeg never has to guess which font to use. *)
+captionFilter[s_]:=If[windows,s,StringReplace[s,"C\\:/Windows/Fonts/arial.ttf"->
+ "/System/Library/Fonts/Supplemental/Arial.ttf"]];
 labelledAxes[kind_]:=Module[{f=path["support","plot-labels",study,kind<>".txt"],tmp=target["labels.rgb"],s,image,rect},
+ If[!windows,write[target["axes.txt"],captionFilter[read[f]]];f=target["axes.txt"]];
  call[{"ffmpeg","-y","-v","error","-f","lavfi","-i","color=c=0xfaf9f4:s=1000x560,format=rgb24",
    "-frames:v","1","-/vf",f,"-pix_fmt","rgb24","-f","rawvideo",tmp}];
  s=OpenRead[tmp,BinaryFormat->True];image=readFrame[s];Close[s];DeleteFile[tmp];
@@ -99,7 +104,7 @@ drawMap[base_,t_]:=Module[{image=base},
  image[[146;;473,113;;944]]=colours[fieldGrid[Range[0,831],Range[0,327],t]];image];
 clockLabel[profile_,time_]:=Module[{id=FromDigits[StringTake[study,2]],units,v=Round[time 1000]},
  units=If[profile,{"h","days","s","time units","days","h"},{"hours","days","seconds","time units","days","hours"}];
- "drawtext=fontfile='C\\:/Windows/Fonts/arial.ttf':fontsize=19:fontcolor=0x123449:x=944-tw:y="<>
+ captionFilter["drawtext=fontfile='C\\:/Windows/Fonts/arial.ttf':fontsize=19:fontcolor=0x123449:x=944-tw:y="]<>
  If[profile,"24","103"]<>":text='t = "<>ToString[Quotient[v,1000]]<>"."<>IntegerString[Mod[v,1000],10,3]<>" "<>units[[id]]<>"'"];
 inputSpec={"-f","rawvideo","-pixel_format","rgb24","-video_size","1000x560"};
 stillImage[data_,rel_,filter_]:=Module[{tmp=target["image.rgb"],s},

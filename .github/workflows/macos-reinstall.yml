@@ -6,7 +6,7 @@ on:
         description: Run 18 notebooks, compare the calculators or rehearse the guest installer
         type: choice
         default: lessons
-        options: [lessons, calculators, guest-script]
+        options: [lessons, calculators, guest-script, c3-compiler]
 permissions:
   contents: read
 
@@ -15,7 +15,7 @@ permissions:
 # machine preparation below on a personal, shared or self-hosted computer.
 jobs:
   reinstall:
-    if: github.repository == 'once-ere/kelvin-wave' && github.ref == 'refs/heads/main'
+    if: github.repository == 'once-ere/kelvin-wave' && github.ref == 'refs/heads/main' && inputs.suite != 'c3-compiler'
     runs-on: macos-15
     timeout-minutes: 60
     defaults:
@@ -170,3 +170,21 @@ jobs:
           name: calculators-macos-15
           path: ${{ runner.temp }}/reports/
           retention-days: 14
+
+  compiler:
+    if: github.repository == 'once-ere/kelvin-wave' && github.ref == 'refs/heads/main' && inputs.suite == 'c3-compiler'
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Configure, link and check the six calculators and their diagrams on Apple silicon
+        shell: bash
+        run: |
+          set -euo pipefail
+          brew install cmake ffmpeg-full
+          export PATH="$(brew --prefix ffmpeg-full)/bin:$PATH"
+          export KELVIN_C3_HOME="$RUNNER_TEMP/c3"
+          /bin/bash ports/m5-mac/compiler.sh
+          git diff --exit-code --stat

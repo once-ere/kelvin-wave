@@ -28,7 +28,7 @@ kernelSetup[]:=Module[{local=target["jupyter"],spec},
  need[spec["argv"][[2;;3]]==={"-m","posim_kernel"},"unexpected adapter"];
  write[target["jupyter/kernels/posim/kernel.json"],read[path["support/wolframscript","kernel.json"]]];
  dir[target["jupyter/workspaces"]];
- SetEnvironment[{"POSIM_BIN"->engine,"PATH"->DirectoryName[python]<>";"<>Environment["PATH"],
+ SetEnvironment[{"POSIM_BIN"->engine,"PATH"->DirectoryName[python]<>If[windows,";",":"]<>Environment["PATH"],
    "PYTHONUTF8"->"1","PYTHONPATH"->path[".upstream","jupyter"],"JUPYTER_PATH"->local,
    "JUPYTER_RUNTIME_DIR"->target["jupyter/runtime"],"IPYTHONDIR"->target["jupyter/ipython"]}]];
 execute[cells_,answers_]:=(kernelSetup[];Export[target["input.ipynb"],makeBook[cells],"RawJSON"];

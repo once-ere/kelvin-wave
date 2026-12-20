@@ -236,7 +236,7 @@ fn void diagrams()
         }
         String tmp=output("diagram.rgb");
         String filter=output(name.tconcat(".txt"));
-        save_text(filter,labels.str_view());
+        save_text(filter,caption_filter(labels.str_view()));
         file::save(tmp,pixels[..])!!;
         require(run({"ffmpeg","-v","error","-y","-f","rawvideo","-pixel_format","rgb24","-video_size","1000x560",
             "-i",tmp,"-/vf",filter,"-frames:v","1",output(MEDIA[i])})==0,name);

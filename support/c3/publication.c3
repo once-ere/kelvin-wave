@@ -79,11 +79,13 @@ fn void setup_kernel()
     (void)path::mkdir(output("jupyter/kernels/posim"),true)!!;
     (void)path::mkdir(output("jupyter/workspaces"),true)!!;
     copy_file("support/c3/kernel.json",output("jupyter/kernels/posim/kernel.json"));
+    String bin = $feat(WIN32) ? ".venv/Scripts" : ".venv/bin";
+    String separator = $feat(WIN32) ? ";" : ":";
     require(env::set_var("POSIM_BIN",engine()) && env::set_var("PYTHONUTF8","1")
-        && env::set_var("PATH",absolute(".venv/Scripts").tconcat(";").tconcat(env::tget_var("PATH")!!))
+        && env::set_var("PATH",absolute(bin).tconcat(separator).tconcat(env::tget_var("PATH")!!))
         && env::set_var("JUPYTER_PATH",local) && env::set_var("PYTHONPATH",absolute(".upstream/jupyter"))
-        && env::set_var("JUPYTER_RUNTIME_DIR",local.tconcat("\\runtime"))
-        && env::set_var("IPYTHONDIR",local.tconcat("\\ipython")),"environment");
+        && env::set_var("JUPYTER_RUNTIME_DIR",absolute(output("jupyter/runtime")))
+        && env::set_var("IPYTHONDIR",absolute(output("jupyter/ipython"))),"environment");
 }
 fn void fresh(Lesson* lesson,String responses)
 {

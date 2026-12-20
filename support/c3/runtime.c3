@@ -45,9 +45,12 @@ fn String multiline(Object* obj)
     for (sz i=0;i<obj.len();i++) s.append_string(obj.get_string_at(i)!!);
     return s.str_view();
 }
-fn String absolute(String rel) => ((String)path::tcwd()!!).tconcat("\\").tconcat(rel.treplace("/","\\"));
-fn String python() => absolute(".venv/Scripts/python.exe");
-fn String engine() => absolute(".upstream/target/release/posim.exe");
+fn String absolute(String rel) @feat(WIN32) => ((String)path::tcwd()!!).tconcat("\\").tconcat(rel.treplace("/","\\"));
+fn String python() @feat(WIN32) => absolute(".venv/Scripts/python.exe");
+fn String engine() @feat(WIN32) => absolute(".upstream/target/release/posim.exe");
+fn String absolute(String rel) @feat(POSIX) => ((String)path::tcwd()!!).tconcat("/").tconcat(rel);
+fn String python() @feat(POSIX) => absolute(".venv/bin/python3");
+fn String engine() @feat(POSIX) => absolute(".upstream/target/release/posim");
 fn String source_book(String study)
 {
     // An optional clean Git copy permits testing without modifying a student's notebook.

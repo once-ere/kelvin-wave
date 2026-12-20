@@ -166,10 +166,25 @@ fn void rectangle(int x,int y,int w,int h,char[3] rgb)
 {
     for (int j=y;j<y+h;j++) for (int i=x;i<x+w;i++) dot(i,j,rgb);
 }
+// Adapt all explicit font paths in the drawing and clock filters. The
+// Windows templates stay unchanged on disk. Spaces remain inside quotes.
+fn String caption_filter(String text)
+{
+    $if $feat(DARWIN):
+        return text.treplace("C\\:/Windows/Fonts/arial.ttf","/System/Library/Fonts/Supplemental/Arial.ttf")
+                   .treplace("C\\:/Windows/Fonts/arialbd.ttf","/System/Library/Fonts/Supplemental/Arial Bold.ttf");
+    $else
+        return text;
+    $endif
+}
 fn void labelled_axes(int kind)
 {
     String[3] labels={"comparison","field","profiles"};
     String f=string::tformat("support/plot-labels/%s/%s.txt",STUDY,labels[kind]);
+    $if $feat(DARWIN):
+        save_text(output("axes.txt"),caption_filter(read_text(f)));
+        f=output("axes.txt");
+    $endif
     String tmp=output("labels.rgb");
     require(run({"ffmpeg","-y","-v","error","-f","lavfi","-i","color=c=0xfaf9f4:s=1000x560,format=rgb24",
         "-frames:v","1","-/vf",f,"-pix_fmt","rgb24","-f","rawvideo",tmp})==0,f);
@@ -269,7 +284,7 @@ fn void animate(bool profile)
         if (profile) { draw_curves(true,t); }
         else { draw_map(t); }
         require(stream.write(pixels[..])!! ==BYTES,"write frame");
-        String clock=clock_label(profile,t);
+        String clock=caption_filter(clock_label(profile,t));
         if (i==(profile ? 38 : 0)) still_image(MEDIA[profile ? 4 : 2],clock);
         if (i) labels.append_string(",\n");
         labels.appendf("%s:enable='eq(n,%d)'",clock,i)!!;
