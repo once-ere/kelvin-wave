@@ -1,5 +1,7 @@
 # Rotating channel in Wolfram Language
 
+The [published notebook](lesson.ipynb) and its data are below this language folder. The launcher uses a working copy in `build/lesson.ipynb`. Back up edits before regenerating it. See [all three editions](../README.md).
+
 Original source `03-rotating-channel/rust/Cargo.toml`.
 
 Use bisection to invert the characteristic map before the first crossing. Evaluate solitary pulses and the differential equation residual at six resolutions.
@@ -22,13 +24,13 @@ This needs the original local calculator at `.upstream\target\release\posim.exe`
 
 ```powershell
 Set-Location -LiteralPath 'D:\Developer\github\kelvin-wave'
-& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\03-rotating-channel/wolframscript\main.wls tables
-& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\03-rotating-channel/wolframscript\main.wls check
-& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\03-rotating-channel/wolframscript\main.wls execute
-& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\03-rotating-channel/wolframscript\main.wls media
-& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\03-rotating-channel/wolframscript\main.wls build
-& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\03-rotating-channel/wolframscript\main.wls media-built
-& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\03-rotating-channel/wolframscript\main.wls lab
+& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\03-rotating-channel\wolframscript\main.wls tables
+& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\03-rotating-channel\wolframscript\main.wls check
+& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\03-rotating-channel\wolframscript\main.wls execute
+& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\03-rotating-channel\wolframscript\main.wls media
+& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\03-rotating-channel\wolframscript\main.wls build
+& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\03-rotating-channel\wolframscript\main.wls media-built
+& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\03-rotating-channel\wolframscript\main.wls lab
 ```
 
 ## Results in command order

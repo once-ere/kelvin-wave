@@ -18,7 +18,7 @@ $null = New-Item -ItemType Directory -Path $test
 $driver = Join-Path $PSScriptRoot 'windows-projects.cjs'
 $node = (Get-Command node.exe -CommandType Application).Source
 $options = '--sandbox'
-if ($Lesson.StartsWith('wolfram-')) { $options += ' --published' }
+if ($Lesson.EndsWith('/wolframscript')) { $options += ' --published' }
 function Start-LessonBrowserTest([string]$Mode, [string]$Flags) {
     $arguments = '"{0}" "{1}" --{2} {3} {4}' -f $driver, $working, $Mode, $Lesson, $Flags
     $job = Start-Process -FilePath $node -ArgumentList $arguments -PassThru -WindowStyle Hidden `

@@ -36,14 +36,14 @@ unset CARGO_TARGET_DIR CARGO_BUILD_TARGET
 cd .upstream
 git rev-parse HEAD
 cargo build --release -p posim --locked
-cd ../01-shallow-water
-../.upstream/target/release/posim --script lesson.posim
+cd ../01-shallow-water/rust
+../../.upstream/target/release/posim --script lesson.posim
 cargo build --locked --release
 cargo test --locked --release
 cargo run --locked --release -- check
 cargo run --locked --release -- execute
 cargo run --locked --release -- media
-cd ..
+cd ../..
 ```
 
 The first script has 14 replies. Its last number is about 0.864665. The lesson compares six numerical answers. Use `bash ports/verify.sh` to repeat the Rust builds and checks in all six directories.
@@ -62,12 +62,12 @@ The first script has 14 replies. Its last number is about 0.864665. The lesson c
 In a fresh Terminal repeat [steps 3–5](README.md#3-install-rust) with a new directory name, for example `git clone https://github.com/once-ere/kelvin-wave.git kelvin-publish` followed by `cd kelvin-publish`. The font is needed only for publishing. For a file in a different location, set `KELVIN_FONT` to its full path before publishing. For example, if you have a readable regular font at that exact location, use `export KELVIN_FONT="$HOME/Library/Fonts/Arial.ttf"`. The same setting accepts a path to Liberation Sans Regular. Do not distribute the font with the project.
 
 ```sh
-cd 01-shallow-water
+cd 01-shallow-water/rust
 cargo run --release --locked -- build
 cargo run --release --locked -- check
 cargo run --release --locked -- execute
 cargo run --release --locked -- media
-cd ..
+cd ../..
 cargo test --manifest-path support/Cargo.toml --release --locked
 ```
 

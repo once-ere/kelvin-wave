@@ -1,5 +1,7 @@
 # Running pages 261–417 in a new Windows 11 Sandbox
 
+The measurements below refer to the original test. The example commands use the current project layout. See the [new layout and browser checks](../layout-985f3d9/README.md) for the repeat on Windows.
+
 On 19 December 2026 I downloaded [main at 5cd91c3](https://github.com/once-ere/kelvin-wave/tree/5cd91c3df7b0c1921e4283df67fbb145af46329a) in a new Windows Sandbox. The physical computer is the **host**. The temporary Windows computer in Sandbox is the **guest**. The [manual](../../../instructions.pdf) in every project matched the host copy. Its SHA-256 fingerprint, a number calculated from the exact bytes of the file, was `1fe91813e87f6609faac5838995609f124b7d2e53461324aad2fc8c285a80c78`.
 
 **Scope.** I followed the two columns of the index on page 261. The six C3 procedures build the lessons and generate their media in the guest. The other six use the WolframScript publications already present in the downloaded project. The guest checks each archive against the printed fingerprint before opening it. The **kernel** is the program that evaluates a notebook's code. Here all twelve use the posim calculator built in the guest. The test covers those calculations and independent checks of the published figures and movies. It involves no installation, activation or execution of WolframScript in the guest.
@@ -71,7 +73,7 @@ Each link opens a contact sheet from the new guest's Edge 159.0.4402.55 session.
 * All 60 still images decoded at 1,000 by 560 pixels. The displayed pixels matched the corresponding local image in each case. The [media list](media.csv) identifies the files. The [playback record](playback.csv) lists the distinct frame times reported by Edge and the player counters. Every video reached the eight-second end. FFprobe confirmed 96 encoded frames at 12 frames per second in each file. Edge reported zero dropped frames and 2,292 distinct frame times across the 24 plays. Twelve players reported all 96 times. The other twelve omitted only the notification at time zero. The decoding check covers that initial frame as well.
 * The [scientific checks](scientific.csv) were repeated after saving. They cover curve locations in both graphs, the initial map and every frame in both videos. The comparison graph has 481 test positions per curve. The profile graph and each profile frame have 480 per curve. At least 475 must match. The map check measures the mean absolute error in the red, green and blue intensities at 16,767 sites per frame. The allowed error is less than 5 on a scale of 0 to 255. Both comparison curves matched at all 481 positions. The still and moving profiles matched at all 480 positions on both curves. The largest frame mean error was 1.54613 out of 255.
 * In an additional test I used FFmpeg in the guest to decode each still and each video frame to 8-bit red, green and blue values. I recorded a separate SHA-256 fingerprint for all 1,680,000 bytes of each picture. The [paired results](decoded.csv) compare the six C3 lessons with the six supplied publications at the same frame number. All 1,152 pairs of corresponding movie frames matched exactly after decoding, covering all 2,304 video frames.
-* Differences between two renderings of the same material are distinct from a browser failing to display its own file. The [still-image comparison](stills.csv) reports changed pixels, the largest and mean absolute channel differences, and the smallest enclosing rectangle in zero-based pixel coordinates from the top left. [C3](../../../c3-support/diagrams.c3) draws shapes and positions labels from the vector source. [Wolfram](../../../wolfram-support/Diagrams.wl) imports the drawing as graphics and converts it to pixels with `Rasterize`. Eleven of the 30 paired still images were identical. All twelve diagrams had rendering differences, including the edges of lettering and strokes. I inspected each pair for the relationships described in the manual. The six comparison graphs differed at 5 to 48 pixels out of 560,000 each. The initial map in lesson 01 differed at two pixels by one intensity level. Every profile graph and the other five initial maps matched exactly.
+* Differences between two renderings of the same material are distinct from a browser failing to display its own file. The [still-image comparison](stills.csv) reports changed pixels, the largest and mean absolute channel differences, and the smallest enclosing rectangle in zero-based pixel coordinates from the top left. [C3](../../../support/c3/diagrams.c3) draws shapes and positions labels from the vector source. [Wolfram](../../../support/wolframscript/Diagrams.wl) imports the drawing as graphics and converts it to pixels with `Rasterize`. Eleven of the 30 paired still images were identical. All twelve diagrams had rendering differences, including the edges of lettering and strokes. I inspected each pair for the relationships described in the manual. The six comparison graphs differed at 5 to 48 pixels out of 560,000 each. The initial map in lesson 01 differed at two pixels by one intensity level. Every profile graph and the other five initial maps matched exactly.
 
 The results test the supplied experiments and inputs. Agreement between implementations does not validate every physical assumption. The published evidence excludes private browser launch files, login information and raw console logs.
 
@@ -92,7 +94,7 @@ For the automated browser check use a new guest project and an independent check
 $env:KELVIN_INITIAL_PATH = $env:Path
 ```
 
-Work through step 11 of the chosen Sandbox procedure. Keep that window open. The test requires Edge and Node.js with npm available in the guest. In the following example `C:\inspection` contains just the contents of [ports/browser](../../../ports/browser) from this report's revision. Copy those files to that location for testing. The student project remains in its own printed home folder. Install the observer's locked dependency.
+Work through step 11 of the chosen Sandbox procedure. Keep that window open. The test requires Edge and Node.js with npm available in the guest. In the following example `C:\inspection` contains just the contents of [ports/browser](../../../ports/browser) from the same revision as the student checkout. Copy those files to that location for testing. The student project remains in its own printed home folder. Install the observer's locked dependency.
 
 ```powershell
 npm.cmd ci --prefix C:\inspection --ignore-scripts --no-fund --no-audit
@@ -102,11 +104,11 @@ if ($LASTEXITCODE) { throw 'Browser test installation failed' }
 Use Windows PowerShell with permission to run local scripts. If local policy permits, the process-only RemoteSigned setting shown on page 266 can be used for the observer. The student procedure does not require the observer. Run the following block from the project root for a freshly built C3 lesson 01. The observer opens the lesson, operates the menus and shuts down the server before PowerShell reaches the verification command. A failing external program must stop the exercise.
 
 ```powershell
-& C:\inspection\current-shell.ps1 -Lesson 'c3-01-shallow-water' -LaunchAndCheck {
+& C:\inspection\current-shell.ps1 -Lesson '01-shallow-water/c3' -LaunchAndCheck {
     & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
     if ($LASTEXITCODE) { throw 'Launcher failed' }
     $check = '.\support\verification\c3-wolfram\Verify.cmake'
-    & $cm '-DPROJECT=c3-01-shallow-water' -P $check
+    & $cm '-DPROJECT=01-shallow-water/c3' -P $check
     if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
     & $cm '-DRUN=media-built' -P "$project\CMakeLists.txt"
     if ($LASTEXITCODE) { throw 'Media check failed' }
@@ -119,7 +121,7 @@ Use Windows PowerShell with permission to run local scripts. If local policy per
 For a separately prepared Wolfram publication 01, run this example in its own PowerShell session after step 11.
 
 ```powershell
-& C:\inspection\current-shell.ps1 -Lesson 'wolfram-01-shallow-water' -LaunchAndCheck {
+& C:\inspection\current-shell.ps1 -Lesson '01-shallow-water/wolframscript' -LaunchAndCheck {
     & $cm "-DPROJECT=$project" -DACTION=lab -P .\support\windows\Published.cmake
     if ($LASTEXITCODE) { throw 'Launcher failed' }
     & $cm "-DPROJECT=$project" -DACTION=check -P .\support\windows\Published.cmake
@@ -132,7 +134,7 @@ For a separately prepared Wolfram publication 01, run this example in its own Po
 
 For another experiment, use its project name in `-Lesson` and in the C3 verification command, with that experiment's own step 12 and step 18 commands. The observer performs step 19 and the optional exercises. Records appear under `support/target/windows-browser` in the disposable checkout. Keep Jupyter server files and private launch addresses out of the public record.
 
-For the final comparison, preserve each saved notebook at its printed relative path under a common parent, for example `KelvinC01\c3-01-shallow-water\build\lesson.ipynb`. Check each copied file against the saved fingerprint in its browser result. With the twelve files under that parent, set `$env:KELVIN_SAVED_ROOT` to its absolute path in PowerShell. From the repository root, run the two comparisons below.
+For the final comparison, preserve each saved notebook at its printed relative path under a common parent, for example `KelvinC01\01-shallow-water/c3\build\lesson.ipynb`. Check each copied file against the saved fingerprint in its browser result. With the twelve files under that parent, set `$env:KELVIN_SAVED_ROOT` to its absolute path in PowerShell. From the repository root, run the two comparisons below.
 
 ```powershell
 node ports/browser/printed-lessons.cjs --sandbox --saved

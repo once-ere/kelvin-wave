@@ -14,12 +14,12 @@ A **reply** below is one displayed calculator result, including confirmations of
 
 | Lesson | Code cells | Fresh replies | Numerical comparisons | Last number |
 |---|---:|---:|---:|---:|
-| [1 · Shallow water](../../../01-shallow-water/lesson.ipynb) | 3 | 14 | 6 | 0.8646647167633873 |
-| [2 · Ocean layers](../../../02-baroclinic-ocean/lesson.ipynb) | 3 | 19 | 9 | 49.55371955948746 |
-| [3 · Rotating channel](../../../03-rotating-channel/lesson.ipynb) | 3 | 21 | 9 | 2.4144598168787583 |
-| [4 · Equatorial topology](../../../04-equatorial-topology/lesson.ipynb) | 4 | 14 | 9 | 0.6065306597126334 |
-| [5 · Warming and rainfall](../../../05-warming-climate/lesson.ipynb) | 3 | 21 | 10 | 837.0948140632391 |
-| [6 · Fjords and lakes](../../../06-fjords-lakes/lesson.ipynb) | 4 | 33 | 16 | 0.7364028618842733 |
+| [1 · Shallow water](../../../01-shallow-water/rust/lesson.ipynb) | 3 | 14 | 6 | 0.8646647167633873 |
+| [2 · Ocean layers](../../../02-baroclinic-ocean/rust/lesson.ipynb) | 3 | 19 | 9 | 49.55371955948746 |
+| [3 · Rotating channel](../../../03-rotating-channel/rust/lesson.ipynb) | 3 | 21 | 9 | 2.4144598168787583 |
+| [4 · Equatorial topology](../../../04-equatorial-topology/rust/lesson.ipynb) | 4 | 14 | 9 | 0.6065306597126334 |
+| [5 · Warming and rainfall](../../../05-warming-climate/rust/lesson.ipynb) | 3 | 21 | 10 | 837.0948140632391 |
+| [6 · Fjords and lakes](../../../06-fjords-lakes/rust/lesson.ipynb) | 4 | 33 | 16 | 0.7364028618842733 |
 | **Total** | **20** | **122** | **59** | |
 
 For all 98 cells I compared the cell type and complete source text in the original, cleared and saved documents. The checks required the `posim` kernel, consecutive code execution numbers starting at 1, the original output count for each cell, and exact agreement of every displayed plain-text result in order. Jupyter changed the file representation on save. The [three file fingerprints per lesson](saves.csv) distinguish those stages. A fingerprint here is the 64-digit hexadecimal value calculated by the SHA-256 algorithm from the file's bytes.

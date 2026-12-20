@@ -22,7 +22,7 @@ Open PowerShell. Enter each line separately. Change only the first path if you s
 
 ```powershell
 Set-Location -LiteralPath 'D:\Developer\github\kelvin-wave'
-& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\wolfram-support\main.wls
+& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\support/wolframscript\main.wls
 ```
 
 The command writes only generated files in this project's `build` directory. The original source remains in its own folder.

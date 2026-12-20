@@ -1,6 +1,6 @@
 # Published Wolfram lessons for Windows Sandbox
 
-The six publication.zip files in the numbered wolframscript folders are lesson data. A licensed Windows computer ran the six WolframScript publishers at [be9a162](https://github.com/once-ere/kelvin-wave/tree/be9a1620507cf7c4ddc68c4b0ae557ef5e495fb0). Each archive contains 18 files and a list of their SHA-256 fingerprints. These are the notebook, calculator script, claims and hypotheses, five tables, two verification reports, five pictures and two videos. The archive contains no Wolfram installation, activation data, Python environment, Jupyter server credentials or compiler.
+Each numbered lesson contains a `wolframscript/publication.zip` archive made from its own published files. The [current verification report](../../verification/layout-985f3d9/README.md) identifies the local WolframScript build and the archive checks. Each archive contains 18 files and a list of their SHA-256 fingerprints. These are the notebook, calculator script, claims and hypotheses, five tables, two verification reports, five pictures and two videos. The archive contains no Wolfram installation, activation data, Python environment, Jupyter server credentials or compiler.
 
 ## Running a lesson
 

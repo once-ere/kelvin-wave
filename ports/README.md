@@ -144,7 +144,7 @@ The checks run locally. You can repeat both commands. Neither script replaces yo
 From the project root start with shallow water.
 
 ```sh
-cd 01-shallow-water
+cd 01-shallow-water/rust
 cargo run --release --locked -- lab
 ```
 
@@ -165,22 +165,22 @@ Numbers in the last answer column are rounded. Each row describes the original g
 
 | Folder | Code cells | Last answer | Graph | Picture and motion |
 |---|---:|---:|---|---|
-| `01-shallow-water` | 3 | 0.864665 | Energy decreases faster than height. | A coastal crest moves from 400 to 800 km in 5.609 model hours. |
-| `02-baroclinic-ocean` | 3 | 49.55372 | The two layers move in opposite directions. | The blue centre turns red and back to blue over 49.554 days. |
-| `03-rotating-channel` | 3 | 2.41446 | The dashed wave front is steeper. | The separate solitary crest moves from 2 to 10 m in 7.947 seconds. |
-| `04-equatorial-topology` | 4 | 0.606531 | One branch is straight and one curves. | Follow the central crest east from 4 to 8 in four model time units. |
-| `05-warming-climate` | 3 | 837.09481 | Two speeds start together and separate. | Two wet regions move east. The pattern repeats after 4.309 days. |
-| `06-fjords-lakes` | 4 | 0.736403 | The stronger fjord and weaker lake currents both decrease. | The red band moves inland and weakens. The cycle takes 12 hours. |
+| `01-shallow-water/rust` | 3 | 0.864665 | Energy decreases faster than height. | A coastal crest moves from 400 to 800 km in 5.609 model hours. |
+| `02-baroclinic-ocean/rust` | 3 | 49.55372 | The two layers move in opposite directions. | The blue centre turns red and back to blue over 49.554 days. |
+| `03-rotating-channel/rust` | 3 | 2.41446 | The dashed wave front is steeper. | The separate solitary crest moves from 2 to 10 m in 7.947 seconds. |
+| `04-equatorial-topology/rust` | 4 | 0.606531 | One branch is straight and one curves. | Follow the central crest east from 4 to 8 in four model time units. |
+| `05-warming-climate/rust` | 3 | 837.09481 | Two speeds start together and separate. | Two wet regions move east. The pattern repeats after 4.309 days. |
+| `06-fjords-lakes/rust` | 4 | 0.736403 | The stronger fjord and weaker lake currents both decrease. | The red band moves inland and weakens. The cycle takes 12 hours. |
 
 After shutdown, check your saved lesson, repeat it with a fresh kernel and return to the project root. The two dots mean the parent folder.
 
 ```sh
 cargo run --release --locked -- check
 cargo run --release --locked -- execute
-cd ..
+cd ../..
 ```
 
-Repeat step 6 using the next folder in the table. For example, start the second lesson with `cd 02-baroclinic-ocean` followed by `cargo run --release --locked -- lab`. Across all six lessons expect 20 code cells, 122 displayed results and 59 numerical comparisons. When finished, type `deactivate` to leave the Python environment.
+Repeat step 6 using the next folder in the table. For example, start the second lesson with `cd 02-baroclinic-ocean/rust` followed by `cargo run --release --locked -- lab`. Across all six lessons expect 20 code cells, 122 displayed results and 59 numerical comparisons. When finished, type `deactivate` to leave the Python environment.
 
 ## 7. Return another day
 
@@ -191,7 +191,7 @@ Open Terminal. If you installed Homebrew in its standard location on a Mac, firs
 export RUSTUP_TOOLCHAIN=stable
 cd "$HOME/kelvin-wave"
 . .venv/bin/activate
-cd 01-shallow-water
+cd 01-shallow-water/rust
 cargo run --release --locked -- lab
 ```
 
@@ -204,8 +204,8 @@ cargo run --release --locked -- lab
 | `cargo` is missing, or the linker cannot be found | Complete step 2 for your system, run `. "$HOME/.cargo/env"` and check the host in step 3. |
 | `python3` points outside the project or JupyterLab is missing | From the project root repeat the activation and package checks in step 4. If installation says the environment is externally managed, check the path again. Install packages inside `.venv`. |
 | Cargo uses a different output directory | In this window run `unset CARGO_TARGET_DIR CARGO_BUILD_TARGET`, then repeat step 5. If you configured a different directory in Cargo's own settings, use the default layout for this checkout. |
-| No posim kernel or no calculator | Stop the server. Repeat step 5 and launch from the numbered folder with `lab`. Starting a separate JupyterLab directly can miss the project settings. |
-| A picture is missing or the player is blank | Keep the lesson beside its `graphs`, `figures` and `videos` folders. Use a current Chrome or Firefox browser. Drag `videos/wave.webm` or `videos/profiles.webm` from Finder or Files to a new browser tab. Run `cargo run --release --locked -- media` from the numbered folder to check the actual file. |
+| No posim kernel or no calculator | Stop the server. Repeat step 5 and launch from the rust subfolder with `lab`. Starting a separate JupyterLab directly can miss the project settings. |
+| A picture is missing or the player is blank | Keep the lesson beside its `graphs`, `figures` and `videos` folders. Use a current Chrome or Firefox browser. Drag `videos/wave.webm` or `videos/profiles.webm` from Finder or Files to a new browser tab. Run `cargo run --release --locked -- media` from the rust subfolder to check the actual file. |
 | A check fails after editing | Save your work under another name. Compare with a separate fresh clone. Running the publishing command would replace your reference files. |
 | A test reports a missing font | Viewing and testing the supplied pictures do not need a drawing font. For new pictures see the [port notes](PORTING.md). |
 

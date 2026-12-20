@@ -252,7 +252,13 @@ pub fn verify(
     live: bool,
     publish: &impl Fn(&str, &str),
 ) {
-    let name = root.parent().unwrap().file_name().unwrap().to_str().unwrap();
+    let name = root
+        .parent()
+        .unwrap()
+        .file_name()
+        .unwrap()
+        .to_str()
+        .unwrap();
     let intro = guide.replace("@project@", name);
     let mut cells = Vec::new();
     let mut script = String::new();

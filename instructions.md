@@ -35,7 +35,7 @@ Start with a web browser and this manual. You can read it before installing anyt
 
 **Pressure, mass conservation and a coastal Kelvin wave.**  How do water depth and distance from shore affect the speed and height of a coastal wave?
 
-**Your file**  `01-shallow-water/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `01-shallow-water/rust/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 #### 1. Check the computer
 
@@ -154,7 +154,7 @@ Check that Git prints the identifier after `--detach` and Cargo prints **Finishe
 #### 9. Compile, link and test this lesson
 
 ```powershell
-Set-Location 01-shallow-water
+Set-Location 01-shallow-water/rust
 cargo build --release --locked
 cargo test --release --locked
 cargo run --release --locked -- check
@@ -165,7 +165,7 @@ Cargo builds the program in `target/release`. Expect 4 tests passed across all g
 
 ### 4 of 6 | Open JupyterLab and run every cell
 
-**Starting folder**  `$HOME\Kelvin01\01-shallow-water`. Keep the same PowerShell window with the private Python environment selected. Type the following line here, outside the notebook.
+**Starting folder**  `$HOME\Kelvin01\01-shallow-water\rust`. Keep the same PowerShell window with the private Python environment selected. Type the following line here, outside the notebook.
 
 ```powershell
 cargo run --release --locked -- lab
@@ -179,7 +179,7 @@ Wait for a local browser address to appear in the command window. If the browser
 
 In the left file list double-click **lesson.ipynb** if it has not opened. Click its tab. Confirm the first heading contains `01-shallow-water`. Skip the setup commands printed inside the notebook. Type no installation commands into any cell.
 
-If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the numbered folder intact so the notebook can find its pictures and movies.
+If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the whole project intact so the notebook can find its pictures and movies.
 
 #### 11. Confirm the calculator
 
@@ -250,13 +250,13 @@ Choose **File > Save Notebook** in JupyterLab. Wait for the unsaved indicator on
 
 #### 16. Check the saved experiment
 
-Stay in `01-shallow-water`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
+Stay in `01-shallow-water/rust`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
 
 ```powershell
 cargo run --release --locked -- check
 cargo run --release --locked -- execute
 cargo run --release --locked -- media
-..\.upstream\target\release\posim.exe --script lesson.posim
+..\..\.upstream\target\release\posim.exe --script lesson.posim
 ```
 
 Expect **14 posim outputs match** and **PASS** for 6 comparisons from each of the first two commands. A message about normalized Jupyter text is harmless if the check passes. The media command reports graph samples and 96 frames per video. The script should finish with `Out[14]` near `0.864665`.
@@ -269,7 +269,7 @@ Open a new PowerShell window under the same account. Run these commands one at a
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\Kelvin01"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
-Set-Location 01-shallow-water
+Set-Location 01-shallow-water/rust
 cargo run --release --locked -- lab
 ```
 
@@ -289,7 +289,7 @@ cargo run --release --locked -- lab
 
 **Pressure, mass conservation and a coastal Kelvin wave.**  How do water depth and distance from shore affect the speed and height of a coastal wave?
 
-**Your file**  `01-shallow-water/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `01-shallow-water/rust/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 A **compiler** translates program text into machine instructions. A **linker** combines compiled parts into a working program. **Git** downloads a project and its revision history. Use a desktop with a browser, internet access and permission to install software.
 
@@ -416,7 +416,7 @@ Check that Git prints the identifier after `--detach` and Cargo prints **Finishe
 #### 9. Compile, link and test this lesson
 
 ```bash
-cd 01-shallow-water
+cd 01-shallow-water/rust
 cargo build --release --locked
 cargo test --release --locked
 cargo run --release --locked -- check
@@ -427,7 +427,7 @@ Cargo builds the program in `target/release`. Expect 4 tests passed across all g
 
 ### 4 of 6 | Open JupyterLab and run every cell
 
-**Starting folder**  `$HOME/Kelvin01/01-shallow-water`. Keep the same Terminal window with the private Python environment selected. Type the following line here, outside the notebook.
+**Starting folder**  `$HOME/Kelvin01/01-shallow-water/rust`. Keep the same Terminal window with the private Python environment selected. Type the following line here, outside the notebook.
 
 ```bash
 cargo run --release --locked -- lab
@@ -441,7 +441,7 @@ Wait for a local browser address to appear in the command window. If the browser
 
 In the left file list double-click **lesson.ipynb** if it has not opened. Click its tab. Confirm the first heading contains `01-shallow-water`. Skip the setup commands printed inside the notebook. Type no installation commands into any cell.
 
-If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the numbered folder intact so the notebook can find its pictures and movies.
+If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the whole project intact so the notebook can find its pictures and movies.
 
 #### 11. Confirm the calculator
 
@@ -512,13 +512,13 @@ Choose **File > Save Notebook** in JupyterLab. Wait for the unsaved indicator on
 
 #### 16. Check the saved experiment
 
-Stay in `01-shallow-water`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
+Stay in `01-shallow-water/rust`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
 
 ```bash
 cargo run --release --locked -- check
 cargo run --release --locked -- execute
 cargo run --release --locked -- media
-../.upstream/target/release/posim --script lesson.posim
+../../.upstream/target/release/posim --script lesson.posim
 ```
 
 Expect **14 posim outputs match** and **PASS** for 6 comparisons from each of the first two commands. A message about normalized Jupyter text is harmless if the check passes. The media command reports graph samples and 96 frames per video. The script should finish with `Out[14]` near `0.864665`.
@@ -533,7 +533,7 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 export RUSTUP_TOOLCHAIN=stable
 cd "$HOME/Kelvin01"
 . .venv/bin/activate
-cd 01-shallow-water
+cd 01-shallow-water/rust
 cargo run --release --locked -- lab
 ```
 
@@ -553,7 +553,7 @@ cargo run --release --locked -- lab
 
 **Pressure, mass conservation and a coastal Kelvin wave.**  How do water depth and distance from shore affect the speed and height of a coastal wave?
 
-**Your file**  `01-shallow-water/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `01-shallow-water/rust/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 A **compiler** translates program text into machine instructions. A **linker** combines compiled parts into a working program. **Git** downloads a project and its revision history. Use a desktop with a browser, internet access and permission to install software.
 
@@ -665,7 +665,7 @@ Check that Git prints the identifier after `--detach` and Cargo prints **Finishe
 #### 8. Compile, link and test this lesson
 
 ```bash
-cd 01-shallow-water
+cd 01-shallow-water/rust
 cargo build --release --locked
 cargo test --release --locked
 cargo run --release --locked -- check
@@ -676,7 +676,7 @@ Cargo builds the program in `target/release`. Expect 4 tests passed across all g
 
 ### 4 of 6 | Open JupyterLab and run every cell
 
-**Starting folder**  `$HOME/Kelvin01/01-shallow-water`. Keep the same Terminal window with the private Python environment selected. Type the following line here, outside the notebook.
+**Starting folder**  `$HOME/Kelvin01/01-shallow-water/rust`. Keep the same Terminal window with the private Python environment selected. Type the following line here, outside the notebook.
 
 ```bash
 cargo run --release --locked -- lab
@@ -690,7 +690,7 @@ Wait for a local browser address to appear in the command window. If the browser
 
 In the left file list double-click **lesson.ipynb** if it has not opened. Click its tab. Confirm the first heading contains `01-shallow-water`. Skip the setup commands printed inside the notebook. Type no installation commands into any cell.
 
-If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the numbered folder intact so the notebook can find its pictures and movies.
+If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the whole project intact so the notebook can find its pictures and movies.
 
 #### 10. Confirm the calculator
 
@@ -761,13 +761,13 @@ Choose **File > Save Notebook** in JupyterLab. Wait for the unsaved indicator on
 
 #### 15. Check the saved experiment
 
-Stay in `01-shallow-water`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
+Stay in `01-shallow-water/rust`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
 
 ```bash
 cargo run --release --locked -- check
 cargo run --release --locked -- execute
 cargo run --release --locked -- media
-../.upstream/target/release/posim --script lesson.posim
+../../.upstream/target/release/posim --script lesson.posim
 ```
 
 Expect **14 posim outputs match** and **PASS** for 6 comparisons from each of the first two commands. A message about normalized Jupyter text is harmless if the check passes. The media command reports graph samples and 96 frames per video. The script should finish with `Out[14]` near `0.864665`.
@@ -781,7 +781,7 @@ Open a new Terminal window under the same account. Run these commands one at a t
 export RUSTUP_TOOLCHAIN=stable
 cd "$HOME/Kelvin01"
 . .venv/bin/activate
-cd 01-shallow-water
+cd 01-shallow-water/rust
 cargo run --release --locked -- lab
 ```
 
@@ -801,7 +801,7 @@ cargo run --release --locked -- lab
 
 **An internal Kelvin wave in a two-layer ocean.**  Why do the upper and lower layers of the ocean move in opposite directions as an internal wave passes?
 
-**Your file**  `02-baroclinic-ocean/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `02-baroclinic-ocean/rust/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 #### 1. Check the computer
 
@@ -920,7 +920,7 @@ Check that Git prints the identifier after `--detach` and Cargo prints **Finishe
 #### 9. Compile, link and test this lesson
 
 ```powershell
-Set-Location 02-baroclinic-ocean
+Set-Location 02-baroclinic-ocean/rust
 cargo build --release --locked
 cargo test --release --locked
 cargo run --release --locked -- check
@@ -931,7 +931,7 @@ Cargo builds the program in `target/release`. Expect 4 tests passed across all g
 
 ### 4 of 6 | Open JupyterLab and run every cell
 
-**Starting folder**  `$HOME\Kelvin02\02-baroclinic-ocean`. Keep the same PowerShell window with the private Python environment selected. Type the following line here, outside the notebook.
+**Starting folder**  `$HOME\Kelvin02\02-baroclinic-ocean\rust`. Keep the same PowerShell window with the private Python environment selected. Type the following line here, outside the notebook.
 
 ```powershell
 cargo run --release --locked -- lab
@@ -945,7 +945,7 @@ Wait for a local browser address to appear in the command window. If the browser
 
 In the left file list double-click **lesson.ipynb** if it has not opened. Click its tab. Confirm the first heading contains `02-baroclinic-ocean`. Skip the setup commands printed inside the notebook. Type no installation commands into any cell.
 
-If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the numbered folder intact so the notebook can find its pictures and movies.
+If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the whole project intact so the notebook can find its pictures and movies.
 
 #### 11. Confirm the calculator
 
@@ -1016,13 +1016,13 @@ Choose **File > Save Notebook** in JupyterLab. Wait for the unsaved indicator on
 
 #### 16. Check the saved experiment
 
-Stay in `02-baroclinic-ocean`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
+Stay in `02-baroclinic-ocean/rust`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
 
 ```powershell
 cargo run --release --locked -- check
 cargo run --release --locked -- execute
 cargo run --release --locked -- media
-..\.upstream\target\release\posim.exe --script lesson.posim
+..\..\.upstream\target\release\posim.exe --script lesson.posim
 ```
 
 Expect **19 posim outputs match** and **PASS** for 9 comparisons from each of the first two commands. A message about normalized Jupyter text is harmless if the check passes. The media command reports graph samples and 96 frames per video. The script should finish with `Out[19]` near `49.5537`.
@@ -1035,7 +1035,7 @@ Open a new PowerShell window under the same account. Run these commands one at a
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\Kelvin02"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
-Set-Location 02-baroclinic-ocean
+Set-Location 02-baroclinic-ocean/rust
 cargo run --release --locked -- lab
 ```
 
@@ -1055,7 +1055,7 @@ cargo run --release --locked -- lab
 
 **An internal Kelvin wave in a two-layer ocean.**  Why do the upper and lower layers of the ocean move in opposite directions as an internal wave passes?
 
-**Your file**  `02-baroclinic-ocean/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `02-baroclinic-ocean/rust/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 A **compiler** translates program text into machine instructions. A **linker** combines compiled parts into a working program. **Git** downloads a project and its revision history. Use a desktop with a browser, internet access and permission to install software.
 
@@ -1182,7 +1182,7 @@ Check that Git prints the identifier after `--detach` and Cargo prints **Finishe
 #### 9. Compile, link and test this lesson
 
 ```bash
-cd 02-baroclinic-ocean
+cd 02-baroclinic-ocean/rust
 cargo build --release --locked
 cargo test --release --locked
 cargo run --release --locked -- check
@@ -1193,7 +1193,7 @@ Cargo builds the program in `target/release`. Expect 4 tests passed across all g
 
 ### 4 of 6 | Open JupyterLab and run every cell
 
-**Starting folder**  `$HOME/Kelvin02/02-baroclinic-ocean`. Keep the same Terminal window with the private Python environment selected. Type the following line here, outside the notebook.
+**Starting folder**  `$HOME/Kelvin02/02-baroclinic-ocean/rust`. Keep the same Terminal window with the private Python environment selected. Type the following line here, outside the notebook.
 
 ```bash
 cargo run --release --locked -- lab
@@ -1207,7 +1207,7 @@ Wait for a local browser address to appear in the command window. If the browser
 
 In the left file list double-click **lesson.ipynb** if it has not opened. Click its tab. Confirm the first heading contains `02-baroclinic-ocean`. Skip the setup commands printed inside the notebook. Type no installation commands into any cell.
 
-If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the numbered folder intact so the notebook can find its pictures and movies.
+If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the whole project intact so the notebook can find its pictures and movies.
 
 #### 11. Confirm the calculator
 
@@ -1278,13 +1278,13 @@ Choose **File > Save Notebook** in JupyterLab. Wait for the unsaved indicator on
 
 #### 16. Check the saved experiment
 
-Stay in `02-baroclinic-ocean`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
+Stay in `02-baroclinic-ocean/rust`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
 
 ```bash
 cargo run --release --locked -- check
 cargo run --release --locked -- execute
 cargo run --release --locked -- media
-../.upstream/target/release/posim --script lesson.posim
+../../.upstream/target/release/posim --script lesson.posim
 ```
 
 Expect **19 posim outputs match** and **PASS** for 9 comparisons from each of the first two commands. A message about normalized Jupyter text is harmless if the check passes. The media command reports graph samples and 96 frames per video. The script should finish with `Out[19]` near `49.5537`.
@@ -1299,7 +1299,7 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 export RUSTUP_TOOLCHAIN=stable
 cd "$HOME/Kelvin02"
 . .venv/bin/activate
-cd 02-baroclinic-ocean
+cd 02-baroclinic-ocean/rust
 cargo run --release --locked -- lab
 ```
 
@@ -1319,7 +1319,7 @@ cargo run --release --locked -- lab
 
 **An internal Kelvin wave in a two-layer ocean.**  Why do the upper and lower layers of the ocean move in opposite directions as an internal wave passes?
 
-**Your file**  `02-baroclinic-ocean/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `02-baroclinic-ocean/rust/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 A **compiler** translates program text into machine instructions. A **linker** combines compiled parts into a working program. **Git** downloads a project and its revision history. Use a desktop with a browser, internet access and permission to install software.
 
@@ -1431,7 +1431,7 @@ Check that Git prints the identifier after `--detach` and Cargo prints **Finishe
 #### 8. Compile, link and test this lesson
 
 ```bash
-cd 02-baroclinic-ocean
+cd 02-baroclinic-ocean/rust
 cargo build --release --locked
 cargo test --release --locked
 cargo run --release --locked -- check
@@ -1442,7 +1442,7 @@ Cargo builds the program in `target/release`. Expect 4 tests passed across all g
 
 ### 4 of 6 | Open JupyterLab and run every cell
 
-**Starting folder**  `$HOME/Kelvin02/02-baroclinic-ocean`. Keep the same Terminal window with the private Python environment selected. Type the following line here, outside the notebook.
+**Starting folder**  `$HOME/Kelvin02/02-baroclinic-ocean/rust`. Keep the same Terminal window with the private Python environment selected. Type the following line here, outside the notebook.
 
 ```bash
 cargo run --release --locked -- lab
@@ -1456,7 +1456,7 @@ Wait for a local browser address to appear in the command window. If the browser
 
 In the left file list double-click **lesson.ipynb** if it has not opened. Click its tab. Confirm the first heading contains `02-baroclinic-ocean`. Skip the setup commands printed inside the notebook. Type no installation commands into any cell.
 
-If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the numbered folder intact so the notebook can find its pictures and movies.
+If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the whole project intact so the notebook can find its pictures and movies.
 
 #### 10. Confirm the calculator
 
@@ -1527,13 +1527,13 @@ Choose **File > Save Notebook** in JupyterLab. Wait for the unsaved indicator on
 
 #### 15. Check the saved experiment
 
-Stay in `02-baroclinic-ocean`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
+Stay in `02-baroclinic-ocean/rust`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
 
 ```bash
 cargo run --release --locked -- check
 cargo run --release --locked -- execute
 cargo run --release --locked -- media
-../.upstream/target/release/posim --script lesson.posim
+../../.upstream/target/release/posim --script lesson.posim
 ```
 
 Expect **19 posim outputs match** and **PASS** for 9 comparisons from each of the first two commands. A message about normalized Jupyter text is harmless if the check passes. The media command reports graph samples and 96 frames per video. The script should finish with `Out[19]` near `49.5537`.
@@ -1547,7 +1547,7 @@ Open a new Terminal window under the same account. Run these commands one at a t
 export RUSTUP_TOOLCHAIN=stable
 cd "$HOME/Kelvin02"
 . .venv/bin/activate
-cd 02-baroclinic-ocean
+cd 02-baroclinic-ocean/rust
 cargo run --release --locked -- lab
 ```
 
@@ -1567,7 +1567,7 @@ cargo run --release --locked -- lab
 
 **Nonlinear steepening and solitary Kelvin waves in a rotating channel.**  When does the front of a channel wave steepen, and how fast does a solitary crest travel?
 
-**Your file**  `03-rotating-channel/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `03-rotating-channel/rust/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 #### 1. Check the computer
 
@@ -1686,7 +1686,7 @@ Check that Git prints the identifier after `--detach` and Cargo prints **Finishe
 #### 9. Compile, link and test this lesson
 
 ```powershell
-Set-Location 03-rotating-channel
+Set-Location 03-rotating-channel/rust
 cargo build --release --locked
 cargo test --release --locked
 cargo run --release --locked -- check
@@ -1697,7 +1697,7 @@ Cargo builds the program in `target/release`. Expect 5 tests passed across all g
 
 ### 4 of 6 | Open JupyterLab and run every cell
 
-**Starting folder**  `$HOME\Kelvin03\03-rotating-channel`. Keep the same PowerShell window with the private Python environment selected. Type the following line here, outside the notebook.
+**Starting folder**  `$HOME\Kelvin03\03-rotating-channel\rust`. Keep the same PowerShell window with the private Python environment selected. Type the following line here, outside the notebook.
 
 ```powershell
 cargo run --release --locked -- lab
@@ -1711,7 +1711,7 @@ Wait for a local browser address to appear in the command window. If the browser
 
 In the left file list double-click **lesson.ipynb** if it has not opened. Click its tab. Confirm the first heading contains `03-rotating-channel`. Skip the setup commands printed inside the notebook. Type no installation commands into any cell.
 
-If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the numbered folder intact so the notebook can find its pictures and movies.
+If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the whole project intact so the notebook can find its pictures and movies.
 
 #### 11. Confirm the calculator
 
@@ -1782,13 +1782,13 @@ Choose **File > Save Notebook** in JupyterLab. Wait for the unsaved indicator on
 
 #### 16. Check the saved experiment
 
-Stay in `03-rotating-channel`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
+Stay in `03-rotating-channel/rust`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
 
 ```powershell
 cargo run --release --locked -- check
 cargo run --release --locked -- execute
 cargo run --release --locked -- media
-..\.upstream\target\release\posim.exe --script lesson.posim
+..\..\.upstream\target\release\posim.exe --script lesson.posim
 ```
 
 Expect **21 posim outputs match** and **PASS** for 9 comparisons from each of the first two commands. A message about normalized Jupyter text is harmless if the check passes. The media command reports graph samples and 96 frames per video. The script should finish with `Out[21]` near `2.41446`.
@@ -1801,7 +1801,7 @@ Open a new PowerShell window under the same account. Run these commands one at a
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\Kelvin03"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
-Set-Location 03-rotating-channel
+Set-Location 03-rotating-channel/rust
 cargo run --release --locked -- lab
 ```
 
@@ -1821,7 +1821,7 @@ cargo run --release --locked -- lab
 
 **Nonlinear steepening and solitary Kelvin waves in a rotating channel.**  When does the front of a channel wave steepen, and how fast does a solitary crest travel?
 
-**Your file**  `03-rotating-channel/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `03-rotating-channel/rust/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 A **compiler** translates program text into machine instructions. A **linker** combines compiled parts into a working program. **Git** downloads a project and its revision history. Use a desktop with a browser, internet access and permission to install software.
 
@@ -1948,7 +1948,7 @@ Check that Git prints the identifier after `--detach` and Cargo prints **Finishe
 #### 9. Compile, link and test this lesson
 
 ```bash
-cd 03-rotating-channel
+cd 03-rotating-channel/rust
 cargo build --release --locked
 cargo test --release --locked
 cargo run --release --locked -- check
@@ -1959,7 +1959,7 @@ Cargo builds the program in `target/release`. Expect 5 tests passed across all g
 
 ### 4 of 6 | Open JupyterLab and run every cell
 
-**Starting folder**  `$HOME/Kelvin03/03-rotating-channel`. Keep the same Terminal window with the private Python environment selected. Type the following line here, outside the notebook.
+**Starting folder**  `$HOME/Kelvin03/03-rotating-channel/rust`. Keep the same Terminal window with the private Python environment selected. Type the following line here, outside the notebook.
 
 ```bash
 cargo run --release --locked -- lab
@@ -1973,7 +1973,7 @@ Wait for a local browser address to appear in the command window. If the browser
 
 In the left file list double-click **lesson.ipynb** if it has not opened. Click its tab. Confirm the first heading contains `03-rotating-channel`. Skip the setup commands printed inside the notebook. Type no installation commands into any cell.
 
-If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the numbered folder intact so the notebook can find its pictures and movies.
+If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the whole project intact so the notebook can find its pictures and movies.
 
 #### 11. Confirm the calculator
 
@@ -2044,13 +2044,13 @@ Choose **File > Save Notebook** in JupyterLab. Wait for the unsaved indicator on
 
 #### 16. Check the saved experiment
 
-Stay in `03-rotating-channel`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
+Stay in `03-rotating-channel/rust`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
 
 ```bash
 cargo run --release --locked -- check
 cargo run --release --locked -- execute
 cargo run --release --locked -- media
-../.upstream/target/release/posim --script lesson.posim
+../../.upstream/target/release/posim --script lesson.posim
 ```
 
 Expect **21 posim outputs match** and **PASS** for 9 comparisons from each of the first two commands. A message about normalized Jupyter text is harmless if the check passes. The media command reports graph samples and 96 frames per video. The script should finish with `Out[21]` near `2.41446`.
@@ -2065,7 +2065,7 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 export RUSTUP_TOOLCHAIN=stable
 cd "$HOME/Kelvin03"
 . .venv/bin/activate
-cd 03-rotating-channel
+cd 03-rotating-channel/rust
 cargo run --release --locked -- lab
 ```
 
@@ -2085,7 +2085,7 @@ cargo run --release --locked -- lab
 
 **Nonlinear steepening and solitary Kelvin waves in a rotating channel.**  When does the front of a channel wave steepen, and how fast does a solitary crest travel?
 
-**Your file**  `03-rotating-channel/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `03-rotating-channel/rust/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 A **compiler** translates program text into machine instructions. A **linker** combines compiled parts into a working program. **Git** downloads a project and its revision history. Use a desktop with a browser, internet access and permission to install software.
 
@@ -2197,7 +2197,7 @@ Check that Git prints the identifier after `--detach` and Cargo prints **Finishe
 #### 8. Compile, link and test this lesson
 
 ```bash
-cd 03-rotating-channel
+cd 03-rotating-channel/rust
 cargo build --release --locked
 cargo test --release --locked
 cargo run --release --locked -- check
@@ -2208,7 +2208,7 @@ Cargo builds the program in `target/release`. Expect 5 tests passed across all g
 
 ### 4 of 6 | Open JupyterLab and run every cell
 
-**Starting folder**  `$HOME/Kelvin03/03-rotating-channel`. Keep the same Terminal window with the private Python environment selected. Type the following line here, outside the notebook.
+**Starting folder**  `$HOME/Kelvin03/03-rotating-channel/rust`. Keep the same Terminal window with the private Python environment selected. Type the following line here, outside the notebook.
 
 ```bash
 cargo run --release --locked -- lab
@@ -2222,7 +2222,7 @@ Wait for a local browser address to appear in the command window. If the browser
 
 In the left file list double-click **lesson.ipynb** if it has not opened. Click its tab. Confirm the first heading contains `03-rotating-channel`. Skip the setup commands printed inside the notebook. Type no installation commands into any cell.
 
-If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the numbered folder intact so the notebook can find its pictures and movies.
+If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the whole project intact so the notebook can find its pictures and movies.
 
 #### 10. Confirm the calculator
 
@@ -2293,13 +2293,13 @@ Choose **File > Save Notebook** in JupyterLab. Wait for the unsaved indicator on
 
 #### 15. Check the saved experiment
 
-Stay in `03-rotating-channel`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
+Stay in `03-rotating-channel/rust`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
 
 ```bash
 cargo run --release --locked -- check
 cargo run --release --locked -- execute
 cargo run --release --locked -- media
-../.upstream/target/release/posim --script lesson.posim
+../../.upstream/target/release/posim --script lesson.posim
 ```
 
 Expect **21 posim outputs match** and **PASS** for 9 comparisons from each of the first two commands. A message about normalized Jupyter text is harmless if the check passes. The media command reports graph samples and 96 frames per video. The script should finish with `Out[21]` near `2.41446`.
@@ -2313,7 +2313,7 @@ Open a new Terminal window under the same account. Run these commands one at a t
 export RUSTUP_TOOLCHAIN=stable
 cd "$HOME/Kelvin03"
 . .venv/bin/activate
-cd 03-rotating-channel
+cd 03-rotating-channel/rust
 cargo run --release --locked -- lab
 ```
 
@@ -2333,7 +2333,7 @@ cargo run --release --locked -- lab
 
 **Topologically protected equatorial waves.**  How can the crests of a wave move west while a group of waves travels east?
 
-**Your file**  `04-equatorial-topology/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `04-equatorial-topology/rust/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 #### 1. Check the computer
 
@@ -2452,7 +2452,7 @@ Check that Git prints the identifier after `--detach` and Cargo prints **Finishe
 #### 9. Compile, link and test this lesson
 
 ```powershell
-Set-Location 04-equatorial-topology
+Set-Location 04-equatorial-topology/rust
 cargo build --release --locked
 cargo test --release --locked
 cargo run --release --locked -- check
@@ -2463,7 +2463,7 @@ Cargo builds the program in `target/release`. Expect 4 tests passed across all g
 
 ### 4 of 6 | Open JupyterLab and run every cell
 
-**Starting folder**  `$HOME\Kelvin04\04-equatorial-topology`. Keep the same PowerShell window with the private Python environment selected. Type the following line here, outside the notebook.
+**Starting folder**  `$HOME\Kelvin04\04-equatorial-topology\rust`. Keep the same PowerShell window with the private Python environment selected. Type the following line here, outside the notebook.
 
 ```powershell
 cargo run --release --locked -- lab
@@ -2477,7 +2477,7 @@ Wait for a local browser address to appear in the command window. If the browser
 
 In the left file list double-click **lesson.ipynb** if it has not opened. Click its tab. Confirm the first heading contains `04-equatorial-topology`. Skip the setup commands printed inside the notebook. Type no installation commands into any cell.
 
-If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the numbered folder intact so the notebook can find its pictures and movies.
+If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the whole project intact so the notebook can find its pictures and movies.
 
 #### 11. Confirm the calculator
 
@@ -2552,13 +2552,13 @@ Choose **File > Save Notebook** in JupyterLab. Wait for the unsaved indicator on
 
 #### 16. Check the saved experiment
 
-Stay in `04-equatorial-topology`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
+Stay in `04-equatorial-topology/rust`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
 
 ```powershell
 cargo run --release --locked -- check
 cargo run --release --locked -- execute
 cargo run --release --locked -- media
-..\.upstream\target\release\posim.exe --script lesson.posim
+..\..\.upstream\target\release\posim.exe --script lesson.posim
 ```
 
 Expect **14 posim outputs match** and **PASS** for 9 comparisons from each of the first two commands. A message about normalized Jupyter text is harmless if the check passes. The media command reports graph samples and 96 frames per video. The script should finish with `Out[14]` near `0.606531`.
@@ -2571,7 +2571,7 @@ Open a new PowerShell window under the same account. Run these commands one at a
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\Kelvin04"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
-Set-Location 04-equatorial-topology
+Set-Location 04-equatorial-topology/rust
 cargo run --release --locked -- lab
 ```
 
@@ -2591,7 +2591,7 @@ cargo run --release --locked -- lab
 
 **Topologically protected equatorial waves.**  How can the crests of a wave move west while a group of waves travels east?
 
-**Your file**  `04-equatorial-topology/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `04-equatorial-topology/rust/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 A **compiler** translates program text into machine instructions. A **linker** combines compiled parts into a working program. **Git** downloads a project and its revision history. Use a desktop with a browser, internet access and permission to install software.
 
@@ -2718,7 +2718,7 @@ Check that Git prints the identifier after `--detach` and Cargo prints **Finishe
 #### 9. Compile, link and test this lesson
 
 ```bash
-cd 04-equatorial-topology
+cd 04-equatorial-topology/rust
 cargo build --release --locked
 cargo test --release --locked
 cargo run --release --locked -- check
@@ -2729,7 +2729,7 @@ Cargo builds the program in `target/release`. Expect 4 tests passed across all g
 
 ### 4 of 6 | Open JupyterLab and run every cell
 
-**Starting folder**  `$HOME/Kelvin04/04-equatorial-topology`. Keep the same Terminal window with the private Python environment selected. Type the following line here, outside the notebook.
+**Starting folder**  `$HOME/Kelvin04/04-equatorial-topology/rust`. Keep the same Terminal window with the private Python environment selected. Type the following line here, outside the notebook.
 
 ```bash
 cargo run --release --locked -- lab
@@ -2743,7 +2743,7 @@ Wait for a local browser address to appear in the command window. If the browser
 
 In the left file list double-click **lesson.ipynb** if it has not opened. Click its tab. Confirm the first heading contains `04-equatorial-topology`. Skip the setup commands printed inside the notebook. Type no installation commands into any cell.
 
-If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the numbered folder intact so the notebook can find its pictures and movies.
+If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the whole project intact so the notebook can find its pictures and movies.
 
 #### 11. Confirm the calculator
 
@@ -2818,13 +2818,13 @@ Choose **File > Save Notebook** in JupyterLab. Wait for the unsaved indicator on
 
 #### 16. Check the saved experiment
 
-Stay in `04-equatorial-topology`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
+Stay in `04-equatorial-topology/rust`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
 
 ```bash
 cargo run --release --locked -- check
 cargo run --release --locked -- execute
 cargo run --release --locked -- media
-../.upstream/target/release/posim --script lesson.posim
+../../.upstream/target/release/posim --script lesson.posim
 ```
 
 Expect **14 posim outputs match** and **PASS** for 9 comparisons from each of the first two commands. A message about normalized Jupyter text is harmless if the check passes. The media command reports graph samples and 96 frames per video. The script should finish with `Out[14]` near `0.606531`.
@@ -2839,7 +2839,7 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 export RUSTUP_TOOLCHAIN=stable
 cd "$HOME/Kelvin04"
 . .venv/bin/activate
-cd 04-equatorial-topology
+cd 04-equatorial-topology/rust
 cargo run --release --locked -- lab
 ```
 
@@ -2859,7 +2859,7 @@ cargo run --release --locked -- lab
 
 **Topologically protected equatorial waves.**  How can the crests of a wave move west while a group of waves travels east?
 
-**Your file**  `04-equatorial-topology/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `04-equatorial-topology/rust/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 A **compiler** translates program text into machine instructions. A **linker** combines compiled parts into a working program. **Git** downloads a project and its revision history. Use a desktop with a browser, internet access and permission to install software.
 
@@ -2971,7 +2971,7 @@ Check that Git prints the identifier after `--detach` and Cargo prints **Finishe
 #### 8. Compile, link and test this lesson
 
 ```bash
-cd 04-equatorial-topology
+cd 04-equatorial-topology/rust
 cargo build --release --locked
 cargo test --release --locked
 cargo run --release --locked -- check
@@ -2982,7 +2982,7 @@ Cargo builds the program in `target/release`. Expect 4 tests passed across all g
 
 ### 4 of 6 | Open JupyterLab and run every cell
 
-**Starting folder**  `$HOME/Kelvin04/04-equatorial-topology`. Keep the same Terminal window with the private Python environment selected. Type the following line here, outside the notebook.
+**Starting folder**  `$HOME/Kelvin04/04-equatorial-topology/rust`. Keep the same Terminal window with the private Python environment selected. Type the following line here, outside the notebook.
 
 ```bash
 cargo run --release --locked -- lab
@@ -2996,7 +2996,7 @@ Wait for a local browser address to appear in the command window. If the browser
 
 In the left file list double-click **lesson.ipynb** if it has not opened. Click its tab. Confirm the first heading contains `04-equatorial-topology`. Skip the setup commands printed inside the notebook. Type no installation commands into any cell.
 
-If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the numbered folder intact so the notebook can find its pictures and movies.
+If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the whole project intact so the notebook can find its pictures and movies.
 
 #### 10. Confirm the calculator
 
@@ -3071,13 +3071,13 @@ Choose **File > Save Notebook** in JupyterLab. Wait for the unsaved indicator on
 
 #### 15. Check the saved experiment
 
-Stay in `04-equatorial-topology`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
+Stay in `04-equatorial-topology/rust`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
 
 ```bash
 cargo run --release --locked -- check
 cargo run --release --locked -- execute
 cargo run --release --locked -- media
-../.upstream/target/release/posim --script lesson.posim
+../../.upstream/target/release/posim --script lesson.posim
 ```
 
 Expect **14 posim outputs match** and **PASS** for 9 comparisons from each of the first two commands. A message about normalized Jupyter text is harmless if the check passes. The media command reports graph samples and 96 frames per video. The script should finish with `Out[14]` near `0.606531`.
@@ -3091,7 +3091,7 @@ Open a new Terminal window under the same account. Run these commands one at a t
 export RUSTUP_TOOLCHAIN=stable
 cd "$HOME/Kelvin04"
 . .venv/bin/activate
-cd 04-equatorial-topology
+cd 04-equatorial-topology/rust
 cargo run --release --locked -- lab
 ```
 
@@ -3111,7 +3111,7 @@ cargo run --release --locked -- lab
 
 **Convectively coupled equatorial Kelvin waves in a warming climate.**  How do different assumptions about atmospheric warming change wave speed and rainfall?
 
-**Your file**  `05-warming-climate/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `05-warming-climate/rust/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 #### 1. Check the computer
 
@@ -3230,7 +3230,7 @@ Check that Git prints the identifier after `--detach` and Cargo prints **Finishe
 #### 9. Compile, link and test this lesson
 
 ```powershell
-Set-Location 05-warming-climate
+Set-Location 05-warming-climate/rust
 cargo build --release --locked
 cargo test --release --locked
 cargo run --release --locked -- check
@@ -3241,7 +3241,7 @@ Cargo builds the program in `target/release`. Expect 4 tests passed across all g
 
 ### 4 of 6 | Open JupyterLab and run every cell
 
-**Starting folder**  `$HOME\Kelvin05\05-warming-climate`. Keep the same PowerShell window with the private Python environment selected. Type the following line here, outside the notebook.
+**Starting folder**  `$HOME\Kelvin05\05-warming-climate\rust`. Keep the same PowerShell window with the private Python environment selected. Type the following line here, outside the notebook.
 
 ```powershell
 cargo run --release --locked -- lab
@@ -3255,7 +3255,7 @@ Wait for a local browser address to appear in the command window. If the browser
 
 In the left file list double-click **lesson.ipynb** if it has not opened. Click its tab. Confirm the first heading contains `05-warming-climate`. Skip the setup commands printed inside the notebook. Type no installation commands into any cell.
 
-If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the numbered folder intact so the notebook can find its pictures and movies.
+If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the whole project intact so the notebook can find its pictures and movies.
 
 #### 11. Confirm the calculator
 
@@ -3326,13 +3326,13 @@ Choose **File > Save Notebook** in JupyterLab. Wait for the unsaved indicator on
 
 #### 16. Check the saved experiment
 
-Stay in `05-warming-climate`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
+Stay in `05-warming-climate/rust`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
 
 ```powershell
 cargo run --release --locked -- check
 cargo run --release --locked -- execute
 cargo run --release --locked -- media
-..\.upstream\target\release\posim.exe --script lesson.posim
+..\..\.upstream\target\release\posim.exe --script lesson.posim
 ```
 
 Expect **21 posim outputs match** and **PASS** for 10 comparisons from each of the first two commands. A message about normalized Jupyter text is harmless if the check passes. The media command reports graph samples and 96 frames per video. The script should finish with `Out[21]` near `837.095`.
@@ -3345,7 +3345,7 @@ Open a new PowerShell window under the same account. Run these commands one at a
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\Kelvin05"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
-Set-Location 05-warming-climate
+Set-Location 05-warming-climate/rust
 cargo run --release --locked -- lab
 ```
 
@@ -3365,7 +3365,7 @@ cargo run --release --locked -- lab
 
 **Convectively coupled equatorial Kelvin waves in a warming climate.**  How do different assumptions about atmospheric warming change wave speed and rainfall?
 
-**Your file**  `05-warming-climate/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `05-warming-climate/rust/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 A **compiler** translates program text into machine instructions. A **linker** combines compiled parts into a working program. **Git** downloads a project and its revision history. Use a desktop with a browser, internet access and permission to install software.
 
@@ -3492,7 +3492,7 @@ Check that Git prints the identifier after `--detach` and Cargo prints **Finishe
 #### 9. Compile, link and test this lesson
 
 ```bash
-cd 05-warming-climate
+cd 05-warming-climate/rust
 cargo build --release --locked
 cargo test --release --locked
 cargo run --release --locked -- check
@@ -3503,7 +3503,7 @@ Cargo builds the program in `target/release`. Expect 4 tests passed across all g
 
 ### 4 of 6 | Open JupyterLab and run every cell
 
-**Starting folder**  `$HOME/Kelvin05/05-warming-climate`. Keep the same Terminal window with the private Python environment selected. Type the following line here, outside the notebook.
+**Starting folder**  `$HOME/Kelvin05/05-warming-climate/rust`. Keep the same Terminal window with the private Python environment selected. Type the following line here, outside the notebook.
 
 ```bash
 cargo run --release --locked -- lab
@@ -3517,7 +3517,7 @@ Wait for a local browser address to appear in the command window. If the browser
 
 In the left file list double-click **lesson.ipynb** if it has not opened. Click its tab. Confirm the first heading contains `05-warming-climate`. Skip the setup commands printed inside the notebook. Type no installation commands into any cell.
 
-If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the numbered folder intact so the notebook can find its pictures and movies.
+If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the whole project intact so the notebook can find its pictures and movies.
 
 #### 11. Confirm the calculator
 
@@ -3588,13 +3588,13 @@ Choose **File > Save Notebook** in JupyterLab. Wait for the unsaved indicator on
 
 #### 16. Check the saved experiment
 
-Stay in `05-warming-climate`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
+Stay in `05-warming-climate/rust`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
 
 ```bash
 cargo run --release --locked -- check
 cargo run --release --locked -- execute
 cargo run --release --locked -- media
-../.upstream/target/release/posim --script lesson.posim
+../../.upstream/target/release/posim --script lesson.posim
 ```
 
 Expect **21 posim outputs match** and **PASS** for 10 comparisons from each of the first two commands. A message about normalized Jupyter text is harmless if the check passes. The media command reports graph samples and 96 frames per video. The script should finish with `Out[21]` near `837.095`.
@@ -3609,7 +3609,7 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 export RUSTUP_TOOLCHAIN=stable
 cd "$HOME/Kelvin05"
 . .venv/bin/activate
-cd 05-warming-climate
+cd 05-warming-climate/rust
 cargo run --release --locked -- lab
 ```
 
@@ -3629,7 +3629,7 @@ cargo run --release --locked -- lab
 
 **Convectively coupled equatorial Kelvin waves in a warming climate.**  How do different assumptions about atmospheric warming change wave speed and rainfall?
 
-**Your file**  `05-warming-climate/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `05-warming-climate/rust/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 A **compiler** translates program text into machine instructions. A **linker** combines compiled parts into a working program. **Git** downloads a project and its revision history. Use a desktop with a browser, internet access and permission to install software.
 
@@ -3741,7 +3741,7 @@ Check that Git prints the identifier after `--detach` and Cargo prints **Finishe
 #### 8. Compile, link and test this lesson
 
 ```bash
-cd 05-warming-climate
+cd 05-warming-climate/rust
 cargo build --release --locked
 cargo test --release --locked
 cargo run --release --locked -- check
@@ -3752,7 +3752,7 @@ Cargo builds the program in `target/release`. Expect 4 tests passed across all g
 
 ### 4 of 6 | Open JupyterLab and run every cell
 
-**Starting folder**  `$HOME/Kelvin05/05-warming-climate`. Keep the same Terminal window with the private Python environment selected. Type the following line here, outside the notebook.
+**Starting folder**  `$HOME/Kelvin05/05-warming-climate/rust`. Keep the same Terminal window with the private Python environment selected. Type the following line here, outside the notebook.
 
 ```bash
 cargo run --release --locked -- lab
@@ -3766,7 +3766,7 @@ Wait for a local browser address to appear in the command window. If the browser
 
 In the left file list double-click **lesson.ipynb** if it has not opened. Click its tab. Confirm the first heading contains `05-warming-climate`. Skip the setup commands printed inside the notebook. Type no installation commands into any cell.
 
-If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the numbered folder intact so the notebook can find its pictures and movies.
+If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the whole project intact so the notebook can find its pictures and movies.
 
 #### 10. Confirm the calculator
 
@@ -3837,13 +3837,13 @@ Choose **File > Save Notebook** in JupyterLab. Wait for the unsaved indicator on
 
 #### 15. Check the saved experiment
 
-Stay in `05-warming-climate`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
+Stay in `05-warming-climate/rust`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
 
 ```bash
 cargo run --release --locked -- check
 cargo run --release --locked -- execute
 cargo run --release --locked -- media
-../.upstream/target/release/posim --script lesson.posim
+../../.upstream/target/release/posim --script lesson.posim
 ```
 
 Expect **21 posim outputs match** and **PASS** for 10 comparisons from each of the first two commands. A message about normalized Jupyter text is harmless if the check passes. The media command reports graph samples and 96 frames per video. The script should finish with `Out[21]` near `837.095`.
@@ -3857,7 +3857,7 @@ Open a new Terminal window under the same account. Run these commands one at a t
 export RUSTUP_TOOLCHAIN=stable
 cd "$HOME/Kelvin05"
 . .venv/bin/activate
-cd 05-warming-climate
+cd 05-warming-climate/rust
 cargo run --release --locked -- lab
 ```
 
@@ -3877,7 +3877,7 @@ cargo run --release --locked -- lab
 
 **Internal Kelvin waves, mean currents and mixing in fjords and lakes.**  How much of a wave's energy is lost along a shore, and what can that imply for currents and mixing?
 
-**Your file**  `06-fjords-lakes/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `06-fjords-lakes/rust/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 #### 1. Check the computer
 
@@ -3996,7 +3996,7 @@ Check that Git prints the identifier after `--detach` and Cargo prints **Finishe
 #### 9. Compile, link and test this lesson
 
 ```powershell
-Set-Location 06-fjords-lakes
+Set-Location 06-fjords-lakes/rust
 cargo build --release --locked
 cargo test --release --locked
 cargo run --release --locked -- check
@@ -4007,7 +4007,7 @@ Cargo builds the program in `target/release`. Expect 4 tests passed across all g
 
 ### 4 of 6 | Open JupyterLab and run every cell
 
-**Starting folder**  `$HOME\Kelvin06\06-fjords-lakes`. Keep the same PowerShell window with the private Python environment selected. Type the following line here, outside the notebook.
+**Starting folder**  `$HOME\Kelvin06\06-fjords-lakes\rust`. Keep the same PowerShell window with the private Python environment selected. Type the following line here, outside the notebook.
 
 ```powershell
 cargo run --release --locked -- lab
@@ -4021,7 +4021,7 @@ Wait for a local browser address to appear in the command window. If the browser
 
 In the left file list double-click **lesson.ipynb** if it has not opened. Click its tab. Confirm the first heading contains `06-fjords-lakes`. Skip the setup commands printed inside the notebook. Type no installation commands into any cell.
 
-If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the numbered folder intact so the notebook can find its pictures and movies.
+If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the whole project intact so the notebook can find its pictures and movies.
 
 #### 11. Confirm the calculator
 
@@ -4096,13 +4096,13 @@ Choose **File > Save Notebook** in JupyterLab. Wait for the unsaved indicator on
 
 #### 16. Check the saved experiment
 
-Stay in `06-fjords-lakes`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
+Stay in `06-fjords-lakes/rust`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
 
 ```powershell
 cargo run --release --locked -- check
 cargo run --release --locked -- execute
 cargo run --release --locked -- media
-..\.upstream\target\release\posim.exe --script lesson.posim
+..\..\.upstream\target\release\posim.exe --script lesson.posim
 ```
 
 Expect **33 posim outputs match** and **PASS** for 16 comparisons from each of the first two commands. A message about normalized Jupyter text is harmless if the check passes. The media command reports graph samples and 96 frames per video. The script should finish with `Out[33]` near `0.736403`.
@@ -4115,7 +4115,7 @@ Open a new PowerShell window under the same account. Run these commands one at a
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\Kelvin06"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
-Set-Location 06-fjords-lakes
+Set-Location 06-fjords-lakes/rust
 cargo run --release --locked -- lab
 ```
 
@@ -4135,7 +4135,7 @@ cargo run --release --locked -- lab
 
 **Internal Kelvin waves, mean currents and mixing in fjords and lakes.**  How much of a wave's energy is lost along a shore, and what can that imply for currents and mixing?
 
-**Your file**  `06-fjords-lakes/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `06-fjords-lakes/rust/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 A **compiler** translates program text into machine instructions. A **linker** combines compiled parts into a working program. **Git** downloads a project and its revision history. Use a desktop with a browser, internet access and permission to install software.
 
@@ -4262,7 +4262,7 @@ Check that Git prints the identifier after `--detach` and Cargo prints **Finishe
 #### 9. Compile, link and test this lesson
 
 ```bash
-cd 06-fjords-lakes
+cd 06-fjords-lakes/rust
 cargo build --release --locked
 cargo test --release --locked
 cargo run --release --locked -- check
@@ -4273,7 +4273,7 @@ Cargo builds the program in `target/release`. Expect 4 tests passed across all g
 
 ### 4 of 6 | Open JupyterLab and run every cell
 
-**Starting folder**  `$HOME/Kelvin06/06-fjords-lakes`. Keep the same Terminal window with the private Python environment selected. Type the following line here, outside the notebook.
+**Starting folder**  `$HOME/Kelvin06/06-fjords-lakes/rust`. Keep the same Terminal window with the private Python environment selected. Type the following line here, outside the notebook.
 
 ```bash
 cargo run --release --locked -- lab
@@ -4287,7 +4287,7 @@ Wait for a local browser address to appear in the command window. If the browser
 
 In the left file list double-click **lesson.ipynb** if it has not opened. Click its tab. Confirm the first heading contains `06-fjords-lakes`. Skip the setup commands printed inside the notebook. Type no installation commands into any cell.
 
-If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the numbered folder intact so the notebook can find its pictures and movies.
+If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the whole project intact so the notebook can find its pictures and movies.
 
 #### 11. Confirm the calculator
 
@@ -4362,13 +4362,13 @@ Choose **File > Save Notebook** in JupyterLab. Wait for the unsaved indicator on
 
 #### 16. Check the saved experiment
 
-Stay in `06-fjords-lakes`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
+Stay in `06-fjords-lakes/rust`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
 
 ```bash
 cargo run --release --locked -- check
 cargo run --release --locked -- execute
 cargo run --release --locked -- media
-../.upstream/target/release/posim --script lesson.posim
+../../.upstream/target/release/posim --script lesson.posim
 ```
 
 Expect **33 posim outputs match** and **PASS** for 16 comparisons from each of the first two commands. A message about normalized Jupyter text is harmless if the check passes. The media command reports graph samples and 96 frames per video. The script should finish with `Out[33]` near `0.736403`.
@@ -4383,7 +4383,7 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 export RUSTUP_TOOLCHAIN=stable
 cd "$HOME/Kelvin06"
 . .venv/bin/activate
-cd 06-fjords-lakes
+cd 06-fjords-lakes/rust
 cargo run --release --locked -- lab
 ```
 
@@ -4403,7 +4403,7 @@ cargo run --release --locked -- lab
 
 **Internal Kelvin waves, mean currents and mixing in fjords and lakes.**  How much of a wave's energy is lost along a shore, and what can that imply for currents and mixing?
 
-**Your file**  `06-fjords-lakes/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `06-fjords-lakes/rust/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 A **compiler** translates program text into machine instructions. A **linker** combines compiled parts into a working program. **Git** downloads a project and its revision history. Use a desktop with a browser, internet access and permission to install software.
 
@@ -4515,7 +4515,7 @@ Check that Git prints the identifier after `--detach` and Cargo prints **Finishe
 #### 8. Compile, link and test this lesson
 
 ```bash
-cd 06-fjords-lakes
+cd 06-fjords-lakes/rust
 cargo build --release --locked
 cargo test --release --locked
 cargo run --release --locked -- check
@@ -4526,7 +4526,7 @@ Cargo builds the program in `target/release`. Expect 4 tests passed across all g
 
 ### 4 of 6 | Open JupyterLab and run every cell
 
-**Starting folder**  `$HOME/Kelvin06/06-fjords-lakes`. Keep the same Terminal window with the private Python environment selected. Type the following line here, outside the notebook.
+**Starting folder**  `$HOME/Kelvin06/06-fjords-lakes/rust`. Keep the same Terminal window with the private Python environment selected. Type the following line here, outside the notebook.
 
 ```bash
 cargo run --release --locked -- lab
@@ -4540,7 +4540,7 @@ Wait for a local browser address to appear in the command window. If the browser
 
 In the left file list double-click **lesson.ipynb** if it has not opened. Click its tab. Confirm the first heading contains `06-fjords-lakes`. Skip the setup commands printed inside the notebook. Type no installation commands into any cell.
 
-If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the numbered folder intact so the notebook can find its pictures and movies.
+If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the whole project intact so the notebook can find its pictures and movies.
 
 #### 10. Confirm the calculator
 
@@ -4615,13 +4615,13 @@ Choose **File > Save Notebook** in JupyterLab. Wait for the unsaved indicator on
 
 #### 15. Check the saved experiment
 
-Stay in `06-fjords-lakes`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
+Stay in `06-fjords-lakes/rust`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
 
 ```bash
 cargo run --release --locked -- check
 cargo run --release --locked -- execute
 cargo run --release --locked -- media
-../.upstream/target/release/posim --script lesson.posim
+../../.upstream/target/release/posim --script lesson.posim
 ```
 
 Expect **33 posim outputs match** and **PASS** for 16 comparisons from each of the first two commands. A message about normalized Jupyter text is harmless if the check passes. The media command reports graph samples and 96 frames per video. The script should finish with `Out[33]` near `0.736403`.
@@ -4635,7 +4635,7 @@ Open a new Terminal window under the same account. Run these commands one at a t
 export RUSTUP_TOOLCHAIN=stable
 cd "$HOME/Kelvin06"
 . .venv/bin/activate
-cd 06-fjords-lakes
+cd 06-fjords-lakes/rust
 cargo run --release --locked -- lab
 ```
 
@@ -4655,7 +4655,7 @@ cargo run --release --locked -- lab
 
 **Pressure, mass conservation and a coastal Kelvin wave.**  How do water depth and distance from shore affect the speed and height of a coastal wave?
 
-**Your file**  `01-shallow-water/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `01-shallow-water/rust/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 #### 1. Prepare the physical computer
 
@@ -4998,7 +4998,7 @@ Check that Git prints the identifier after `--detach` and Cargo prints **Finishe
 #### 9. Compile, link and test this lesson
 
 ```powershell
-Set-Location 01-shallow-water
+Set-Location 01-shallow-water/rust
 cargo build --release --locked
 cargo test --release --locked
 cargo run --release --locked -- check
@@ -5009,7 +5009,7 @@ Cargo builds the program in `target/release`. Expect 4 tests passed across all g
 
 ### 8 of 11 | Open JupyterLab and run every cell
 
-**Starting folder**  `$HOME\Kelvin01\01-shallow-water`. Keep the same PowerShell window with the private Python environment selected. Type the following line here, outside the notebook.
+**Starting folder**  `$HOME\Kelvin01\01-shallow-water\rust`. Keep the same PowerShell window with the private Python environment selected. Type the following line here, outside the notebook.
 
 ```powershell
 cargo run --release --locked -- lab
@@ -5023,7 +5023,7 @@ Wait for a local browser address to appear in the command window. If the browser
 
 In the left file list double-click **lesson.ipynb** if it has not opened. Click its tab. Confirm the first heading contains `01-shallow-water`. Skip the setup commands printed inside the notebook. Type no installation commands into any cell.
 
-If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the numbered folder intact so the notebook can find its pictures and movies.
+If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the whole project intact so the notebook can find its pictures and movies.
 
 #### 11. Confirm the calculator
 
@@ -5094,13 +5094,13 @@ Choose **File > Save Notebook** in JupyterLab. Wait for the unsaved indicator on
 
 #### 16. Check the saved experiment
 
-Stay in `01-shallow-water`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
+Stay in `01-shallow-water/rust`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
 
 ```powershell
 cargo run --release --locked -- check
 cargo run --release --locked -- execute
 cargo run --release --locked -- media
-..\.upstream\target\release\posim.exe --script lesson.posim
+..\..\.upstream\target\release\posim.exe --script lesson.posim
 ```
 
 Expect **14 posim outputs match** and **PASS** for 6 comparisons from each of the first two commands. A message about normalized Jupyter text is harmless if the check passes. The media command reports graph samples and 96 frames per video. The script should finish with `Out[14]` near `0.864665`.
@@ -5109,7 +5109,7 @@ Expect **14 posim outputs match** and **PASS** for 6 comparisons from each of th
 
 **Incorrect output.** Compare the selected kernel with **posim (physical_object)**. Restart that kernel, run all cells, wait for Idle, save and shut down before checking again. To experiment with changed inputs first use **File > Save Notebook As** and choose a new name. The supplied graphics and comparisons use the original data.
 
-**Missing files.** Check that this PowerShell window is in the numbered folder with `Cargo.toml`. Make sure the calculator was built at the printed Git revision. Check that `ffmpeg -version` and `ffprobe -version` still work here. Restoring the window settings is necessary if you started a new PowerShell.
+**Missing files.** Check that this PowerShell window is in the rust subfolder with `Cargo.toml`. Make sure the calculator was built at the printed Git revision. Check that `ffmpeg -version` and `ffprobe -version` still work here. Restoring the window settings is necessary if you started a new PowerShell.
 
 #### Keep a record before closing Sandbox
 
@@ -5157,11 +5157,11 @@ Require **Valid** and three **True** values. If any check fails, verify that you
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\Kelvin01"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
-Set-Location 01-shallow-water
+Set-Location 01-shallow-water/rust
 cargo run --release --locked -- lab
 ```
 
-In Edge open the local address printed by the server if necessary. Open `lesson.ipynb` inside `01-shallow-water`. Confirm **posim (physical_object)** and **Idle**. Check the saved answers. When finished, use **File > Shut Down**, confirm and wait for PowerShell to return.
+In Edge open the local address printed by the server if necessary. Open `lesson.ipynb` inside `01-shallow-water/rust`. Confirm **posim (physical_object)** and **Idle**. Check the saved answers. When finished, use **File > Shut Down**, confirm and wait for PowerShell to return.
 
 #### End the experiment
 
@@ -5177,7 +5177,7 @@ Confirm you have recorded everything you need outside the guest. Close the Windo
 
 **An internal Kelvin wave in a two-layer ocean.**  Why do the upper and lower layers of the ocean move in opposite directions as an internal wave passes?
 
-**Your file**  `02-baroclinic-ocean/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `02-baroclinic-ocean/rust/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 #### 1. Prepare the physical computer
 
@@ -5520,7 +5520,7 @@ Check that Git prints the identifier after `--detach` and Cargo prints **Finishe
 #### 9. Compile, link and test this lesson
 
 ```powershell
-Set-Location 02-baroclinic-ocean
+Set-Location 02-baroclinic-ocean/rust
 cargo build --release --locked
 cargo test --release --locked
 cargo run --release --locked -- check
@@ -5531,7 +5531,7 @@ Cargo builds the program in `target/release`. Expect 4 tests passed across all g
 
 ### 8 of 11 | Open JupyterLab and run every cell
 
-**Starting folder**  `$HOME\Kelvin02\02-baroclinic-ocean`. Keep the same PowerShell window with the private Python environment selected. Type the following line here, outside the notebook.
+**Starting folder**  `$HOME\Kelvin02\02-baroclinic-ocean\rust`. Keep the same PowerShell window with the private Python environment selected. Type the following line here, outside the notebook.
 
 ```powershell
 cargo run --release --locked -- lab
@@ -5545,7 +5545,7 @@ Wait for a local browser address to appear in the command window. If the browser
 
 In the left file list double-click **lesson.ipynb** if it has not opened. Click its tab. Confirm the first heading contains `02-baroclinic-ocean`. Skip the setup commands printed inside the notebook. Type no installation commands into any cell.
 
-If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the numbered folder intact so the notebook can find its pictures and movies.
+If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the whole project intact so the notebook can find its pictures and movies.
 
 #### 11. Confirm the calculator
 
@@ -5616,13 +5616,13 @@ Choose **File > Save Notebook** in JupyterLab. Wait for the unsaved indicator on
 
 #### 16. Check the saved experiment
 
-Stay in `02-baroclinic-ocean`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
+Stay in `02-baroclinic-ocean/rust`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
 
 ```powershell
 cargo run --release --locked -- check
 cargo run --release --locked -- execute
 cargo run --release --locked -- media
-..\.upstream\target\release\posim.exe --script lesson.posim
+..\..\.upstream\target\release\posim.exe --script lesson.posim
 ```
 
 Expect **19 posim outputs match** and **PASS** for 9 comparisons from each of the first two commands. A message about normalized Jupyter text is harmless if the check passes. The media command reports graph samples and 96 frames per video. The script should finish with `Out[19]` near `49.5537`.
@@ -5631,7 +5631,7 @@ Expect **19 posim outputs match** and **PASS** for 9 comparisons from each of th
 
 **Incorrect output.** Compare the selected kernel with **posim (physical_object)**. Restart that kernel, run all cells, wait for Idle, save and shut down before checking again. To experiment with changed inputs first use **File > Save Notebook As** and choose a new name. The supplied graphics and comparisons use the original data.
 
-**Missing files.** Check that this PowerShell window is in the numbered folder with `Cargo.toml`. Make sure the calculator was built at the printed Git revision. Check that `ffmpeg -version` and `ffprobe -version` still work here. Restoring the window settings is necessary if you started a new PowerShell.
+**Missing files.** Check that this PowerShell window is in the rust subfolder with `Cargo.toml`. Make sure the calculator was built at the printed Git revision. Check that `ffmpeg -version` and `ffprobe -version` still work here. Restoring the window settings is necessary if you started a new PowerShell.
 
 #### Keep a record before closing Sandbox
 
@@ -5679,11 +5679,11 @@ Require **Valid** and three **True** values. If any check fails, verify that you
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\Kelvin02"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
-Set-Location 02-baroclinic-ocean
+Set-Location 02-baroclinic-ocean/rust
 cargo run --release --locked -- lab
 ```
 
-In Edge open the local address printed by the server if necessary. Open `lesson.ipynb` inside `02-baroclinic-ocean`. Confirm **posim (physical_object)** and **Idle**. Check the saved answers. When finished, use **File > Shut Down**, confirm and wait for PowerShell to return.
+In Edge open the local address printed by the server if necessary. Open `lesson.ipynb` inside `02-baroclinic-ocean/rust`. Confirm **posim (physical_object)** and **Idle**. Check the saved answers. When finished, use **File > Shut Down**, confirm and wait for PowerShell to return.
 
 #### End the experiment
 
@@ -5699,7 +5699,7 @@ Confirm you have recorded everything you need outside the guest. Close the Windo
 
 **Nonlinear steepening and solitary Kelvin waves in a rotating channel.**  When does the front of a channel wave steepen, and how fast does a solitary crest travel?
 
-**Your file**  `03-rotating-channel/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `03-rotating-channel/rust/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 #### 1. Prepare the physical computer
 
@@ -6042,7 +6042,7 @@ Check that Git prints the identifier after `--detach` and Cargo prints **Finishe
 #### 9. Compile, link and test this lesson
 
 ```powershell
-Set-Location 03-rotating-channel
+Set-Location 03-rotating-channel/rust
 cargo build --release --locked
 cargo test --release --locked
 cargo run --release --locked -- check
@@ -6053,7 +6053,7 @@ Cargo builds the program in `target/release`. Expect 5 tests passed across all g
 
 ### 8 of 11 | Open JupyterLab and run every cell
 
-**Starting folder**  `$HOME\Kelvin03\03-rotating-channel`. Keep the same PowerShell window with the private Python environment selected. Type the following line here, outside the notebook.
+**Starting folder**  `$HOME\Kelvin03\03-rotating-channel\rust`. Keep the same PowerShell window with the private Python environment selected. Type the following line here, outside the notebook.
 
 ```powershell
 cargo run --release --locked -- lab
@@ -6067,7 +6067,7 @@ Wait for a local browser address to appear in the command window. If the browser
 
 In the left file list double-click **lesson.ipynb** if it has not opened. Click its tab. Confirm the first heading contains `03-rotating-channel`. Skip the setup commands printed inside the notebook. Type no installation commands into any cell.
 
-If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the numbered folder intact so the notebook can find its pictures and movies.
+If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the whole project intact so the notebook can find its pictures and movies.
 
 #### 11. Confirm the calculator
 
@@ -6138,13 +6138,13 @@ Choose **File > Save Notebook** in JupyterLab. Wait for the unsaved indicator on
 
 #### 16. Check the saved experiment
 
-Stay in `03-rotating-channel`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
+Stay in `03-rotating-channel/rust`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
 
 ```powershell
 cargo run --release --locked -- check
 cargo run --release --locked -- execute
 cargo run --release --locked -- media
-..\.upstream\target\release\posim.exe --script lesson.posim
+..\..\.upstream\target\release\posim.exe --script lesson.posim
 ```
 
 Expect **21 posim outputs match** and **PASS** for 9 comparisons from each of the first two commands. A message about normalized Jupyter text is harmless if the check passes. The media command reports graph samples and 96 frames per video. The script should finish with `Out[21]` near `2.41446`.
@@ -6153,7 +6153,7 @@ Expect **21 posim outputs match** and **PASS** for 9 comparisons from each of th
 
 **Incorrect output.** Compare the selected kernel with **posim (physical_object)**. Restart that kernel, run all cells, wait for Idle, save and shut down before checking again. To experiment with changed inputs first use **File > Save Notebook As** and choose a new name. The supplied graphics and comparisons use the original data.
 
-**Missing files.** Check that this PowerShell window is in the numbered folder with `Cargo.toml`. Make sure the calculator was built at the printed Git revision. Check that `ffmpeg -version` and `ffprobe -version` still work here. Restoring the window settings is necessary if you started a new PowerShell.
+**Missing files.** Check that this PowerShell window is in the rust subfolder with `Cargo.toml`. Make sure the calculator was built at the printed Git revision. Check that `ffmpeg -version` and `ffprobe -version` still work here. Restoring the window settings is necessary if you started a new PowerShell.
 
 #### Keep a record before closing Sandbox
 
@@ -6201,11 +6201,11 @@ Require **Valid** and three **True** values. If any check fails, verify that you
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\Kelvin03"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
-Set-Location 03-rotating-channel
+Set-Location 03-rotating-channel/rust
 cargo run --release --locked -- lab
 ```
 
-In Edge open the local address printed by the server if necessary. Open `lesson.ipynb` inside `03-rotating-channel`. Confirm **posim (physical_object)** and **Idle**. Check the saved answers. When finished, use **File > Shut Down**, confirm and wait for PowerShell to return.
+In Edge open the local address printed by the server if necessary. Open `lesson.ipynb` inside `03-rotating-channel/rust`. Confirm **posim (physical_object)** and **Idle**. Check the saved answers. When finished, use **File > Shut Down**, confirm and wait for PowerShell to return.
 
 #### End the experiment
 
@@ -6221,7 +6221,7 @@ Confirm you have recorded everything you need outside the guest. Close the Windo
 
 **Topologically protected equatorial waves.**  How can the crests of a wave move west while a group of waves travels east?
 
-**Your file**  `04-equatorial-topology/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `04-equatorial-topology/rust/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 #### 1. Prepare the physical computer
 
@@ -6564,7 +6564,7 @@ Check that Git prints the identifier after `--detach` and Cargo prints **Finishe
 #### 9. Compile, link and test this lesson
 
 ```powershell
-Set-Location 04-equatorial-topology
+Set-Location 04-equatorial-topology/rust
 cargo build --release --locked
 cargo test --release --locked
 cargo run --release --locked -- check
@@ -6575,7 +6575,7 @@ Cargo builds the program in `target/release`. Expect 4 tests passed across all g
 
 ### 8 of 11 | Open JupyterLab and run every cell
 
-**Starting folder**  `$HOME\Kelvin04\04-equatorial-topology`. Keep the same PowerShell window with the private Python environment selected. Type the following line here, outside the notebook.
+**Starting folder**  `$HOME\Kelvin04\04-equatorial-topology\rust`. Keep the same PowerShell window with the private Python environment selected. Type the following line here, outside the notebook.
 
 ```powershell
 cargo run --release --locked -- lab
@@ -6589,7 +6589,7 @@ Wait for a local browser address to appear in the command window. If the browser
 
 In the left file list double-click **lesson.ipynb** if it has not opened. Click its tab. Confirm the first heading contains `04-equatorial-topology`. Skip the setup commands printed inside the notebook. Type no installation commands into any cell.
 
-If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the numbered folder intact so the notebook can find its pictures and movies.
+If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the whole project intact so the notebook can find its pictures and movies.
 
 #### 11. Confirm the calculator
 
@@ -6664,13 +6664,13 @@ Choose **File > Save Notebook** in JupyterLab. Wait for the unsaved indicator on
 
 #### 16. Check the saved experiment
 
-Stay in `04-equatorial-topology`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
+Stay in `04-equatorial-topology/rust`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
 
 ```powershell
 cargo run --release --locked -- check
 cargo run --release --locked -- execute
 cargo run --release --locked -- media
-..\.upstream\target\release\posim.exe --script lesson.posim
+..\..\.upstream\target\release\posim.exe --script lesson.posim
 ```
 
 Expect **14 posim outputs match** and **PASS** for 9 comparisons from each of the first two commands. A message about normalized Jupyter text is harmless if the check passes. The media command reports graph samples and 96 frames per video. The script should finish with `Out[14]` near `0.606531`.
@@ -6679,7 +6679,7 @@ Expect **14 posim outputs match** and **PASS** for 9 comparisons from each of th
 
 **Incorrect output.** Compare the selected kernel with **posim (physical_object)**. Restart that kernel, run all cells, wait for Idle, save and shut down before checking again. To experiment with changed inputs first use **File > Save Notebook As** and choose a new name. The supplied graphics and comparisons use the original data.
 
-**Missing files.** Check that this PowerShell window is in the numbered folder with `Cargo.toml`. Make sure the calculator was built at the printed Git revision. Check that `ffmpeg -version` and `ffprobe -version` still work here. Restoring the window settings is necessary if you started a new PowerShell.
+**Missing files.** Check that this PowerShell window is in the rust subfolder with `Cargo.toml`. Make sure the calculator was built at the printed Git revision. Check that `ffmpeg -version` and `ffprobe -version` still work here. Restoring the window settings is necessary if you started a new PowerShell.
 
 #### Keep a record before closing Sandbox
 
@@ -6727,11 +6727,11 @@ Require **Valid** and three **True** values. If any check fails, verify that you
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\Kelvin04"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
-Set-Location 04-equatorial-topology
+Set-Location 04-equatorial-topology/rust
 cargo run --release --locked -- lab
 ```
 
-In Edge open the local address printed by the server if necessary. Open `lesson.ipynb` inside `04-equatorial-topology`. Confirm **posim (physical_object)** and **Idle**. Check the saved answers. When finished, use **File > Shut Down**, confirm and wait for PowerShell to return.
+In Edge open the local address printed by the server if necessary. Open `lesson.ipynb` inside `04-equatorial-topology/rust`. Confirm **posim (physical_object)** and **Idle**. Check the saved answers. When finished, use **File > Shut Down**, confirm and wait for PowerShell to return.
 
 #### End the experiment
 
@@ -6747,7 +6747,7 @@ Confirm you have recorded everything you need outside the guest. Close the Windo
 
 **Convectively coupled equatorial Kelvin waves in a warming climate.**  How do different assumptions about atmospheric warming change wave speed and rainfall?
 
-**Your file**  `05-warming-climate/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `05-warming-climate/rust/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 #### 1. Prepare the physical computer
 
@@ -7090,7 +7090,7 @@ Check that Git prints the identifier after `--detach` and Cargo prints **Finishe
 #### 9. Compile, link and test this lesson
 
 ```powershell
-Set-Location 05-warming-climate
+Set-Location 05-warming-climate/rust
 cargo build --release --locked
 cargo test --release --locked
 cargo run --release --locked -- check
@@ -7101,7 +7101,7 @@ Cargo builds the program in `target/release`. Expect 4 tests passed across all g
 
 ### 8 of 11 | Open JupyterLab and run every cell
 
-**Starting folder**  `$HOME\Kelvin05\05-warming-climate`. Keep the same PowerShell window with the private Python environment selected. Type the following line here, outside the notebook.
+**Starting folder**  `$HOME\Kelvin05\05-warming-climate\rust`. Keep the same PowerShell window with the private Python environment selected. Type the following line here, outside the notebook.
 
 ```powershell
 cargo run --release --locked -- lab
@@ -7115,7 +7115,7 @@ Wait for a local browser address to appear in the command window. If the browser
 
 In the left file list double-click **lesson.ipynb** if it has not opened. Click its tab. Confirm the first heading contains `05-warming-climate`. Skip the setup commands printed inside the notebook. Type no installation commands into any cell.
 
-If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the numbered folder intact so the notebook can find its pictures and movies.
+If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the whole project intact so the notebook can find its pictures and movies.
 
 #### 11. Confirm the calculator
 
@@ -7186,13 +7186,13 @@ Choose **File > Save Notebook** in JupyterLab. Wait for the unsaved indicator on
 
 #### 16. Check the saved experiment
 
-Stay in `05-warming-climate`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
+Stay in `05-warming-climate/rust`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
 
 ```powershell
 cargo run --release --locked -- check
 cargo run --release --locked -- execute
 cargo run --release --locked -- media
-..\.upstream\target\release\posim.exe --script lesson.posim
+..\..\.upstream\target\release\posim.exe --script lesson.posim
 ```
 
 Expect **21 posim outputs match** and **PASS** for 10 comparisons from each of the first two commands. A message about normalized Jupyter text is harmless if the check passes. The media command reports graph samples and 96 frames per video. The script should finish with `Out[21]` near `837.095`.
@@ -7201,7 +7201,7 @@ Expect **21 posim outputs match** and **PASS** for 10 comparisons from each of t
 
 **Incorrect output.** Compare the selected kernel with **posim (physical_object)**. Restart that kernel, run all cells, wait for Idle, save and shut down before checking again. To experiment with changed inputs first use **File > Save Notebook As** and choose a new name. The supplied graphics and comparisons use the original data.
 
-**Missing files.** Check that this PowerShell window is in the numbered folder with `Cargo.toml`. Make sure the calculator was built at the printed Git revision. Check that `ffmpeg -version` and `ffprobe -version` still work here. Restoring the window settings is necessary if you started a new PowerShell.
+**Missing files.** Check that this PowerShell window is in the rust subfolder with `Cargo.toml`. Make sure the calculator was built at the printed Git revision. Check that `ffmpeg -version` and `ffprobe -version` still work here. Restoring the window settings is necessary if you started a new PowerShell.
 
 #### Keep a record before closing Sandbox
 
@@ -7249,11 +7249,11 @@ Require **Valid** and three **True** values. If any check fails, verify that you
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\Kelvin05"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
-Set-Location 05-warming-climate
+Set-Location 05-warming-climate/rust
 cargo run --release --locked -- lab
 ```
 
-In Edge open the local address printed by the server if necessary. Open `lesson.ipynb` inside `05-warming-climate`. Confirm **posim (physical_object)** and **Idle**. Check the saved answers. When finished, use **File > Shut Down**, confirm and wait for PowerShell to return.
+In Edge open the local address printed by the server if necessary. Open `lesson.ipynb` inside `05-warming-climate/rust`. Confirm **posim (physical_object)** and **Idle**. Check the saved answers. When finished, use **File > Shut Down**, confirm and wait for PowerShell to return.
 
 #### End the experiment
 
@@ -7269,7 +7269,7 @@ Confirm you have recorded everything you need outside the guest. Close the Windo
 
 **Internal Kelvin waves, mean currents and mixing in fjords and lakes.**  How much of a wave's energy is lost along a shore, and what can that imply for currents and mixing?
 
-**Your file**  `06-fjords-lakes/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `06-fjords-lakes/rust/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 #### 1. Prepare the physical computer
 
@@ -7612,7 +7612,7 @@ Check that Git prints the identifier after `--detach` and Cargo prints **Finishe
 #### 9. Compile, link and test this lesson
 
 ```powershell
-Set-Location 06-fjords-lakes
+Set-Location 06-fjords-lakes/rust
 cargo build --release --locked
 cargo test --release --locked
 cargo run --release --locked -- check
@@ -7623,7 +7623,7 @@ Cargo builds the program in `target/release`. Expect 4 tests passed across all g
 
 ### 8 of 11 | Open JupyterLab and run every cell
 
-**Starting folder**  `$HOME\Kelvin06\06-fjords-lakes`. Keep the same PowerShell window with the private Python environment selected. Type the following line here, outside the notebook.
+**Starting folder**  `$HOME\Kelvin06\06-fjords-lakes\rust`. Keep the same PowerShell window with the private Python environment selected. Type the following line here, outside the notebook.
 
 ```powershell
 cargo run --release --locked -- lab
@@ -7637,7 +7637,7 @@ Wait for a local browser address to appear in the command window. If the browser
 
 In the left file list double-click **lesson.ipynb** if it has not opened. Click its tab. Confirm the first heading contains `06-fjords-lakes`. Skip the setup commands printed inside the notebook. Type no installation commands into any cell.
 
-If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the numbered folder intact so the notebook can find its pictures and movies.
+If a blank page or disabled Run menu persists, select the lesson tab, refresh the browser once and wait for the status bar. Reopen the browser address only while the original server is running. Keep the whole project intact so the notebook can find its pictures and movies.
 
 #### 11. Confirm the calculator
 
@@ -7712,13 +7712,13 @@ Choose **File > Save Notebook** in JupyterLab. Wait for the unsaved indicator on
 
 #### 16. Check the saved experiment
 
-Stay in `06-fjords-lakes`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
+Stay in `06-fjords-lakes/rust`. Run each command separately. The first checks the saved lesson, the second runs a new kernel and the third tests the published graphs, map and decoded movie frames. The final command runs the same calculations from the plain text file `lesson.posim` without the browser.
 
 ```powershell
 cargo run --release --locked -- check
 cargo run --release --locked -- execute
 cargo run --release --locked -- media
-..\.upstream\target\release\posim.exe --script lesson.posim
+..\..\.upstream\target\release\posim.exe --script lesson.posim
 ```
 
 Expect **33 posim outputs match** and **PASS** for 16 comparisons from each of the first two commands. A message about normalized Jupyter text is harmless if the check passes. The media command reports graph samples and 96 frames per video. The script should finish with `Out[33]` near `0.736403`.
@@ -7727,7 +7727,7 @@ Expect **33 posim outputs match** and **PASS** for 16 comparisons from each of t
 
 **Incorrect output.** Compare the selected kernel with **posim (physical_object)**. Restart that kernel, run all cells, wait for Idle, save and shut down before checking again. To experiment with changed inputs first use **File > Save Notebook As** and choose a new name. The supplied graphics and comparisons use the original data.
 
-**Missing files.** Check that this PowerShell window is in the numbered folder with `Cargo.toml`. Make sure the calculator was built at the printed Git revision. Check that `ffmpeg -version` and `ffprobe -version` still work here. Restoring the window settings is necessary if you started a new PowerShell.
+**Missing files.** Check that this PowerShell window is in the rust subfolder with `Cargo.toml`. Make sure the calculator was built at the printed Git revision. Check that `ffmpeg -version` and `ffprobe -version` still work here. Restoring the window settings is necessary if you started a new PowerShell.
 
 #### Keep a record before closing Sandbox
 
@@ -7775,11 +7775,11 @@ Require **Valid** and three **True** values. If any check fails, verify that you
 $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\Kelvin06"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
-Set-Location 06-fjords-lakes
+Set-Location 06-fjords-lakes/rust
 cargo run --release --locked -- lab
 ```
 
-In Edge open the local address printed by the server if necessary. Open `lesson.ipynb` inside `06-fjords-lakes`. Confirm **posim (physical_object)** and **Idle**. Check the saved answers. When finished, use **File > Shut Down**, confirm and wait for PowerShell to return.
+In Edge open the local address printed by the server if necessary. Open `lesson.ipynb` inside `06-fjords-lakes/rust`. Confirm **posim (physical_object)** and **Idle**. Check the saved answers. When finished, use **File > Shut Down**, confirm and wait for PowerShell to return.
 
 #### End the experiment
 
@@ -7814,7 +7814,7 @@ A publisher creates the notebook and its media. C3 and Wolfram Language are alte
 
 **Pressure, mass conservation and a coastal Kelvin wave.**  How do water depth and distance from shore affect the speed and height of a coastal wave?
 
-**Your file**  `c3-01-shallow-water/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `01-shallow-water/c3/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 #### 1. Check the computer
 
@@ -7949,7 +7949,7 @@ Stay in PowerShell. A variable starting with `$` stores a value for this window.
 ```powershell
 Set-Location "$HOME\KelvinC01"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\c3-01-shallow-water'
+$project = '.\01-shallow-water/c3'
 & $cm --version
 & "$HOME\.c3\c3c.exe" --version
 Get-Item "$HOME\.c3\lib","$HOME\.c3\c3c_rt"
@@ -7999,13 +7999,13 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 
 Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
 
-`%USERPROFILE%\KelvinC01\c3-01-shallow-water\build\jupyter\runtime`
+`%USERPROFILE%\KelvinC01\01-shallow-water\c3\build\jupyter\runtime`
 
 Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
-The heading should end in `01-shallow-water`. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.
+The heading should end in `01-shallow-water`. Its first cell explains all three implementations. For this copy keep using the C3 commands printed here.
 
 #### 13. Confirm the calculation language
 
@@ -8074,7 +8074,7 @@ Run this command at the repository root in the same window. It checks the file y
 
 ```powershell
 $check = '.\support\verification\c3-wolfram\Verify.cmake'
-& $cm "-DPROJECT=c3-01-shallow-water" -P $check
+& $cm "-DPROJECT=01-shallow-water/c3" -P $check
 if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
 ```
 
@@ -8094,7 +8094,7 @@ In a new ordinary PowerShell window, enter each line. This starts the existing l
 Set-Location "$HOME\KelvinC01"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\c3-01-shallow-water'
+$project = '.\01-shallow-water/c3'
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
 ```
 
@@ -8112,7 +8112,7 @@ Confirm the current folder contains the whole repository. If linking fails, use 
 
 **Pressure, mass conservation and a coastal Kelvin wave.**  How do water depth and distance from shore affect the speed and height of a coastal wave?
 
-**Your file**  `wolfram-01-shallow-water/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `01-shallow-water/wolframscript/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 #### 1. Check the computer
 
@@ -8247,7 +8247,7 @@ Stay in PowerShell. A variable starting with `$` stores a value for this window.
 ```powershell
 Set-Location "$HOME\KelvinW01"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\wolfram-01-shallow-water'
+$project = '.\01-shallow-water/wolframscript'
 & $cm --version
 $ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
 & $ws -local -code '$Version'
@@ -8289,13 +8289,13 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 
 Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
 
-`%USERPROFILE%\KelvinW01\wolfram-01-shallow-water\build\jupyter\runtime`
+`%USERPROFILE%\KelvinW01\01-shallow-water\wolframscript\build\jupyter\runtime`
 
 Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
-The heading should end in `01-shallow-water`. Its opening instructions describe the original Rust project. For this copy keep using the WolframScript commands printed here.
+The heading should end in `01-shallow-water`. Its first cell explains all three implementations. For this copy keep using the WolframScript commands printed here.
 
 #### 13. Confirm the calculation language
 
@@ -8364,11 +8364,11 @@ Run this command at the repository root in the same window. It checks the file y
 
 ```powershell
 $check = '.\support\verification\c3-wolfram\Verify.cmake'
-& $cm "-DPROJECT=wolfram-01-shallow-water" -P $check
+& $cm "-DPROJECT=01-shallow-water/wolframscript" -P $check
 if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
 ```
 
-Expect **PASS wolfram 01-shallow-water including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
+Expect **PASS wolframscript 01-shallow-water including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
 
 Repeat the scientific checks on the generated media if necessary. They test both curves and decode every frame in each eight-second video.
 
@@ -8384,7 +8384,7 @@ In a new ordinary PowerShell window, enter each line. This starts the existing l
 Set-Location "$HOME\KelvinW01"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
 $ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
-$project = '.\wolfram-01-shallow-water'
+$project = '.\01-shallow-water/wolframscript'
 & $ws -script "$project\main.wls" lab
 ```
 
@@ -8402,7 +8402,7 @@ Confirm the current folder contains the whole repository. If linking fails, use 
 
 **An internal Kelvin wave in a two-layer ocean.**  Why do the upper and lower layers of the ocean move in opposite directions as an internal wave passes?
 
-**Your file**  `c3-02-baroclinic-ocean/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `02-baroclinic-ocean/c3/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 #### 1. Check the computer
 
@@ -8537,7 +8537,7 @@ Stay in PowerShell. A variable starting with `$` stores a value for this window.
 ```powershell
 Set-Location "$HOME\KelvinC02"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\c3-02-baroclinic-ocean'
+$project = '.\02-baroclinic-ocean/c3'
 & $cm --version
 & "$HOME\.c3\c3c.exe" --version
 Get-Item "$HOME\.c3\lib","$HOME\.c3\c3c_rt"
@@ -8587,13 +8587,13 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 
 Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
 
-`%USERPROFILE%\KelvinC02\c3-02-baroclinic-ocean\build\jupyter\runtime`
+`%USERPROFILE%\KelvinC02\02-baroclinic-ocean\c3\build\jupyter\runtime`
 
 Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
-The heading should end in `02-baroclinic-ocean`. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.
+The heading should end in `02-baroclinic-ocean`. Its first cell explains all three implementations. For this copy keep using the C3 commands printed here.
 
 #### 13. Confirm the calculation language
 
@@ -8662,7 +8662,7 @@ Run this command at the repository root in the same window. It checks the file y
 
 ```powershell
 $check = '.\support\verification\c3-wolfram\Verify.cmake'
-& $cm "-DPROJECT=c3-02-baroclinic-ocean" -P $check
+& $cm "-DPROJECT=02-baroclinic-ocean/c3" -P $check
 if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
 ```
 
@@ -8682,7 +8682,7 @@ In a new ordinary PowerShell window, enter each line. This starts the existing l
 Set-Location "$HOME\KelvinC02"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\c3-02-baroclinic-ocean'
+$project = '.\02-baroclinic-ocean/c3'
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
 ```
 
@@ -8700,7 +8700,7 @@ Confirm the current folder contains the whole repository. If linking fails, use 
 
 **An internal Kelvin wave in a two-layer ocean.**  Why do the upper and lower layers of the ocean move in opposite directions as an internal wave passes?
 
-**Your file**  `wolfram-02-baroclinic-ocean/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `02-baroclinic-ocean/wolframscript/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 #### 1. Check the computer
 
@@ -8835,7 +8835,7 @@ Stay in PowerShell. A variable starting with `$` stores a value for this window.
 ```powershell
 Set-Location "$HOME\KelvinW02"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\wolfram-02-baroclinic-ocean'
+$project = '.\02-baroclinic-ocean/wolframscript'
 & $cm --version
 $ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
 & $ws -local -code '$Version'
@@ -8877,13 +8877,13 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 
 Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
 
-`%USERPROFILE%\KelvinW02\wolfram-02-baroclinic-ocean\build\jupyter\runtime`
+`%USERPROFILE%\KelvinW02\02-baroclinic-ocean\wolframscript\build\jupyter\runtime`
 
 Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
-The heading should end in `02-baroclinic-ocean`. Its opening instructions describe the original Rust project. For this copy keep using the WolframScript commands printed here.
+The heading should end in `02-baroclinic-ocean`. Its first cell explains all three implementations. For this copy keep using the WolframScript commands printed here.
 
 #### 13. Confirm the calculation language
 
@@ -8952,11 +8952,11 @@ Run this command at the repository root in the same window. It checks the file y
 
 ```powershell
 $check = '.\support\verification\c3-wolfram\Verify.cmake'
-& $cm "-DPROJECT=wolfram-02-baroclinic-ocean" -P $check
+& $cm "-DPROJECT=02-baroclinic-ocean/wolframscript" -P $check
 if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
 ```
 
-Expect **PASS wolfram 02-baroclinic-ocean including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
+Expect **PASS wolframscript 02-baroclinic-ocean including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
 
 Repeat the scientific checks on the generated media if necessary. They test both curves and decode every frame in each eight-second video.
 
@@ -8972,7 +8972,7 @@ In a new ordinary PowerShell window, enter each line. This starts the existing l
 Set-Location "$HOME\KelvinW02"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
 $ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
-$project = '.\wolfram-02-baroclinic-ocean'
+$project = '.\02-baroclinic-ocean/wolframscript'
 & $ws -script "$project\main.wls" lab
 ```
 
@@ -8990,7 +8990,7 @@ Confirm the current folder contains the whole repository. If linking fails, use 
 
 **Nonlinear steepening and solitary Kelvin waves in a rotating channel.**  When does the front of a channel wave steepen, and how fast does a solitary crest travel?
 
-**Your file**  `c3-03-rotating-channel/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `03-rotating-channel/c3/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 #### 1. Check the computer
 
@@ -9125,7 +9125,7 @@ Stay in PowerShell. A variable starting with `$` stores a value for this window.
 ```powershell
 Set-Location "$HOME\KelvinC03"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\c3-03-rotating-channel'
+$project = '.\03-rotating-channel/c3'
 & $cm --version
 & "$HOME\.c3\c3c.exe" --version
 Get-Item "$HOME\.c3\lib","$HOME\.c3\c3c_rt"
@@ -9175,13 +9175,13 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 
 Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
 
-`%USERPROFILE%\KelvinC03\c3-03-rotating-channel\build\jupyter\runtime`
+`%USERPROFILE%\KelvinC03\03-rotating-channel\c3\build\jupyter\runtime`
 
 Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
-The heading should end in `03-rotating-channel`. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.
+The heading should end in `03-rotating-channel`. Its first cell explains all three implementations. For this copy keep using the C3 commands printed here.
 
 #### 13. Confirm the calculation language
 
@@ -9250,7 +9250,7 @@ Run this command at the repository root in the same window. It checks the file y
 
 ```powershell
 $check = '.\support\verification\c3-wolfram\Verify.cmake'
-& $cm "-DPROJECT=c3-03-rotating-channel" -P $check
+& $cm "-DPROJECT=03-rotating-channel/c3" -P $check
 if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
 ```
 
@@ -9270,7 +9270,7 @@ In a new ordinary PowerShell window, enter each line. This starts the existing l
 Set-Location "$HOME\KelvinC03"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\c3-03-rotating-channel'
+$project = '.\03-rotating-channel/c3'
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
 ```
 
@@ -9288,7 +9288,7 @@ Confirm the current folder contains the whole repository. If linking fails, use 
 
 **Nonlinear steepening and solitary Kelvin waves in a rotating channel.**  When does the front of a channel wave steepen, and how fast does a solitary crest travel?
 
-**Your file**  `wolfram-03-rotating-channel/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `03-rotating-channel/wolframscript/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 #### 1. Check the computer
 
@@ -9423,7 +9423,7 @@ Stay in PowerShell. A variable starting with `$` stores a value for this window.
 ```powershell
 Set-Location "$HOME\KelvinW03"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\wolfram-03-rotating-channel'
+$project = '.\03-rotating-channel/wolframscript'
 & $cm --version
 $ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
 & $ws -local -code '$Version'
@@ -9465,13 +9465,13 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 
 Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
 
-`%USERPROFILE%\KelvinW03\wolfram-03-rotating-channel\build\jupyter\runtime`
+`%USERPROFILE%\KelvinW03\03-rotating-channel\wolframscript\build\jupyter\runtime`
 
 Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
-The heading should end in `03-rotating-channel`. Its opening instructions describe the original Rust project. For this copy keep using the WolframScript commands printed here.
+The heading should end in `03-rotating-channel`. Its first cell explains all three implementations. For this copy keep using the WolframScript commands printed here.
 
 #### 13. Confirm the calculation language
 
@@ -9540,11 +9540,11 @@ Run this command at the repository root in the same window. It checks the file y
 
 ```powershell
 $check = '.\support\verification\c3-wolfram\Verify.cmake'
-& $cm "-DPROJECT=wolfram-03-rotating-channel" -P $check
+& $cm "-DPROJECT=03-rotating-channel/wolframscript" -P $check
 if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
 ```
 
-Expect **PASS wolfram 03-rotating-channel including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
+Expect **PASS wolframscript 03-rotating-channel including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
 
 Repeat the scientific checks on the generated media if necessary. They test both curves and decode every frame in each eight-second video.
 
@@ -9560,7 +9560,7 @@ In a new ordinary PowerShell window, enter each line. This starts the existing l
 Set-Location "$HOME\KelvinW03"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
 $ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
-$project = '.\wolfram-03-rotating-channel'
+$project = '.\03-rotating-channel/wolframscript'
 & $ws -script "$project\main.wls" lab
 ```
 
@@ -9578,7 +9578,7 @@ Confirm the current folder contains the whole repository. If linking fails, use 
 
 **Topologically protected equatorial waves.**  How can the crests of a wave move west while a group of waves travels east?
 
-**Your file**  `c3-04-equatorial-topology/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `04-equatorial-topology/c3/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 #### 1. Check the computer
 
@@ -9713,7 +9713,7 @@ Stay in PowerShell. A variable starting with `$` stores a value for this window.
 ```powershell
 Set-Location "$HOME\KelvinC04"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\c3-04-equatorial-topology'
+$project = '.\04-equatorial-topology/c3'
 & $cm --version
 & "$HOME\.c3\c3c.exe" --version
 Get-Item "$HOME\.c3\lib","$HOME\.c3\c3c_rt"
@@ -9763,13 +9763,13 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 
 Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
 
-`%USERPROFILE%\KelvinC04\c3-04-equatorial-topology\build\jupyter\runtime`
+`%USERPROFILE%\KelvinC04\04-equatorial-topology\c3\build\jupyter\runtime`
 
 Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
-The heading should end in `04-equatorial-topology`. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.
+The heading should end in `04-equatorial-topology`. Its first cell explains all three implementations. For this copy keep using the C3 commands printed here.
 
 #### 13. Confirm the calculation language
 
@@ -9842,7 +9842,7 @@ Run this command at the repository root in the same window. It checks the file y
 
 ```powershell
 $check = '.\support\verification\c3-wolfram\Verify.cmake'
-& $cm "-DPROJECT=c3-04-equatorial-topology" -P $check
+& $cm "-DPROJECT=04-equatorial-topology/c3" -P $check
 if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
 ```
 
@@ -9862,7 +9862,7 @@ In a new ordinary PowerShell window, enter each line. This starts the existing l
 Set-Location "$HOME\KelvinC04"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\c3-04-equatorial-topology'
+$project = '.\04-equatorial-topology/c3'
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
 ```
 
@@ -9880,7 +9880,7 @@ Confirm the current folder contains the whole repository. If linking fails, use 
 
 **Topologically protected equatorial waves.**  How can the crests of a wave move west while a group of waves travels east?
 
-**Your file**  `wolfram-04-equatorial-topology/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `04-equatorial-topology/wolframscript/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 #### 1. Check the computer
 
@@ -10015,7 +10015,7 @@ Stay in PowerShell. A variable starting with `$` stores a value for this window.
 ```powershell
 Set-Location "$HOME\KelvinW04"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\wolfram-04-equatorial-topology'
+$project = '.\04-equatorial-topology/wolframscript'
 & $cm --version
 $ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
 & $ws -local -code '$Version'
@@ -10057,13 +10057,13 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 
 Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
 
-`%USERPROFILE%\KelvinW04\wolfram-04-equatorial-topology\build\jupyter\runtime`
+`%USERPROFILE%\KelvinW04\04-equatorial-topology\wolframscript\build\jupyter\runtime`
 
 Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
-The heading should end in `04-equatorial-topology`. Its opening instructions describe the original Rust project. For this copy keep using the WolframScript commands printed here.
+The heading should end in `04-equatorial-topology`. Its first cell explains all three implementations. For this copy keep using the WolframScript commands printed here.
 
 #### 13. Confirm the calculation language
 
@@ -10136,11 +10136,11 @@ Run this command at the repository root in the same window. It checks the file y
 
 ```powershell
 $check = '.\support\verification\c3-wolfram\Verify.cmake'
-& $cm "-DPROJECT=wolfram-04-equatorial-topology" -P $check
+& $cm "-DPROJECT=04-equatorial-topology/wolframscript" -P $check
 if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
 ```
 
-Expect **PASS wolfram 04-equatorial-topology including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
+Expect **PASS wolframscript 04-equatorial-topology including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
 
 Repeat the scientific checks on the generated media if necessary. They test both curves and decode every frame in each eight-second video.
 
@@ -10156,7 +10156,7 @@ In a new ordinary PowerShell window, enter each line. This starts the existing l
 Set-Location "$HOME\KelvinW04"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
 $ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
-$project = '.\wolfram-04-equatorial-topology'
+$project = '.\04-equatorial-topology/wolframscript'
 & $ws -script "$project\main.wls" lab
 ```
 
@@ -10174,7 +10174,7 @@ Confirm the current folder contains the whole repository. If linking fails, use 
 
 **Convectively coupled equatorial Kelvin waves in a warming climate.**  How do different assumptions about atmospheric warming change wave speed and rainfall?
 
-**Your file**  `c3-05-warming-climate/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `05-warming-climate/c3/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 #### 1. Check the computer
 
@@ -10309,7 +10309,7 @@ Stay in PowerShell. A variable starting with `$` stores a value for this window.
 ```powershell
 Set-Location "$HOME\KelvinC05"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\c3-05-warming-climate'
+$project = '.\05-warming-climate/c3'
 & $cm --version
 & "$HOME\.c3\c3c.exe" --version
 Get-Item "$HOME\.c3\lib","$HOME\.c3\c3c_rt"
@@ -10359,13 +10359,13 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 
 Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
 
-`%USERPROFILE%\KelvinC05\c3-05-warming-climate\build\jupyter\runtime`
+`%USERPROFILE%\KelvinC05\05-warming-climate\c3\build\jupyter\runtime`
 
 Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
-The heading should end in `05-warming-climate`. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.
+The heading should end in `05-warming-climate`. Its first cell explains all three implementations. For this copy keep using the C3 commands printed here.
 
 #### 13. Confirm the calculation language
 
@@ -10434,7 +10434,7 @@ Run this command at the repository root in the same window. It checks the file y
 
 ```powershell
 $check = '.\support\verification\c3-wolfram\Verify.cmake'
-& $cm "-DPROJECT=c3-05-warming-climate" -P $check
+& $cm "-DPROJECT=05-warming-climate/c3" -P $check
 if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
 ```
 
@@ -10454,7 +10454,7 @@ In a new ordinary PowerShell window, enter each line. This starts the existing l
 Set-Location "$HOME\KelvinC05"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\c3-05-warming-climate'
+$project = '.\05-warming-climate/c3'
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
 ```
 
@@ -10472,7 +10472,7 @@ Confirm the current folder contains the whole repository. If linking fails, use 
 
 **Convectively coupled equatorial Kelvin waves in a warming climate.**  How do different assumptions about atmospheric warming change wave speed and rainfall?
 
-**Your file**  `wolfram-05-warming-climate/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `05-warming-climate/wolframscript/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 #### 1. Check the computer
 
@@ -10607,7 +10607,7 @@ Stay in PowerShell. A variable starting with `$` stores a value for this window.
 ```powershell
 Set-Location "$HOME\KelvinW05"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\wolfram-05-warming-climate'
+$project = '.\05-warming-climate/wolframscript'
 & $cm --version
 $ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
 & $ws -local -code '$Version'
@@ -10649,13 +10649,13 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 
 Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
 
-`%USERPROFILE%\KelvinW05\wolfram-05-warming-climate\build\jupyter\runtime`
+`%USERPROFILE%\KelvinW05\05-warming-climate\wolframscript\build\jupyter\runtime`
 
 Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
-The heading should end in `05-warming-climate`. Its opening instructions describe the original Rust project. For this copy keep using the WolframScript commands printed here.
+The heading should end in `05-warming-climate`. Its first cell explains all three implementations. For this copy keep using the WolframScript commands printed here.
 
 #### 13. Confirm the calculation language
 
@@ -10724,11 +10724,11 @@ Run this command at the repository root in the same window. It checks the file y
 
 ```powershell
 $check = '.\support\verification\c3-wolfram\Verify.cmake'
-& $cm "-DPROJECT=wolfram-05-warming-climate" -P $check
+& $cm "-DPROJECT=05-warming-climate/wolframscript" -P $check
 if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
 ```
 
-Expect **PASS wolfram 05-warming-climate including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
+Expect **PASS wolframscript 05-warming-climate including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
 
 Repeat the scientific checks on the generated media if necessary. They test both curves and decode every frame in each eight-second video.
 
@@ -10744,7 +10744,7 @@ In a new ordinary PowerShell window, enter each line. This starts the existing l
 Set-Location "$HOME\KelvinW05"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
 $ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
-$project = '.\wolfram-05-warming-climate'
+$project = '.\05-warming-climate/wolframscript'
 & $ws -script "$project\main.wls" lab
 ```
 
@@ -10762,7 +10762,7 @@ Confirm the current folder contains the whole repository. If linking fails, use 
 
 **Internal Kelvin waves, mean currents and mixing in fjords and lakes.**  How much of a wave's energy is lost along a shore, and what can that imply for currents and mixing?
 
-**Your file**  `c3-06-fjords-lakes/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `06-fjords-lakes/c3/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 #### 1. Check the computer
 
@@ -10897,7 +10897,7 @@ Stay in PowerShell. A variable starting with `$` stores a value for this window.
 ```powershell
 Set-Location "$HOME\KelvinC06"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\c3-06-fjords-lakes'
+$project = '.\06-fjords-lakes/c3'
 & $cm --version
 & "$HOME\.c3\c3c.exe" --version
 Get-Item "$HOME\.c3\lib","$HOME\.c3\c3c_rt"
@@ -10947,13 +10947,13 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 
 Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
 
-`%USERPROFILE%\KelvinC06\c3-06-fjords-lakes\build\jupyter\runtime`
+`%USERPROFILE%\KelvinC06\06-fjords-lakes\c3\build\jupyter\runtime`
 
 Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
-The heading should end in `06-fjords-lakes`. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.
+The heading should end in `06-fjords-lakes`. Its first cell explains all three implementations. For this copy keep using the C3 commands printed here.
 
 #### 13. Confirm the calculation language
 
@@ -11026,7 +11026,7 @@ Run this command at the repository root in the same window. It checks the file y
 
 ```powershell
 $check = '.\support\verification\c3-wolfram\Verify.cmake'
-& $cm "-DPROJECT=c3-06-fjords-lakes" -P $check
+& $cm "-DPROJECT=06-fjords-lakes/c3" -P $check
 if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
 ```
 
@@ -11046,7 +11046,7 @@ In a new ordinary PowerShell window, enter each line. This starts the existing l
 Set-Location "$HOME\KelvinC06"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\c3-06-fjords-lakes'
+$project = '.\06-fjords-lakes/c3'
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
 ```
 
@@ -11064,7 +11064,7 @@ Confirm the current folder contains the whole repository. If linking fails, use 
 
 **Internal Kelvin waves, mean currents and mixing in fjords and lakes.**  How much of a wave's energy is lost along a shore, and what can that imply for currents and mixing?
 
-**Your file**  `wolfram-06-fjords-lakes/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `06-fjords-lakes/wolframscript/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 #### 1. Check the computer
 
@@ -11199,7 +11199,7 @@ Stay in PowerShell. A variable starting with `$` stores a value for this window.
 ```powershell
 Set-Location "$HOME\KelvinW06"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\wolfram-06-fjords-lakes'
+$project = '.\06-fjords-lakes/wolframscript'
 & $cm --version
 $ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
 & $ws -local -code '$Version'
@@ -11241,13 +11241,13 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 
 Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
 
-`%USERPROFILE%\KelvinW06\wolfram-06-fjords-lakes\build\jupyter\runtime`
+`%USERPROFILE%\KelvinW06\06-fjords-lakes\wolframscript\build\jupyter\runtime`
 
 Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
-The heading should end in `06-fjords-lakes`. Its opening instructions describe the original Rust project. For this copy keep using the WolframScript commands printed here.
+The heading should end in `06-fjords-lakes`. Its first cell explains all three implementations. For this copy keep using the WolframScript commands printed here.
 
 #### 13. Confirm the calculation language
 
@@ -11320,11 +11320,11 @@ Run this command at the repository root in the same window. It checks the file y
 
 ```powershell
 $check = '.\support\verification\c3-wolfram\Verify.cmake'
-& $cm "-DPROJECT=wolfram-06-fjords-lakes" -P $check
+& $cm "-DPROJECT=06-fjords-lakes/wolframscript" -P $check
 if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
 ```
 
-Expect **PASS wolfram 06-fjords-lakes including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
+Expect **PASS wolframscript 06-fjords-lakes including the canonical notebook and 192 frames**. Here **canonical** means a consistent way of storing the same notebook content for comparison. Jupyter can split a paragraph into lines or change execution numbers. The lesson text, calculation instructions, answers and kernel must still agree.
 
 Repeat the scientific checks on the generated media if necessary. They test both curves and decode every frame in each eight-second video.
 
@@ -11340,7 +11340,7 @@ In a new ordinary PowerShell window, enter each line. This starts the existing l
 Set-Location "$HOME\KelvinW06"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
 $ws = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
-$project = '.\wolfram-06-fjords-lakes'
+$project = '.\06-fjords-lakes/wolframscript'
 & $ws -script "$project\main.wls" lab
 ```
 
@@ -11383,7 +11383,7 @@ A notebook contains text and calculation instructions. A publisher prepares the 
 
 **Pressure, mass conservation and a coastal Kelvin wave.**  How do water depth and distance from shore affect the speed and height of a coastal wave?
 
-**Your file**  `c3-01-shallow-water/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `01-shallow-water/c3/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 ##### 1. Prepare the physical computer
 
@@ -11787,7 +11787,7 @@ Stay in PowerShell. A variable starting with `$` stores a value for this window.
 ```powershell
 Set-Location "$HOME\KelvinC01"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\c3-01-shallow-water'
+$project = '.\01-shallow-water/c3'
 & $cm --version
 & "$HOME\.c3\c3c.exe" --version
 Get-Item "$HOME\.c3\lib","$HOME\.c3\c3c_rt"
@@ -11837,13 +11837,13 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 
 Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
 
-`%USERPROFILE%\KelvinC01\c3-01-shallow-water\build\jupyter\runtime`
+`%USERPROFILE%\KelvinC01\01-shallow-water\c3\build\jupyter\runtime`
 
 Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
-The heading should end in `01-shallow-water`. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.
+The heading should end in `01-shallow-water`. Its first cell explains all three implementations. For this copy keep using the C3 commands printed here.
 
 ##### 13. Confirm the calculation language
 
@@ -11912,7 +11912,7 @@ Run this command at the repository root in the same window. It checks the file y
 
 ```powershell
 $check = '.\support\verification\c3-wolfram\Verify.cmake'
-& $cm "-DPROJECT=c3-01-shallow-water" -P $check
+& $cm "-DPROJECT=01-shallow-water/c3" -P $check
 if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
 ```
 
@@ -11977,7 +11977,7 @@ $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\KelvinC01"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\c3-01-shallow-water'
+$project = '.\01-shallow-water/c3'
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
 ```
 
@@ -11991,7 +11991,7 @@ Confirm that the last saved answer is still present. Select **File > Shut Down**
 
 **Pressure, mass conservation and a coastal Kelvin wave.**  How do water depth and distance from shore affect the speed and height of a coastal wave?
 
-**Your file**  `wolfram-01-shallow-water/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `01-shallow-water/wolframscript/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 ##### 1. Prepare the physical computer
 
@@ -12395,15 +12395,15 @@ A publication is a copy of the lesson files created by WolframScript. This archi
 ```powershell
 Set-Location "$HOME\KelvinW01"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = 'wolfram-01-shallow-water'
-$archive = ".\support\windows\published\$project.zip"
+$project = '01-shallow-water/wolframscript'
+$archive = ".\$project\publication.zip"
 (Get-FileHash $archive).Hash
 ```
 
 Check the archive against this SHA-256 fingerprint. If it differs, stop and make sure your manual matches your checkout.
 
 ```text
-2E616989E64CBC8EA37CF6C0A2DD19444BA07CF7C5EE442D2C899D050473C1EB
+BCCE4A9C11048B058D1342C4BF89B3653CF12894FC1442B7FCD6A0F4A9C9E0CF
 ```
 
 The following commands extract those files and check them before use. The import command refuses to replace an existing `build` directory. The option `-P` tells CMake to run the specified script.
@@ -12426,7 +12426,7 @@ Expect the imported notebook and a report covering 18 files. Now compile the cor
 if ($LASTEXITCODE) { throw 'Publication check failed' }
 ```
 
-> Require `PASS wolfram 01-shallow-water` and two 96-frame reports. If a check fails, preserve the output and check the folder names, tool versions and archive fingerprint before starting the notebook.
+> Require `PASS wolframscript 01-shallow-water` and two 96-frame reports. If a check fails, preserve the output and check the folder names, tool versions and archive fingerprint before starting the notebook.
 
 #### Part 10 of 13. Open JupyterLab and run every cell
 
@@ -12440,13 +12440,13 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 
 Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
 
-`%USERPROFILE%\KelvinW01\wolfram-01-shallow-water\build\jupyter\runtime`
+`%USERPROFILE%\KelvinW01\01-shallow-water\wolframscript\build\jupyter\runtime`
 
 Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder.
 
-The heading should end in `01-shallow-water`. Its opening instructions describe the original Rust project. For this copy keep using the CMake commands printed here for the published lesson.
+The heading should end in `01-shallow-water`. Its first cell explains all three implementations. For this copy keep using the CMake commands printed here for the published lesson.
 
 ##### 13. Confirm the calculation language
 
@@ -12518,7 +12518,7 @@ In the same window, use the command below. The independent C3 reader compares yo
 if ($LASTEXITCODE) { throw 'Publication check failed' }
 ```
 
-Require `PASS wolfram 01-shallow-water including the canonical notebook and 192 frames`. Here canonical means an agreed representation of the same content. Require two 96-frame reports from the scientific checks.
+Require `PASS wolframscript 01-shallow-water including the canonical notebook and 192 frames`. Here canonical means an agreed representation of the same content. Require two 96-frame reports from the scientific checks.
 
 ##### Record the experiment before closing Sandbox
 
@@ -12573,7 +12573,7 @@ $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\KelvinW01"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = 'wolfram-01-shallow-water'
+$project = '01-shallow-water/wolframscript'
 & $cm "-DPROJECT=$project" -DACTION=lab -P .\support\windows\Published.cmake
 ```
 
@@ -12587,7 +12587,7 @@ Confirm that the last saved answer is still present. Select **File > Shut Down**
 
 **An internal Kelvin wave in a two-layer ocean.**  Why do the upper and lower layers of the ocean move in opposite directions as an internal wave passes?
 
-**Your file**  `c3-02-baroclinic-ocean/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `02-baroclinic-ocean/c3/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 ##### 1. Prepare the physical computer
 
@@ -12991,7 +12991,7 @@ Stay in PowerShell. A variable starting with `$` stores a value for this window.
 ```powershell
 Set-Location "$HOME\KelvinC02"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\c3-02-baroclinic-ocean'
+$project = '.\02-baroclinic-ocean/c3'
 & $cm --version
 & "$HOME\.c3\c3c.exe" --version
 Get-Item "$HOME\.c3\lib","$HOME\.c3\c3c_rt"
@@ -13041,13 +13041,13 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 
 Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
 
-`%USERPROFILE%\KelvinC02\c3-02-baroclinic-ocean\build\jupyter\runtime`
+`%USERPROFILE%\KelvinC02\02-baroclinic-ocean\c3\build\jupyter\runtime`
 
 Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
-The heading should end in `02-baroclinic-ocean`. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.
+The heading should end in `02-baroclinic-ocean`. Its first cell explains all three implementations. For this copy keep using the C3 commands printed here.
 
 ##### 13. Confirm the calculation language
 
@@ -13116,7 +13116,7 @@ Run this command at the repository root in the same window. It checks the file y
 
 ```powershell
 $check = '.\support\verification\c3-wolfram\Verify.cmake'
-& $cm "-DPROJECT=c3-02-baroclinic-ocean" -P $check
+& $cm "-DPROJECT=02-baroclinic-ocean/c3" -P $check
 if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
 ```
 
@@ -13181,7 +13181,7 @@ $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\KelvinC02"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\c3-02-baroclinic-ocean'
+$project = '.\02-baroclinic-ocean/c3'
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
 ```
 
@@ -13195,7 +13195,7 @@ Confirm that the last saved answer is still present. Select **File > Shut Down**
 
 **An internal Kelvin wave in a two-layer ocean.**  Why do the upper and lower layers of the ocean move in opposite directions as an internal wave passes?
 
-**Your file**  `wolfram-02-baroclinic-ocean/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `02-baroclinic-ocean/wolframscript/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 ##### 1. Prepare the physical computer
 
@@ -13599,15 +13599,15 @@ A publication is a copy of the lesson files created by WolframScript. This archi
 ```powershell
 Set-Location "$HOME\KelvinW02"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = 'wolfram-02-baroclinic-ocean'
-$archive = ".\support\windows\published\$project.zip"
+$project = '02-baroclinic-ocean/wolframscript'
+$archive = ".\$project\publication.zip"
 (Get-FileHash $archive).Hash
 ```
 
 Check the archive against this SHA-256 fingerprint. If it differs, stop and make sure your manual matches your checkout.
 
 ```text
-98647620506646819D68E24E14249FCCB2E39CA6F8CAE6EBF457F4257933953B
+B7E435496F3D98020434224CD53E18013B03384CC270DE100D977ACFD3F662DE
 ```
 
 The following commands extract those files and check them before use. The import command refuses to replace an existing `build` directory. The option `-P` tells CMake to run the specified script.
@@ -13630,7 +13630,7 @@ Expect the imported notebook and a report covering 18 files. Now compile the cor
 if ($LASTEXITCODE) { throw 'Publication check failed' }
 ```
 
-> Require `PASS wolfram 02-baroclinic-ocean` and two 96-frame reports. If a check fails, preserve the output and check the folder names, tool versions and archive fingerprint before starting the notebook.
+> Require `PASS wolframscript 02-baroclinic-ocean` and two 96-frame reports. If a check fails, preserve the output and check the folder names, tool versions and archive fingerprint before starting the notebook.
 
 #### Part 10 of 13. Open JupyterLab and run every cell
 
@@ -13644,13 +13644,13 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 
 Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
 
-`%USERPROFILE%\KelvinW02\wolfram-02-baroclinic-ocean\build\jupyter\runtime`
+`%USERPROFILE%\KelvinW02\02-baroclinic-ocean\wolframscript\build\jupyter\runtime`
 
 Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder.
 
-The heading should end in `02-baroclinic-ocean`. Its opening instructions describe the original Rust project. For this copy keep using the CMake commands printed here for the published lesson.
+The heading should end in `02-baroclinic-ocean`. Its first cell explains all three implementations. For this copy keep using the CMake commands printed here for the published lesson.
 
 ##### 13. Confirm the calculation language
 
@@ -13722,7 +13722,7 @@ In the same window, use the command below. The independent C3 reader compares yo
 if ($LASTEXITCODE) { throw 'Publication check failed' }
 ```
 
-Require `PASS wolfram 02-baroclinic-ocean including the canonical notebook and 192 frames`. Here canonical means an agreed representation of the same content. Require two 96-frame reports from the scientific checks.
+Require `PASS wolframscript 02-baroclinic-ocean including the canonical notebook and 192 frames`. Here canonical means an agreed representation of the same content. Require two 96-frame reports from the scientific checks.
 
 ##### Record the experiment before closing Sandbox
 
@@ -13777,7 +13777,7 @@ $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\KelvinW02"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = 'wolfram-02-baroclinic-ocean'
+$project = '02-baroclinic-ocean/wolframscript'
 & $cm "-DPROJECT=$project" -DACTION=lab -P .\support\windows\Published.cmake
 ```
 
@@ -13791,7 +13791,7 @@ Confirm that the last saved answer is still present. Select **File > Shut Down**
 
 **Nonlinear steepening and solitary Kelvin waves in a rotating channel.**  When does the front of a channel wave steepen, and how fast does a solitary crest travel?
 
-**Your file**  `c3-03-rotating-channel/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `03-rotating-channel/c3/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 ##### 1. Prepare the physical computer
 
@@ -14195,7 +14195,7 @@ Stay in PowerShell. A variable starting with `$` stores a value for this window.
 ```powershell
 Set-Location "$HOME\KelvinC03"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\c3-03-rotating-channel'
+$project = '.\03-rotating-channel/c3'
 & $cm --version
 & "$HOME\.c3\c3c.exe" --version
 Get-Item "$HOME\.c3\lib","$HOME\.c3\c3c_rt"
@@ -14245,13 +14245,13 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 
 Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
 
-`%USERPROFILE%\KelvinC03\c3-03-rotating-channel\build\jupyter\runtime`
+`%USERPROFILE%\KelvinC03\03-rotating-channel\c3\build\jupyter\runtime`
 
 Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
-The heading should end in `03-rotating-channel`. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.
+The heading should end in `03-rotating-channel`. Its first cell explains all three implementations. For this copy keep using the C3 commands printed here.
 
 ##### 13. Confirm the calculation language
 
@@ -14320,7 +14320,7 @@ Run this command at the repository root in the same window. It checks the file y
 
 ```powershell
 $check = '.\support\verification\c3-wolfram\Verify.cmake'
-& $cm "-DPROJECT=c3-03-rotating-channel" -P $check
+& $cm "-DPROJECT=03-rotating-channel/c3" -P $check
 if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
 ```
 
@@ -14385,7 +14385,7 @@ $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\KelvinC03"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\c3-03-rotating-channel'
+$project = '.\03-rotating-channel/c3'
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
 ```
 
@@ -14399,7 +14399,7 @@ Confirm that the last saved answer is still present. Select **File > Shut Down**
 
 **Nonlinear steepening and solitary Kelvin waves in a rotating channel.**  When does the front of a channel wave steepen, and how fast does a solitary crest travel?
 
-**Your file**  `wolfram-03-rotating-channel/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `03-rotating-channel/wolframscript/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 ##### 1. Prepare the physical computer
 
@@ -14803,15 +14803,15 @@ A publication is a copy of the lesson files created by WolframScript. This archi
 ```powershell
 Set-Location "$HOME\KelvinW03"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = 'wolfram-03-rotating-channel'
-$archive = ".\support\windows\published\$project.zip"
+$project = '03-rotating-channel/wolframscript'
+$archive = ".\$project\publication.zip"
 (Get-FileHash $archive).Hash
 ```
 
 Check the archive against this SHA-256 fingerprint. If it differs, stop and make sure your manual matches your checkout.
 
 ```text
-852ACA0263B14D1B9855005C304736FE9B71CE063BA1DC692476F7F24B94B737
+184DE8652CC13DF2D5719E80CC09E5A672C17048907F44C90F940BFDAD9415F0
 ```
 
 The following commands extract those files and check them before use. The import command refuses to replace an existing `build` directory. The option `-P` tells CMake to run the specified script.
@@ -14834,7 +14834,7 @@ Expect the imported notebook and a report covering 18 files. Now compile the cor
 if ($LASTEXITCODE) { throw 'Publication check failed' }
 ```
 
-> Require `PASS wolfram 03-rotating-channel` and two 96-frame reports. If a check fails, preserve the output and check the folder names, tool versions and archive fingerprint before starting the notebook.
+> Require `PASS wolframscript 03-rotating-channel` and two 96-frame reports. If a check fails, preserve the output and check the folder names, tool versions and archive fingerprint before starting the notebook.
 
 #### Part 10 of 13. Open JupyterLab and run every cell
 
@@ -14848,13 +14848,13 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 
 Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
 
-`%USERPROFILE%\KelvinW03\wolfram-03-rotating-channel\build\jupyter\runtime`
+`%USERPROFILE%\KelvinW03\03-rotating-channel\wolframscript\build\jupyter\runtime`
 
 Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder.
 
-The heading should end in `03-rotating-channel`. Its opening instructions describe the original Rust project. For this copy keep using the CMake commands printed here for the published lesson.
+The heading should end in `03-rotating-channel`. Its first cell explains all three implementations. For this copy keep using the CMake commands printed here for the published lesson.
 
 ##### 13. Confirm the calculation language
 
@@ -14926,7 +14926,7 @@ In the same window, use the command below. The independent C3 reader compares yo
 if ($LASTEXITCODE) { throw 'Publication check failed' }
 ```
 
-Require `PASS wolfram 03-rotating-channel including the canonical notebook and 192 frames`. Here canonical means an agreed representation of the same content. Require two 96-frame reports from the scientific checks.
+Require `PASS wolframscript 03-rotating-channel including the canonical notebook and 192 frames`. Here canonical means an agreed representation of the same content. Require two 96-frame reports from the scientific checks.
 
 ##### Record the experiment before closing Sandbox
 
@@ -14981,7 +14981,7 @@ $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\KelvinW03"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = 'wolfram-03-rotating-channel'
+$project = '03-rotating-channel/wolframscript'
 & $cm "-DPROJECT=$project" -DACTION=lab -P .\support\windows\Published.cmake
 ```
 
@@ -14995,7 +14995,7 @@ Confirm that the last saved answer is still present. Select **File > Shut Down**
 
 **Topologically protected equatorial waves.**  How can the crests of a wave move west while a group of waves travels east?
 
-**Your file**  `c3-04-equatorial-topology/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `04-equatorial-topology/c3/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 ##### 1. Prepare the physical computer
 
@@ -15399,7 +15399,7 @@ Stay in PowerShell. A variable starting with `$` stores a value for this window.
 ```powershell
 Set-Location "$HOME\KelvinC04"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\c3-04-equatorial-topology'
+$project = '.\04-equatorial-topology/c3'
 & $cm --version
 & "$HOME\.c3\c3c.exe" --version
 Get-Item "$HOME\.c3\lib","$HOME\.c3\c3c_rt"
@@ -15449,13 +15449,13 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 
 Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
 
-`%USERPROFILE%\KelvinC04\c3-04-equatorial-topology\build\jupyter\runtime`
+`%USERPROFILE%\KelvinC04\04-equatorial-topology\c3\build\jupyter\runtime`
 
 Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
-The heading should end in `04-equatorial-topology`. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.
+The heading should end in `04-equatorial-topology`. Its first cell explains all three implementations. For this copy keep using the C3 commands printed here.
 
 ##### 13. Confirm the calculation language
 
@@ -15528,7 +15528,7 @@ Run this command at the repository root in the same window. It checks the file y
 
 ```powershell
 $check = '.\support\verification\c3-wolfram\Verify.cmake'
-& $cm "-DPROJECT=c3-04-equatorial-topology" -P $check
+& $cm "-DPROJECT=04-equatorial-topology/c3" -P $check
 if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
 ```
 
@@ -15593,7 +15593,7 @@ $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\KelvinC04"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\c3-04-equatorial-topology'
+$project = '.\04-equatorial-topology/c3'
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
 ```
 
@@ -15607,7 +15607,7 @@ Confirm that the last saved answer is still present. Select **File > Shut Down**
 
 **Topologically protected equatorial waves.**  How can the crests of a wave move west while a group of waves travels east?
 
-**Your file**  `wolfram-04-equatorial-topology/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `04-equatorial-topology/wolframscript/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 ##### 1. Prepare the physical computer
 
@@ -16011,15 +16011,15 @@ A publication is a copy of the lesson files created by WolframScript. This archi
 ```powershell
 Set-Location "$HOME\KelvinW04"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = 'wolfram-04-equatorial-topology'
-$archive = ".\support\windows\published\$project.zip"
+$project = '04-equatorial-topology/wolframscript'
+$archive = ".\$project\publication.zip"
 (Get-FileHash $archive).Hash
 ```
 
 Check the archive against this SHA-256 fingerprint. If it differs, stop and make sure your manual matches your checkout.
 
 ```text
-E1D237786D4F730079831E844509863213A0067C9197E82142B82FDC8FD3BA7F
+05884645A3263D1D225F90E1B6E2364BBFF1760888521DBB6104053F60B3888F
 ```
 
 The following commands extract those files and check them before use. The import command refuses to replace an existing `build` directory. The option `-P` tells CMake to run the specified script.
@@ -16042,7 +16042,7 @@ Expect the imported notebook and a report covering 18 files. Now compile the cor
 if ($LASTEXITCODE) { throw 'Publication check failed' }
 ```
 
-> Require `PASS wolfram 04-equatorial-topology` and two 96-frame reports. If a check fails, preserve the output and check the folder names, tool versions and archive fingerprint before starting the notebook.
+> Require `PASS wolframscript 04-equatorial-topology` and two 96-frame reports. If a check fails, preserve the output and check the folder names, tool versions and archive fingerprint before starting the notebook.
 
 #### Part 10 of 13. Open JupyterLab and run every cell
 
@@ -16056,13 +16056,13 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 
 Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
 
-`%USERPROFILE%\KelvinW04\wolfram-04-equatorial-topology\build\jupyter\runtime`
+`%USERPROFILE%\KelvinW04\04-equatorial-topology\wolframscript\build\jupyter\runtime`
 
 Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder.
 
-The heading should end in `04-equatorial-topology`. Its opening instructions describe the original Rust project. For this copy keep using the CMake commands printed here for the published lesson.
+The heading should end in `04-equatorial-topology`. Its first cell explains all three implementations. For this copy keep using the CMake commands printed here for the published lesson.
 
 ##### 13. Confirm the calculation language
 
@@ -16138,7 +16138,7 @@ In the same window, use the command below. The independent C3 reader compares yo
 if ($LASTEXITCODE) { throw 'Publication check failed' }
 ```
 
-Require `PASS wolfram 04-equatorial-topology including the canonical notebook and 192 frames`. Here canonical means an agreed representation of the same content. Require two 96-frame reports from the scientific checks.
+Require `PASS wolframscript 04-equatorial-topology including the canonical notebook and 192 frames`. Here canonical means an agreed representation of the same content. Require two 96-frame reports from the scientific checks.
 
 ##### Record the experiment before closing Sandbox
 
@@ -16193,7 +16193,7 @@ $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\KelvinW04"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = 'wolfram-04-equatorial-topology'
+$project = '04-equatorial-topology/wolframscript'
 & $cm "-DPROJECT=$project" -DACTION=lab -P .\support\windows\Published.cmake
 ```
 
@@ -16207,7 +16207,7 @@ Confirm that the last saved answer is still present. Select **File > Shut Down**
 
 **Convectively coupled equatorial Kelvin waves in a warming climate.**  How do different assumptions about atmospheric warming change wave speed and rainfall?
 
-**Your file**  `c3-05-warming-climate/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `05-warming-climate/c3/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 ##### 1. Prepare the physical computer
 
@@ -16611,7 +16611,7 @@ Stay in PowerShell. A variable starting with `$` stores a value for this window.
 ```powershell
 Set-Location "$HOME\KelvinC05"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\c3-05-warming-climate'
+$project = '.\05-warming-climate/c3'
 & $cm --version
 & "$HOME\.c3\c3c.exe" --version
 Get-Item "$HOME\.c3\lib","$HOME\.c3\c3c_rt"
@@ -16661,13 +16661,13 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 
 Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
 
-`%USERPROFILE%\KelvinC05\c3-05-warming-climate\build\jupyter\runtime`
+`%USERPROFILE%\KelvinC05\05-warming-climate\c3\build\jupyter\runtime`
 
 Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
-The heading should end in `05-warming-climate`. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.
+The heading should end in `05-warming-climate`. Its first cell explains all three implementations. For this copy keep using the C3 commands printed here.
 
 ##### 13. Confirm the calculation language
 
@@ -16736,7 +16736,7 @@ Run this command at the repository root in the same window. It checks the file y
 
 ```powershell
 $check = '.\support\verification\c3-wolfram\Verify.cmake'
-& $cm "-DPROJECT=c3-05-warming-climate" -P $check
+& $cm "-DPROJECT=05-warming-climate/c3" -P $check
 if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
 ```
 
@@ -16801,7 +16801,7 @@ $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\KelvinC05"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\c3-05-warming-climate'
+$project = '.\05-warming-climate/c3'
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
 ```
 
@@ -16815,7 +16815,7 @@ Confirm that the last saved answer is still present. Select **File > Shut Down**
 
 **Convectively coupled equatorial Kelvin waves in a warming climate.**  How do different assumptions about atmospheric warming change wave speed and rainfall?
 
-**Your file**  `wolfram-05-warming-climate/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `05-warming-climate/wolframscript/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 ##### 1. Prepare the physical computer
 
@@ -17219,15 +17219,15 @@ A publication is a copy of the lesson files created by WolframScript. This archi
 ```powershell
 Set-Location "$HOME\KelvinW05"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = 'wolfram-05-warming-climate'
-$archive = ".\support\windows\published\$project.zip"
+$project = '05-warming-climate/wolframscript'
+$archive = ".\$project\publication.zip"
 (Get-FileHash $archive).Hash
 ```
 
 Check the archive against this SHA-256 fingerprint. If it differs, stop and make sure your manual matches your checkout.
 
 ```text
-F6A74F2B85985049932B3A2C0E9779AF4C9E3017B4C7B9CA6CD171B2C5124A2B
+803C4F9A84141C723617E0B64010A0E4FAF2EF4285CA3F308411765F597C2CC2
 ```
 
 The following commands extract those files and check them before use. The import command refuses to replace an existing `build` directory. The option `-P` tells CMake to run the specified script.
@@ -17250,7 +17250,7 @@ Expect the imported notebook and a report covering 18 files. Now compile the cor
 if ($LASTEXITCODE) { throw 'Publication check failed' }
 ```
 
-> Require `PASS wolfram 05-warming-climate` and two 96-frame reports. If a check fails, preserve the output and check the folder names, tool versions and archive fingerprint before starting the notebook.
+> Require `PASS wolframscript 05-warming-climate` and two 96-frame reports. If a check fails, preserve the output and check the folder names, tool versions and archive fingerprint before starting the notebook.
 
 #### Part 10 of 13. Open JupyterLab and run every cell
 
@@ -17264,13 +17264,13 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 
 Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
 
-`%USERPROFILE%\KelvinW05\wolfram-05-warming-climate\build\jupyter\runtime`
+`%USERPROFILE%\KelvinW05\05-warming-climate\wolframscript\build\jupyter\runtime`
 
 Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder.
 
-The heading should end in `05-warming-climate`. Its opening instructions describe the original Rust project. For this copy keep using the CMake commands printed here for the published lesson.
+The heading should end in `05-warming-climate`. Its first cell explains all three implementations. For this copy keep using the CMake commands printed here for the published lesson.
 
 ##### 13. Confirm the calculation language
 
@@ -17342,7 +17342,7 @@ In the same window, use the command below. The independent C3 reader compares yo
 if ($LASTEXITCODE) { throw 'Publication check failed' }
 ```
 
-Require `PASS wolfram 05-warming-climate including the canonical notebook and 192 frames`. Here canonical means an agreed representation of the same content. Require two 96-frame reports from the scientific checks.
+Require `PASS wolframscript 05-warming-climate including the canonical notebook and 192 frames`. Here canonical means an agreed representation of the same content. Require two 96-frame reports from the scientific checks.
 
 ##### Record the experiment before closing Sandbox
 
@@ -17397,7 +17397,7 @@ $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\KelvinW05"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = 'wolfram-05-warming-climate'
+$project = '05-warming-climate/wolframscript'
 & $cm "-DPROJECT=$project" -DACTION=lab -P .\support\windows\Published.cmake
 ```
 
@@ -17411,7 +17411,7 @@ Confirm that the last saved answer is still present. Select **File > Shut Down**
 
 **Internal Kelvin waves, mean currents and mixing in fjords and lakes.**  How much of a wave's energy is lost along a shore, and what can that imply for currents and mixing?
 
-**Your file**  `c3-06-fjords-lakes/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `06-fjords-lakes/c3/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 ##### 1. Prepare the physical computer
 
@@ -17815,7 +17815,7 @@ Stay in PowerShell. A variable starting with `$` stores a value for this window.
 ```powershell
 Set-Location "$HOME\KelvinC06"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\c3-06-fjords-lakes'
+$project = '.\06-fjords-lakes/c3'
 & $cm --version
 & "$HOME\.c3\c3c.exe" --version
 Get-Item "$HOME\.c3\lib","$HOME\.c3\c3c_rt"
@@ -17865,13 +17865,13 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 
 Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
 
-`%USERPROFILE%\KelvinC06\c3-06-fjords-lakes\build\jupyter\runtime`
+`%USERPROFILE%\KelvinC06\06-fjords-lakes\c3\build\jupyter\runtime`
 
 Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder. Skip `input.ipynb` and `fresh.ipynb`, which the publisher used while preparing the lesson.
 
-The heading should end in `06-fjords-lakes`. Its opening instructions describe the original Rust project. For this copy keep using the C3 commands printed here.
+The heading should end in `06-fjords-lakes`. Its first cell explains all three implementations. For this copy keep using the C3 commands printed here.
 
 ##### 13. Confirm the calculation language
 
@@ -17944,7 +17944,7 @@ Run this command at the repository root in the same window. It checks the file y
 
 ```powershell
 $check = '.\support\verification\c3-wolfram\Verify.cmake'
-& $cm "-DPROJECT=c3-06-fjords-lakes" -P $check
+& $cm "-DPROJECT=06-fjords-lakes/c3" -P $check
 if ($LASTEXITCODE) { throw 'Saved lesson check failed' }
 ```
 
@@ -18009,7 +18009,7 @@ $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\KelvinC06"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = '.\c3-06-fjords-lakes'
+$project = '.\06-fjords-lakes/c3'
 & $cm '-DRUN=lab' -P "$project\CMakeLists.txt"
 ```
 
@@ -18023,7 +18023,7 @@ Confirm that the last saved answer is still present. Select **File > Shut Down**
 
 **Internal Kelvin waves, mean currents and mixing in fjords and lakes.**  How much of a wave's energy is lost along a shore, and what can that imply for currents and mixing?
 
-**Your file**  `wolfram-06-fjords-lakes/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
+**Your file**  `06-fjords-lakes/wolframscript/build/lesson.ipynb`. A notebook is a document divided into blocks called **cells**. JupyterLab shows the notebook in a browser. A **kernel** sends the instructions in a code cell to a calculator. Here the calculator is **posim**, part of rustSolveIt. Python runs JupyterLab and the connection to posim.
 
 ##### 1. Prepare the physical computer
 
@@ -18427,15 +18427,15 @@ A publication is a copy of the lesson files created by WolframScript. This archi
 ```powershell
 Set-Location "$HOME\KelvinW06"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = 'wolfram-06-fjords-lakes'
-$archive = ".\support\windows\published\$project.zip"
+$project = '06-fjords-lakes/wolframscript'
+$archive = ".\$project\publication.zip"
 (Get-FileHash $archive).Hash
 ```
 
 Check the archive against this SHA-256 fingerprint. If it differs, stop and make sure your manual matches your checkout.
 
 ```text
-B1B3211761E4F00FF180E02B35559D853E6AC23A419A7814644EEA1010D36524
+98E192EBE2E825F226EA5DDD97C36B41C77CCD833C0D7301124CD87B89BD4CD2
 ```
 
 The following commands extract those files and check them before use. The import command refuses to replace an existing `build` directory. The option `-P` tells CMake to run the specified script.
@@ -18458,7 +18458,7 @@ Expect the imported notebook and a report covering 18 files. Now compile the cor
 if ($LASTEXITCODE) { throw 'Publication check failed' }
 ```
 
-> Require `PASS wolfram 06-fjords-lakes` and two 96-frame reports. If a check fails, preserve the output and check the folder names, tool versions and archive fingerprint before starting the notebook.
+> Require `PASS wolframscript 06-fjords-lakes` and two 96-frame reports. If a check fails, preserve the output and check the folder names, tool versions and archive fingerprint before starting the notebook.
 
 #### Part 10 of 13. Open JupyterLab and run every cell
 
@@ -18472,13 +18472,13 @@ A **server** sends the notebook to your browser. Start it from the same PowerShe
 
 Wait for a browser tab. The launcher may hide the address. If no tab opens, press Windows+E for File Explorer. Paste this folder path into its address bar and press Enter.
 
-`%USERPROFILE%\KelvinW06\wolfram-06-fjords-lakes\build\jupyter\runtime`
+`%USERPROFILE%\KelvinW06\06-fjords-lakes\wolframscript\build\jupyter\runtime`
 
 Open the newest file starting with `jpserver-file-to-run-` in Edge. Windows may hide the `.html` ending. This file grants access to the running server. Keep it private.
 
 Open `lesson.ipynb` from the file list if it did not open automatically. This session starts inside the generated `build` folder.
 
-The heading should end in `06-fjords-lakes`. Its opening instructions describe the original Rust project. For this copy keep using the CMake commands printed here for the published lesson.
+The heading should end in `06-fjords-lakes`. Its first cell explains all three implementations. For this copy keep using the CMake commands printed here for the published lesson.
 
 ##### 13. Confirm the calculation language
 
@@ -18554,7 +18554,7 @@ In the same window, use the command below. The independent C3 reader compares yo
 if ($LASTEXITCODE) { throw 'Publication check failed' }
 ```
 
-Require `PASS wolfram 06-fjords-lakes including the canonical notebook and 192 frames`. Here canonical means an agreed representation of the same content. Require two 96-frame reports from the scientific checks.
+Require `PASS wolframscript 06-fjords-lakes including the canonical notebook and 192 frames`. Here canonical means an agreed representation of the same content. Require two 96-frame reports from the scientific checks.
 
 ##### Record the experiment before closing Sandbox
 
@@ -18609,7 +18609,7 @@ $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 Set-Location "$HOME\KelvinW06"
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
 $cm = 'C:\Program Files\CMake\bin\cmake.exe'
-$project = 'wolfram-06-fjords-lakes'
+$project = '06-fjords-lakes/wolframscript'
 & $cm "-DPROJECT=$project" -DACTION=lab -P .\support\windows\Published.cmake
 ```
 

@@ -152,7 +152,12 @@ pub fn run_with_profiles(study: Study, profiles: Profiles) {
             .split("\n## ")
             .next()
             .unwrap();
-        publish(path, &format!("# {heading}\n\n{}\n", section.trim()));
+        // The excerpt moves one directory below the notebook.
+        let section = section
+            .trim()
+            .replace("](calculations/", "](../calculations/")
+            .replace("](verification/", "](../verification/");
+        publish(path, &format!("# {heading}\n\n{section}\n"));
     }
     let guide = include_str!("../start.md");
     notebook::verify(&root, &study, guide, build, action != "check", &publish);

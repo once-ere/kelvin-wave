@@ -1,6 +1,6 @@
 # Native checks of the Gemini calculators and Notebook 01
 
-**19 December 2026. All three computers passed.** The Rust and Python calculators reproduced the six numerical answers in [Notebook 01](../../../01-shallow-water/lesson.ipynb) exactly at the precision stored in the notebook. They also agreed on seven additional quantities calculated from the lesson equations. The [full numerical table](../comparison.csv) is identical, byte for byte, on Windows, Apple silicon and both Linux systems.
+**19 December 2026. All three computers passed.** The Rust and Python calculators reproduced the six numerical answers in [Notebook 01](../../../01-shallow-water/rust/lesson.ipynb) exactly at the precision stored in the notebook. They also agreed on seven additional quantities calculated from the lesson equations. The [full numerical table](../comparison.csv) is identical, byte for byte, on Windows, Apple silicon and both Linux systems.
 
 ## What ran
 

@@ -1,5 +1,13 @@
 # Provenance and reproduction
 
+## Six lessons, each with Rust, C3 and WolframScript
+
+**19 December 2026, local Windows 11.** The [lesson index](README.md#choose-a-lesson-and-language) links to all 18 notebooks. Each numbered folder contains three language folders with their source, calculations, reports, images and videos. Shared programs remain under [support](support/). The [stand-alone manual](instructions.md) and [417-page PDF](instructions.pdf) use the new paths. The [CMake and WolframScript guide](C3-WOLFRAM.md) distinguishes the published files from editable build copies.
+
+The [verification report and reproduction commands](support/verification/layout-985f3d9/README.md) identify the revisions, installed programs, corrections and test limits. All 18 [JupyterLab sessions](support/verification/layout-985f3d9/sessions.csv) used the posim kernel. The 60 code cells returned 366 matching replies. The [126 media records](support/verification/layout-985f3d9/media.csv) and [numerical checks](support/verification/layout-985f3d9/model-checks.csv) cover 90 still images and 36 videos. Three C3 playbacks required a repeat. The final runs met the original criteria. This test used an installed Windows development environment.
+
+Previous measurements and Git revisions below describe their own dates. Where a file has moved, current instructions and navigation links use the new path. Historical data files retain their original identifiers.
+
 ## New Windows 11 Sandbox test of pages 261–417
 
 On 19 December 2026 I started a new Windows 11 Enterprise Sandbox without the developer tools listed in the [initial inventory](support/verification/sandbox-5cd91c3/baseline.csv). All twelve guest checkouts used [5cd91c3](https://github.com/once-ere/kelvin-wave/tree/5cd91c3df7b0c1921e4283df67fbb145af46329a) directly. Each built its own posim calculator. CMake compiled and linked all six C3 projects. As page 261 specifies, the other six procedures used WolframScript publications from the repository. The guest ran their notebook calculations with posim. There was no guest Wolfram installation or activation.
@@ -24,7 +32,7 @@ The [test report](support/verification/pdf-4456034/README.md) records the origin
 
 ## Notebook 01 restored and six original JupyterLab runs verified
 
-On 19 December 2026 I restored the local `01-shallow-water/lesson.ipynb` from GitHub `main` at `cb9bb6b`. The local copy had selected Python for posim instructions. All six original notebooks now match their published file digests. No change to the published lesson files was necessary.
+On 19 December 2026 I restored the local `01-shallow-water/rust/lesson.ipynb` from GitHub `main` at `cb9bb6b`. The local copy had selected Python for posim instructions. All six original notebooks now match their published file digests. No change to the published lesson files was necessary.
 
 The [verification report](support/verification/posim-cb9bb6b/README.md) contains screenshots, file digests, results and repeatable commands. In a separate checkout, the [Windows browser test](ports/browser/windows-projects.cjs) operated the JupyterLab menus in visible Chrome. It cleared all saved outputs and confirmed the live posim kernel for each session. All 20 code cells produced the 122 expected replies, all 59 numerical comparisons passed and all six servers shut down cleanly. The 25 lesson tests and eight shared Rust tests passed. The browser displayed 30 matching images and played all 12 movies to the end.
 
@@ -106,7 +114,7 @@ The [native verification record](gemini/verification/native-50496104822/README.m
 
 ### Original Windows verification
 
-**19 December 2026, Windows 11 on x86-64.** Both the [Rust](gemini/coastal_kelvin_wave/src/lib.rs) and [Python](gemini/kelvin_wave_calculator.py) calculators matched all six numerical answers from [Notebook 01](01-shallow-water/lesson.ipynb) with identical inputs. The [instructions and equations](gemini/README.md) give the build, execution and test commands. The [26-row record](gemini/verification/comparison.csv) separates published numbers from supplementary calculations and gives the absolute differences for each pair of programs.
+**19 December 2026, Windows 11 on x86-64.** Both the [Rust](gemini/coastal_kelvin_wave/src/lib.rs) and [Python](gemini/kelvin_wave_calculator.py) calculators matched all six numerical answers from [Notebook 01](01-shallow-water/rust/lesson.ipynb) with identical inputs. The [instructions and equations](gemini/README.md) give the build, execution and test commands. The [26-row record](gemini/verification/comparison.csv) separates published numbers from supplementary calculations and gives the absolute differences for each pair of programs.
 
 ### Origin and corrections
 
@@ -126,7 +134,7 @@ The revised programs retain Gemini’s 100 m example and add `--notebook-01` for
 
 ## Windows JupyterLab kernel verification after restoring lesson 01
 
-**19 December 2026.** A **kernel** is the program that handles a notebook’s code cells. These lessons use the `posim` kernel to send the calculations to rustSolveIt. A local copy of [lesson 01](01-shallow-water/lesson.ipynb) had selected `python3` while retaining all 14 previously saved results. Python raised a syntax error at `let depth = 40`. I restored just that file from [the verified main revision](https://github.com/once-ere/kelvin-wave/tree/79d01243b07c4d8b0c29920ab691ae7a6142c64b). All six local notebooks then matched the published files byte for byte. No published notebook required a change.
+**19 December 2026.** A **kernel** is the program that handles a notebook’s code cells. These lessons use the `posim` kernel to send the calculations to rustSolveIt. A local copy of [lesson 01](01-shallow-water/rust/lesson.ipynb) had selected `python3` while retaining all 14 previously saved results. Python raised a syntax error at `let depth = 40`. I restored just that file from [the verified main revision](https://github.com/once-ere/kelvin-wave/tree/79d01243b07c4d8b0c29920ab691ae7a6142c64b). All six local notebooks then matched the published files byte for byte. No published notebook required a change.
 
 **All six passed.** The [per-lesson results](support/verification/kernel-check-79d0124.csv) distinguish the selection in the original file, the running kernel before execution and after saving, and the selection in the saved copy. All four checks returned `posim` for each lesson. The 20 code cells produced 122 matching outputs. All 59 numerical comparisons with the Rust models passed. Each server and kernel shut down cleanly. Each saved copy reproduced its answers in a new kernel.
 
@@ -219,7 +227,7 @@ A warning that Python scripts are outside `PATH`, the list of places Windows sea
 Start in the `kelvin-wave` folder. Repeat this block for each fresh session. Leave PowerShell open while JupyterLab runs. Wait for **PASS** from the check and then for the browser tab to appear.
 
 ```powershell
-Set-Location 01-shallow-water
+Set-Location 01-shallow-water/rust
 cargo build --release --locked
 cargo test --release --locked
 cargo run --release --locked -- check
@@ -228,14 +236,14 @@ cargo run --release --locked -- lab
 
 ### Run the lesson
 
-1. Open `lesson.ipynb` from the file list if needed. **posim** is rustSolveIt's calculation engine. Its **kernel** connects code cells to that engine. **Check the kernel before running or saving.** Previously saved results can remain visible even when the wrong kernel is selected. If you see **Python 3 (ipykernel)**, click the kernel name and choose **posim (physical_object)**. If the choice is missing, shut down the server and restart with the project’s `lab` command from the numbered folder. A missing executable usually means the build in `.upstream` failed. Wait for **Idle** at the bottom. Click inside the notebook and choose **Run → Run All Cells**, or select the first cell and press **Shift+Enter** repeatedly. Wait for numbers to appear beside the code.
+1. Open `lesson.ipynb` from the file list if needed. **posim** is rustSolveIt's calculation engine. Its **kernel** connects code cells to that engine. **Check the kernel before running or saving.** Previously saved results can remain visible even when the wrong kernel is selected. If you see **Python 3 (ipykernel)**, click the kernel name and choose **posim (physical_object)**. If the choice is missing, shut down the server and restart with the project’s `lab` command from the rust subfolder. A missing executable usually means the build in `.upstream` failed. Wait for **Idle** at the bottom. Click inside the notebook and choose **Run → Run All Cells**, or select the first cell and press **Shift+Enter** repeatedly. Wait for numbers to appear beside the code.
 2. A line beginning with `let` stores a value. A line beginning with `def` defines a function. An expression on its own prints its value. “set” and “defined” confirm setup. In code, `*` means multiply, `/` means divide, `sqrt` takes the nonnegative square root and `1e-4` means 0.0001. Read the expected results above each calculation. Scroll up to the expert derivation and its two diagrams, then read the independent high-school treatment. A graph and a colour map precede the first video. The second graph and video compare two solutions. Press the triangle in each player. Both clocks run for eight seconds. The label inside each picture measures time in the model. If a player is blank, drag `videos/wave.webm` or `videos/profiles.webm` from Windows File Explorer onto a new Chrome or Firefox tab. Opening a movie from JupyterLab’s file list can give a text encoding error.
 3. To experiment, use **File → Save Notebook As** and choose a new name. Change one input and run all cells in order. The images, tables and videos show the published inputs. Cell edits affect printed results only. Use **Kernel → Restart Kernel and Run All Cells** on the original to start over. When finished, save any work you want to keep with **Ctrl+S**. In JupyterLab choose **File → Shut Down** and confirm **Shut Down**. The tab may close automatically. If it stays open and shows **Server stopped**, close it. Check the PowerShell window that started this lesson. Wait until you can type a command again. If you closed the tab yourself without using **Shut Down** and the server is still running, press **Ctrl+C** in that window and confirm if prompted.
-4. After stopping the server, `cargo run --release --locked -- execute` runs the published cell sources through Jupyter and compares them with the saved lesson. `cargo run --release --locked -- build` regenerates the published files from `chapter.md` and `src/lib.rs`, replacing the notebook and media. Use a spare copy for that command. For a terminal-only run use `..\.upstream\target\release\posim.exe --script lesson.posim`. A successful Cargo check ends with **PASS**. To start another lesson in the same PowerShell window, use `Set-Location ..` to return to `kelvin-wave`.
+4. After stopping the server, `cargo run --release --locked -- execute` runs the published cell sources through Jupyter and compares them with the saved lesson. `cargo run --release --locked -- build` regenerates the published files from `chapter.md` and `src/lib.rs`, replacing the notebook and media. Use a spare copy for that command. For a terminal-only run use `..\..\.upstream\target\release\posim.exe --script lesson.posim`. A successful Cargo check ends with **PASS**. To start another lesson in the same PowerShell window, use `Set-Location ../..` to return to `kelvin-wave`.
 
 ## Reproduce another project
 
-From the repository root, enter the desired numbered directory instead of `01-shallow-water`. The upstream clone can be reused. Only the first Cargo build needs network access once dependencies are cached. The shared Rust library in `support` is a relative path dependency. Keep the repository layout intact. Each numbered project has its own source, tests, manifest, dependency lock and local build directory. There is no top-level Cargo workspace.
+From the repository root, enter the desired Rust directory instead of `01-shallow-water/rust`. The upstream clone can be reused. Only the first Cargo build needs network access once dependencies are cached. The shared Rust library in `support` is a relative path dependency. Keep the repository layout intact. Each numbered project has its own source, tests, manifest, dependency lock and local build directory. There is no top-level Cargo workspace.
 
 Within that project run the following PowerShell commands. A successful test run reports passed tests with zero failures. The final command opens the interactive browser interface and waits until you stop it.
 
@@ -272,12 +280,12 @@ Expect AV1, 1000 by 560 pixels, 96 decoded frames and eight seconds, with no dec
 
 ## Theory and test index
 
-- **[01 · Shallow water](01-shallow-water/chapter.md)**. Linearizing mass and momentum conservation around a resting layer gives a travelling wave with exponential offshore decay. The numerical check substitutes centered differences into all three equations. The energy test checks flux and the translation test checks direction. [Results](01-shallow-water/verification/comparisons.csv).
-- **[02 · Baroclinic ocean waves](02-baroclinic-ocean/chapter.md)**. Eliminating the common lid pressure gives a two-layer long-wave speed. A depth sweep, independent pressure and transport checks and transverse force balances test the solution. The cited Pacific observations are a comparison only. [Results](02-baroclinic-ocean/verification/comparisons.csv).
-- **[03 · Rotating channels](03-rotating-channel/chapter.md)**. Project the quadratic terms onto the linear transverse shape. Compare the first crossing with an inversion of the characteristic paths and test the solitary pulse by a three-point second derivative. This is a reduced channel calculation. [Results](03-rotating-channel/verification/comparisons.csv).
-- **[04 · Equatorial topology](04-equatorial-topology/chapter.md)**. The positive-frequency polarization gives curvature on a sphere enclosing the three-band meeting point. Summing overlap phases on two families of grids checks the integer independently. The cited correspondence connects the sphere to the Kelvin and Yanai branches. [Results](04-equatorial-topology/verification/comparisons.csv).
-- **[05 · Warming and tropical rain](05-warming-climate/chapter.md)**. Integrate the saturation relation, assume rapid conversion of converging moisture into rainfall and eliminate the pressure variable. Test the speed threshold and cycle variance. The 153 combinations are sensitivity cases. The climate studies cited in the lesson supply separate physical context. [Results](05-warming-climate/verification/comparisons.csv).
-- **[06 · Fjords and lakes](06-fjords-lakes/chapter.md)**. A prescribed decay gives a flux divergence. A specified fraction of the lost wave pseudomomentum drives a local current. Subtract its work before partitioning turbulent energy into heat and mixing. Tests close the budget and integrate loss along each shore. [Results](06-fjords-lakes/verification/comparisons.csv).
+- **[01 · Shallow water](01-shallow-water/rust/chapter.md)**. Linearizing mass and momentum conservation around a resting layer gives a travelling wave with exponential offshore decay. The numerical check substitutes centered differences into all three equations. The energy test checks flux and the translation test checks direction. [Results](01-shallow-water/rust/verification/comparisons.csv).
+- **[02 · Baroclinic ocean waves](02-baroclinic-ocean/rust/chapter.md)**. Eliminating the common lid pressure gives a two-layer long-wave speed. A depth sweep, independent pressure and transport checks and transverse force balances test the solution. The cited Pacific observations are a comparison only. [Results](02-baroclinic-ocean/rust/verification/comparisons.csv).
+- **[03 · Rotating channels](03-rotating-channel/rust/chapter.md)**. Project the quadratic terms onto the linear transverse shape. Compare the first crossing with an inversion of the characteristic paths and test the solitary pulse by a three-point second derivative. This is a reduced channel calculation. [Results](03-rotating-channel/rust/verification/comparisons.csv).
+- **[04 · Equatorial topology](04-equatorial-topology/rust/chapter.md)**. The positive-frequency polarization gives curvature on a sphere enclosing the three-band meeting point. Summing overlap phases on two families of grids checks the integer independently. The cited correspondence connects the sphere to the Kelvin and Yanai branches. [Results](04-equatorial-topology/rust/verification/comparisons.csv).
+- **[05 · Warming and tropical rain](05-warming-climate/rust/chapter.md)**. Integrate the saturation relation, assume rapid conversion of converging moisture into rainfall and eliminate the pressure variable. Test the speed threshold and cycle variance. The 153 combinations are sensitivity cases. The climate studies cited in the lesson supply separate physical context. [Results](05-warming-climate/rust/verification/comparisons.csv).
+- **[06 · Fjords and lakes](06-fjords-lakes/rust/chapter.md)**. A prescribed decay gives a flux divergence. A specified fraction of the lost wave pseudomomentum drives a local current. Subtract its work before partitioning turbulent energy into heat and mixing. Tests close the budget and integrate loss along each shore. [Results](06-fjords-lakes/rust/verification/comparisons.csv).
 
 ## Fresh-download verification
 
@@ -302,7 +310,7 @@ After installing the prerequisites and FFmpeg, start in the repository root. The
 ```powershell
 $projects = Get-ChildItem -Directory | Where-Object { $_.Name -match '^0[1-6]-' }
 foreach ($project in $projects) {
-    Push-Location $project.FullName
+    Push-Location (Join-Path $project.FullName 'rust')
     try {
         cargo test --release --locked
         if ($LASTEXITCODE -ne 0) { throw "Physics tests failed in $project" }
@@ -487,7 +495,7 @@ To repeat the full stress test, build as above, then run the following in the re
 Get-Date
 foreach ($round in 1..6) {
     foreach ($study in Get-ChildItem -Directory -Filter '0*') {
-        Push-Location $study.FullName
+        Push-Location (Join-Path $study.FullName 'rust')
         try {
             cargo run --release --locked -- execute
             if ($LASTEXITCODE -ne 0) { throw "Failed in $study on round $round" }
@@ -523,22 +531,22 @@ python -m pip install jupyterlab ipykernel nbconvert
 python -m pip check
 Set-Location $env:USERPROFILE
 Copy-Item -Recurse C:\Input\kelvin-wave .
-Set-Location kelvin-wave\01-shallow-water
+Set-Location kelvin-wave\01-shallow-water/rust
 .\target\release\shallow-water.exe check
 .\target\release\shallow-water.exe lab
 ```
 
 3. Expect **No broken requirements found**, **PASS**, and a browser tab with the notebook. Start at **Run the lesson** in the first cell. Use **Run → Run All Cells**, inspect the two still images and play the video through 0:08. Save with **Ctrl+S**, choose **File → Shut Down**, confirm and wait for the PowerShell prompt to return. The tab may close automatically. If it shows **Server stopped**, close it. From the same folder use `.\target\release\shallow-water.exe execute` to compare a fresh execution. Use the full host checkout for development or rebuilding.
-4. For each next lesson run `Set-Location ..` then enter its folder with `Set-Location`. Replace the program name in the three commands above with the corresponding name below.
+4. For each next lesson run `Set-Location ../..` then enter its folder with `Set-Location`. Replace the program name in the three commands above with the corresponding name below.
 
 | Guest folder | Executable in `target\release` |
 |---|---|
-| `01-shallow-water` | `shallow-water.exe` |
-| `02-baroclinic-ocean` | `baroclinic-ocean.exe` |
-| `03-rotating-channel` | `rotating-channel.exe` |
-| `04-equatorial-topology` | `equatorial-topology.exe` |
-| `05-warming-climate` | `warming-climate.exe` |
-| `06-fjords-lakes` | `fjords-lakes.exe` |
+| `01-shallow-water/rust` | `shallow-water.exe` |
+| `02-baroclinic-ocean/rust` | `baroclinic-ocean.exe` |
+| `03-rotating-channel/rust` | `rotating-channel.exe` |
+| `04-equatorial-topology/rust` | `equatorial-topology.exe` |
+| `05-warming-climate/rust` | `warming-climate.exe` |
+| `06-fjords-lakes/rust` | `fjords-lakes.exe` |
 
 ### Display test on 18 December 2026
 
@@ -666,7 +674,7 @@ if ($LASTEXITCODE) { throw 'Engine build failed' }
 Pop-Location
 $lessons = Get-ChildItem -Directory -Filter '0*'
 foreach ($lesson in $lessons) {
-    Push-Location $lesson.FullName
+    Push-Location (Join-Path $lesson.FullName 'rust')
     cargo build --release --locked -vv
     if ($LASTEXITCODE) { throw $lesson.Name }
     Pop-Location
@@ -685,7 +693,7 @@ if ($LASTEXITCODE) { throw 'Shared tests failed' }
 cargo test --manifest-path support/windows/Cargo.toml --release --locked
 if ($LASTEXITCODE) { throw 'Packaging tests failed' }
 foreach ($lesson in $lessons) {
-    Push-Location $lesson.FullName
+    Push-Location (Join-Path $lesson.FullName 'rust')
     $exe = '.\target\release\' + $lesson.Name.Substring(3) + '.exe'
     cargo test --release --locked
     if ($LASTEXITCODE) { throw $lesson.Name }
@@ -701,7 +709,7 @@ foreach ($lesson in $lessons) {
 
 ### What happened in the six JupyterLab tabs
 
-To run the lessons one at a time, stay in this PowerShell session. From the repository root, enter a numbered folder, for example `Set-Location 01-shallow-water`. Run `.\target\release\shallow-water.exe lab`, substituting the corresponding program name for each study. Follow [Run the lesson](#run-the-lesson). After shutdown, run that same executable with `check` and then `execute` in place of `lab`. Return with `Set-Location ..` before starting the next lesson.
+To run the lessons one at a time, stay in this PowerShell session. From the repository root, enter the Rust folder of a numbered lesson, for example `Set-Location 01-shallow-water/rust`. Run `.\target\release\shallow-water.exe lab`, substituting the corresponding program name for each study. Follow [Run the lesson](#run-the-lesson). After shutdown, run that same executable with `check` and then `execute` in place of `lab`. Return with `Set-Location ../..` before starting the next lesson.
 
 For this test the six launchers ran concurrently in their respective folders. Each opened a distinct server in Microsoft Edge inside the guest. The Edge file version was 159.0.4402.55. In each tab I chose **Run → Run All Cells**, checked the numbered results and **Idle**, saved with **Ctrl+S**, viewed the graph and figure, then played the embedded video from **0:00 to 0:08**. The times inside the pictures describe the model. Positions estimated from the axes are approximate.
 

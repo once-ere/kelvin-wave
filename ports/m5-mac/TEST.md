@@ -144,12 +144,12 @@ Do **one row at a time**. Start with 01. Complete A through D for it before movi
 
 | Lesson folder | Code cells | Results | Comparisons | Last answer |
 |---|---:|---:|---:|---:|
-| `01-shallow-water` | 3 | 14 | 6 | 0.864665 |
-| `02-baroclinic-ocean` | 3 | 19 | 9 | 49.55372 |
-| `03-rotating-channel` | 3 | 21 | 9 | 2.41446 |
-| `04-equatorial-topology` | 4 | 14 | 9 | 0.606531 |
-| `05-warming-climate` | 3 | 21 | 10 | 837.09481 |
-| `06-fjords-lakes` | 4 | 33 | 16 | 0.736403 |
+| `01-shallow-water/rust` | 3 | 14 | 6 | 0.864665 |
+| `02-baroclinic-ocean/rust` | 3 | 19 | 9 | 49.55372 |
+| `03-rotating-channel/rust` | 3 | 21 | 9 | 2.41446 |
+| `04-equatorial-topology/rust` | 4 | 14 | 9 | 0.606531 |
+| `05-warming-climate/rust` | 3 | 21 | 10 | 837.09481 |
+| `06-fjords-lakes/rust` | 4 | 33 | 16 | 0.736403 |
 | **Total** | **20** | **122** | **59** | |
 
 ### A. Select one lesson
@@ -157,27 +157,27 @@ Do **one row at a time**. Start with 01. Complete A through D for it before movi
 Copy just **one** of these lines. The path must end with the folder in the chosen row.
 
 ```bash
-kelvin_guest && cd "$HOME/kelvin-wave/01-shallow-water" && pwd
+kelvin_guest && cd "$HOME/kelvin-wave/01-shallow-water/rust" && pwd
 ```
 
 ```bash
-kelvin_guest && cd "$HOME/kelvin-wave/02-baroclinic-ocean" && pwd
+kelvin_guest && cd "$HOME/kelvin-wave/02-baroclinic-ocean/rust" && pwd
 ```
 
 ```bash
-kelvin_guest && cd "$HOME/kelvin-wave/03-rotating-channel" && pwd
+kelvin_guest && cd "$HOME/kelvin-wave/03-rotating-channel/rust" && pwd
 ```
 
 ```bash
-kelvin_guest && cd "$HOME/kelvin-wave/04-equatorial-topology" && pwd
+kelvin_guest && cd "$HOME/kelvin-wave/04-equatorial-topology/rust" && pwd
 ```
 
 ```bash
-kelvin_guest && cd "$HOME/kelvin-wave/05-warming-climate" && pwd
+kelvin_guest && cd "$HOME/kelvin-wave/05-warming-climate/rust" && pwd
 ```
 
 ```bash
-kelvin_guest && cd "$HOME/kelvin-wave/06-fjords-lakes" && pwd
+kelvin_guest && cd "$HOME/kelvin-wave/06-fjords-lakes/rust" && pwd
 ```
 
 ### B. Remove the published answers and start JupyterLab

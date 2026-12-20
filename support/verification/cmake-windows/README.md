@@ -51,7 +51,7 @@ $tests = '.\support\verification\c3-wolfram'
 
 ## Why the local Notebook 01 was excluded
 
-A kernel is the program that executes notebook code. The [published notebook](../../../01-shallow-water/lesson.ipynb) specifies `posim (physical_object)` with kernel name `posim` and extension `.posim`. The local file specified `Python 3 (ipykernel)` with kernel name `python3`, language `python`, extension `.py`, Python version 3.12.13, IPython editor and syntax settings and a Python exporter. Both retained the pairing with `lesson.posim`.
+A kernel is the program that executes notebook code. The [published notebook](../../../01-shallow-water/rust/lesson.ipynb) specifies `posim (physical_object)` with kernel name `posim` and extension `.posim`. The local file specified `Python 3 (ipykernel)` with kernel name `python3`, language `python`, extension `.py`, Python version 3.12.13, IPython editor and syntax settings and a Python exporter. Both retained the pairing with `lesson.posim`.
 
 The local file is a valid notebook in format 4.5. It uses one space of indentation in place of two, stores all 18 cell sources and 14 plain-text replies as lists of lines, and occupies 29,483 bytes compared with 28,223 bytes on main. After joining the lines, the notebook reader found every cell identical, including identifiers, source, execution counts and all saved answers. Substituting the two published metadata fields, `kernelspec` and `language_info`, made the two loaded documents equal.
 

@@ -1,6 +1,6 @@
 # Coastal Kelvin wave calculator in Rust
 
-This is the revised Rust calculator from the [Kelvin wave project](https://github.com/once-ere/kelvin-wave/tree/main/gemini). The original author credited Google Gemini in the enclosed [attribution statement](AI_Attribution_Statement.txt). The project added the second example, input checks, tests and comparison with [Notebook 01](https://github.com/once-ere/kelvin-wave/blob/main/01-shallow-water/lesson.ipynb). The unsigned statement is preserved as supplied.
+This is the revised Rust calculator from the [Kelvin wave project](https://github.com/once-ere/kelvin-wave/tree/main/gemini). The original author credited Google Gemini in the enclosed [attribution statement](AI_Attribution_Statement.txt). The project added the second example, input checks, tests and comparison with [Notebook 01](https://github.com/once-ere/kelvin-wave/blob/main/01-shallow-water/rust/lesson.ipynb). The unsigned statement is preserved as supplied.
 
 ## Build and run this copy
 

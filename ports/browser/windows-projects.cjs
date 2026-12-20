@@ -197,9 +197,11 @@ async function run(browser, project, machine, previous=null) {
     const file=path.join(dir,'lesson.ipynb');
     // Read the original from Git before clearing a working copy. Comparing
     // the file to itself would silently permit clearing a student's edits.
-    const reference=originals
-        ? execFileSync('git',['show','HEAD:'+project+'/lesson.ipynb'],{cwd:root,windowsHide:true})
-        : fs.readFileSync(path.join(root,study,'rust','lesson.ipynb'));
+    // The Rust copy in this checkout may already have been saved in Lab.
+    // Compare the publication to both committed notebooks before editing it.
+    const committed=folder=>execFileSync('git',['show','HEAD:'+folder+'/lesson.ipynb'],{cwd:root,windowsHide:true});
+    const reference=committed(project);
+    if (!originals) assert.ok(reference.equals(committed(study+'/rust')), 'Publication differs from Rust reference');
     const digest=createHash('sha256').update(reference).digest('hex');
     const original=JSON.parse(reference.toString('utf8'));
     assert.equal(original.metadata.kernelspec.name,'posim');

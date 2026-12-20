@@ -1,5 +1,7 @@
 # Twelve interactive JupyterLab tests on local Windows
 
+The measurements below refer to the original test. The example commands use the current project layout. See the [new layout and browser checks](../layout-985f3d9/README.md) for the repeat on Windows.
+
 On 19 December 2026 I tested the six C3 builds and six WolframScript builds from [4847bf0](https://github.com/once-ere/kelvin-wave/tree/4847bf039de6a924041eb1d30c969264fe7f80d8). The [project index](../../../C3-WOLFRAM.md) lists the launch commands. I used a disposable local Git clone with the existing Python environment and rustSolveIt checkout linked into it. This preserved the owner's local change to Notebook 01. No reference override was active in the clone. The same computer supplied C3 0.8.7, CMake 4.1.2, Wolfram Language 15.0.1 and FFmpeg 8.1.1.
 
 **All twelve runs passed.** Each run started a new JupyterLab 4.7.0 server from the project's `lab` command. [The browser test](../../../ports/browser/windows-projects.cjs) used Playwright Core 1.66.1 to operate visible, local Google Chrome 159.0.8154.108 with a fresh browser context. This was automated interaction through the real menus and players. The browser was opened by the test instead of the system's default browser association. The earlier command-line notebook tests ran separately.
@@ -34,7 +36,7 @@ Chrome reported zero dropped frames. It sent 2,290 distinct frame times across t
 
 ## Error found and corrected
 
-A normal save in JupyterLab changed the file's indentation, split strings into arrays of lines and added a language media type. The original combined check stopped on `c3-01-shallow-water/build/lesson.ipynb` with “Changed after publication” even though the three code cells and 14 answers matched. The [fix in cc40b7d](https://github.com/once-ere/kelvin-wave/commit/cc40b7de34d3dbd4ffd8d20fde9b556a856adf51) compares the saved notebook in memory using its publisher's normalization rules. The 17 other files in each project still require their original file digests. Neither reader rewrites a save.
+A normal save in JupyterLab changed the file's indentation, split strings into arrays of lines and added a language media type. The original combined check stopped on `01-shallow-water/c3/build/lesson.ipynb` with “Changed after publication” even though the three code cells and 14 answers matched. The [fix in cc40b7d](https://github.com/once-ere/kelvin-wave/commit/cc40b7de34d3dbd4ffd8d20fde9b556a856adf51) compares the saved notebook in memory using its publisher's normalization rules. The 17 other files in each project still require their original file digests. Neither reader rewrites a save.
 
 I applied the corrected readers and verifier to the test checkout while keeping the six models, all notebooks, the media and the launchers at the tested revision. Both language readers accepted the harmless reformatted example and rejected a changed numerical answer, a missing output, edited code and a Python kernel. The [regression test](../c3-wolfram/TestSaves.cmake) checked that none of the ten reads altered a sample. All twelve real browser saves passed the corrected check. The full verifier also checked the two guide conversions.
 
@@ -62,9 +64,9 @@ $lessons = '01-shallow-water','02-baroclinic-ocean','03-rotating-channel','04-eq
 Set-Location -LiteralPath $trial
 foreach ($lesson in $lessons) {
     foreach ($action in 'tables','check','execute','media','build','media-built') {
-        & $cmake "-DRUN=$action" -P ".\c3-$lesson\CMakeLists.txt"
+        & $cmake "-DRUN=$action" -P ".\$lesson\c3\CMakeLists.txt"
         if ($LASTEXITCODE) { throw "C3 failed for $lesson $action" }
-        & $wolfram -script ".\wolfram-$lesson\main.wls" $action
+        & $wolfram -script ".\$lesson\wolframscript\main.wls" $action
         if ($LASTEXITCODE) { throw "Wolfram failed for $lesson $action" }
     }
 }
@@ -81,4 +83,4 @@ if ($LASTEXITCODE) { throw 'Save regression failed' }
 Set-Location -LiteralPath $source
 ```
 
-A junction is a directory link. The trial uses the existing environment and engine through these links. Do not remove files inside those two linked directories. The browser measurements and screenshots remain under `support/target/windows-browser` in the trial. Do not publish runtime records or browser login URLs. On an individual retry start with a fresh publication of the affected lesson. Pass its folder name, for example `c3-01-shallow-water`, after `$trial` on the Node command line. The browser test refuses to clear a notebook whose bytes already differ from the original.
+A junction is a directory link. The trial uses the existing environment and engine through these links. Do not remove files inside those two linked directories. The browser measurements and screenshots remain under `support/target/windows-browser` in the trial. Do not publish runtime records or browser login URLs. On an individual retry start with a fresh publication of the affected lesson. Pass its folder name, for example `01-shallow-water/c3`, after `$trial` on the Node command line. The browser test refuses to clear a notebook whose bytes already differ from the original.

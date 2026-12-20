@@ -1,5 +1,7 @@
 # Twelve JupyterLab lessons in a clean Windows 11 Sandbox
 
+The measurements below refer to the original test. The example commands use the current project layout. See the [new layout and browser checks](../layout-985f3d9/README.md) for the repeat on Windows.
+
 **19 December 2026.** Windows Sandbox created a temporary Windows computer, called the guest, on the physical computer, called the host. The [initial inventory](baseline.csv) records the state before installation. None of the 22 tested development commands was available. The guest had Edge, with no Microsoft Store, App Installer or WinGet.
 
 The guest compiled and linked all six C3 projects through CMake. All twelve notebooks ran in JupyterLab inside the guest. A kernel is the process that evaluates a notebook's code. All twelve used the course's **posim** kernel. The [saved runs](runs.csv) and [numerical results](answers.csv) cover 40 code cells, 244 replies and 118 numerical answers in the main runs.
@@ -67,9 +69,9 @@ Set-Location $HOME
 git clone --branch main https://github.com/once-ere/kelvin-wave.git KelvinInspection
 Set-Location KelvinInspection
 npm.cmd ci --prefix ports/browser
-node ports/browser/windows-projects.cjs "$HOME\KelvinC01" --manual c3-01-shallow-water --sandbox
+node ports/browser/windows-projects.cjs "$HOME\KelvinC01" --manual 01-shallow-water/c3 --sandbox
 if ($LASTEXITCODE) { throw 'C3 browser test failed' }
-node ports/browser/windows-projects.cjs "$HOME\KelvinC01" --practice c3-01-shallow-water --sandbox
+node ports/browser/windows-projects.cjs "$HOME\KelvinC01" --practice 01-shallow-water/c3 --sandbox
 if ($LASTEXITCODE) { throw 'C3 exercise failed' }
 ```
 
@@ -78,7 +80,7 @@ For an imported Wolfram lesson add `--published` on both runs. With Wolfram less
 ```powershell
 Set-Location "$HOME\KelvinInspection"
 $copy = "$HOME\KelvinW01"
-$project = 'wolfram-01-shallow-water'
+$project = '01-shallow-water/wolframscript'
 node ports/browser/windows-projects.cjs $copy --manual $project --sandbox --published
 if ($LASTEXITCODE) { throw 'Wolfram publication browser test failed' }
 node ports/browser/windows-projects.cjs $copy --practice $project --sandbox --published

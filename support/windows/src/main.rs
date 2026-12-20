@@ -187,7 +187,8 @@ fn each_lesson_has_its_own_executable() {
     for study in STUDIES {
         let manifest = Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("../..")
-            .join(study).join("rust")
+            .join(study)
+            .join("rust")
             .join("Cargo.toml");
         assert!(
             fs::read_to_string(manifest)

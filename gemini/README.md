@@ -1,8 +1,8 @@
 # Compare the calculators with Notebook 01
 
-[Notebook 01](../01-shallow-water/lesson.ipynb) studies a wave travelling along a coast. This folder contains two additional calculators for that wave. The [Rust program](coastal_kelvin_wave/src/lib.rs) and [Python program](kelvin_wave_calculator.py) retain the supplied Gemini example. The option `--notebook-01` selects the values in the lesson.
+[Notebook 01](../01-shallow-water/rust/lesson.ipynb) studies a wave travelling along a coast. This folder contains two additional calculators for that wave. The [Rust program](coastal_kelvin_wave/src/lib.rs) and [Python program](kelvin_wave_calculator.py) retain the supplied Gemini example. The option `--notebook-01` selects the values in the lesson.
 
-**Result on 19 December 2026.** Both programs matched all six numerical results from the notebook. Seven further checks used the equations in the [lesson](../01-shallow-water/chapter.md). The [comparison table](verification/comparison.csv) records the values before rounding them for display. The [verification record](../PROVENANCE.md#gemini-calculators-and-notebook-01) explains the corrections, software versions and tests.
+**Result on 19 December 2026.** Both programs matched all six numerical results from the notebook. Seven further checks used the equations in the [lesson](../01-shallow-water/rust/chapter.md). The [comparison table](verification/comparison.csv) records the values before rounding them for display. The [verification record](../PROVENANCE.md#gemini-calculators-and-notebook-01) explains the corrections, software versions and tests.
 
 **Installation tests.** [Two first installations on Ubuntu and one reinstallation on Apple silicon](verification/installation-50498816535/README.md) reproduced all six answers. A first installation on macOS remains unverified. The [earlier tests](verification/native-50496104822/README.md) used machines with developer tools already installed.
 
@@ -48,7 +48,7 @@
 4. Run the lesson in a fresh **kernel**, the program that handles the notebook’s calculation requests. Return to the project folder and run the comparison.
 
    ```text
-   cd 01-shallow-water
+   cd 01-shallow-water/rust
    cargo run --release --locked -- execute
    cd ..
    python gemini/verify.py
@@ -62,7 +62,7 @@
 
 ## What stays fixed and what changes
 
-The coast is a straight line. Distance $x$ increases east along it. Distance $y$ increases north into the water. Time is $t$. Subscripts such as $\eta_t$ mean a partial derivative, here the rate of change of surface elevation $\eta$ with time at a fixed point. See [the two pressure diagrams and derivation](../01-shallow-water/chapter.md) for the assumptions.
+The coast is a straight line. Distance $x$ increases east along it. Distance $y$ increases north into the water. Time is $t$. Subscripts such as $\eta_t$ mean a partial derivative, here the rate of change of surface elevation $\eta$ with time at a fixed point. See [the two pressure diagrams and derivation](../01-shallow-water/rust/chapter.md) for the assumptions.
 
 The **amplitude** is the crest’s elevation above still water at the coast. The **wavelength** is the distance between successive crests. The **Coriolis parameter** measures the effect of planetary rotation on horizontal motion. A **metre** is abbreviated m, a **kilometre** km, a **second** s and an **hour** h.
 

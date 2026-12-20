@@ -50,13 +50,16 @@ publish[action_]:=Module[{chapter,cells,script,log,answers,numbers,v,section,con
  need[script===read[source["lesson.posim"]],"script"];write[target["lesson.posim"],script];
  Do[section=First[StringSplit[Last[StringSplit[chapter,"## "<>h<>"\n",2]],"\n## ",2]];
    content="# "<>h<>"\n\n"<>StringTrim[section]<>"\n";
+   (* Resolve links relative to the extracted section's subdirectory. *)
+   content=StringReplace[content,{"](calculations/"->"](../calculations/","](verification/"->"](../verification/"}];
    f=If[h==="Claims","claims","hypotheses"]<>"/README.md";
    need[content===read[source[f]],f];write[target[f],content],{h,{"Claims","Hypothesis"}}];
  log=call[{engine,"--script",target["lesson.posim"]}];need[log===read[source["verification/transcript.txt"]],"script transcript"];
  write[target["verification/transcript.txt"],log];answers=replies[log];numbers=number/@Select[answers,numeric];v=scalars[];
  need[Length[numbers]==Length[v] && And@@MapThread[near[#1,#2,10^-15,10^-10]&,{numbers,v}],"posim vs Wolfram"];
  compare=Transpose[{keys,numbers,v,Abs[numbers-v]}];
- write[target["verification/comparisons.csv"],"quantity,posim,wolfram,absolute_difference\n"<>StringReplace[ExportString[compare,"CSV"],"*^"->"e"]<>"\n"];
+ (* The CSV exporter can supply its own final newline. Keep exactly one. *)
+ write[target["verification/comparisons.csv"],"quantity,posim,wolfram,absolute_difference\n"<>StringReplace[StringTrim[ExportString[compare,"CSV"]],"*^"->"e"]<>"\n"];
  If[action=!="build",checkBook[book,cells,answers]];
  If[MemberQ[{"execute","build"},action],execute[cells,answers]];
  If[action==="build",write[target["lesson.ipynb"],canonicalSaved[target["fresh.ipynb"]]];

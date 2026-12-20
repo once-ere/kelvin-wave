@@ -21,7 +21,7 @@ The [subsequent interactive test](../interactive-4847bf0/README.md) covers the t
 After **File → Save Notebook** and **File → Shut Down**, check just the project you ran from PowerShell in the repository root. Replace the project folder in this example with the one you launched.
 
 ```powershell
-& 'C:\Program Files\CMake\bin\cmake.exe' '-DPROJECT=c3-01-shallow-water' -P .\support\verification\c3-wolfram\Verify.cmake
+& 'C:\Program Files\CMake\bin\cmake.exe' '-DPROJECT=01-shallow-water/c3' -P .\support\verification\c3-wolfram\Verify.cmake
 ```
 
 The verifier first checks the file bytes. If the notebook differs, it asks that project's language implementation to normalize a copy in memory and compares the resulting digest with both publication records. Alternate line storage, indentation, session timing, execution numbers and Jupyter's extra language media type can change. The code, text, kernel and results must match. The other 17 files still require exact byte matches. Running without `-DPROJECT` checks all twelve builds and both guides.
@@ -38,7 +38,7 @@ The test ran on 19 December 2026 on the local Windows development computer. The 
 
 ## What was tested
 
-The tools were C3 0.8.7 at `C:\Users\nsh\.c3\c3c.exe`, CMake 4.1.2 at `C:\Program Files\CMake\bin\cmake.exe`, the locally activated Wolfram Language 15.0.1 through `C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe` and the local FFmpeg 8.1.1 full build. The [C3 build file](../../../c3-support/Build.cmake) invokes the compiler with the installed library, the built-in linker, the dynamic Windows C runtime and optimization level 1. Every C3 program compiled and linked. Every WolframScript entry point ran locally.
+The tools were C3 0.8.7 at `C:\Users\nsh\.c3\c3c.exe`, CMake 4.1.2 at `C:\Program Files\CMake\bin\cmake.exe`, the locally activated Wolfram Language 15.0.1 through `C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe` and the local FFmpeg 8.1.1 full build. The [C3 build file](../../../support/c3/Build.cmake) invokes the compiler with the installed library, the built-in linker, the dynamic Windows C runtime and optimization level 1. Every C3 program compiled and linked. Every WolframScript entry point ran locally.
 
 The pre-existing working copy of Notebook 01 selected `python3`. Its SHA-256 digest before and after this work was `5423313e84c75c91576084a21f0e946cb3634674db55ebd203eb726df28e8fe1`. I kept that file unchanged. For the published lesson tests I exported the six Git index copies to a separate directory and set `KELVIN_REFERENCE` for those processes. This setting selects only the reference notebook. It leaves the original chapter, script, tables, saved replies and file digests in force. Both support programs failed as expected when run directly against the Python-kernel copy.
 
@@ -54,9 +54,9 @@ $folder = 'tmp/reference-' + [guid]::NewGuid().ToString('N')
 git checkout-index "--prefix=$folder/" -- $books
 if ($LASTEXITCODE) { throw 'Notebook export failed' }
 $env:KELVIN_REFERENCE = (Resolve-Path $folder).Path
-& 'C:\Program Files\CMake\bin\cmake.exe' '-DRUN=' -P .\c3-support\CMakeLists.txt
+& 'C:\Program Files\CMake\bin\cmake.exe' '-DRUN=' -P .\support/c3\CMakeLists.txt
 if ($LASTEXITCODE) { throw 'C3 inventory failed' }
-& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\wolfram-support\main.wls
+& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script .\support/wolframscript\main.wls
 if ($LASTEXITCODE) { throw 'Wolfram inventory failed' }
 ```
 
@@ -116,4 +116,4 @@ if ($LASTEXITCODE) { throw 'Generated publication differs' }
 if ($LASTEXITCODE) { throw 'Calculator report differs' }
 ```
 
-[Verify.cmake](Verify.cmake) checks the 18 generated files of each lesson against its current register, five files per lesson against the original register, image dimensions, video properties and both converted guides. [CompareCalculators.cmake](CompareCalculators.cmake) compiles both C3 calculator projects, invokes both local WolframScript calculators and compares all eight reports with the archive after standardizing line endings. [outputs.sha256](outputs.sha256) records all 216 output digests from this run. These are observations from this computer. A later font, graphics library or video encoder can change image or video bytes. Use `media-built` to verify the scientific content of a rebuilt publication.
+[Verify.cmake](Verify.cmake) checks the 18 generated files of each lesson against its current register, five files per lesson against the original register, image dimensions, video properties and both converted guides. [CompareCalculators.cmake](CompareCalculators.cmake) compiles both C3 calculator projects, invokes both local WolframScript calculators and compares all eight reports with the archive after standardizing line endings. [outputs.sha256](outputs.sha256) records the 216 generated file fingerprints for the [current layout](../layout-985f3d9/README.md). These are observations from this computer. A later font, graphics library or video encoder can change image or video bytes. Use `media-built` to verify the scientific content of a rebuilt publication.

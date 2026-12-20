@@ -1,25 +1,29 @@
 # Kelvin waves in rustSolveIt
 
-**Local C3 and WolframScript projects.** The [project index and build commands](C3-WOLFRAM.md) cover all ten Rust projects and six Python programs. The [verification record](support/verification/c3-wolfram/README.md) includes the numerical and media checks. The [interactive JupyterLab report](support/verification/interactive-4847bf0/README.md) shows all twelve notebook runs with screenshots and playback measurements.
-
 **Start here before opening a notebook.** Read the [installation manual](instructions.md) or [download the printable PDF](https://github.com/once-ere/kelvin-wave/raw/refs/heads/main/instructions.pdf). Use the first table for the original Rust and Python installation. For the twelve Windows projects, use the [C3 and WolframScript table](instructions.md#windows-11-lessons-built-with-c3-or-wolframscript) on page 176. Each choice gives a complete procedure from installing the tools to checking your saved answers. The [LaTeX source](instructions.tex) is also available.
 
 **Using Windows Sandbox?** For the six original lessons choose **Sandbox** on page 1 of the PDF. For the twelve C3 and Wolfram lessons open the [Sandbox index](instructions.md#sandbox-publications) on page 261. Both routes start with a temporary Windows 11 desktop without developer tools or Microsoft Store. The guest builds C3 lessons and runs the supplied WolframScript publications. Generating a new Wolfram publication requires a licensed Wolfram installation. Keep the manual on the physical computer and record your results before closing Sandbox.
 
 A Kelvin wave is a travelling disturbance confined near a coast or the equator by rotation and a pressure difference. These experiments follow what changes when the water has layers, the wave becomes large, or the surrounding fluid exchanges energy with the wave.
 
-The **expert treatment** states the assumptions and derives the equations. The **high-school treatment** develops the same physical problem with measurements and arithmetic. The worked calculations that follow serve both readers. Each numbered folder contains its own Rust project. Cargo is the program that builds and tests it.
+The **expert treatment** states the assumptions and derives the equations. The **high-school treatment** develops the same physical problem with measurements and arithmetic. The worked calculations that follow serve both readers. Each numbered folder contains three projects. Cargo builds and tests Rust. CMake runs the C3 compiler. WolframScript runs the Wolfram Language program. All three editions use **posim**, the calculator that executes the notebook cells.
 
 The **map video** shows motion over an area. The **comparison video** shows two solutions on matching scales. Use a local copy to run the cells and play both videos. [Build, verification and sources](PROVENANCE.md) explain how to reproduce the results.
 
-| Study | Question | Files |
-|---|---|---|
-| 1 · [Shallow water](01-shallow-water/lesson.ipynb) | Why does a sloping surface accelerate water, and how does a coast confine a wave? | [Text](01-shallow-water/chapter.md) · [Map video](01-shallow-water/videos/wave.webm) · [Comparison video](01-shallow-water/videos/profiles.webm) |
-| 2 · [Baroclinic ocean waves](02-baroclinic-ocean/lesson.ipynb) | How can a fast upper current coexist with zero net transport? | [Text](02-baroclinic-ocean/chapter.md) · [Map video](02-baroclinic-ocean/videos/wave.webm) · [Comparison video](02-baroclinic-ocean/videos/profiles.webm) |
-| 3 · [Rotating channels](03-rotating-channel/lesson.ipynb) | When does the front steepen and what can preserve a pulse? | [Text](03-rotating-channel/chapter.md) · [Map video](03-rotating-channel/videos/wave.webm) · [Comparison video](03-rotating-channel/videos/profiles.webm) |
-| 4 · [Equatorial topology](04-equatorial-topology/lesson.ipynb) | How can a crest move west while a group of waves moves east? | [Text](04-equatorial-topology/chapter.md) · [Map video](04-equatorial-topology/videos/wave.webm) · [Comparison video](04-equatorial-topology/videos/profiles.webm) |
-| 5 · [Warming and tropical rain](05-warming-climate/lesson.ipynb) | Does more water vapour require faster waves or stronger rain? | [Text](05-warming-climate/chapter.md) · [Map video](05-warming-climate/videos/wave.webm) · [Comparison video](05-warming-climate/videos/profiles.webm) |
-| 6 · [Fjords and lakes](06-fjords-lakes/lesson.ipynb) | Where does the energy of an attenuating internal wave go? | [Text](06-fjords-lakes/chapter.md) · [Map video](06-fjords-lakes/videos/wave.webm) · [Comparison video](06-fjords-lakes/videos/profiles.webm) |
+## Choose a lesson and language
+
+Select a lesson title for its files and build instructions. Select a language for its published notebook. For an editable C3 or WolframScript copy, use the publisher to create `build/lesson.ipynb` inside that language folder. The Rust launcher opens `rust/lesson.ipynb` directly. Keep a separate copy of your own edits before rebuilding.
+
+| Lesson | Question | Rust | C3 | WolframScript |
+|---|---|---|---|---|
+| [01 · Shallow water](01-shallow-water/README.md) | Why does a sloping surface accelerate water, and how does a coast confine a wave? | [Rust](01-shallow-water/rust/lesson.ipynb) | [C3](01-shallow-water/c3/lesson.ipynb) | [WolframScript](01-shallow-water/wolframscript/lesson.ipynb) |
+| [02 · Baroclinic ocean waves](02-baroclinic-ocean/README.md) | How can a fast upper current coexist with zero net transport? | [Rust](02-baroclinic-ocean/rust/lesson.ipynb) | [C3](02-baroclinic-ocean/c3/lesson.ipynb) | [WolframScript](02-baroclinic-ocean/wolframscript/lesson.ipynb) |
+| [03 · Rotating channels](03-rotating-channel/README.md) | When does the front steepen and what can preserve a pulse? | [Rust](03-rotating-channel/rust/lesson.ipynb) | [C3](03-rotating-channel/c3/lesson.ipynb) | [WolframScript](03-rotating-channel/wolframscript/lesson.ipynb) |
+| [04 · Equatorial topology](04-equatorial-topology/README.md) | How can a crest move west while a group of waves moves east? | [Rust](04-equatorial-topology/rust/lesson.ipynb) | [C3](04-equatorial-topology/c3/lesson.ipynb) | [WolframScript](04-equatorial-topology/wolframscript/lesson.ipynb) |
+| [05 · Warming and tropical rain](05-warming-climate/README.md) | Does more water vapour require faster waves or stronger rain? | [Rust](05-warming-climate/rust/lesson.ipynb) | [C3](05-warming-climate/c3/lesson.ipynb) | [WolframScript](05-warming-climate/wolframscript/lesson.ipynb) |
+| [06 · Fjords and lakes](06-fjords-lakes/README.md) | Where does the energy of an attenuating internal wave go? | [Rust](06-fjords-lakes/rust/lesson.ipynb) | [C3](06-fjords-lakes/c3/lesson.ipynb) | [WolframScript](06-fjords-lakes/wolframscript/lesson.ipynb) |
+
+The [JupyterLab test report](support/verification/layout-985f3d9/README.md) covers all 18 editions. The [project index](C3-WOLFRAM.md) also lists the supporting programs and calculators.
 
 ## Run a lesson
 
@@ -31,7 +35,7 @@ For evidence about starting without developer tools, see the [first installation
 
 **Apple silicon Mac or Ubuntu Linux** · Start with the [step-by-step setup and six worked checks](ports/README.md). Each system builds its own version of rustSolveIt. See the [port notes](ports/PORTING.md) and [JupyterLab results for all six rewritten notebooks](ports/verification/native-2026-12-19/README.md).
 
-Start with the first cell of any notebook or follow the [Windows setup instructions](PROVENANCE.md#first-build-and-execution-on-windows). Keep the six project folders beside the shared `support` library. Build and run Cargo from the individual project folder. Every project includes a terminal script, an executed notebook, tables, two explanatory diagrams, two graphs, a colour map, two eight-second videos and numerical checks.
+Start with the first cell of any notebook or follow the [Windows setup instructions](PROVENANCE.md#first-build-and-execution-on-windows). Keep the six project folders beside the shared `support` library. Build and run Cargo from the chosen lesson’s `rust` folder. Run the printed CMake and WolframScript commands from the repository root. Every project includes a terminal script, an executed notebook, tables, two explanatory diagrams, two graphs, a colour map, two eight-second videos and numerical checks.
 
 For a fresh Windows Sandbox desktop, [prepare the Microsoft build on the host](PROVENANCE.md#short-windows-sandbox-session-with-the-microsoft-build). This lets you open a new guest and run every lesson without installing a compiler there.
 

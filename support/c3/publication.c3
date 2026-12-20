@@ -103,6 +103,8 @@ fn void records(String chapter)
     {
         String part=chapter.tsplit(string::tformat("## %s\n",title),2)[1].tsplit("\n## ",2)[0];
         String text=string::tformat("# %s\n\n%s\n",title,part.trim());
+        // These extracts live one directory below the notebook.
+        text=text.treplace("](calculations/","](../calculations/").treplace("](verification/","](../verification/");
         require(text==read_text(source(names[j])),names[j]);
         save_text(output(names[j]),text);
     }
