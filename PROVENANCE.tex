@@ -1,0 +1,903 @@
+% Archival edition of the master provenance. Compile twice with pdflatex.
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[margin=19mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{longtable,booktabs,array,xcolor,fvextra,fancyhdr}
+\definecolor{ink}{HTML}{143750}
+\definecolor{sea}{HTML}{006666}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=ink,bookmarks=false]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{4em}
+\renewcommand{\arraystretch}{1.18}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}KELVIN-WAVE}
+\fancyhead[R]{\sffamily\small\color{sea}Provenance and reproduction}
+\fancyfoot[C]{\sffamily\small\thepage}
+\setlength{\LTpre}{4pt}
+\setlength{\LTpost}{5pt}
+\setlength{\tabcolsep}{3pt}
+\raggedbottom
+\begin{document}
+\raggedright
+\sloppy
+{\sffamily\bfseries\Large\color{ink}Provenance and reproduction}\par
+
+\section*{\sffamily\color{ink}Adoption of the Kelvin-wave hard rules}
+
+\textbf{Effective 20 December 2026.} The owner approved the 40 rules in {\ttfamily create\_\allowbreak{}r\allowbreak{}ules/\allowbreak{}HAR\allowbreak{}D-\allowbreak{}RULES-\allowbreak{}proposed\allowbreak{}.\allowbreak{}md} at commit {\ttfamily e54c46e6\allowbreak{}dd6c4ce3\allowbreak{}389cdfd7\allowbreak{}52b2f074\allowbreak{}ce84ca96\allowbreak{}}. The active editions are {\ttfamily HARD-\allowbreak{}RUL\allowbreak{}ES.\allowbreak{}md}, {\ttfamily HARD-\allowbreak{}RUL\allowbreak{}ES.\allowbreak{}tex} and {\ttfamily HARD-\allowbreak{}RUL\allowbreak{}ES.\allowbreak{}pdf} in the repository root. They apply to the six lessons and their supporting software. The adoption changes the title and opening decision notice only. The text from A1 through J3, including the response to a timeout, is unchanged. The proposal, the original templates and earlier verification results retain their historical status.\par
+
+\textbf{Execution record.} Work began at 14:43:54 UTC on 20 December 2026 with a 360-second deadline of 14:49:54 UTC. The local Windows working copy was on {\ttfamily main}, clean at the commit above. The commands {\ttfamily git rev-\allowbreak{}parse -\allowbreak{}-\allowbreak{}show-\allowbreak{}top\allowbreak{}level}, {\ttfamily git remo\allowbreak{}te get-\allowbreak{}u\allowbreak{}rl origi\allowbreak{}n}, {\ttfamily git stat\allowbreak{}us -\allowbreak{}-\allowbreak{}sho\allowbreak{}rt -\allowbreak{}-\allowbreak{}bra\allowbreak{}nch} and {\ttfamily git rev-\allowbreak{}parse HE\allowbreak{}AD} identified the checkout and the destination {\ttfamily https:/\allowbreak{}/\allowbreak{}github.\allowbreak{}c\allowbreak{}om/\allowbreak{}once-\allowbreak{}ere/\allowbreak{}kelv\allowbreak{}in-\allowbreak{}wave.\allowbreak{}git}. The owner requested a single publication to main. No recurring process is required.\par
+
+\textbf{Reproduction.} In the repository root, compare the approved and active Markdown and LaTeX files. Replace the title and decision notice with the adoption wording. Keep every numbered paragraph and the timeout response unchanged. Run each of the following commands twice with MiKTeX 26.5, using pdfTeX 1.40.29. This build directed temporary files to {\ttfamily tmp/\allowbreak{}pdfs\allowbreak{}/\allowbreak{}adoptio\allowbreak{}n} and copied the completed documents to the root.\par
+
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,xleftmargin=5pt,frame=leftline,rulecolor=\color{sea}]
+pdflatex -interaction=nonstopmode -halt-on-error -file-line-error HARD-RULES.tex
+pdflatex -interaction=nonstopmode -halt-on-error -file-line-error PROVENANCE.tex
+\end{Verbatim}
+
+\textbf{Checks.} I used Python to compare the source files to the approved Git objects, then compared the full rule text after the opening notice in both formats. The six-page rules PDF contains all 40 identifiers in order. I used text extraction and page rendering to check the compiled documents. The historical record below is preserved in the master Markdown. I used Mistune 3.1.4 to parse headings, paragraphs, equations, links, lists, tables and code for the corresponding LaTeX edition. The printed record retains the earlier results, including failures. This was document verification. Independent review is pending. No notebook or scientific computation was rerun for this adoption.\par
+
+\textbf{File checks.} A SHA-256 fingerprint identifies the bytes of a file. From the root use {\ttfamily Get-\allowbreak{}File\allowbreak{}Hash -\allowbreak{}Al\allowbreak{}gorithm SHA256 H\allowbreak{}ARD-\allowbreak{}RULE\allowbreak{}S.\allowbreak{}*} in PowerShell. A subsequent compilation can change PDF metadata, so compare the text and the original recorded files separately.\par
+
+
+{\small\begin{longtable}{>{\raggedright\arraybackslash}p{0.2484\linewidth}>{\raggedright\arraybackslash}p{0.7256\linewidth}}
+\toprule
+Document & SHA-256 fingerprint\\
+\midrule\endhead
+Approved Markdown & {\ttfamily b019004c\allowbreak{}a5b62708\allowbreak{}901cf38c\allowbreak{}e51f47eb\allowbreak{}86ffd707\allowbreak{}996e6e6d\allowbreak{}c14cfeac\allowbreak{}019b2252\allowbreak{}}\\
+Active Markdown & {\ttfamily 6bfe0d01\allowbreak{}fc2d8595\allowbreak{}05c6eac2\allowbreak{}b6b695c7\allowbreak{}fa0c5a25\allowbreak{}f342a860\allowbreak{}5362f6f8\allowbreak{}eb7a4b3a\allowbreak{}}\\
+Active LaTeX & {\ttfamily 97d2e0f4\allowbreak{}de865977\allowbreak{}7cb22322\allowbreak{}5e53e2ca\allowbreak{}ae5d3f16\allowbreak{}f67d0396\allowbreak{}3201b618\allowbreak{}2244d5b3\allowbreak{}}\\
+Active PDF & {\ttfamily 7a016e85\allowbreak{}7bb1929d\allowbreak{}d8325263\allowbreak{}6b95cda6\allowbreak{}b57a6fa9\allowbreak{}6b9fea73\allowbreak{}fc24b593\allowbreak{}41106c61\allowbreak{}}\\
+\bottomrule\end{longtable}}
+\section*{\sffamily\color{ink}A5 failure on the Apple silicon source rehearsal}
+
+\textbf{FAIL.} On 20 December 2026 the \href{https://github.com/once-ere/kelvin-wave/actions/runs/50631782558/job/156231986809}{hosted Mac run} at \href{https://github.com/once-ere/kelvin-wave/tree/6679fd85516d33f383b0634d685718420b60aa60}{6679fd8} exceeded the 360-second limit. The workflow started at 13:33:04 UTC. The installation and test step ran from 13:33:09 to 14:06:53 UTC, 2,024 seconds. The original job timeout was 90 minutes. When the six-minute rule was supplied, I requested cancellation and stopped the watcher. GitHub recorded the workflow as completed with conclusion {\ttfamily cancelle\allowbreak{}d} at 14:06:59 UTC. The archive count was zero. I did not restart the run.\par
+
+These were the dispatch, monitoring and cancellation commands. The first starts the complete installation and browser test, the second observes progress and the third stops that run.\par
+
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,xleftmargin=5pt,frame=leftline,rulecolor=\color{sea}]
+gh workflow run macos-reinstall.yml --ref main -f suite=guest-script
+gh run watch 50631782558 --interval 80 --exit-status --compact
+gh run cancel 50631782558 --repo once-ere/kelvin-wave
+\end{Verbatim}
+
+The over-limit step ran the following command in the temporary Mac's clean shell. It installs the tools, builds the Rust calculator and six C3 projects, verifies six licensed Windows WolframScript rebuilds on the Mac, and exercises the newly generated publications in JupyterLab. Its purpose is to detect build, execution, media and persistence errors that testing the original files would miss.\par
+
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,xleftmargin=5pt,frame=leftline,rulecolor=\color{sea}]
+/bin/bash "$TMPDIR/install.sh" --rehearsal
+\end{Verbatim}
+
+The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/mac-source-6679fd8/sessions.csv}{per-notebook record} shows 13 completed browser checks, one interruption and four unstarted notebooks. The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/mac-source-6679fd8/events.txt}{selected log lines} and \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/mac-source-6679fd8/HANDOFF-MAC-50631782558.md}{named A5 handoff} preserve the evidence and remaining work. The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/wolfram-d1077b4/README.md}{Windows source test} used local Wolfram 15.0.1. The \href{https://github.com/once-ere/kelvin-wave/actions/runs/50631089667}{separate Apple silicon compiler test} passed. The hosted Mac had no activated Wolfram kernel. The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/m5-mac/AUTOMATIC.md}{guest installation} requires local activation to run the twelve publishers from source. A new M5 guest, native Mac Wolfram publishing and all 18 browser results in one run remain unverified.\par
+
+\section*{\sffamily\color{ink}Automatic installation and verification in an Apple silicon guest}
+
+\textbf{20 December 2026, Coordinated Universal Time.} The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/m5-mac/AUTOMATIC.md}{guest procedure} starts with the standard macOS shell and requires no previous developer installation. The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/mac-script-122acc8/README.md}{rehearsal at 122acc8} ran on a disposable GitHub virtual Mac that originally had Xcode installed. It tested reinstallation, compilation, JupyterLab execution and evidence collection. A new guest on an M5 and Apple's interactive installation dialog remain untested.\par
+
+All \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/mac-script-122acc8/sessions.csv}{18 notebook runs} completed on their first attempts. The 366 replies, 90 still images and 3,456 video frames matched the earlier Mac results. All 36 videos ran for eight seconds. Chromium \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/mac-script-122acc8/playback.csv}{reported two dropped frames} in the C3 profile movie for lesson 05. Independent decoding verified both pictures. The local archive passed readback of all 202 files listed in its manifest. Nine offline tests covered the evidence, simulated starting conditions, interruption and recovery, and the optional summary publication using simulated GitHub responses.\par
+
+\section*{\sffamily\color{ink}First installations on Ubuntu and a separate Apple silicon reinstallation}
+
+\textbf{20 December 2026, Coordinated Universal Time.} The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/first-install-66c79bf/README.md}{installation report} covers \href{https://github.com/once-ere/kelvin-wave/tree/66c79bf072dd286531bae42ead48e8ae45eb844a}{revision 66c79bf}. Two new Ubuntu Minimal guests passed 33 starting checks each. Their \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/first-install-66c79bf/ubuntu-24.04/before.tsv}{24.04} and \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/first-install-66c79bf/ubuntu-26.04/before.tsv}{26.04} inventories were recorded before installing developer tools. Each guest built its own rustSolveIt calculator and six Rust lesson programs, then ran all 18 published notebooks through JupyterLab with Playwright. All 732 replies, 180 still images and 72 video playbacks passed. The test used the existing published C3 and WolframScript files.\par
+
+\textbf{The macOS first installation remains unverified.} The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/first-install-66c79bf/macos-15/initial.txt}{starting Mac inventory} shows Xcode 16.4. On that temporary machine, the separate reinstallation passed all 18 notebooks, 90 still images and 36 videos. The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/m5-mac/README.md}{Mac guest guide} and \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/m5-mac/RECORD.md}{worksheet} now cover all 18 notebooks from the first inspection onward.\par
+
+The extended test reads each directory and program from the user guide, verifies a new execution after saving, rechecks the media and reopens the saved notebook. The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/first-install-66c79bf/attempts.csv}{54 attempts} all succeeded without retries. The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/first-install-66c79bf/decoded.csv}{10,638 decoded pictures} matched the earlier run on their respective systems.\par
+
+\section*{\sffamily\color{ink}Apple silicon and Ubuntu JupyterLab verification}
+
+\textbf{20 December 2026, Coordinated Universal Time.} The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/native-9dce15e/README.md}{native test report} covers \href{https://github.com/once-ere/kelvin-wave/tree/9dce15e6c15e5a0a0c2c4f109d3f18c77dabb0ec}{revision 9dce15e} on GitHub's macOS 15 Apple silicon, Ubuntu 24.04 and Ubuntu 26.04 computers. All three systems built their own rustSolveIt calculator and six Rust programs. Each ran the six Rust notebooks and the twelve published C3 and WolframScript notebooks with posim. The C3 and WolframScript publishers were last rebuilt on the licensed Windows workstation described below.\par
+
+The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/native-9dce15e/sessions.csv}{54 JupyterLab tests} included clearing outputs, running the calculations, saving, reopening, executing individual cells and restarting the kernel. All \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/native-9dce15e/replies.csv}{1,098 replies} matched the Windows records. The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/native-9dce15e/media.csv}{media results} cover 270 still images and 108 video playbacks. All 10,368 encoded video frames decoded. A \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/native-9dce15e/conversion.csv}{controlled comparison} reproduced the small Mac colour differences using identical uncompressed video data. The report preserves four earlier attempts and explains the corrected macOS directory comparison, the longer startup timeout and changes to the handling of temporary notebooks and kernel connections during shutdown.\par
+
+\section*{\sffamily\color{ink}Local Windows 11 rebuild with licensed Wolfram 15.0.1}
+
+\textbf{19 December 2026.} The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/host-41a06ee/README.md}{report and reproduction commands} cover the \href{https://github.com/once-ere/kelvin-wave/commit/41a06eebe16005176b0215d8ed9a2fda0b34972c}{tested revision 41a06ee}. All six WolframScript projects regenerated their notebooks, calculations, diagrams, graphs and videos from source with the licensed local engine. Cargo built the six Rust projects and passed 25 tests. CMake compiled and linked all six C3 projects. The runs reused the local Python installation and rustSolveIt calculator.\par
+
+The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/host-41a06ee/runs.csv}{18 browser records} cover execution, saving, reopening, individual cell execution and a kernel restart in JupyterLab. The 366 replies included 177 numerical answers that agreed with the printed desktop manual. The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/host-41a06ee/attempts.csv}{attempt history} preserves incomplete playback observations separately from completed tests. All \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/host-41a06ee/media.csv}{90 still images and 36 videos} were checked in Chrome. The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/host-41a06ee/decoded.csv}{decoded comparisons} show that all 3,546 pictures matched the publication. The only differences in the 24 regenerated video files were track identifiers and their references.\par
+
+The verification tools now compare the Windows desktop Rust answer pages, check all printed video paths, reopen local notebooks and compare every decoded picture. These changes leave the published course materials intact.\par
+
+\section*{\sffamily\color{ink}Fresh Windows 11 Sandbox after the six lessons were reorganized}
+
+\textbf{19 December 2026.} The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-8825fd5/README.md}{test report and reproduction procedure} cover commit \href{https://github.com/once-ere/kelvin-wave/commit/8825fd5f77bab6d2f66c63b07401cef57b206b8d}{8825fd5}. One new Windows 11 guest started without the \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-8825fd5/baseline.csv}{checked developer tools}. The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-8825fd5/commands.csv}{command record} distinguishes the 3,300 PowerShell lines on pages 110--175 and 262--417, including shared prerequisites and the unused alternative FFmpeg installation. Six Rust and six C3 lessons built inside the guest. The other six used the supplied WolframScript publications. This procedure does not rebuild them with a licensed Wolfram installation.\par
+
+All \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-8825fd5/runs.csv}{18 JupyterLab runs} used posim in Edge under browser automation. All 366 replies matched, including 177 numerical answers at the precision printed in the manual. The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-8825fd5/media.csv}{media records} cover 90 stills and 36 complete video playbacks. All \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-8825fd5/decoded.csv}{3,546 decoded pictures} matched the published pixels. The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-8825fd5/repeats.csv}{repeat results} cover two new downloads after errors in the test recorder and Windows PowerShell text capture. The corrections affect the verification tools. The lessons and manual remain unchanged.\par
+
+\section*{\sffamily\color{ink}Six lessons, each with Rust, C3 and WolframScript}
+
+\textbf{19 December 2026, local Windows 11.} The \href{https://github.com/once-ere/kelvin-wave/blob/main/README.md\#choose-a-lesson-and-language}{lesson index} links to all 18 notebooks. Each numbered folder contains three language folders with their source, calculations, reports, images and videos. Shared programs remain under \href{https://github.com/once-ere/kelvin-wave/blob/main/support/}{support}. The \href{https://github.com/once-ere/kelvin-wave/blob/main/instructions.md}{stand-alone manual} and \href{https://github.com/once-ere/kelvin-wave/blob/main/instructions.pdf}{417-page PDF} use the new paths. The \href{https://github.com/once-ere/kelvin-wave/blob/main/C3-WOLFRAM.md}{CMake and WolframScript guide} distinguishes the published files from editable build copies.\par
+
+The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/layout-985f3d9/README.md}{verification report and reproduction commands} identify the revisions, installed programs, corrections and test limits. All 18 \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/layout-985f3d9/sessions.csv}{JupyterLab sessions} used the posim kernel. The 60 code cells returned 366 matching replies. The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/layout-985f3d9/media.csv}{126 media records} and \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/layout-985f3d9/model-checks.csv}{numerical checks} cover 90 still images and 36 videos. Three C3 playbacks required a repeat. The final runs met the original criteria. This test used an installed Windows development environment.\par
+
+Previous measurements and Git revisions below describe their own dates. Where a file has moved, current instructions and navigation links use the new path. Historical data files retain their original identifiers.\par
+
+\section*{\sffamily\color{ink}New Windows 11 Sandbox test of pages 261--417}
+
+On 19 December 2026 I started a new Windows 11 Enterprise Sandbox without the developer tools listed in the \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-5cd91c3/baseline.csv}{initial inventory}. All twelve guest checkouts used \href{https://github.com/once-ere/kelvin-wave/tree/5cd91c3df7b0c1921e4283df67fbb145af46329a}{5cd91c3} directly. Each built its own posim calculator. CMake compiled and linked all six C3 projects. As page 261 specifies, the other six procedures used WolframScript publications from the repository. The guest ran their notebook calculations with posim. There was no guest Wolfram installation or activation.\par
+
+The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-5cd91c3/README.md}{report} includes the \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-5cd91c3/commands.csv}{2,328 printed command lines}, \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-5cd91c3/runs.csv}{twelve interactive runs}, \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-5cd91c3/answers.csv}{118 numerical answers}, six sheets of browser captures, \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-5cd91c3/playback.csv}{playback records} and \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-5cd91c3/decoded.csv}{decoded picture fingerprints}. It distinguishes the one shared installation from the individual commands and the unused WinGet alternative. All 244 replies, 60 images and 24 videos passed. No tracked lesson notebook changed.\par
+
+The report also records a host Defender warning on an automation command line, the separate file scans, additional test-only folder mappings and the correction to Windows PowerShell process monitoring. I left Defender enabled. The test program now verifies the first launch from the student's setup session and checks that a new PowerShell process can reopen the saved lesson using the final page's instructions.\par
+
+\section*{\sffamily\color{ink}Twelve notebooks in a clean Windows 11 Sandbox}
+
+On 19 December 2026 I started with a Windows 11 Enterprise guest in which all 22 tested developer commands were absent. I used one installation for twelve new project checkouts. The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-be9a162/README.md}{test report} records the \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-be9a162/baseline.csv}{starting inventory}, \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-be9a162/commands.csv}{manual commands}, software versions, failures, corrections, browser captures and \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-be9a162/scientific.csv}{frame measurements}. The revised \href{https://github.com/once-ere/kelvin-wave/blob/main/instructions.pdf}{PDF} has twelve complete Sandbox procedures on pages 262--417.\par
+
+The first builds exposed a C3 library discovery error. \href{https://github.com/once-ere/kelvin-wave/commit/fc884edc7671da8d09527fd0c15a6c2879221ffa}{The CMake correction} let the guest use the installed Microsoft libraries. All six C3 projects compiled and linked. No guest Wolfram activation was available. Licensed WolframScript 15.0.1 on the physical computer generated the \href{https://github.com/once-ere/kelvin-wave/blob/main/support/windows/published/README.md}{six publications}. The guest executed all twelve notebooks with posim in JupyterLab and checked their media. This test does not establish that WolframScript can be installed or activated in the guest.\par
+
+All \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-be9a162/runs.csv}{244 replies}, \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-be9a162/answers.csv}{118 numerical answers}, 60 still images and 24 videos passed. A separate checkout of \href{https://github.com/once-ere/kelvin-wave/tree/168ae333e236b7353917892c2d3338cacff7088a}{168ae33} in the same guest \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-be9a162/recheck.csv}{verified the saved results again}. No tracked notebook was changed.\par
+
+\section*{\sffamily\color{ink}Twelve Windows lessons tested from the printed manual}
+
+On 19 December 2026 I tested the twelve C3 and WolframScript procedures on pages 176--260 in new local checkouts on an existing Windows 11 development computer. I executed 654 printed PowerShell lines and followed the explicit skip instructions for 24 Python and FFmpeg installer lines. All six C3 lessons compiled and linked through CMake. All twelve notebooks ran in JupyterLab with posim, saved and reopened successfully. The separate Shift+Enter and kernel restart checks also passed.\par
+
+The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/pdf-4456034/README.md}{test report} records the original failures, the Wolfram process reader correction and the revised PDF launch instructions. It includes the \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/pdf-4456034/commands.csv}{line-by-line record}, \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/pdf-4456034/runs.csv}{saved results}, \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/pdf-4456034/numbers.csv}{118 printed answers}, browser captures and \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/pdf-4456034/media.csv}{media measurements}. All 244 replies, 60 still images and 24 videos passed. Every generated video frame was decoded and checked.\par
+
+\section*{\sffamily\color{ink}Notebook 01 restored and six original JupyterLab runs verified}
+
+On 19 December 2026 I restored the local {\ttfamily 01-\allowbreak{}shall\allowbreak{}ow-\allowbreak{}water\allowbreak{}/\allowbreak{}rust/\allowbreak{}le\allowbreak{}sson.\allowbreak{}ipy\allowbreak{}nb} from GitHub {\ttfamily main} at {\ttfamily cb9bb6b}. The local copy had selected Python for posim instructions. All six original notebooks now match their published file digests. No change to the published lesson files was necessary.\par
+
+The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/posim-cb9bb6b/README.md}{verification report} contains screenshots, file digests, results and repeatable commands. In a separate checkout, the \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/browser/windows-projects.cjs}{Windows browser test} operated the JupyterLab menus in visible Chrome. It cleared all saved outputs and confirmed the live posim kernel for each session. All 20 code cells produced the 122 expected replies, all 59 numerical comparisons passed and all six servers shut down cleanly. The 25 lesson tests and eight shared Rust tests passed. The browser displayed 30 matching images and played all 12 movies to the end.\par
+
+\section*{\sffamily\color{ink}CMake builds and language instructions on Windows}
+
+On 19 December 2026 I tested all 16 C3 ports through CMake script mode and separate CMake configuration and Ninja builds. All four additional Windows lab programs now use CMake and passed CTest. The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/cmake-windows/README.md}{build report} records the two local test copies, 104 C3 and WolframScript command results, both Sandbox packages, twelve JupyterLab launcher checks, the correction for spaces in WolframScript paths and the independent check of the local Notebook 01 kernel.\par
+
+Page 176 of the \href{https://github.com/once-ere/kelvin-wave/blob/main/instructions.pdf}{updated manual} indexes twelve new procedures. I checked the 678 new command lines against the Markdown and LaTeX sources and tested the project commands using the installed tools. The \href{https://github.com/once-ere/kelvin-wave/blob/main/windows-build-lab/Guide.pdf}{Windows lab guide} now preserves straight quotes in PowerShell commands. Its Python, C3 and Wolfram Language converters produced identical LaTeX.\par
+
+\section*{\sffamily\color{ink}Twelve interactive JupyterLab runs on Windows}
+
+On 19 December 2026 I followed the instructions for all six C3 and six WolframScript lessons at {\ttfamily 4847bf0} in a separate local checkout. I used the installed Windows tools. The publishers generate notebooks that run calculations with the posim kernel. A browser test operated the JupyterLab menus and video players in visible Chrome. After clearing and saving all the old outputs, I ran all 40 code cells. The 244 new replies matched the references. All twelve servers shut down cleanly.\par
+
+The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/interactive-4847bf0/README.md}{interactive test record} includes screenshots, measurements, reproduction commands and the limits of browser timing reports. All 60 displayed images matched the local files pixel for pixel. All 24 videos played for eight seconds. Chrome reported zero dropped frames and omitted some frame notifications. Separate decoding and numerical checks covered all 2,304 frames.\par
+
+A normal JupyterLab save changed the way the notebook stored text. The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/c3-wolfram/Verify.cmake}{corrected verifier} accepted all twelve saves and verified the complete set of 216 files and two guide conversions. \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/c3-wolfram/TestSaves.cmake}{Ten regression checks} distinguish formatting changes from altered answers, missing output, edited code and the wrong kernel.\par
+
+\section*{\sffamily\color{ink}Initial tests of the C3 and Wolfram Language ports on local Windows}
+
+On 19 December 2026 I built and tested \href{https://github.com/once-ere/kelvin-wave/blob/main/C3-WOLFRAM.md}{16 C3 projects and 16 WolframScript projects} against the original inputs at {\ttfamily 1b6c13a}. The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/c3-wolfram/README.md}{test record} identifies the local tools, separate notebook inputs, numerical criteria, frame checks and Sandbox packaging test. It includes a \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/c3-wolfram/outputs.sha256}{register of 216 generated files} and repeatable CMake checks for the lesson publications and calculator reports. The notebook execution tests used Jupyter's local posim kernel. The JupyterLab checks used the server interface with browser opening disabled.\par
+
+\section*{\sffamily\color{ink}Clean Windows 11 Sandbox test of the PDF}
+
+On 19 December 2026 I tested the \href{https://github.com/once-ere/kelvin-wave/tree/a61108432de23ba0766674b247f8486e17f66236}{Windows procedures at {\ttfamily a611084}} in Windows Sandbox. The first guest exposed missing Microsoft Store, App Installer, WinGet and Python support. The second empty guest completed the corrected installation with Microsoft Build Tools and separately installed Windows SDK libraries. The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-a611084/README.md}{test report} distinguishes the two guests, command execution, automation, installation order and checks that were limited to syntax or layout.\par
+
+The \href{https://github.com/once-ere/kelvin-wave/blob/main/instructions.pdf}{PDF} now has a \textbf{Sandbox} column on page 1. Pages 110--175 contain six independent procedures including the Python package registration, both tested FFmpeg installation options, compiler and linker configuration, expected outputs and reopening inside the guest. The \href{https://github.com/once-ere/kelvin-wave/blob/main/instructions.md}{Markdown} and \href{https://github.com/once-ere/kelvin-wave/blob/main/instructions.tex}{LaTeX} contain the same commands. The original Windows, Apple silicon and Ubuntu page ranges are unchanged.\par
+
+\href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-a611084/builds.csv}{All 25 Cargo tests} passed. \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-a611084/notebooks.csv}{All six notebooks} ran in JupyterLab with the live posim kernel in Microsoft Edge, reproduced 122 replies, passed 59 distinct numerical comparisons and reopened successfully. The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-a611084/media.csv}{media record} covers 30 still images and 12 complete eight-second playbacks. The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-a611084/samples.csv}{model checks} cover all 1,152 decoded video frames. The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-a611084/commands.csv}{command record} maps each of the original 276 printed Windows command lines to the corresponding pages and records the shared installation separately. No tracked lesson files were changed for this test.\par
+
+\section*{\sffamily\color{ink}Earlier standalone installation manuals and notebook tests}
+
+On 19 December 2026 \href{https://github.com/once-ere/kelvin-wave/commit/5b13d40f541c33c83bab2f071f38346abd2cc318}{revision {\ttfamily 5b13d40}} added the \href{https://github.com/once-ere/kelvin-wave/blob/main/instructions.md}{Markdown manual}, \href{https://github.com/once-ere/kelvin-wave/blob/main/instructions.tex}{LaTeX source} and \href{https://github.com/once-ere/kelvin-wave/blob/main/instructions.pdf}{printable manual}. The six tracked notebooks each have a complete six-page procedure for Windows 11, Apple silicon macOS and Ubuntu Linux. The manuals contain all 18 procedures in full. The repository's Rust calculator ZIP contains no other notebooks. No lesson, notebook, calculator or media file changed.\par
+
+\subsection*{\sffamily\color{sea}Reproduce the PDF}
+
+With MiKTeX installed, open a terminal in the folder containing {\ttfamily instruct\allowbreak{}ions.\allowbreak{}tex\allowbreak{}}. Run each line once. The second pass resolves the navigation links.\par
+
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,xleftmargin=5pt,frame=leftline,rulecolor=\color{sea}]
+pdflatex -interaction=nonstopmode -halt-on-error instructions.tex
+pdflatex -interaction=nonstopmode -halt-on-error instructions.tex
+\end{Verbatim}
+
+I used MiKTeX 26.5 with the installed packages, directing intermediate files to a temporary folder. I checked all 109 rendered pages and all 18 index destinations. I compared the Markdown command blocks with the LaTeX blocks and extracted PDF text. All 924 shell command lines, including the repeated instructions, agreed exactly. The six PowerShell procedures passed the PowerShell syntax parser. The 12 Mac and Ubuntu procedures passed the Bash syntax check. These checks cannot verify an installer dialog.\par
+
+\subsection*{\sffamily\color{sea}What ran}
+
+The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/instructions-50503238781.csv}{24 notebook results} are from \href{https://github.com/once-ere/kelvin-wave/tree/c2f8aff50171e56a4be77ca8b385e00c25110b18}{the lesson revision tested}. For each lesson the tests started with a disposable copy containing no saved replies. The browser ran all cells, saved the copy and shut down. The lesson program checked each saved file. Each system reproduced 122 replies across six lessons and passed 59 numerical checks. The check used the full numbers before rounding them in the manual.\par
+
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace \textbf{Windows 11 x64.} In a separate clone I built the pinned Windows calculator and all six Rust programs using the Microsoft target, Rust 1.100.1 and a new Python 3.14.5 environment with JupyterLab 4.7.0. I ran the Cargo tests, {\ttfamily check}, {\ttfamily execute}, {\ttfamily media} and the six plain text calculations. A Windows adaptation of the \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/browser/lessons.cjs}{browser test} used Chrome 159.0.8154.108 and Playwright 1.56.1. In the first concurrent attempt one connection reached the server before it was listening. I repeated all six sequentially, waiting for the server to respond. The live kernel before and after each run and the saved kernel were all {\ttfamily posim}. The Windows browser run concerned the calculations and saving. The blank browser media fields indicate that the Rust media checks were run separately.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace \textbf{Other systems.} The \href{https://github.com/once-ere/kelvin-wave/blob/main/.github/workflows/native-browser.yml}{native browser workflow} ran on \href{https://github.com/once-ere/kelvin-wave/actions/runs/50503238781/job/155830997896}{macOS 15.8.3, Apple silicon}, \href{https://github.com/once-ere/kelvin-wave/actions/runs/50503238781/job/155830997645}{Ubuntu 24.04.5} and \href{https://github.com/once-ere/kelvin-wave/actions/runs/50503238781/job/155830997789}{Ubuntu 26.04.1}. All 90 browser image comparisons passed. All 36 video playbacks reached eight seconds. The Mac browser reported two dropped frames in the first map movie. The separate decoded-frame checks passed.\par
+These runs used computers with developer tools already present. They verified the program builds, calculations and JupyterLab operation using isolated copies. They did not repeat installation on a new operating system. Browser automation cleared outputs in temporary copies before opening them. The published manual describes the equivalent action through JupyterLab's Edit menu.\par
+
+\section*{\sffamily\color{ink}Gemini calculators and Notebook 01}
+
+\subsection*{\sffamily\color{sea}First installations on Ubuntu and reinstallation on Apple silicon}
+
+On 19 December 2026 I tested \href{https://github.com/once-ere/kelvin-wave/tree/6af8cfaba005b4419d7969a8a0032644a70a681b}{revision {\ttfamily 6af8cfa}} including the two PDFs and updated ZIP. \href{https://github.com/once-ere/kelvin-wave/actions/runs/50498816535}{Ubuntu 24.04.5 and 26.04.1} each passed 34 absence checks on a new Minimal installation before any development tools were installed. The \href{https://github.com/once-ere/kelvin-wave/actions/runs/50498814487}{Apple silicon machine} began with Xcode 16.4. It passed after reinstalling the tools. \textbf{A first installation on macOS remains unverified.} The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/m5-mac/TEST.md\#optional-comparison-with-geminis-rust-and-python-calculators}{M5 guest procedure} now includes this comparison.\par
+
+All three machines reproduced all 14 Notebook 01 replies in a new {\ttfamily posim} kernel. Rust and Python each matched the six numerical answers exactly, and all 20 supplementary checks passed. The \href{https://github.com/once-ere/kelvin-wave/blob/main/gemini/verification/installation-50498816535/README.md}{installation record} links the original inventories, compiler versions, tests and checks of every downloaded report. The \href{https://github.com/once-ere/kelvin-wave/blob/main/gemini/verify.py}{comparison program} now supports saving a new table separately from the published one. No calculator formulas or notebook files required changes.\par
+
+\subsection*{\sffamily\color{sea}Supplied PDFs and current Rust download}
+
+On 19 December 2026 the contributor requested publication of both original files, including the email header. They are background material. The tests below use the notebook and executable programs. A SHA-256 fingerprint identifies the exact bytes of a file.\par
+
+
+{\small\begin{longtable}{>{\raggedright\arraybackslash}p{0.2239\linewidth}>{\raggedright\arraybackslash}p{0.0817\linewidth}>{\raggedright\arraybackslash}p{0.6554\linewidth}}
+\toprule
+File & Pages & SHA-256\\
+\midrule\endhead
+\href{https://github.com/once-ere/kelvin-wave/blob/main/gemini/coastal_kelvin_wave/Gmail\%20-\%20gemini_\%20kelvin\%20wave.pdf}{Gmail printout} & 18 & {\ttfamily c43cfffe\allowbreak{}96287e0d\allowbreak{}dd2a99d3\allowbreak{}26592e09\allowbreak{}f7251ffe\allowbreak{}3cbd2037\allowbreak{}2494ade7\allowbreak{}a3ee8ac2\allowbreak{}}\\
+\href{https://github.com/once-ere/kelvin-wave/blob/main/gemini/coastal_kelvin_wave/Kelvin\%20wave.pdf}{Kelvin wave} & 10 & {\ttfamily 8ae8cefd\allowbreak{}6f1fc8c2\allowbreak{}774e920a\allowbreak{}83885e6d\allowbreak{}24f9add4\allowbreak{}067c6d04\allowbreak{}05158caa\allowbreak{}77e7472a\allowbreak{}}\\
+\href{https://github.com/once-ere/kelvin-wave/blob/main/gemini/coastal_kelvin_wave.zip}{Rust ZIP} & --- & {\ttfamily 10d70c1d\allowbreak{}c47b7f25\allowbreak{}fec78a1b\allowbreak{}8ec5ef8c\allowbreak{}38e6d8d0\allowbreak{}22d0f16c\allowbreak{}b6c2fe9a\allowbreak{}df27dcf4\allowbreak{}}\\
+\bottomrule\end{longtable}}
+I rendered all 28 pages, checked all nine archive entries against the source files byte for byte and verified the Rust attribution against the original import. I extracted the ZIP into an empty Windows directory and ran the \href{https://github.com/once-ere/kelvin-wave/blob/main/gemini/coastal_kelvin_wave/README.md}{four Cargo commands}. Compilation, linking, five tests and both examples succeeded.\par
+
+\subsection*{\sffamily\color{sea}Verification on Apple silicon and Linux}
+
+On 19 December 2026, \href{https://github.com/once-ere/kelvin-wave/actions/runs/50496104822}{three native jobs} tested revision \href{https://github.com/once-ere/kelvin-wave/tree/1bd419c26476872b1fc9612ab741c0bd7a425413}{{\ttfamily 1bd419c}} on macOS 15.8.3 with Apple silicon and Ubuntu 24.04.5 and 26.04.1 on x86-64. On each system a fresh {\ttfamily posim} kernel reproduced all 14 replies from Notebook 01. Both calculators matched its six numerical answers exactly. All nine inputs agreed in each example. All 26 rows passed the existing comparison limits and the complete table matched the Windows record byte for byte. The Rust ZIP also passed a separate build, test and output comparison on each system. No calculator or notebook corrections were needed.\par
+
+The \href{https://github.com/once-ere/kelvin-wave/blob/main/gemini/verification/native-50496104822/README.md}{native verification record} links the job logs, retained reports, file fingerprints, independent numerical check and repeat instructions. The \href{https://github.com/once-ere/kelvin-wave/blob/main/.github/workflows/gemini-calculators.yml}{manual workflow} can repeat the tests on a later revision of main.\par
+
+\subsection*{\sffamily\color{sea}Original Windows verification}
+
+\textbf{19 December 2026, Windows 11 on x86-64.} Both the \href{https://github.com/once-ere/kelvin-wave/blob/main/gemini/coastal_kelvin_wave/src/lib.rs}{Rust} and \href{https://github.com/once-ere/kelvin-wave/blob/main/gemini/kelvin_wave_calculator.py}{Python} calculators matched all six numerical answers from \href{https://github.com/once-ere/kelvin-wave/blob/main/01-shallow-water/rust/lesson.ipynb}{Notebook 01} with identical inputs. The \href{https://github.com/once-ere/kelvin-wave/blob/main/gemini/README.md}{instructions and equations} give the build, execution and test commands. The \href{https://github.com/once-ere/kelvin-wave/blob/main/gemini/verification/comparison.csv}{26-row record} separates published numbers from supplementary calculations and gives the absolute differences for each pair of programs.\par
+
+\subsection*{\sffamily\color{sea}Origin and corrections}
+
+The supplied \href{https://github.com/once-ere/kelvin-wave/blob/main/gemini/AI_Attribution_Statement.txt}{Python attribution} and \href{https://github.com/once-ere/kelvin-wave/blob/main/gemini/coastal_kelvin_wave/AI_Attribution_Statement.txt}{Rust attribution} credit Google Gemini. Both remain byte-for-byte unchanged. They are unsigned templates. \href{https://github.com/once-ere/kelvin-wave/tree/7a4c2c1ed032af410d3b447e8b944316946b6a03/gemini}{Import {\ttfamily 7a4c2c1}} preserves the original Python and Rust source and the original ZIP. The extracted Cargo manifest had acquired a bare Windows path below {\ttfamily [workspa\allowbreak{}ce]} that prevented Cargo from parsing it. The archived manifest did not contain that line. The import removed the path, retained an empty workspace declaration to isolate this project from parent projects, disabled package publication and added a lockfile.\par
+
+I built and ran the original Rust program from the supplied archive in a separate temporary folder. Its Cargo test command found zero tests. The supplied Python program ran successfully. I also checked the two original programs using the lesson values by changing only depth, amplitude and wavelength in a temporary Rust copy and passing those same three arguments to the original Python function. Their seven common outputs agreed with the reference within the original printed precision, allowing for rounding in the mass balance.\par
+
+The revised programs retain Gemini's 100 m example and add {\ttfamily -\allowbreak{}-\allowbreak{}notebo\allowbreak{}ok-\allowbreak{}01} for the 40 m case. They distinguish amplitude from crest-to-trough height and the wall condition from the special Kelvin solution with zero cross-shore flow everywhere. They reject nonfinite inputs, negative offshore distances and nonpositive physical parameters for these examples. For this eastward wave with water to the north the Coriolis parameter must be positive. Taking its absolute value in the decay scale alone would give the wrong transverse force balance for a negative value.\par
+
+\subsection*{\sffamily\color{sea}Calculation and acceptance checks}
+
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 1.}\enspace I used Rust and Cargo 1.100.1 for {\ttfamily x86\_\allowbreak{}64-\allowbreak{}p\allowbreak{}c-\allowbreak{}window\allowbreak{}s-\allowbreak{}msvc}, Python 3.12.13 and the \href{https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0/tree/266393f94aeae2f2bdc30c1062e0d3b69052a5ae}{Windows rustSolveIt revision}. The lesson files were unchanged from \href{https://github.com/once-ere/kelvin-wave/tree/924b0a0492329849cbef1488072289befdcdb6c7/01-shallow-water}{{\ttfamily 924b0a0}}. Its four Rust tests and the saved-file check passed. A fresh {\ttfamily posim} kernel reproduced all 14 lesson replies, including the six numerical comparisons.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 2.}\enspace The \href{https://github.com/once-ere/kelvin-wave/blob/main/gemini/verify.py}{comparison program} checks that the notebook code equals {\ttfamily lesson.\allowbreak{}p\allowbreak{}osim}, compares all 14 replies with a new calculator run and checks nine input values exactly in each case. It reads both calculators' full-precision output. For Gemini's default case it changes three assignments in memory and checks all 13 quantities against the same wave equations. No lesson file is rewritten.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 3.}\enspace The \href{https://github.com/once-ere/kelvin-wave/blob/main/gemini/verification/observation.posim}{seven extra evaluations} use the lesson's own height function. For the derivatives, moving a quarter wavelength west changes a cosine into the sine of the original phase. This supplies an independent way to evaluate the two nonzero terms in continuity. The two literal zeros represent the prescribed cross-shore velocity and the exact sum required by mass conservation. The calculators evaluate the sum from its terms. Both returned approximately \(-3.39\times10^{-21}\) m/s for the notebook inputs and \(+3.39\times10^{-21}\) m/s for Gemini's inputs.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 4.}\enspace For a reference value \(r\) each pair must differ by at most \(10^{-15}+10^{-12}|r|\) in the reported units. The absolute term allows rounding near zero. All 26 comparisons per calculator passed. The six published numbers matched exactly at the precision read by the verifier. The \href{https://github.com/once-ere/kelvin-wave/blob/main/gemini/coastal_kelvin_wave/tests/physics.rs}{five Rust tests} and \href{https://github.com/once-ere/kelvin-wave/blob/main/gemini/test_kelvin_wave_calculator.py}{four Python tests} passed. Both suites estimate derivatives using nearby samples. Rust also checks both horizontal momentum equations.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 5.}\enspace The \href{https://github.com/once-ere/kelvin-wave/blob/1bd419c26476872b1fc9612ab741c0bd7a425413/gemini/coastal_kelvin_wave.zip}{seven-file ZIP tested on Windows} contained seven files matching the Rust project, including its tests, lockfile and attribution. I extracted it to a separate directory, compiled and linked it, passed all five Cargo tests and ran both examples there. Its SHA-256 file fingerprint is {\ttfamily 4140c050\allowbreak{}09436b4e\allowbreak{}e5dc33f0\allowbreak{}bc14faa4\allowbreak{}621a60a4\allowbreak{}5987b56f\allowbreak{}fd2b6e0a\allowbreak{}f91b278d\allowbreak{}}.\par
+\section*{\sffamily\color{ink}Windows JupyterLab kernel verification after restoring lesson 01}
+
+\textbf{19 December 2026.} A \textbf{kernel} is the program that handles a notebook's code cells. These lessons use the {\ttfamily posim} kernel to send the calculations to rustSolveIt. A local copy of \href{https://github.com/once-ere/kelvin-wave/blob/main/01-shallow-water/rust/lesson.ipynb}{lesson 01} had selected {\ttfamily python3} while retaining all 14 previously saved results. Python raised a syntax error at {\ttfamily let dept\allowbreak{}h = 40}. I restored just that file from \href{https://github.com/once-ere/kelvin-wave/tree/79d01243b07c4d8b0c29920ab691ae7a6142c64b}{the verified main revision}. All six local notebooks then matched the published files byte for byte. No published notebook required a change.\par
+
+\textbf{All six passed.} The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/kernel-check-79d0124.csv}{per-lesson results} distinguish the selection in the original file, the running kernel before execution and after saving, and the selection in the saved copy. All four checks returned {\ttfamily posim} for each lesson. The 20 code cells produced 122 matching outputs. All 59 numerical comparisons with the Rust models passed. Each server and kernel shut down cleanly. Each saved copy reproduced its answers in a new kernel.\par
+
+\subsection*{\sffamily\color{sea}How the kernels were checked}
+
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 1.}\enspace On the Windows 11 development computer, I validated each notebook's file structure and checked the kernel name {\ttfamily posim}, display name \textbf{posim (physical\_object)}, language {\ttfamily posim}, extension {\ttfamily .\allowbreak{}posim} and companion file {\ttfamily lesson.\allowbreak{}p\allowbreak{}osim}. I built each project with Cargo and ran its {\ttfamily check} command.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 2.}\enspace I used temporary copies with all calculated outputs removed and execution numbers cleared. A Windows adaptation of the \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/browser/lessons.cjs}{browser test} started each compiled lesson with {\ttfamily lab} and opened it in JupyterLab through Chrome in the background. Each lesson had a separate local server. I checked the kernel name in the server's active session for {\ttfamily lesson.\allowbreak{}i\allowbreak{}pynb} before \textbf{Run \(\to\) Run All Cells} and after \textbf{File \(\to\) Save Notebook}. The browser also had to show \textbf{posim (physical\_object) | Idle} before and after execution.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 3.}\enspace I compared every cell's identifier, type and source, the execution order and all saved results with the original. After \textbf{File \(\to\) Shut Down}, I checked the server exit, shutdown messages and removal of connection files. The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/src/notebook.rs}{Rust checker} checked each browser save. I then ran {\ttfamily cargo ru\allowbreak{}n -\allowbreak{}-\allowbreak{}rele\allowbreak{}ase -\allowbreak{}-\allowbreak{}lo\allowbreak{}cked -\allowbreak{}-\allowbreak{} execute} against each saved copy to repeat the calculations in a fresh kernel.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 4.}\enspace A \textbf{SHA-256 fingerprint} is a value calculated from the bytes of a file. JupyterLab can change how it stores lines of text. The original and saved columns therefore describe different files. Each Windows save matched the corresponding saved fingerprint in all three \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/hosted-50492130588.csv}{earlier hosted tests}.\par
+The test used Rust and Cargo 1.100.1 for {\ttfamily x86\_\allowbreak{}64-\allowbreak{}p\allowbreak{}c-\allowbreak{}window\allowbreak{}s-\allowbreak{}msvc}, the \href{https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0/tree/266393f94aeae2f2bdc30c1062e0d3b69052a5ae}{Windows calculator and Jupyter interface}, Python 3.12.13, JupyterLab 4.7.0, Chrome 159.0.8154.108 and Playwright 1.56.1. This run checked the kernel, calculations, saving and shutdown. The \href{https://github.com/once-ere/kelvin-wave/blob/main/PROVENANCE.md\#separate-jupyterlab-test-on-computers-supplied-by-github}{separate media verification} covers the pictures and videos.\par
+
+\section*{\sffamily\color{ink}Testing a first macOS installation on an M5 development Mac}
+
+The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/m5-mac/README.md}{UTM setup guide} starts with an empty virtual disk and an Apple restore image. The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/m5-mac/TEST.md}{lesson procedure} puts the downloads, builds, JupyterLab and browser inside that new copy of macOS. The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/m5-mac/RECORD.md}{blank worksheet} records the starting history separately from the results. The suggested memory and storage allowances are planning estimates. No installation on the owner's M5 has been observed.\par
+
+On 19 December 2026, I checked the instructions against \href{https://github.com/utmapp/UTM/tree/v5.0.9-2/Platform}{UTM 5.0.9} and the six notebooks at \href{https://github.com/once-ere/kelvin-wave/tree/5d334a2a03d3a98f52660d415a82741ef5283e12}{{\ttfamily 5d334a2}}. On Windows I checked the syntax of the 26 command blocks with Bash, confirmed that the identity check rejected this computer, and tested the output-clearing command with nbconvert 7.18.0 on disposable copies. It removed the execution numbers and results while preserving every cell's source. I checked the lesson names, counts, rounded answers and all 42 media file fingerprints against the published files. FFprobe counted 96 frames at 12 frames per second in each video. These checks do not exercise the Apple installer or prove the starting state of a particular guest.\par
+
+I also tested the guest identity check with six simulated inputs in Bash. It accepted the expected Apple virtual machine with the designated guest account and rejected a physical Mac model, a missing model, an Intel processor type, a different user and a different home folder in separate trials.\par
+
+\subsection*{\sffamily\color{sea}Separate JupyterLab test on computers supplied by GitHub}
+
+On 19 December 2026, \href{https://github.com/once-ere/kelvin-wave/actions/runs/50492130588}{run 50492130588} used the same lesson revision, {\ttfamily 5d334a2}, on \href{https://github.com/once-ere/kelvin-wave/actions/runs/50492130588/job/155796845613}{Apple silicon}, \href{https://github.com/once-ere/kelvin-wave/actions/runs/50492130588/job/155796845460}{Ubuntu 24.04} and \href{https://github.com/once-ere/kelvin-wave/actions/runs/50492130588/job/155796845654}{Ubuntu 26.04}. These machines had developer tools available at startup. The \href{https://github.com/once-ere/kelvin-wave/blob/main/.github/workflows/native-browser.yml}{workflow} compiled the platform-specific calculator and six projects and ran the file checks, including fresh calculation and video decoding. The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/browser/lessons.cjs}{browser test} cleared the code outputs in temporary copies, started the compiled programs directly and operated graphical JupyterLab through Chromium. It selected \textbf{Run All Cells}, used the save shortcut, checked each displayed picture, played both videos in each notebook, shut down the server and checked the saved file. The manual guide uses Chrome, starts each program through Cargo and also asks for a fresh execution after shutdown.\par
+
+The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/hosted-50492130588.csv}{measurements by computer and lesson} give observed counts, playback times, frames dropped by the browser and a SHA-256 fingerprint computed from every byte of each saved notebook. On each machine all six lessons started with zero saved outputs, ran 20 code cells, returned 122 matching results and passed 59 numerical comparisons. All six servers shut down cleanly. I compared the screenshots against all 30 original still images on each machine. The saved file fingerprints agreed across all three machines for every lesson. All 12 videos on each system reached eight seconds. On the Mac, Chromium reported two dropped frames in the shallow-water map movie and zero in the other eleven videos. The independent decoder read all 96 frames of that file. Both Ubuntu players reported zero drops across all lessons.\par
+
+\section*{\sffamily\color{ink}Installations from a system without developer tools}
+
+The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/clean-install-2026-12-19/README.md}{new installation record} distinguishes a \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/clean-install/README.md\#what-unprovisioned-means-for-this-test}{first installation} from a reinstallation. On 19 December 2026 Ubuntu Minimal 24.04 and 26.04 each started from a new disk, passed the initial inspection and built all seven Rust programs. Each completed all six notebooks in graphical JupyterLab, matched 122 results and 59 numerical comparisons, displayed all 30 still images and played all 12 videos. The separate Apple silicon test began on an image that originally included developer tools. After a fresh download of Apple's Command Line Tools, the Mac also completed all six lessons and matched every result and still image. All 12 videos reached the end. The Mac browser dropped two frames in the first map video. The independent decoder found all 96 frames in the file. A first installation on an untouched Mac remains unverified.\par
+
+\section*{\sffamily\color{ink}Rewritten notebooks on Apple silicon and Ubuntu}
+
+On 19 December 2026 in Coordinated Universal Time, all six rewritten notebooks passed on macOS 15.8.3 on Apple silicon and on Ubuntu 24.04.5 and 26.04.1 on x86-64. Each test started on a fresh GitHub machine with developer tools already available. Each machine built the matching rustSolveIt calculator and six Rust programs. An independent run also rebuilt the published calculations, graphs, figures and movies in temporary copies.\par
+
+On each system the automated browser test opened JupyterLab in Chromium, ran all 20 code cells from cleared outputs, saved the notebooks and verified 122 results and 59 numerical comparisons. All 12 diagrams, 12 graphs and six maps matched the published images. All 12 videos played to the end. The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/native-2026-12-19/README.md}{test record} includes the exact revisions, correction to the browser test, individual playback measurements, checks of all encoded frames and reproduction instructions.\par
+
+\section*{\sffamily\color{ink}Clean Windows 11 Sandbox test of the rewritten notebooks}
+
+On 18 December 2026 the \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-148eab7/README.md}{repeat test of main at {\ttfamily 148eab7}} passed. In a new Windows 11 guest the Visual Studio Build Tools installer completed the Microsoft C++ x64/x86 component. Microsoft's two NuGet packages supplied the Windows development kit headers and libraries. Rust compiled the calculator and six lesson programs in the guest. The installed Microsoft linker produced all seven executables.\par
+
+In Edge, all six JupyterLab notebooks ran from cleared outputs. All 122 results matched, as did 59 numerical comparisons. All 12 diagrams, 12 graphs and six maps displayed, and all 12 videos played. The server shutdown checks and fresh executions passed. The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-148eab7/README.md\#repeat-the-test}{build instructions and evidence} distinguish this installation from the host package and earlier Sandbox runs.\par
+
+The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/two-treatments.md}{verification record for the two treatments} covers the six rewritten notebooks, their mathematical sources, the twelve explanatory diagrams and both videos in each lesson. The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/two-treatments.csv}{test table} contains the results by lesson. The dated installation and browser records below describe the editions tested on those dates.\par
+
+\section*{\sffamily\color{ink}What was used}
+
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace The base of this repository was {\ttfamily 3ae33dc9\allowbreak{}62201eb5\allowbreak{}4ab355d2\allowbreak{}578eef46\allowbreak{}6a132905\allowbreak{}}. Its \href{https://github.com/once-ere/kelvin-wave/blob/main/LICENSE}{license} is retained.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace The notebook engine and interface are \href{https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0/tree/266393f94aeae2f2bdc30c1062e0d3b69052a5ae}{once-ere, rustSolveIt for Windows 11, SUNDIALS 7.8.0}. Commit {\ttfamily 266393f9\allowbreak{}4aeae2f2\allowbreak{}bdc30c10\allowbreak{}62e0d3b6\allowbreak{}9052a5ae\allowbreak{}} was downloaded as a partial clone and built locally. Its \href{https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0/blob/266393f94aeae2f2bdc30c1062e0d3b69052a5ae/jupyter/README.md}{notebook protocol} supplies the posim kernel. Its \href{https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0/blob/266393f94aeae2f2bdc30c1062e0d3b69052a5ae/grammar.md}{grammar} defines expressions, variables and functions. The studies use that calculator directly. They do not call the engine's rigid-body or SUNDIALS time integrators.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace The numerical inputs are declared teaching examples. No measurement files, copied plots or downloaded footage enter the calculations. Each {\ttfamily chapter.\allowbreak{}md} gives the theory, assumptions, predictions and links for its scientific claims. Each {\ttfamily src/\allowbreak{}lib.\allowbreak{}rs} implements the model independently of the notebook expressions.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace The authored computation, tests, plotting, AV1 video compression and WebM packaging are Rust. The upstream Jupyter interface and the notebook execution program use Python. The terminal script and {\ttfamily check} need only the Rust executables. No Python science code is required.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace Tested on Windows x86-64 with Rust and Cargo 1.100.1, Python 3.14.5, JupyterLab 4.4.10, ipykernel 7.1.0, nbconvert 7.16.6 and nbformat 5.10.4. Each project's Cargo.lock fixes its Rust dependencies. Build the upstream binary from \textbf{inside} its root to apply its floating-point settings. The vendored spec\_math crate issued two deprecation warnings.\par
+\section*{\sffamily\color{ink}First build and execution on Windows}
+
+This notebook is a document you can run one block at a time. Each block is called a \textbf{cell}. The printed answers and images are already saved. \textbf{Already in JupyterLab?} Start at \textbf{Run the lesson} below. If the file list crowds the page, click the folder at the top left to hide it.\par
+
+\subsection*{\sffamily\color{sea}First setup}
+
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 1.}\enspace Use Windows 11 on a 64-bit Intel or AMD processor with fused multiply-add, an instruction that multiplies and adds in one operation. Install \href{https://git-scm.com/download/win}{Git for Windows} with the default choices to download the projects.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 2.}\enspace Install \href{https://visualstudio.microsoft.com/visual-cpp-build-tools/}{Microsoft C++ Build Tools}. Select \textbf{Desktop development with C++} and keep the recommended components. These include the linker, which joins compiled code into a program. Then install \href{https://rustup.rs/}{Rust} with the default choices. Rust includes \textbf{Cargo}, the program that builds and tests the code. If Build Tools takes too long in Windows Sandbox, see the optional route below.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 3.}\enspace \href{https://www.python.org/downloads/windows/}{Download the Python install manager for Windows}. Open the downloaded {\ttfamily .\allowbreak{}msix} package and select \textbf{Install}. If Windows has no app to open it, open \textbf{Downloads} in File Explorer, right-click empty space and choose \textbf{Open in Terminal} or open PowerShell there. Run {\ttfamily Add-\allowbreak{}Appx\allowbreak{}Package -\allowbreak{}Path .\allowbreak{}\textbackslash{}\allowbreak{}python-\allowbreak{}m\allowbreak{}anager-\allowbreak{}2\allowbreak{}6.\allowbreak{}5.\allowbreak{}msix\allowbreak{}} with the actual downloaded file name. Open a new PowerShell window from Start. Run {\ttfamily py insta\allowbreak{}ll 3.\allowbreak{}14} to install Python, which runs JupyterLab. If you already installed Python 3.14 using the standalone installer with \textbf{Add python.exe to PATH}, skip the manager and the {\ttfamily py insta\allowbreak{}ll} command.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 4.}\enspace In a new PowerShell window, run {\ttfamily git -\allowbreak{}-\allowbreak{}ve\allowbreak{}rsion}, {\ttfamily cargo -\allowbreak{}-\allowbreak{}version} and {\ttfamily python -\allowbreak{}-\allowbreak{}version\allowbreak{}} one at a time. Each should print a version number. If Windows cannot find one, check its installation and reopen PowerShell before continuing.\par
+\textbf{Optional route for Windows Sandbox.} The Microsoft installer can spend several minutes on each component. To work while it finishes, install Rust first. If asked about missing C++ tools, choose to continue without installing them again. The following two lines install and select Rust's GNU tools, which supply their own linker. Run them before building anything. The second line applies only to this PowerShell window. Repeat it in each new window you use for this route.\par
+
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,xleftmargin=5pt,frame=leftline,rulecolor=\color{sea}]
+rustup toolchain install stable-x86_64-pc-windows-gnu --profile minimal --no-self-update
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-gnu'
+\end{Verbatim}
+
+\textbf{Download and build once.} Start in a folder you can write to. Copy the following lines in order, waiting for each to finish. If you already have this repository, start in its top folder and skip the first two lines. The folder {\ttfamily .\allowbreak{}upstrea\allowbreak{}m} holds rustSolveIt. Stop if a command reports an error.\par
+
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,xleftmargin=5pt,frame=leftline,rulecolor=\color{sea}]
+git clone https://github.com/once-ere/kelvin-wave.git
+Set-Location kelvin-wave
+git clone --filter=blob:none --no-checkout https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git .upstream
+git -C .upstream sparse-checkout set .cargo posim quantum physical_object special_functions sundials_rs vendor jupyter
+git -C .upstream checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+Push-Location .upstream
+cargo build --release -p posim --locked
+Pop-Location
+python -m pip install jupyterlab ipykernel nbconvert
+python -m pip check
+\end{Verbatim}
+
+A warning that Python scripts are outside {\ttfamily PATH}, the list of places Windows searches for programs, is harmless here. These commands start Python directly. The last line should report \textbf{No broken requirements found}.\par
+
+\subsection*{\sffamily\color{sea}Open this lesson}
+
+Start in the {\ttfamily kelvin-\allowbreak{}w\allowbreak{}ave} folder. Repeat this block for each fresh session. Leave PowerShell open while JupyterLab runs. Wait for \textbf{PASS} from the check and then for the browser tab to appear.\par
+
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,xleftmargin=5pt,frame=leftline,rulecolor=\color{sea}]
+Set-Location 01-shallow-water/rust
+cargo build --release --locked
+cargo test --release --locked
+cargo run --release --locked -- check
+cargo run --release --locked -- lab
+\end{Verbatim}
+
+\subsection*{\sffamily\color{sea}Run the lesson}
+
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 1.}\enspace Open {\ttfamily lesson.\allowbreak{}i\allowbreak{}pynb} from the file list if needed. \textbf{posim} is rustSolveIt's calculation engine. Its \textbf{kernel} connects code cells to that engine. \textbf{Check the kernel before running or saving.} Previously saved results can remain visible even when the wrong kernel is selected. If you see \textbf{Python 3 (ipykernel)}, click the kernel name and choose \textbf{posim (physical\_object)}. If the choice is missing, shut down the server and restart with the project's {\ttfamily lab} command from the rust subfolder. A missing executable usually means the build in {\ttfamily .\allowbreak{}upstrea\allowbreak{}m} failed. Wait for \textbf{Idle} at the bottom. Click inside the notebook and choose \textbf{Run \(\to\) Run All Cells}, or select the first cell and press \textbf{Shift+Enter} repeatedly. Wait for numbers to appear beside the code.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 2.}\enspace A line beginning with {\ttfamily let} stores a value. A line beginning with {\ttfamily def} defines a function. An expression on its own prints its value. ``set'' and ``defined'' confirm setup. In code, {\ttfamily *} means multiply, {\ttfamily /\allowbreak{}} means divide, {\ttfamily sqrt} takes the nonnegative square root and {\ttfamily 1e-\allowbreak{}4} means 0.0001. Read the expected results above each calculation. Scroll up to the expert derivation and its two diagrams, then read the independent high-school treatment. A graph and a colour map precede the first video. The second graph and video compare two solutions. Press the triangle in each player. Both clocks run for eight seconds. The label inside each picture measures time in the model. If a player is blank, drag {\ttfamily videos/\allowbreak{}w\allowbreak{}ave.\allowbreak{}webm\allowbreak{}} or {\ttfamily videos/\allowbreak{}p\allowbreak{}rofiles.\allowbreak{}webm} from Windows File Explorer onto a new Chrome or Firefox tab. Opening a movie from JupyterLab's file list can give a text encoding error.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 3.}\enspace To experiment, use \textbf{File \(\to\) Save Notebook As} and choose a new name. Change one input and run all cells in order. The images, tables and videos show the published inputs. Cell edits affect printed results only. Use \textbf{Kernel \(\to\) Restart Kernel and Run All Cells} on the original to start over. When finished, save any work you want to keep with \textbf{Ctrl+S}. In JupyterLab choose \textbf{File \(\to\) Shut Down} and confirm \textbf{Shut Down}. The tab may close automatically. If it stays open and shows \textbf{Server stopped}, close it. Check the PowerShell window that started this lesson. Wait until you can type a command again. If you closed the tab yourself without using \textbf{Shut Down} and the server is still running, press \textbf{Ctrl+C} in that window and confirm if prompted.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 4.}\enspace After stopping the server, {\ttfamily cargo ru\allowbreak{}n -\allowbreak{}-\allowbreak{}rele\allowbreak{}ase -\allowbreak{}-\allowbreak{}lo\allowbreak{}cked -\allowbreak{}-\allowbreak{} execute} runs the published cell sources through Jupyter and compares them with the saved lesson. {\ttfamily cargo ru\allowbreak{}n -\allowbreak{}-\allowbreak{}rele\allowbreak{}ase -\allowbreak{}-\allowbreak{}lo\allowbreak{}cked -\allowbreak{}-\allowbreak{} build} regenerates the published files from {\ttfamily chapter.\allowbreak{}md} and {\ttfamily src/\allowbreak{}lib.\allowbreak{}rs}, replacing the notebook and media. Use a spare copy for that command. For a terminal-only run use {\ttfamily .\allowbreak{}.\allowbreak{}\textbackslash{}\allowbreak{}.\allowbreak{}.\allowbreak{}\textbackslash{}\allowbreak{}.\allowbreak{}u\allowbreak{}pstream\textbackslash{}\allowbreak{}target\textbackslash{}\allowbreak{}r\allowbreak{}elease\textbackslash{}\allowbreak{}p\allowbreak{}osim.\allowbreak{}exe\allowbreak{} -\allowbreak{}-\allowbreak{}scrip\allowbreak{}t lesson\allowbreak{}.\allowbreak{}posim}. A successful Cargo check ends with \textbf{PASS}. To start another lesson in the same PowerShell window, use {\ttfamily Set-\allowbreak{}Loca\allowbreak{}tion .\allowbreak{}.\allowbreak{}/\allowbreak{}.\allowbreak{}.\allowbreak{}} to return to {\ttfamily kelvin-\allowbreak{}w\allowbreak{}ave}.\par
+\section*{\sffamily\color{ink}Reproduce another project}
+
+From the repository root, enter the desired Rust directory instead of {\ttfamily 01-\allowbreak{}shall\allowbreak{}ow-\allowbreak{}water\allowbreak{}/\allowbreak{}rust}. The upstream clone can be reused. Only the first Cargo build needs network access once dependencies are cached. The shared Rust library in {\ttfamily support} is a relative path dependency. Keep the repository layout intact. Each numbered project has its own source, tests, manifest, dependency lock and local build directory. There is no top-level Cargo workspace.\par
+
+Within that project run the following PowerShell commands. A successful test run reports passed tests with zero failures. The final command opens the interactive browser interface and waits until you stop it.\par
+
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,xleftmargin=5pt,frame=leftline,rulecolor=\color{sea}]
+cargo build --release --locked
+cargo test --release --locked
+cargo clippy --release --locked --all-targets -- -D warnings
+cargo run --release --locked -- check
+cargo run --release --locked -- execute
+cargo run --release --locked -- lab
+\end{Verbatim}
+
+To recreate all outputs \textbf{in the current project}, run {\ttfamily cargo ru\allowbreak{}n -\allowbreak{}-\allowbreak{}rele\allowbreak{}ase -\allowbreak{}-\allowbreak{}lo\allowbreak{}cked -\allowbreak{}-\allowbreak{} build} followed by {\ttfamily cargo ru\allowbreak{}n -\allowbreak{}-\allowbreak{}rele\allowbreak{}ase -\allowbreak{}-\allowbreak{}lo\allowbreak{}cked -\allowbreak{}-\allowbreak{} check}. This rewrites the published artifacts. Use the included lockfile and Windows Arial Regular. If the font is elsewhere, set {\ttfamily \$env:KEL\allowbreak{}VIN\_\allowbreak{}FONT\allowbreak{}} to the full path of that font. Font versions, processor math and encoders can affect regenerated bytes. Review {\ttfamily git diff\allowbreak{}} before accepting changes. For an independent video check install FFmpeg and run\par
+
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,xleftmargin=5pt,frame=leftline,rulecolor=\color{sea}]
+foreach ($movie in 'videos/wave.webm', 'videos/profiles.webm') {
+    ffprobe -v error -count_frames -show_entries stream=codec_name,width,height,nb_read_frames:format=duration $movie
+    if ($LASTEXITCODE) { throw "Could not inspect $movie" }
+    ffmpeg -v error -xerror -i $movie -f null -
+    if ($LASTEXITCODE) { throw "Could not decode $movie" }
+}
+cargo run --release --locked -- media
+\end{Verbatim}
+
+Expect AV1, 1000 by 560 pixels, 96 decoded frames and eight seconds, with no decoder errors. FFmpeg is used only for inspection.\par
+
+\section*{\sffamily\color{ink}Audit trail}
+
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 1.}\enspace \href{https://github.com/once-ere/kelvin-wave/blob/main/support/src/notebook.rs}{Notebook assembly} combines \href{https://github.com/once-ere/kelvin-wave/blob/main/support/start.md}{common first-cell instructions} with each chapter. Each fenced posim block becomes one code cell. Their concatenation forms {\ttfamily lesson.\allowbreak{}p\allowbreak{}osim}. The batch engine writes {\ttfamily verifica\allowbreak{}tion/\allowbreak{}tra\allowbreak{}nscript.\allowbreak{}txt}. Build runs the generated notebook in a fresh upstream kernel via nbconvert. Only the temporary project directory under {\ttfamily target} receives the local kernel specification.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 2.}\enspace Every displayed reply must match the script. Every numerical result must match the separate Rust calculation within \(10^{-15}+10^{-10}|r|\) where \(r\) is the Rust result. The first term handles rounding near zero. The second permits small floating-point differences at larger scales. See {\ttfamily verifica\allowbreak{}tion/\allowbreak{}com\allowbreak{}parisons\allowbreak{}.\allowbreak{}csv} and {\ttfamily calculat\allowbreak{}ions/\allowbreak{}sca\allowbreak{}lars.\allowbreak{}csv\allowbreak{}}. A shared algebra error can survive agreement, so {\ttfamily tests/\allowbreak{}ph\allowbreak{}ysics.\allowbreak{}rs\allowbreak{}} also checks physical identities or convergence. The study-specific experiment is in {\ttfamily calculat\allowbreak{}ions/\allowbreak{}exp\allowbreak{}eriment.\allowbreak{}csv}.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 3.}\enspace \href{https://github.com/once-ere/kelvin-wave/blob/main/support/src/draw.rs}{Rendering} draws two curves at 481 points and evaluates the field at each of 832 by 328 positions per frame. {\ttfamily calculat\allowbreak{}ions/\allowbreak{}gra\allowbreak{}ph.\allowbreak{}csv} stores the plotted values in the units on the axes. {\ttfamily calculat\allowbreak{}ions/\allowbreak{}fie\allowbreak{}ld.\allowbreak{}csv} samples every eighth pixel and both far edges at initial time. {\ttfamily figures/\allowbreak{}field.\allowbreak{}pn\allowbreak{}g} and {\ttfamily graphs/\allowbreak{}c\allowbreak{}ompariso\allowbreak{}n.\allowbreak{}png} use those same functions. \href{https://github.com/once-ere/kelvin-wave/blob/main/support/src/video.rs}{Video encoding} uses 12 frames per second. Frame index \(j\) from 0 through 95 represents \(j/95\) of the stated model interval. The colour range stays fixed. The neutral colour means zero.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 4.}\enspace {\ttfamily claims/\allowbreak{}R\allowbreak{}EADME.\allowbreak{}md\allowbreak{}} and {\ttfamily hypothes\allowbreak{}es/\allowbreak{}READM\allowbreak{}E.\allowbreak{}md} extract the chapter's statements for review. {\ttfamily verifica\allowbreak{}tion/\allowbreak{}SHA\allowbreak{}256SUMS} records SHA-256, a file fingerprint, for project source, tests, inputs and published results. {\ttfamily check} reruns the script, reconstructs the notebook using saved displays and checks the files. {\ttfamily execute} repeats the calculation in a fresh Jupyter kernel too. Both stop on discrepancies. Git records shared source and documentation separately.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 5.}\enspace The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/src/draw/profiles.rs}{comparison renderer} converts the two original vector drawings in each lesson's {\ttfamily src} folder to {\ttfamily figures/\allowbreak{}geometry\allowbreak{}.\allowbreak{}png} and {\ttfamily figures/\allowbreak{}balance.\allowbreak{}png}. Each lesson supplies its own two functions of position and time through {\ttfamily src/\allowbreak{}prof\allowbreak{}iles.\allowbreak{}rs}. They drive {\ttfamily graphs/\allowbreak{}p\allowbreak{}rofiles.\allowbreak{}png}, {\ttfamily videos/\allowbreak{}p\allowbreak{}rofiles.\allowbreak{}webm} and {\ttfamily calculat\allowbreak{}ions/\allowbreak{}pro\allowbreak{}files.\allowbreak{}cs\allowbreak{}v}. The still shows frame 38, counting from zero. The test checks both curves against their equations throughout the movie. Details and physical units are in the \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/two-treatments.md}{new verification record}.\par
+\section*{\sffamily\color{ink}Theory and test index}
+
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace \textbf{\href{https://github.com/once-ere/kelvin-wave/blob/main/01-shallow-water/rust/chapter.md}{01 \(\cdot\) Shallow water}}. Linearizing mass and momentum conservation around a resting layer gives a travelling wave with exponential offshore decay. The numerical check substitutes centered differences into all three equations. The energy test checks flux and the translation test checks direction. \href{https://github.com/once-ere/kelvin-wave/blob/main/01-shallow-water/rust/verification/comparisons.csv}{Results}.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace \textbf{\href{https://github.com/once-ere/kelvin-wave/blob/main/02-baroclinic-ocean/rust/chapter.md}{02 \(\cdot\) Baroclinic ocean waves}}. Eliminating the common lid pressure gives a two-layer long-wave speed. A depth sweep, independent pressure and transport checks and transverse force balances test the solution. The cited Pacific observations are a comparison only. \href{https://github.com/once-ere/kelvin-wave/blob/main/02-baroclinic-ocean/rust/verification/comparisons.csv}{Results}.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace \textbf{\href{https://github.com/once-ere/kelvin-wave/blob/main/03-rotating-channel/rust/chapter.md}{03 \(\cdot\) Rotating channels}}. Project the quadratic terms onto the linear transverse shape. Compare the first crossing with an inversion of the characteristic paths and test the solitary pulse by a three-point second derivative. This is a reduced channel calculation. \href{https://github.com/once-ere/kelvin-wave/blob/main/03-rotating-channel/rust/verification/comparisons.csv}{Results}.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace \textbf{\href{https://github.com/once-ere/kelvin-wave/blob/main/04-equatorial-topology/rust/chapter.md}{04 \(\cdot\) Equatorial topology}}. The positive-frequency polarization gives curvature on a sphere enclosing the three-band meeting point. Summing overlap phases on two families of grids checks the integer independently. The cited correspondence connects the sphere to the Kelvin and Yanai branches. \href{https://github.com/once-ere/kelvin-wave/blob/main/04-equatorial-topology/rust/verification/comparisons.csv}{Results}.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace \textbf{\href{https://github.com/once-ere/kelvin-wave/blob/main/05-warming-climate/rust/chapter.md}{05 \(\cdot\) Warming and tropical rain}}. Integrate the saturation relation, assume rapid conversion of converging moisture into rainfall and eliminate the pressure variable. Test the speed threshold and cycle variance. The 153 combinations are sensitivity cases. The climate studies cited in the lesson supply separate physical context. \href{https://github.com/once-ere/kelvin-wave/blob/main/05-warming-climate/rust/verification/comparisons.csv}{Results}.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace \textbf{\href{https://github.com/once-ere/kelvin-wave/blob/main/06-fjords-lakes/rust/chapter.md}{06 \(\cdot\) Fjords and lakes}}. A prescribed decay gives a flux divergence. A specified fraction of the lost wave pseudomomentum drives a local current. Subtract its work before partitioning turbulent energy into heat and mixing. Tests close the budget and integrate loss along each shore. \href{https://github.com/once-ere/kelvin-wave/blob/main/06-fjords-lakes/rust/verification/comparisons.csv}{Results}.\par
+\section*{\sffamily\color{ink}Fresh-download verification}
+
+On 17 December 2026, Pacific time, the published studies at \href{https://github.com/once-ere/kelvin-wave/commit/40a1989adeffff6b3e9779165deda6e6439cdb06}{40a1989} were cloned from GitHub into a separate directory. The specified sparse checkout of rustSolveIt was downloaded again. The release build of posim and all six independent projects succeeded with the locked versions and locally cached Cargo dependencies. Each project passed its physics tests, the saved-output check and the fresh Jupyter execution. Each numbered project also passed Clippy with warnings treated as errors in the authoring checkout.\par
+
+
+{\small\begin{longtable}{>{\raggedright\arraybackslash}p{0.1918\linewidth}>{\raggedright\arraybackslash}p{0.1235\linewidth}>{\raggedright\arraybackslash}p{0.1318\linewidth}>{\raggedright\arraybackslash}p{0.1779\linewidth}>{\raggedright\arraybackslash}p{0.142\linewidth}>{\raggedright\arraybackslash}p{0.1549\linewidth}}
+\toprule
+Study & Rust physics tests & Executed code cells & Matching script and kernel displays & Numerical comparisons & Decoded frames\\
+\midrule\endhead
+Shallow water & 3 & 3 & 14 & 6 & 96\\
+Baroclinic ocean & 3 & 3 & 19 & 9 & 96\\
+Rotating channel & 4 & 3 & 21 & 9 & 96\\
+Equatorial topology & 3 & 4 & 14 & 9 & 96\\
+Warming climate & 3 & 3 & 21 & 10 & 96\\
+Fjords and lakes & 3 & 4 & 33 & 16 & 96\\
+\textbf{Total} & \textbf{19} & \textbf{20} & \textbf{122} & \textbf{59} & \textbf{576}\\
+\bottomrule\end{longtable}}
+The display count includes confirmations for variables and functions. All 114 published file fingerprints matched on the fresh download. All local notebook links resolved. FFmpeg decoded the 12 PNG images and all six WebM recordings without errors. This initial test exercised the upstream kernel through nbconvert. The \href{https://github.com/once-ere/kelvin-wave/blob/main/PROVENANCE.md\#jupyterlab-browser-verification}{subsequent browser tests} exposed problems in the interactive workflow and checked the corrections.\par
+
+\subsection*{\sffamily\color{sea}Check the collection}
+
+After installing the prerequisites and FFmpeg, start in the repository root. These commands verify all six saved notebooks, repeat every calculation and check both movies per project. The shared package runs five unit tests and three \href{https://github.com/once-ere/kelvin-wave/blob/main/support/tests/publication.rs}{publication tests} independently of the upstream engine and Python.\par
+
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,xleftmargin=5pt,frame=leftline,rulecolor=\color{sea}]
+$projects = Get-ChildItem -Directory | Where-Object { $_.Name -match '^0[1-6]-' }
+foreach ($project in $projects) {
+    Push-Location (Join-Path $project.FullName 'rust')
+    try {
+        cargo test --release --locked
+        if ($LASTEXITCODE -ne 0) { throw "Physics tests failed in $project" }
+        foreach ($action in 'check', 'execute', 'media') {
+            cargo run --release --locked -- $action
+            if ($LASTEXITCODE -ne 0) { throw "$action failed in $project" }
+        }
+    } finally {
+        Pop-Location
+    }
+}
+cargo test --release --locked --manifest-path support/Cargo.toml
+\end{Verbatim}
+
+The checks verify computation, packaging and reproducibility for the published inputs. Applying the models to an actual shore, basin or future climate requires observational constraints and an assessment of the neglected processes.\par
+
+\section*{\sffamily\color{ink}JupyterLab browser verification}
+
+The interactive tests on 17 December 2026 used Windows, Chrome, JupyterLab 4.4.10 and the pinned posim engine. The first test used the separate download described above. The installed Python packages already met the requirements. Launch from the numbered project with {\ttfamily cargo ru\allowbreak{}n -\allowbreak{}-\allowbreak{}rele\allowbreak{}ase -\allowbreak{}-\allowbreak{}lo\allowbreak{}cked -\allowbreak{}-\allowbreak{} lab}.\par
+
+\subsection*{\sffamily\color{sea}Opening, running and saving}
+
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace An unrelated saved JupyterLab layout initially left only a sliver of notebook beside the file browser. The launcher now isolates workspaces under each project's {\ttfamily target/\allowbreak{}j\allowbreak{}upyter/\allowbreak{}w\allowbreak{}orkspace\allowbreak{}s}. The retest opened the introduction and the correct kernel without restoring unrelated tabs. Click the folder icon at the upper left to hide or show the file pane.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace One ocean tab showed a notebook but the \textbf{Run} commands were grey and the bottom bar lacked the kernel status. Refreshing the unedited tab with \textbf{Ctrl+R} restored \textbf{posim (physical\_object) | Idle} and enabled \textbf{Run All Cells}. Allow the page to finish loading and select the notebook first. Save any edits before refreshing.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace \textbf{Run \(\to\) Run All Cells} in the shallow-water notebook returned 0.8646647167633873 in the third cell. Saving that run changed notebook strings to arrays of lines. The old {\ttfamily check} command then crashed. The corrected command passed on the actual saved file, matching all 14 displays and six numerical results.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace The Rust checks accept Jupyter's choice of line representation, indentation, execution timestamps, execution counters and the additional language MIME field. They compare the complete lesson text, cell structure and displayed results in the publication format. A changed answer or source remains a failure. The notebook hash in these checks uses that normalized representation. To check the exact published bytes, run {\ttfamily Get-\allowbreak{}File\allowbreak{}Hash les\allowbreak{}son.\allowbreak{}ipyn\allowbreak{}b -\allowbreak{}Algor\allowbreak{}ithm SHA\allowbreak{}256} before using Save and compare with {\ttfamily verifica\allowbreak{}tion/\allowbreak{}SHA\allowbreak{}256SUMS}. Other files always use the raw bytes.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace On Windows, stop the server before recompiling the running project. A running executable can prevent Cargo from replacing it.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace After \textbf{Ctrl+C}, Cargo may print {\ttfamily STATUS\_\allowbreak{}C\allowbreak{}ONTROL\_\allowbreak{}C\allowbreak{}\_\allowbreak{}EXIT}. This is the Windows interruption status seen when stopping the launcher. Check that PowerShell has returned to its prompt before the next command.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace In the fjord notebook, \textbf{Compare 492 combinations} opened the table in JupyterLab. It also created a recovery copy in {\ttfamily calculat\allowbreak{}ions/\allowbreak{}.\allowbreak{}ip\allowbreak{}ynb\_\allowbreak{}chec\allowbreak{}kpoints}. The file checker tried to read the directory as a file and Windows reported ``Access is denied.'' The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/src/lib.rs}{corrected checker} leaves this backup in place and skips only directories with this exact name when scanning for published files. The actual table remains covered by its fingerprint. A regression test distinguishes the directory from files and other folders. The saved fjord notebook passed all 33 display checks and 16 numerical comparisons with the backup present.\par
+\subsection*{\sffamily\color{sea}Video playback}
+
+The first live test exposed a failure that decoding the files alone missed. Clicking a Markdown link to {\ttfamily wave.\allowbreak{}web\allowbreak{}m} opened JupyterLab's text editor. It reported ``File Load Error'' because the binary file was not UTF-8 text. The six chapters now use an HTML video element with browser controls and the same relative file path. Each includes a still image for readers whose viewer does not support video. The first working player showed the wave progressing from 0 to 5.609 model hours and stopped at 0:08.\par
+
+The updated publication test requires one inline player and rejects a standalone Markdown link to the video in each notebook. The first cell explains how to distinguish the still figure from the movie and how to open the file outside JupyterLab if necessary. The sources were regenerated through the live kernel using the Rust {\ttfamily build} command. The plotted data, graphics and video files did not require a numerical or encoding change.\par
+
+\subsection*{\sffamily\color{sea}Results in Chrome}
+
+On 17 December 2026 the separate test download was updated with the lesson files from \href{https://github.com/once-ere/kelvin-wave/commit/cf54ed3}{cf54ed3}. The published copies remained untouched during interactive use. All six launches used the individual Cargo projects, with one Chrome tab per project. The browser run used the installed toolchain and Jupyter packages. It did not test installation on an empty Windows machine.\par
+
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 1.}\enspace For each project, follow \textbf{Open this lesson} above. Wait for the kernel to become idle. Select \textbf{Run \(\to\) Run All Cells}, wait for the numbered answers and the idle indicator to return, then press \textbf{Ctrl+S}. Check for \textbf{Saving completed}. The numbers in the second column below count the replies in each successive code cell, including setup messages.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 2.}\enspace Scroll back to the comparison graph if the page jumps to the last answer. Inspect the axes, units and both lines. Compare the still picture with the initial frame, then press Play. Check for motion in the indicated direction, the time inside the picture and the return of the Play button at 0:08. Each of the six players reached the end in Chrome. The controls may cover the lower axis while the pointer is over the player.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 3.}\enspace Close the test tab and stop the server. In that project, run {\ttfamily cargo ru\allowbreak{}n -\allowbreak{}-\allowbreak{}rele\allowbreak{}ase -\allowbreak{}-\allowbreak{}lo\allowbreak{}cked -\allowbreak{}-\allowbreak{} check} on the saved file. Use {\ttfamily cargo ru\allowbreak{}n -\allowbreak{}-\allowbreak{}rele\allowbreak{}ase -\allowbreak{}-\allowbreak{}lo\allowbreak{}cked -\allowbreak{}-\allowbreak{} execute} to compare it with a fresh execution through the Jupyter kernel. Both commands preserve the saved notebook. Retain any JupyterLab recovery directories to exercise the fix in \href{https://github.com/once-ere/kelvin-wave/commit/6b86b80}{6b86b80}.\par
+
+{\small\begin{longtable}{>{\raggedright\arraybackslash}p{0.1225\linewidth}>{\raggedright\arraybackslash}p{0.1057\linewidth}>{\raggedright\arraybackslash}p{0.2151\linewidth}>{\raggedright\arraybackslash}p{0.2328\linewidth}>{\raggedright\arraybackslash}p{0.259\linewidth}}
+\toprule
+Study & Replies by cell & Comparison graph & Initial colour figure & Motion and final model time\\
+\midrule\endhead
+1 \(\cdot\) Shallow water & 9, 4, 1 & Energy density decreases faster offshore than height. & The largest surface changes are at the coast along the bottom. & The crest moves along the coast to the right. The clock reaches 5.609 hours.\\
+2 \(\cdot\) Baroclinic ocean & 7, 6, 6 & At the equator the upper current is about +9.34 cm/s and the lower current \(-\)0.49 cm/s. & A blue centre lies between red edges. & The centre turns red near half a period and returns to blue at 49.554 days.\\
+3 \(\cdot\) Rotating channel & 9, 5, 7 & The dashed curve descends more steeply near 2 m. & The solitary crest starts at 2 m and weakens across the channel. & Its centre reaches 10 m at 7.947 seconds.\\
+4 \(\cdot\) Equatorial topology & 2, 3, 5, 4 & The straight Kelvin line and curved Yanai line both rise through the selected frequency. & Red crests and blue troughs are centred on the equator. & The pattern moves east by four scaled distance units in four scaled time units.\\
+5 \(\cdot\) Warming climate & 5, 9, 7 & Both curves start at 15 m/s. The solid line falls and the dashed line rises. & The first positive rainfall anomaly is near 1,500 km. & Wet and dry regions move east and repeat at 4.309 days.\\
+6 \(\cdot\) Fjords and lakes & 7, 9, 8, 9 & Both currents decrease alongshore. The fjord curve stays above the lake curve. & The strongest depression is near the mouth at the shore. & The disturbance travels into the fjord and weakens with distance. The cycle ends at 12 hours.\\
+\bottomrule\end{longtable}}
+The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/jupyterlab-2026-12-17.csv}{browser save record} gives the local file modification time with its time zone, code cell and reply counts, the last displayed value and two SHA-256 fingerprints for each study. The first fingerprint covers the actual bytes saved by JupyterLab and can vary across runs. The second covers the published notebook. All cell sources and all 122 displayed replies from the 20 executed cells matched after joining Jupyter's lists of lines. The standalone posim scripts reproduced these replies. The numerical comparisons cover 59 numbers. The other 63 replies confirm variable assignments or function definitions.\par
+
+\subsection*{\sffamily\color{sea}Checking the plotted values in the published media}
+
+Run {\ttfamily cargo ru\allowbreak{}n -\allowbreak{}-\allowbreak{}rele\allowbreak{}ase -\allowbreak{}-\allowbreak{}lo\allowbreak{}cked -\allowbreak{}-\allowbreak{} media} inside each numbered directory with the FFmpeg executable on PATH. The test used FFmpeg 8.1.1. This optional check uses \href{https://github.com/once-ere/kelvin-wave/blob/main/support/src/draw/audit.rs}{Rust} to read the two PNG files, call FFmpeg to decode the WebM video into red, green and blue intensities, and compare the delivered pixels with the functions in each project's {\ttfamily src/\allowbreak{}lib.\allowbreak{}rs}. FFmpeg is unnecessary for generating the media or viewing them in Chrome.\par
+
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace For each of the two curves the check looks for the corresponding line colour within five pixels in each direction at 481 evenly spaced horizontal coordinates. At least 475 must match. Small gaps are expected where lines cross or a dashed line turns steeply.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace At every fourth interior pixel along each axis the initial figure must match the model colour exactly. That gives 16,767 positions per image. For each successive video frame the program samples the same positions at the time assigned to that frame, including both endpoints. It rejects missing or extra frames and identical consecutive sampled fields.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace Compression changes colours slightly. The check averages the absolute differences across positions and three colour channels for each frame. Every frame must stay below five levels on a scale of 0 to 255. The last column reports the largest of these 96 averages. This is a test of rendering and compression. The physics tests and numerical comparisons separately check the models.\par
+
+{\small\begin{longtable}{>{\raggedright\arraybackslash}p{0.1752\linewidth}>{\raggedright\arraybackslash}p{0.1429\linewidth}>{\raggedright\arraybackslash}p{0.1429\linewidth}>{\raggedright\arraybackslash}p{0.1503\linewidth}>{\raggedright\arraybackslash}p{0.1438\linewidth}>{\raggedright\arraybackslash}p{0.1669\linewidth}}
+\toprule
+Study & Solid line hits & Dashed line hits & Exact initial positions & Frames checked & Largest mean error\\
+\midrule\endhead
+Shallow water & 481 & 481 & 16,767 & 96 & 1.3143\\
+Baroclinic ocean & 481 & 480 & 16,767 & 96 & 1.3610\\
+Rotating channel & 481 & 481 & 16,767 & 96 & 1.3011\\
+Equatorial topology & 481 & 481 & 16,767 & 96 & 1.3787\\
+Warming climate & 479 & 480 & 16,767 & 96 & 1.4411\\
+Fjords and lakes & 481 & 480 & 16,767 & 96 & 1.2981\\
+\bottomrule\end{longtable}}
+The final rerun used \href{https://github.com/once-ere/kelvin-wave/commit/6b86b80}{6b86b80} for the checker and the same six browser saves. All six builds, 19 physics tests, six {\ttfamily check} runs and six fresh {\ttfamily execute} runs passed. The two support unit tests and three publication tests passed. Formatting and Clippy checks passed for each project and the support library. The six published videos each decoded as 1000 by 560 pixel AV1 with 96 frames in 8.000 seconds. The original Chrome test tabs were closed and the six test servers stopped after the saves.\par
+
+\section*{\sffamily\color{ink}Isolated dependency and build test on 17 December 2026}
+
+The test started from \href{https://github.com/once-ere/kelvin-wave/commit/125f50692e2288ab47da625edb27ea19903ecd61}{125f506} in a newly created directory containing a space on an existing Windows 11 x64 installation. The host supplied Git 2.51.2, the Microsoft linker, rustup and Python 3.14.5. This test covers fresh project downloads and dependencies. It does not establish whether installation of those four prerequisites succeeds on a blank Windows system.\par
+
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace The test used empty Cargo and rustup home directories, disabled the user's global Git configuration and cloned both repositories using the commands under \textbf{First setup}. The upstream checkout resolved to {\ttfamily 266393f9\allowbreak{}4aeae2f2\allowbreak{}bdc30c10\allowbreak{}62e0d3b6\allowbreak{}9052a5ae\allowbreak{}}.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace Rust and Cargo 1.100.1 were freshly installed into the test directory. A new Python virtual environment initially contained only pip 26.1.1. With the pip cache disabled, the published installation command resolved JupyterLab 4.7.0, ipykernel 7.4.0, nbconvert 7.18.0 and nbformat 5.11.1. {\ttfamily python -\allowbreak{}m pip ch\allowbreak{}eck} reported no broken requirements.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace The pinned upstream release built with the two previously noted warnings. Every project built with its own lockfile and build directory. All 19 physics tests, 122 comparisons of script replies against the saved notebooks and 59 numeric comparisons passed. This step did not launch JupyterLab. The earlier browser results above apply to JupyterLab 4.4.10.\par
+\section*{\sffamily\color{ink}Clean Windows 11 installation}
+
+\subsection*{\sffamily\color{sea}Starting an empty Windows Sandbox}
+
+For a disposable test on a machine with \href{https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-install/}{Windows Sandbox installed}, save \href{https://github.com/once-ere/kelvin-wave/blob/main/support/windows/Kelvin.wsb}{Kelvin.wsb} and open it on the host. This optional file requests 16 GiB of memory. Use it on a computer with enough spare memory. It starts no scripts, shares no folders and leaves networking available for the public downloads. In the guest, follow \href{https://github.com/once-ere/kelvin-wave/blob/main/PROVENANCE.md\#first-setup}{First setup} from the beginning. Keep the window open until you have saved any evidence you need. Closing the sandbox discards its contents.\par
+
+On 17 December 2026 the first test guest disconnected before sign-in. Its Application log showed repeated crashes of Desktop Window Manager ({\ttfamily dwm.\allowbreak{}exe}). A second guest started successfully after switching off virtual graphics in the sandbox configuration. \href{https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-configure-using-wsb-file}{Microsoft's configuration reference} describes how this selects software rendering. The host graphics settings remained unchanged.\par
+
+The host ran Windows 11 build 26300 and Windows Sandbox client 0.8.114.0. The new guest reported Windows 11 Enterprise x64 build 26100 on an Intel Core Ultra 9 275HX. Before downloading anything, the test checked for Git, Rust, Cargo, Python, Jupyter, the Microsoft compiler and linker, the Visual Studio installer and existing Rust caches. All were absent. The guest had Microsoft Edge. The \href{https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-cli}{Sandbox command line} ran PowerShell under the signed-in guest account. A separate empty directory received logs. The guest downloaded both repositories from GitHub. It used no host source checkout, build outputs, tools or dependency caches.\par
+
+\subsection*{\sffamily\color{sea}Windows toolchain comparison}
+
+The Microsoft C++ installer took about two minutes per Windows Installer package in the guest. During the installation a separate PowerShell session tested the Rust GNU toolchain for 64-bit Windows. All six rustSolveIt scripts produced exactly the same replies with both toolchains. The independent Rust calculation originally used system mathematics functions. \href{https://doc.rust-lang.org/std/primitive.f64.html\#method.exp}{Rust's documentation} explains that the precision of these functions can vary by platform.\par
+
+In study 1, two of the six rows of {\ttfamily calculat\allowbreak{}ions/\allowbreak{}exp\allowbreak{}eriment.\allowbreak{}csv} differed. For example, at 512 samples per wavelength the first residual printed as 1.000226564 \(\times\) 10\textsuperscript{-}\textsuperscript{5} in the guest and 1.000226563 \(\times\) 10\textsuperscript{-}\textsuperscript{5} in the published table. Subtraction of close values in a derivative magnifies small rounding differences. The correction uses \href{https://docs.rs/libm/0.2.16/libm/}{libm 0.2.16}, a Rust implementation of the functions, for the exponential and cosine. The host rebuild reproduced the original numerical files, images and video byte for byte. The verification still checks the exact printed digits and file fingerprints.\par
+
+Study 4 had one differing entry on the grid with 24 polar and 48 azimuthal intervals. With the changed phase and nonuniform spacing, the sum divided by 2\(\pi\) gave 2.00000000000001 on the original host and 2.00000000000002 on the guest. The implementation now uses the same Rust library for sine, cosine and the angle of each complex product. The rebuilt table prints 2.00000000000002 for that entry. This change of 10\textsuperscript{-}\textsuperscript{1}\textsuperscript{4} in the displayed value is well below the stated 10\textsuperscript{-}\textsuperscript{1}\textsuperscript{1} bound. The integer is still two. All three topology tests passed without changing any tolerances. No other numerical file or illustration changed.\par
+
+\subsection*{\sffamily\color{sea}Installation of prerequisites in the guest}
+
+The test used the signed Git for Windows installer (2.56.1.windows.2, default options), the \href{https://learn.microsoft.com/en-us/visualstudio/install/use-command-line-parameters-to-install-visual-studio}{Microsoft Build Tools command line} with {\ttfamily -\allowbreak{}-\allowbreak{}quiet -\allowbreak{}-\allowbreak{}wait -\allowbreak{}-\allowbreak{}noresta\allowbreak{}rt -\allowbreak{}-\allowbreak{}add\allowbreak{} Microso\allowbreak{}ft.\allowbreak{}Visua\allowbreak{}lStudio.\allowbreak{}Workload\allowbreak{}.\allowbreak{}VCTools\allowbreak{} -\allowbreak{}-\allowbreak{}inclu\allowbreak{}deRecomm\allowbreak{}ended}, and the Windows x64 rustup installer with {\ttfamily -\allowbreak{}y} to accept defaults. These unattended installer choices correspond to the selections above. Rust and Cargo reported 1.100.1. Microsoft tools remained the default. A process-specific setting selected GNU while the Microsoft installer was running.\par
+
+The \href{https://docs.python.org/3/using/windows.html}{Python install manager} and the standalone installer have different setup steps. The instructions now cover the manager. The guest installed the Python Software Foundation's signed {\ttfamily python-\allowbreak{}m\allowbreak{}anager-\allowbreak{}2\allowbreak{}6.\allowbreak{}5.\allowbreak{}msix\allowbreak{}} with {\ttfamily Add-\allowbreak{}Appx\allowbreak{}Package}, then used {\ttfamily py insta\allowbreak{}ll 3.\allowbreak{}14}. Python 3.14.11 initially had only pip 26.3. The first setup commands installed JupyterLab 4.7.0, ipykernel 7.4.0, nbconvert 7.18.0 and nbformat 5.11.1. The package check reported no broken requirements. The warning about script locations did not prevent the Rust launcher from invoking Python modules.\par
+
+After \href{https://github.com/once-ere/kelvin-wave/commit/7fd79f1}{the shallow-water fix} and \href{https://github.com/once-ere/kelvin-wave/commit/51afb76}{the topology fix}, both projects passed the release build, physics tests, saved-file checks and fresh kernel execution with the GNU tools in the guest. All 28 displayed results in these two notebooks matched the scripts.\par
+
+\subsection*{\sffamily\color{sea}JupyterLab in the clean Windows 11 guest}
+
+On 17 December 2026, Pacific time, the guest updated its GitHub clone to \href{https://github.com/once-ere/kelvin-wave/commit/1d8fb877e1408d113c6727a8549840d0116dc818}{1d8fb87} and used the optional GNU tools above for posim and the six separate projects. In each numbered folder the release build, tests and {\ttfamily check} passed before {\ttfamily lab} opened a local JupyterLab 4.7.0 tab in the guest's Microsoft Edge 159.0.4402.55. All six tabs used \textbf{posim (physical\_object)}. The test used \textbf{Run \(\to\) Run All Cells}, waited for the numbered answers and \textbf{Idle}, then saved with \textbf{Ctrl+S}. The browser zoom was reduced to fit the diagrams on the small guest screen.\par
+
+The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/windows-sandbox-edge-2026-12-17.csv}{Edge save record} gives each guest file's modification time, counts, final answer and raw SHA-256 fingerprints in the same order as the \href{https://github.com/once-ere/kelvin-wave/blob/main/PROVENANCE.md\#results-in-chrome}{earlier Chrome test}. The test preserved the six actual saves before further checks. JupyterLab changed the file formatting. After joining lists of lines, every cell source and all 122 replies in 20 code cells agreed with the published copies. Execution counts started at one in each notebook and increased by one per code cell. Each guest project passed {\ttfamily check} again on its browser save and {\ttfamily execute} with a fresh kernel. All 19 physics tests, 59 numerical comparisons and five support tests passed.\par
+
+Each row below records observations in the guest. The middle and last columns of times are read from the model clock inside the picture. The separate playback control reached \textbf{0:08} in all six tabs.\par
+
+
+{\small\begin{longtable}{>{\raggedright\arraybackslash}p{0.1469\linewidth}>{\raggedright\arraybackslash}p{0.3034\linewidth}>{\raggedright\arraybackslash}p{0.2607\linewidth}>{\raggedright\arraybackslash}p{0.237\linewidth}}
+\toprule
+Study & Graph and still image & During playback & Last frame\\
+\midrule\endhead
+Shallow water & Energy fell faster than height. The strongest colours were at the coast. & At 2.126 hours the crest starting at 400 km was near 550 km. & 5.609 hours\\
+Ocean & The two layers flowed in opposite directions. The equatorial centre was blue. & At 18.257 days the red maximum had moved east from the left boundary. & 49.554 days\\
+Channel & The later front was steeper near 2 m. The solitary crest began at 2 m. & At 3.012 seconds the crest was near 5 m. & 7.947 seconds, near 10 m\\
+Topology & Both branches had positive slopes. The colour bands were centred on the equator. & At 1.474 time units the crest that started at 4 was near 5.5. & 4 time units\\
+Warming & The two speed curves separated from 15 m/s. The first wet maximum was at 1,500 km. & At 1.587 days it was near 3,700 km. & 4.309 days\\
+Fjord and lake & Both currents decreased alongshore. The initial field was strongest at the fjord mouth. & At 4.421 hours the first red maximum was near 9 km. & 12 hours\\
+\bottomrule\end{longtable}}
+The guest's file checks covered the exact graph, figure and video bytes. The independent frame-by-frame decoding and pixel checks described above ran on the host on these same files. Playback in the guest required no separately installed video player.\par
+
+\subsection*{\sffamily\color{sea}Closing JupyterLab on Windows}
+
+Save first with \textbf{Ctrl+S}. Choose \textbf{File \(\to\) Shut Down} at the bottom of JupyterLab's File menu, then confirm \textbf{Shut Down}. The tab may close automatically, as it did in the \href{https://github.com/once-ere/kelvin-wave/blob/main/PROVENANCE.md\#interactive-microsoft-build-in-edge-on-18-december-2026}{Microsoft build test}. If the tab stays open and shows \textbf{Server stopped}, close it. Wait for the PowerShell prompt to return. The earlier test showed the dialog and independently confirmed that the port was closed, the server's runtime record was gone and no Cargo or posim process remained.\par
+
+For the first six browser runs the test used a separate maintenance command, {\ttfamily python -\allowbreak{}m jupyte\allowbreak{}r\_\allowbreak{}server\allowbreak{} stop}, specifying each project's runtime directory and port. Jupyter Server 2.21.2 returned status 1 after its five-second process check on Windows. Each log recorded the shutdown request, all six ports closed, all six server records disappeared and the project processes exited. No forced termination was necessary. The menu above gives a visible confirmation.\par
+
+The upstream kernel specification requests a message to interrupt a running cell. Jupyter also requests an interrupt during shutdown. The guest's ipykernel 7.4.0 reported that interrupt messages are unsupported on Windows. The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/src/notebook.rs}{Rust launcher} now selects \href{https://jupyter-client.readthedocs.io/en/stable/kernels.html\#kernel-specs}{Jupyter's standard operating-system signal} in the project-local Windows copy of the specification. The upstream checkout stays intact. A new unit test checks that this is the only field changed. In six pairs of guest executions, the warning appeared in all six message runs and none of the six signal runs. Both settings produced the expected reply counts. The updated launcher also passed all 19 physics tests, six support tests and six fresh host executions with matching replies.\par
+
+A separate intermittent diagnostic from the ZeroMQ messaging library, Windows socket error 10038, occurred during kernel teardown after the results had been returned. In the paired test this happened once with messages and twice with signals. The test repeated all six notebooks twice for each of three isolated package substitutions. It recurred with ipykernel 7.1.0 (1 of 12 runs), ipykernel 6.31.0 (1 of 12) and pyzmq 27.1.0 (4 of 12). All 36 commands returned success with the expected reply counts. These trials used temporary directories and left the installed packages unchanged.\par
+
+\subsection*{\sffamily\color{sea}Retest after the Windows launcher and first-cell updates}
+
+A new guest download of \href{https://github.com/once-ere/kelvin-wave/commit/60497aaea4848e99744edaece2a31f76312a15ff}{60497aa} included the \href{https://github.com/once-ere/kelvin-wave/commit/7988bb6}{interrupt correction} and the File menu instructions in every first cell. On 17 December the guest downloaded the pinned upstream source again and compiled it and all six projects into empty build directories using the GNU tools. This repeat reused the installed packages and the guest's Cargo download cache. The result was 19 passing physics tests, six passing support tests including the new interrupt test, 122 matching replies from fresh kernels and 59 passing numerical comparisons. Regeneration on the host changed only the introductory cell and its notebook fingerprint in each project. The six media checks revalidated every still and all 576 decoded frames.\par
+
+The intermittent socket diagnostic also occurred in four of twelve separate executions under Python 3.13.17 in a temporary environment. The twelve commands still exited successfully with the expected reply counts. The published instructions retain Python 3.14. The tests continued with the original 3.14.11 environment. No diagnostic was used as a substitute for checking saved answers against freshly executed results.\par
+
+\subsection*{\sffamily\color{sea}Default Microsoft build in the same guest}
+
+The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/windows-sandbox-builds-2026-12-17.csv}{two Windows build records} cover \href{https://github.com/once-ere/kelvin-wave/commit/60497aaea4848e99744edaece2a31f76312a15ff}{60497aa}. The {\ttfamily msvc} rows use Rust's default Microsoft Visual C++ tools and the {\ttfamily gnu} rows use the optional tools. The last column identifies the published script tested. An exit code of zero means that the command reported success. The physics test counts exclude the six shared support tests, which passed separately with each build.\par
+
+The Microsoft run used its own clone and empty build folders, a separate checkout of the pinned upstream source, Rust 1.100.1 for {\ttfamily x86\_\allowbreak{}64-\allowbreak{}p\allowbreak{}c-\allowbreak{}window\allowbreak{}s-\allowbreak{}msvc}, Microsoft linker 14.52.37032.0 and the Windows software development kit 10.0.26100.0. It shared the guest's Git, Python 3.14.11, Jupyter packages and Cargo package cache with the GNU run. No GNU build products were copied. The installer was still adding optional components during these checks.\par
+
+An early build attempt at 20:14 Pacific time failed with linker error LNK1181 for {\ttfamily dbghelp.\allowbreak{}lib}. The Microsoft installer had already installed some libraries by then. \textbf{Wait for the full Desktop development with C++ installation to finish} before building. The desktop library arrived by 20:39 and the engine linked. The waiting PowerShell process did not report the exit status, so a fresh shell repeated the build. Between 20:46 and 20:48 the engine build, all six project builds, tests, saved-file checks, fresh notebook executions and support tests returned zero. Each fresh execution matched the script. All six {\ttfamily lab} commands started JupyterLab and their server logs each recorded a kernel connection.\par
+
+Windows recorded two Python application errors during the Microsoft fresh executions, at 20:47:19 and 20:47:38. The same periods included the end of the third and fourth notebook runs. These are process errors even though the commands returned success and the displayed answers matched. The event records alone do not identify their cause. The separate browser run with the GNU tools and the individual interactive playback observations are documented above.\par
+
+\subsection*{\sffamily\color{sea}Completed installation and final repeat}
+
+Visual Studio Build Tools 2026 version 18.13.12514.329 finished with exit code 0 at 21:01:26 Pacific time on 17 December 2026. The guest started the installer at 18:19:11. Microsoft's {\ttfamily vswhere} utility reported that the C++ workload was installed, the installation was complete and no reboot was required. The elapsed time of 2 hours 42 minutes applies to this sandbox. The PowerShell process that had been waiting for the earlier engine build eventually returned zero. Its subsequent checks passed after installation too.\par
+
+The final clone used \href{https://github.com/once-ere/kelvin-wave/commit/a7b959d661cf432e7e3db7b9e258b0464af64589}{a7b959d} with the same lesson files and launcher as 60497aa. The test downloaded the pinned upstream revision and compiled with the default Microsoft tools in new folders. It repeated the commands directly in PowerShell. All six projects passed the build, physics tests, saved checks and fresh executions. The shared support tests also passed. The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/windows-sandbox-msvc-2026-12-17.txt}{selected final log} records the repeat after a guest restart. It includes both revision identifiers, the test counts and the Windows application error observed during that repeat.\par
+
+The Sandbox viewer stopped updating during the long installation. Reconnecting and restarting the guest's desktop window manager did not restore its picture. After saving the test evidence and stopping the servers, the test restarted only the disposable guest. \href{https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/}{Windows Sandbox preserves data across in-guest restarts}. The tools and files were still present. All six JupyterLab servers launched again and connected to their kernels. The viewer remained black. The Microsoft runs therefore establish successful builds, fresh Jupyter executions and JupyterLab connections. The six interactive \textbf{Run All Cells} operations, manual saves and visual playback checks were performed earlier in this same guest with the GNU build. The later automatic saves are excluded from the interactive results.\par
+
+All six final servers received shutdown requests. The independent port and process check found zero remaining listeners on their ports, zero project server records and no Cargo or posim processes. In the last command-line repeat, Windows logged a Python application error at 21:10:47 during study 6. All 33 replies and 16 numerical checks for that study still matched. The intermittent process failure remains unresolved. A passing numerical check does not establish a clean process exit for every child kernel.\par
+
+\subsection*{\sffamily\color{sea}Windows kernel shutdown repair, 18 December 2026}
+
+This retest supersedes the unresolved shutdown result above. A kernel is the process that connects the browser to the Rust engine. It uses ZeroMQ, a message library, to exchange requests and replies over communication endpoints called sockets. The Windows failure occurred when the session was closing. The program running the notebook could exit successfully even when its child process crashed.\par
+
+The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/src/notebook.rs}{launcher} still runs the pinned upstream {\ttfamily posim\_\allowbreak{}ke\allowbreak{}rnel} module. On Windows the Rust code supplies a short Python startup command to Jupyter. \href{https://docs.python.org/3.14/library/runpy.html\#runpy.run_module}{Python's module runner} runs the original entry point. When its event loop returns normally, the command \href{https://docs.python.org/3.14/library/atexit.html\#atexit.unregister}{unregisters} the kernel application's exit callback and invokes that same \href{https://github.com/ipython/ipykernel/blob/main/ipykernel/kernelapp.py}{close method} immediately. This lets the kernel stop its worker threads and close its sockets while Python is still running. Startup errors leave the original callback registered. The command takes no code from the notebook. The calculations, plots, video generation and checks remain Rust. There is no change to the upstream files or installed packages.\par
+
+This is a repair to the order of shutdown. The tests do not identify which individual socket failed. The launcher retains signal interrupts and now rejects captured native assertions and Python fatal errors during {\ttfamily execute}, even with a zero exit status from the parent. This check is a second line of defence. It cannot detect a child failure that emits no diagnostic.\par
+
+The fresh Windows 11 guest used Python 3.14.11, JupyterLab 4.7.0, ipykernel 7.4.0, jupyter\_client 8.10.0, nbconvert 7.18.0 and pyzmq 27.3.0. The initial attempt to run copied programs without the Visual C++ runtime failed at startup and is excluded. The following measurements use the working runtime.\par
+
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace With the original launcher settings from \href{https://github.com/once-ere/kelvin-wave/commit/b24edb4}{b24edb4}, three rounds of all six notebooks returned the expected output counts and zero parent status. Four of the 18 runs reported the native socket assertion, once each in studies 1 and 4 and twice in study 6.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace A separate diagnostic used Jupyter's kernel manager to start a fresh process, wait for readiness, execute {\ttfamily sqrt(4)}, stop the client channels, request shutdown and read the process exit status. With the original command, 6 of 24 exited with zero, 15 with one and 3 with Windows status {\ttfamily 0x400000\allowbreak{}15}. Only the last three are counted as native crashes. With the revised command all 60 exited with zero. No retries were discarded.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace On the host all 19 physics tests, the five shared unit tests and the three publication tests passed. Each project also passed formatting, Clippy with warnings denied, {\ttfamily check}, {\ttfamily execute} and {\ttfamily media}. The host used Rust 1.100.1 for {\ttfamily x86\_\allowbreak{}64-\allowbreak{}p\allowbreak{}c-\allowbreak{}window\allowbreak{}s-\allowbreak{}msvc}, Python 3.14.5 and ipykernel 7.1.0.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/windows-shutdown-2026-12-18.csv}{per-project results} record six more rounds of the full notebooks in the guest, using the rebuilt programs. All 36 executions passed. Each round matched all 122 replies and all 59 numerical comparisons. No Windows Application event 1000, 1001 or 1002 for Python, posim or the desktop window manager appeared from 04:22:29 through 04:24:29 Pacific time. No Python or posim process was left. The error-byte column measures the Rust program's standard error stream. The launcher checks the separate output of nbconvert internally.\par
+To repeat the full stress test, build as above, then run the following in the repository root. In Windows Event Viewer open \textbf{Windows Logs \(\to\) Application} and check the same time interval for errors from {\ttfamily python.\allowbreak{}e\allowbreak{}xe}. A finite run cannot exclude every timing-dependent failure.\par
+
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,xleftmargin=5pt,frame=leftline,rulecolor=\color{sea}]
+Get-Date
+foreach ($round in 1..6) {
+    foreach ($study in Get-ChildItem -Directory -Filter '0*') {
+        Push-Location (Join-Path $study.FullName 'rust')
+        try {
+            cargo run --release --locked -- execute
+            if ($LASTEXITCODE -ne 0) { throw "Failed in $study on round $round" }
+        } finally { Pop-Location }
+    }
+}
+Get-Date
+\end{Verbatim}
+
+\section*{\sffamily\color{ink}Short Windows Sandbox session with the Microsoft build}
+
+Use this route to run all six notebooks in a new Windows 11 desktop without waiting there for the C++ installer. The \textbf{host} is the physical computer. The \textbf{guest} is its disposable Windows Sandbox desktop. The \textbf{Microsoft build} here means Rust compiled for {\ttfamily x86\_\allowbreak{}64-\allowbreak{}p\allowbreak{}c-\allowbreak{}window\allowbreak{}s-\allowbreak{}msvc} with Microsoft's Visual C++ tools. The C runtime supplies standard routines the compiled programs use. The default build expects a runtime file on the computer. The optional \href{https://github.com/once-ere/kelvin-wave/blob/main/support/windows/src/main.rs}{packaging program} links that runtime into each executable. Both builds use the same Rust sources and pinned engine.\par
+
+\subsection*{\sffamily\color{sea}Prepare on the host}
+
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 1.}\enspace Use a Windows 11 Intel or AMD computer with \href{https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-install/}{Windows Sandbox installed}, fused multiply-add and 16 GiB of spare memory. Follow \href{https://github.com/once-ere/kelvin-wave/blob/main/PROVENANCE.md\#first-setup}{First setup} on the host through the Git downloads and checkout of rustSolveIt. Stop just before {\ttfamily Push-\allowbreak{}Loc\allowbreak{}ation .\allowbreak{}u\allowbreak{}pstream}. Use the default Microsoft tools. Python is needed only inside the guest for this route. Use a fresh clone if you have edited tracked files. Keep your original work.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 2.}\enspace In PowerShell at the top of {\ttfamily kelvin-\allowbreak{}w\allowbreak{}ave}, run these commands. The helper is a separate Cargo project with its own source, lockfile, tests and build folder. It builds the six projects and the engine in their own directories, packages committed lessons with the required kernel files, and runs each copied executable's {\ttfamily check}.\par
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,xleftmargin=5pt,frame=leftline,rulecolor=\color{sea}]
+cargo test --manifest-path support/windows/Cargo.toml --release --locked
+cargo run --manifest-path support/windows/Cargo.toml --release --locked
+\end{Verbatim}
+
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 3.}\enspace Wait for six \textbf{PASS} lines and \textbf{Open} followed by a path ending in {\ttfamily Lessons.\allowbreak{}wsb}. Paste that path into File Explorer's address bar and press Enter. Use one viewer window. The configuration uses \href{https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-configure-using-wsb-file}{Microsoft's software renderer} by disabling the virtual graphics processor. It maps only the generated input directory, read-only, to {\ttfamily C:\textbackslash{}\allowbreak{}Input\allowbreak{}}. It runs no logon command. Keep that folder in place.\par
+\subsection*{\sffamily\color{sea}Run in the guest}
+
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 1.}\enspace Wait for the guest taskbar. Check that Start opens and closes. For a stale picture, bring the viewer to the foreground and press Escape. If the desktop stays black, preserve anything needed from the guest before discarding it. Reopen the same generated file in a fresh session. The host build remains available. Closing Windows Sandbox discards unsaved guest work and files saved only inside it.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 2.}\enspace In the guest install Python using step 3 of \href{https://github.com/once-ere/kelvin-wave/blob/main/PROVENANCE.md\#first-setup}{First setup}. Open a new PowerShell window \textbf{inside the guest} and run the following. The read-only package needs a writable copy so that Jupyter can save changes.\par
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,xleftmargin=5pt,frame=leftline,rulecolor=\color{sea}]
+python -m pip install jupyterlab ipykernel nbconvert
+python -m pip check
+Set-Location $env:USERPROFILE
+Copy-Item -Recurse C:\Input\kelvin-wave .
+Set-Location kelvin-wave\01-shallow-water/rust
+.\target\release\shallow-water.exe check
+.\target\release\shallow-water.exe lab
+\end{Verbatim}
+
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 3.}\enspace Expect \textbf{No broken requirements found}, \textbf{PASS}, and a browser tab with the notebook. Start at \textbf{Run the lesson} in the first cell. Use \textbf{Run \(\to\) Run All Cells}, inspect the two still images and play the video through 0:08. Save with \textbf{Ctrl+S}, choose \textbf{File \(\to\) Shut Down}, confirm and wait for the PowerShell prompt to return. The tab may close automatically. If it shows \textbf{Server stopped}, close it. From the same folder use {\ttfamily .\allowbreak{}\textbackslash{}\allowbreak{}target\allowbreak{}\textbackslash{}\allowbreak{}release\allowbreak{}\textbackslash{}\allowbreak{}shallow\allowbreak{}-\allowbreak{}water.\allowbreak{}e\allowbreak{}xe execu\allowbreak{}te} to compare a fresh execution. Use the full host checkout for development or rebuilding.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 4.}\enspace For each next lesson run {\ttfamily Set-\allowbreak{}Loca\allowbreak{}tion .\allowbreak{}.\allowbreak{}/\allowbreak{}.\allowbreak{}.\allowbreak{}} then enter its folder with {\ttfamily Set-\allowbreak{}Loca\allowbreak{}tion}. Replace the program name in the three commands above with the corresponding name below.\par
+
+{\small\begin{longtable}{>{\raggedright\arraybackslash}p{0.375\linewidth}>{\raggedright\arraybackslash}p{0.599\linewidth}}
+\toprule
+Guest folder & Executable in {\ttfamily target\textbackslash{}\allowbreak{}r\allowbreak{}elease}\\
+\midrule\endhead
+{\ttfamily 01-\allowbreak{}shall\allowbreak{}ow-\allowbreak{}water\allowbreak{}/\allowbreak{}rust} & {\ttfamily shallow-\allowbreak{}water.\allowbreak{}ex\allowbreak{}e}\\
+{\ttfamily 02-\allowbreak{}baroc\allowbreak{}linic-\allowbreak{}oc\allowbreak{}ean/\allowbreak{}rust\allowbreak{}} & {\ttfamily baroclin\allowbreak{}ic-\allowbreak{}ocean\allowbreak{}.\allowbreak{}exe}\\
+{\ttfamily 03-\allowbreak{}rotat\allowbreak{}ing-\allowbreak{}chan\allowbreak{}nel/\allowbreak{}rust\allowbreak{}} & {\ttfamily rotating\allowbreak{}-\allowbreak{}channel\allowbreak{}.\allowbreak{}exe}\\
+{\ttfamily 04-\allowbreak{}equat\allowbreak{}orial-\allowbreak{}to\allowbreak{}pology/\allowbreak{}r\allowbreak{}ust} & {\ttfamily equatori\allowbreak{}al-\allowbreak{}topol\allowbreak{}ogy.\allowbreak{}exe}\\
+{\ttfamily 05-\allowbreak{}warmi\allowbreak{}ng-\allowbreak{}clima\allowbreak{}te/\allowbreak{}rust} & {\ttfamily warming-\allowbreak{}climate.\allowbreak{}exe}\\
+{\ttfamily 06-\allowbreak{}fjord\allowbreak{}s-\allowbreak{}lakes/\allowbreak{}rust} & {\ttfamily fjords-\allowbreak{}l\allowbreak{}akes.\allowbreak{}exe\allowbreak{}}\\
+\bottomrule\end{longtable}}
+\subsection*{\sffamily\color{sea}Display test on 18 December 2026}
+
+The earlier viewer froze during an installation that took 2 hours and 42 minutes. The package moves compilation outside that session and makes the guest replaceable. This is a workaround for the viewer failure. Its precise Windows cause is unknown. The test changed no host display, power or security settings.\par
+
+The first diagnostic guest needed a \href{https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist}{Microsoft Visual C++ Redistributable} for the ordinary build. The installer had a valid Microsoft Corporation signature and reported version 14.44.35211.0. In a second fresh guest running Windows build 26100, the packaged Microsoft programs passed all six checks before installing Python, Rust, Build Tools or the redistributable. The system copy of {\ttfamily vcruntim\allowbreak{}e140.\allowbreak{}dll\allowbreak{}} was absent. All seven executable hashes matched the host. The packaging tests passed and Clippy reported no warnings in the helper.\par
+
+The test used the generated configuration through the \href{https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-cli}{Windows Sandbox command line}, with one additional empty writable folder for test records. The published configuration omits that extra folder. The controller used the same guest commands with hidden PowerShell windows and separate working directories for the six programs. This test covers software display and execution of host-built programs. The previous day's tests cover compiler installation and compilation inside the guest.\par
+
+\subsection*{\sffamily\color{sea}Interactive Microsoft build in Edge on 18 December 2026}
+
+All six lessons ran in Microsoft Edge inside the second Windows 11 Sandbox described above. The installed Edge executable reported version 159.0.4402.55. This measures the file on disk. The first browser session was already running when the version was recorded. This completes the interactive test that the black viewer prevented on 17 December. The \href{https://github.com/once-ere/kelvin-wave/blob/main/PROVENANCE.md\#prepare-on-the-host}{packaging instructions} reproduce the build. The host used Rust 1.100.1, Cargo's locked release build and the Microsoft target {\ttfamily x86\_\allowbreak{}64-\allowbreak{}p\allowbreak{}c-\allowbreak{}window\allowbreak{}s-\allowbreak{}msvc}. The compiler option {\ttfamily +crt-\allowbreak{}sta\allowbreak{}tic} includes the C runtime in each program. The engine also used {\ttfamily +fma} for fused multiply-add. The packaged lessons and launcher came from \href{https://github.com/once-ere/kelvin-wave/commit/219a8f1}{219a8f1} and were identical in \href{https://github.com/once-ere/kelvin-wave/commit/27e22d4}{27e22d4}. The engine revision was \href{https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0/commit/266393f94aeae2f2bdc30c1062e0d3b69052a5ae}{266393f}.\par
+
+The guest passed its initial six checks without the Visual C++ Redistributable. A separate exercise installed Microsoft's signed redistributable 14.52.37025.0 in this guest before the interactive test resumed. The seven program fingerprints still matched the host before and after playback. The guest used Python 3.14.11, JupyterLab 4.7.0, ipykernel 7.4.0, jupyter\_client 8.10.0, nbconvert 7.18.0 and pyzmq 27.3.0. The package dependency check passed.\par
+
+\subsection*{\sffamily\color{sea}What appeared on screen}
+
+At 05:10 Pacific time the guest had six running servers, each with its own kernel. In each tab the tester selected \textbf{Run \(\to\) Run All Cells}, checked the numbered results and \textbf{Idle}, saved with \textbf{Ctrl+S}, scrolled back to the graph, compared the colour figure to the player's first frame and clicked Play. All six players advanced to \textbf{0:08}. The table records observations during playback. Times inside the images refer to the simulated waves.\par
+
+
+{\small\begin{longtable}{>{\raggedright\arraybackslash}p{0.1432\linewidth}>{\raggedright\arraybackslash}p{0.3998\linewidth}>{\raggedright\arraybackslash}p{0.418\linewidth}}
+\toprule
+Lesson & Graph and starting figure & Motion in Edge\\
+\midrule\endhead
+1 \(\cdot\) Shallow water & Energy falls off faster than height. The coastal crest near 400 km fades offshore. & The crest passed about 550 km at 2.067 hours. The pattern repeated at 5.609 hours.\\
+2 \(\cdot\) Baroclinic ocean & The two currents have opposite signs. Blue lies between red edges at the equator. & The red maximum moved from about 3,700 km at 18.257 days to 7,700 km at 38.078 days. The centre was blue again at 49.554 days.\\
+3 \(\cdot\) Rotating channel & The dashed front is steeper near 2 m. The separate solitary pulse starts at 2 m. & The pulse passed about 5 m at 3.012 seconds and reached 10 m at 7.947 seconds.\\
+4 \(\cdot\) Equatorial topology & Both branches slope up. The initial equatorial crest at 4 lies between troughs at 2 and 6. & The crest moved to about 5.5 at 1.516 time units and reached the right edge at 4 time units.\\
+5 \(\cdot\) Warming climate & One speed falls and the other rises from 15 m/s. The first wet region centres on 1,500 km. & That region reached about 3,800 km at 1.633 days. The pattern repeated at 4.309 days.\\
+6 \(\cdot\) Fjords and lakes & Both currents decrease alongshore, with the fjord above the lake. The strongest red is at the mouth near the shore. & A weaker red region travelled inland past about 9 km at 4.421 hours and 20 km at 9.347 hours. The cycle ended at 12 hours.\\
+\bottomrule\end{longtable}}
+\subsection*{\sffamily\color{sea}Independent checks of the saves, media and shutdown}
+
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/windows-sandbox-msvc-edge-2026-12-18.csv}{six browser saves} were copied out and verified before shutdown. Each row gives the guest file time, code cell and result counts, last result, and SHA-256 fingerprints of the saved and published files. A fingerprint identifies the exact bytes. Earlier automatic saves at 04:30 were excluded. The comparison joined arrays of text lines, checked every cell type and source, required the posim kernel and consecutive execution numbers starting at one, and compared every displayed result in order. All 122 results across 20 code cells matched. JupyterLab's file formatting differs from the published formatting.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/windows-sandbox-msvc-media-2026-12-18.csv}{media measurements} include the fingerprints of the graph, figure and video in each guest project. All 18 matched the files checked on the host using the packaged programs and the \href{https://github.com/once-ere/kelvin-wave/blob/main/PROVENANCE.md\#checking-the-plotted-values-in-the-published-media}{media procedure}. Each of the 12 curves passed with 479 to 481 matches out of 481. All six initial pictures matched at all 16,767 sampled locations. The separate decoder checked all 576 frames. The largest frame average was 1.4411 out of 255. These measurements concern the files. The browser check established visible motion and completion in each player.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace After \textbf{File \(\to\) Shut Down} and confirmation, Edge closed each tab automatically. At 05:20:36 no server or kernel records remained, no Python or posim process remained and no listener remained on ports 8888 through 8892 or 8954. All six logs contained shutdown messages. None contained the earlier socket error, a native assertion, a Python fatal error, an ignored exception, a traceback or a Jupyter error line.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace In the guest each project then passed {\ttfamily check} on its saved notebook and {\ttfamily execute} with a fresh kernel. Each pass matched all 122 results and all 59 numerical comparisons across the six projects. The guest Application log contained no events numbered 1000, 1001 or 1002 mentioning Python, posim or the desktop window manager from 04:27:18 through 05:21:28 Pacific time. The viewer stayed responsive. These observations do not rule out intermittent failures on other runs.\par
+\subsection*{\sffamily\color{sea}Correction to the shutdown instructions}
+
+The six automatic tab closures exposed an ambiguity in the original instructions. A reader could wait for a \textbf{Server stopped} message in a tab that had disappeared. The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/start.md}{first-cell template} now covers both outcomes and explains when to use \textbf{Ctrl+C}. The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/tests/publication.rs}{publication test} checks this guidance in all six notebooks.\par
+
+The host rebuilt the six Microsoft executables and regenerated each project with its {\ttfamily build} command. A byte comparison with the package used in Edge found only the replacement of the shutdown sentences in each introductory cell. Each corresponding notebook fingerprint changed. The code, outputs, tables, scripts, figures, graphs and videos were unchanged. The original save record above refers to the version before this wording change. All 19 physics tests, eight shared tests and two packaging tests passed. The new executables passed {\ttfamily check} and {\ttfamily media} again with the same counts and errors shown in the media record.\par
+
+\subsection*{\sffamily\color{sea}Retest of the published correction}
+
+The host repackaged \href{https://github.com/once-ere/kelvin-wave/commit/f795368}{f795368} with the same Cargo commands. The pinned upstream dependency {\ttfamily spec\_\allowbreak{}mat\allowbreak{}h} emitted two deprecation warnings for its floating-point constants. The build succeeded. The test mapped only the new package as a further read-only input and copied it to a separate working folder in the same guest. The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/windows-sandbox-msvc-retest-2026-12-18.txt}{program fingerprints and selected guest log} record the exact programs checked.\par
+
+The revised instructions appeared under \textbf{Run the lesson}. All six lessons were run and saved again using \textbf{Run \(\to\) Run All Cells} and \textbf{Ctrl+S} in Edge. The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/windows-sandbox-msvc-revised-2026-12-18.csv}{revised save record} covers the notebooks now published. All sources and 122 results matched across 20 code cells. The 18 media fingerprints matched the first run. The visual observations above apply to those same files. The second pass tested the new text, execution, saves and shutdown.\par
+
+All six tabs again closed automatically after \textbf{File \(\to\) Shut Down} and confirmation. Before and after the six additional fresh executions, the test found no Python or posim process, no remaining server or kernel records and no listener on the six test ports. All six {\ttfamily check} and six {\ttfamily execute} commands passed. No matching Windows Application error or hang was recorded through 05:29:37 Pacific time.\par
+
+\section*{\sffamily\color{ink}Clean Windows 11 Sandbox build and interactive test}
+
+On 18 December 2026 all seven Rust programs were compiled, linked and run inside a new Windows 11 Sandbox. All six lessons passed in JupyterLab there. The \textbf{guest} is the temporary Windows system inside Sandbox. The \textbf{host} is the computer running Sandbox. The guest downloaded all source code and tools itself.\par
+
+
+{\small\begin{longtable}{>{\raggedright\arraybackslash}p{0.2727\linewidth}>{\raggedright\arraybackslash}p{0.7013\linewidth}}
+\toprule
+Evidence from this run & What to check\\
+\midrule\endhead
+\href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/windows-sandbox-native-2026-12-18-build.txt}{Selected guest log} & Starting state, software versions, signatures, compiler records, program fingerprints, running processes and shutdown\\
+\href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/windows-sandbox-native-2026-12-18-saves.csv}{JupyterLab saves} & Local save times, cell counts, number of results, final displayed values and file fingerprints\\
+\href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/windows-sandbox-native-2026-12-18-media.csv}{Measurements by lesson} & Rust tests, numerical checks, graph and frame measurements, movie format and fingerprints of all 18 media files\\
+\bottomrule\end{longtable}}
+\subsection*{\sffamily\color{sea}What the guest built}
+
+The \href{https://github.com/once-ere/kelvin-wave/blob/main/support/windows/Kelvin.wsb}{Sandbox configuration} allocated 16,384 MB and disabled the virtual graphics processor, microphone and camera. This test added one empty writable folder for guest logs and saved notebooks. The host used the \href{https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-cli}{Sandbox command line} to run PowerShell under the signed-in guest account. The interactive work used the visible Sandbox desktop.\par
+
+At 05:33:24 Pacific time the guest reported 64-bit Windows 11 Enterprise, build 26100. The initial checks found no Git, Rust, Cargo, C++ compiler, linker, Python, Jupyter or FFmpeg commands. The standard Visual Studio, Windows Kits, Rust and project directories and the system copy of {\ttfamily vcruntim\allowbreak{}e140.\allowbreak{}dll\allowbreak{}} were absent. All times in the records use the local offset UTC\(-\)08:00.\par
+
+The \textbf{Microsoft build} here means that Rust's compiler, {\ttfamily rustc}, compiled the Rust source for {\ttfamily x86\_\allowbreak{}64-\allowbreak{}p\allowbreak{}c-\allowbreak{}window\allowbreak{}s-\allowbreak{}msvc}. Microsoft's linker, {\ttfamily link.\allowbreak{}exe\allowbreak{}}, joined the compiled code and libraries into Windows programs. Microsoft Visual C++ supplied the linker and support libraries. The Windows software development kit supplied Windows headers and libraries. The six lesson programs each start JupyterLab and perform checks. The seventh program, {\ttfamily posim.\allowbreak{}ex\allowbreak{}e}, evaluates the notebook expressions through the rustSolveIt kernel.\par
+
+The \textbf{runtime} is support code that a running program calls. A dynamic-link library is a separate file Windows loads into a process. Here all seven programs imported {\ttfamily VCRUNTIM\allowbreak{}E140.\allowbreak{}dll\allowbreak{}}. The preceding \href{https://github.com/once-ere/kelvin-wave/blob/main/PROVENANCE.md\#interactive-microsoft-build-in-edge-on-18-december-2026}{host package test} built the runtime into the programs. A valid Windows digital signature identified its publisher as Microsoft Windows Software Compatibility Publisher, organization Microsoft Corporation. The signature applies to that library. The new Rust executables are local builds. A SHA-256 fingerprint is a value computed from all the bytes of a file. It lets us check which copy ran.\par
+
+\subsection*{\sffamily\color{sea}How the guest obtained the tools}
+
+For ordinary use follow \href{https://github.com/once-ere/kelvin-wave/blob/main/PROVENANCE.md\#first-setup}{First setup} and let Build Tools finish. The following details reproduce the specific tool selection in this test. \textbf{The complete Visual Studio Build Tools installation was still in progress at 05:51:01.} This run demonstrates compilation, linking, execution and shutdown with the files below. It does not measure a completed installation of the full workload.\par
+
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 1.}\enspace The guest installed Git for Windows 2.56.1.windows.2, Rust and Cargo 1.100.1 with the default Microsoft target, and Python 3.14.11 via the Python install manager. Rust setup ran while Build Tools was installing. The Jupyter packages in the log passed {\ttfamily python -\allowbreak{}m pip ch\allowbreak{}eck}.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 2.}\enspace The guest checked the SHA-256 fingerprint and Microsoft signature of the \href{https://download.visualstudio.microsoft.com/download/pr/9c7f87fc-cb71-46b9-8031-d25fdb20ff5a/dea6ceb162acfebec31d8e3b64f9e6b03dd7383cc43352061ea8d55217a71129/vs_BuildTools.exe}{Build Tools installer}. It started installation with \href{https://learn.microsoft.com/en-us/visualstudio/install/use-command-line-parameters-to-install-visual-studio}{these options} {\ttfamily -\allowbreak{}-\allowbreak{}quiet -\allowbreak{}-\allowbreak{}wait -\allowbreak{}-\allowbreak{}noresta\allowbreak{}rt -\allowbreak{}-\allowbreak{}add\allowbreak{} Microso\allowbreak{}ft.\allowbreak{}Visua\allowbreak{}lStudio.\allowbreak{}Workload\allowbreak{}.\allowbreak{}VCTools\allowbreak{} -\allowbreak{}-\allowbreak{}inclu\allowbreak{}deRecomm\allowbreak{}ended}. The installer reported version 18.13.12514.329.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 3.}\enspace In the guest, the installer downloaded the five archives listed under \textbf{Build Tools payload.vsix files} in the log. For each package identifier, the test located its versioned folder under {\ttfamily C:\textbackslash{}\allowbreak{}Progr\allowbreak{}amData\textbackslash{}\allowbreak{}M\allowbreak{}icrosoft\allowbreak{}\textbackslash{}\allowbreak{}VisualS\allowbreak{}tudio\textbackslash{}\allowbreak{}Pa\allowbreak{}ckages}. It compared the SHA-256 value of {\ttfamily payload.\allowbreak{}vsix} with the matching package's payload entry in the installer's {\ttfamily catalog.\allowbreak{}json}. It then extracted the {\ttfamily Contents\allowbreak{}/\allowbreak{}VC/\allowbreak{}*} entries from each archive with {\ttfamily tar.\allowbreak{}exe -\allowbreak{}xf \$fil\allowbreak{}e -\allowbreak{}C \$ou\allowbreak{}tput 'Co\allowbreak{}ntents/\allowbreak{}V\allowbreak{}C/\allowbreak{}*'}, where {\ttfamily \$file} is the archive path and {\ttfamily \$output} is the new folder {\ttfamily \$HOME\textbackslash{}\allowbreak{}bu\allowbreak{}ild-\allowbreak{}tool\allowbreak{}s\textbackslash{}\allowbreak{}compil\allowbreak{}er}. This depends on this installer layout and the packages still being present. Windows reported valid Microsoft Corporation signatures for {\ttfamily link.\allowbreak{}exe\allowbreak{}}, {\ttfamily cl.\allowbreak{}exe} and {\ttfamily lib.\allowbreak{}exe}.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 4.}\enspace In {\ttfamily \$HOME\textbackslash{}\allowbreak{}bu\allowbreak{}ild-\allowbreak{}tool\allowbreak{}s}, the test used the Microsoft-signed \href{https://dist.nuget.org/win-x86-commandline/latest/nuget.exe}{NuGet program} version 8.0.1 to obtain the \href{https://www.nuget.org/packages/Microsoft.Windows.SDK.CPP.x64/10.0.26100.9457}{64-bit Windows kit} and its common files. Both packages passed the Microsoft author and NuGet repository signature checks. The commands below show the package selection and how to set the same search paths in a guest PowerShell window.\par
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,xleftmargin=5pt,frame=leftline,rulecolor=\color{sea}]
+$base = Join-Path $HOME 'build-tools'
+Set-Location $base
+.\nuget.exe install Microsoft.Windows.SDK.CPP.x64 -Version 10.0.26100.9457 -Source https://api.nuget.org/v3/index.json -OutputDirectory sdk -NonInteractive -DirectDownload -NoHttpCache
+if ($LASTEXITCODE) { throw 'Windows kit download failed' }
+foreach ($package in Get-ChildItem sdk -Recurse -Filter '*.nupkg') {
+    .\nuget.exe verify -Signatures $package.FullName
+    if ($LASTEXITCODE) { throw $package.FullName }
+}
+
+# The compiler folder name and the link.exe file version differ.
+$vc = Join-Path $base 'compiler\Contents\VC\Tools\MSVC\14.52.37025'
+$bin = Join-Path $vc 'bin\Hostx64\x64'
+$sdk = Join-Path $base 'sdk\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c'
+$include = Join-Path $base 'sdk\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0'
+$env:Path = "$bin;$env:Path"
+$env:LIB = "$vc\lib\x64;$sdk\ucrt\x64;$sdk\um\x64"
+$env:INCLUDE = "$vc\include;$include\ucrt;$include\shared;$include\um;$include\winrt"
+$env:VCINSTALLDIR = "$base\compiler\Contents\VC\"
+$env:VCToolsInstallDir = "$vc\"
+$env:VSCMD_ARG_TGT_ARCH = 'x64'
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = Join-Path $bin 'link.exe'
+$env:RUSTC_LOG = 'rustc_codegen_ssa::back::link=info'
+\end{Verbatim}
+
+\subsection*{\sffamily\color{sea}Compiling and checking the seven programs}
+
+In an initial checkout, a PowerShell command using {\ttfamily Start-\allowbreak{}Pr\allowbreak{}ocess -\allowbreak{}W\allowbreak{}ait} stayed open after Cargo reported completion. A separate status check returned an empty exit code. Both trials were excluded. After the verified run, the stalled PowerShell process was stopped once it had no children and no compilation was active. The recorded run used a second download into {\ttfamily \$HOME\textbackslash{}\allowbreak{}co\allowbreak{}nfirmed\textbackslash{}\allowbreak{}kelvin-\allowbreak{}w\allowbreak{}ave} in the same clean guest. Each project had its own new {\ttfamily target} directory. Cargo could reuse dependency downloads made inside the guest. The test read both output streams concurrently with {\ttfamily System.\allowbreak{}D\allowbreak{}iagnosti\allowbreak{}cs.\allowbreak{}Proce\allowbreak{}ss}, waited for each program and checked its numeric exit code.\par
+
+To repeat the builds, keep the environment above. Use a new {\ttfamily confirme\allowbreak{}d} folder. These commands show the equivalent steps in an interactive PowerShell window. The \href{https://github.com/once-ere/kelvin-wave/tree/f53c87e732d8df63f04eb3bdb1d3d493343a1303}{lesson revision} and \href{https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0/tree/266393f94aeae2f2bdc30c1062e0d3b69052a5ae}{engine revision} are fixed. Stop on any error. The option {\ttfamily -\allowbreak{}-\allowbreak{}locked\allowbreak{}} requires the recorded dependency versions. The option {\ttfamily -\allowbreak{}vv} prints detailed build commands.\par
+
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,xleftmargin=5pt,frame=leftline,rulecolor=\color{sea}]
+Set-Location $HOME
+New-Item -ItemType Directory -Name confirmed -ErrorAction Stop
+Set-Location confirmed
+git clone https://github.com/once-ere/kelvin-wave.git
+Set-Location kelvin-wave
+git checkout --detach f53c87e732d8df63f04eb3bdb1d3d493343a1303
+git clone --filter=blob:none --no-checkout https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0.git .upstream
+git -C .upstream sparse-checkout set .cargo posim quantum physical_object special_functions sundials_rs vendor jupyter
+git -C .upstream checkout --detach 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+
+# Start in the engine directory so Cargo reads its fused multiply-add setting.
+Push-Location .upstream
+cargo build --release -p posim --locked -vv
+if ($LASTEXITCODE) { throw 'Engine build failed' }
+Pop-Location
+$lessons = Get-ChildItem -Directory -Filter '0*'
+foreach ($lesson in $lessons) {
+    Push-Location (Join-Path $lesson.FullName 'rust')
+    cargo build --release --locked -vv
+    if ($LASTEXITCODE) { throw $lesson.Name }
+    Pop-Location
+}
+$env:RUSTC_LOG = ''
+\end{Verbatim}
+
+All seven builds returned zero. The upstream {\ttfamily spec\_\allowbreak{}mat\allowbreak{}h} dependency used two deprecated Rust constants, {\ttfamily std::f64\allowbreak{}::NAN} and {\ttfamily std::f64\allowbreak{}::INFINI\allowbreak{}TY}. Each final compiler trace named the same Microsoft linker, version 14.52.37032.0. Its {\ttfamily /\allowbreak{}dump /\allowbreak{}h\allowbreak{}eaders} and {\ttfamily /\allowbreak{}dump /\allowbreak{}d\allowbreak{}ependent\allowbreak{}s} reports showed a 64-bit x86 program, linker version 14.52 and the runtime import for each executable. At 05:42:14 the six launchers and six engine processes had the expected executable fingerprints. All twelve had loaded the signed {\ttfamily VCRUNTIM\allowbreak{}E140.\allowbreak{}dll\allowbreak{}} from the guest's linker directory, version 14.52.37032.0. Keep that directory on the search path when starting the lessons this way.\par
+
+The guest used FFmpeg 8.1.1 Essentials for decoding and its companion {\ttfamily ffprobe} to count frames. The archive fingerprint matched the \href{https://github.com/microsoft/winget-pkgs/blob/master/manifests/g/Gyan/FFmpeg/Essentials/8.1.1/Gyan.FFmpeg.Essentials.installer.yaml}{Windows Package Manager record}. Extract the archive under {\ttfamily \$base} for the commands below. Run them in the repository root. Each program name is its folder name without the number and hyphen.\par
+
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,xleftmargin=5pt,frame=leftline,rulecolor=\color{sea}]
+$env:Path = "$base\ffmpeg-8.1.1-essentials_build\bin;$env:Path"
+cargo test --manifest-path support/Cargo.toml --release --locked
+if ($LASTEXITCODE) { throw 'Shared tests failed' }
+cargo test --manifest-path support/windows/Cargo.toml --release --locked
+if ($LASTEXITCODE) { throw 'Packaging tests failed' }
+foreach ($lesson in $lessons) {
+    Push-Location (Join-Path $lesson.FullName 'rust')
+    $exe = '.\target\release\' + $lesson.Name.Substring(3) + '.exe'
+    cargo test --release --locked
+    if ($LASTEXITCODE) { throw $lesson.Name }
+    foreach ($action in 'check','media') {
+        & $exe $action
+        if ($LASTEXITCODE) { throw "$action failed in $lesson" }
+    }
+    ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=codec_name,width,height,nb_read_frames,avg_frame_rate:format=duration -of json videos/wave.webm
+    if ($LASTEXITCODE) { throw 'Movie inspection failed' }
+    Pop-Location
+}
+\end{Verbatim}
+
+\subsection*{\sffamily\color{sea}What happened in the six JupyterLab tabs}
+
+To run the lessons one at a time, stay in this PowerShell session. From the repository root, enter the Rust folder of a numbered lesson, for example {\ttfamily Set-\allowbreak{}Loca\allowbreak{}tion 01-\allowbreak{}shallow-\allowbreak{}water/\allowbreak{}ru\allowbreak{}st}. Run {\ttfamily .\allowbreak{}\textbackslash{}\allowbreak{}target\allowbreak{}\textbackslash{}\allowbreak{}release\allowbreak{}\textbackslash{}\allowbreak{}shallow\allowbreak{}-\allowbreak{}water.\allowbreak{}e\allowbreak{}xe lab}, substituting the corresponding program name for each study. Follow \href{https://github.com/once-ere/kelvin-wave/blob/main/PROVENANCE.md\#run-the-lesson}{Run the lesson}. After shutdown, run that same executable with {\ttfamily check} and then {\ttfamily execute} in place of {\ttfamily lab}. Return with {\ttfamily Set-\allowbreak{}Loca\allowbreak{}tion .\allowbreak{}.\allowbreak{}/\allowbreak{}.\allowbreak{}.\allowbreak{}} before starting the next lesson.\par
+
+For this test the six launchers ran concurrently in their respective folders. Each opened a distinct server in Microsoft Edge inside the guest. The Edge file version was 159.0.4402.55. In each tab I chose \textbf{Run \(\to\) Run All Cells}, checked the numbered results and \textbf{Idle}, saved with \textbf{Ctrl+S}, viewed the graph and figure, then played the embedded video from \textbf{0:00 to 0:08}. The times inside the pictures describe the model. Positions estimated from the axes are approximate.\par
+
+
+{\small\begin{longtable}{>{\raggedright\arraybackslash}p{0.197\linewidth}>{\raggedright\arraybackslash}p{0.3844\linewidth}>{\raggedright\arraybackslash}p{0.3796\linewidth}}
+\toprule
+Lesson and server port & Graph and initial figure & Motion observed in the player\\
+\midrule\endhead
+1 \(\cdot\) Shallow water \(\cdot\) 8888 & Energy declined faster offshore than crest height. The crest near 400 km faded away from the shore. & It passed about 550 km at 2.126 hours and 710 km at 4.369 hours. The pattern repeated at 5.609 hours.\\
+2 \(\cdot\) Baroclinic ocean \(\cdot\) 8889 & Currents at the equator had opposite signs, about +9.34 and \(-\)0.49 cm/s. A blue centre separated red edges. & The red maximum reached about 3,700 km at 18.257 days and 7,800 km near 39 days. The centre was blue again at 49.554 days.\\
+3 \(\cdot\) Rotating channel \(\cdot\) 8890 & The dashed front was steeper near 2 m. The separate solitary crest started at 2 m and weakened across the channel. & It passed 5 m near 3.012 seconds, then 8.2 m near 6.19 seconds, and reached 10 m at 7.947 seconds.\\
+4 \(\cdot\) Equatorial topology \(\cdot\) 8891 & The straight Kelvin and curved Yanai branches rose. The equatorial crest at 4 lay between troughs at 2 and 6. & In the scaled coordinates the crest passed 5.5 at time 1.516 and 7.1 at 3.116. It reached the right edge at time 4.\\
+5 \(\cdot\) Warming climate \(\cdot\) 8892 & The two speeds diverged from 15 m/s toward 6.61 and 16.12 m/s. Wet regions started near 1,500 and 7,500 km. & The first moved to about 3,700 km at 1.587 days and 6,100 km at 3.311 days. The pattern repeated at 4.309 days.\\
+6 \(\cdot\) Fjords and lakes \(\cdot\) 8786 & Both currents weakened with distance. The fjord current exceeded the lake current. Red was strongest at the mouth near the shore. & The red band travelled inland to about 10 km at 4.547 hours and 20 km at 9.221 hours. The cycle ended at 12 hours.\\
+\bottomrule\end{longtable}}
+\subsection*{\sffamily\color{sea}Cross-checks and shutdown}
+
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace \textbf{Numerical results.} All 19 physics tests, eight shared tests and two packaging tests passed inside the guest. The six checks before launch passed all 59 numerical comparisons.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace \textbf{Browser saves.} Before shutdown I copied out the six saved notebooks and verified their fingerprints against the guest. The comparison required the {\ttfamily posim} kernel, matching cell types and source text, consecutive execution counts from one and exactly the expected results in order. It joined text stored as arrays of lines before comparing. All 20 code cells and 122 displayed results matched. Saving in JupyterLab changed the file representation, which explains the separate saved and published fingerprints.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace \textbf{Media.} The 18 guest files matched the published files byte for byte by SHA-256. The guest ran the \href{https://github.com/once-ere/kelvin-wave/blob/main/support/src/draw/audit.rs}{Rust media checks} on those files. On each of 12 curves, 479 to 481 of 481 predicted locations had the expected colour within five pixels along each axis. The required minimum was 475. All six still figures matched the model exactly at 16,767 sampled field locations each.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace \textbf{Video frames.} Each movie was an eight-second AV1 video, 1,000 by 560 pixels at 12 frames per second. The decoder read all 96 frames per movie, 576 in total. The test sampled the same 16,767 locations in every frame. No two consecutive sampled fields were identical. For each frame the test averaged the absolute differences from predicted red, green and blue values, each on a scale from 0 to 255. The largest frame average was 1.4411, below the limit of 5. The sampling excludes borders and labels. The interactive check covered the visible labels and playback.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace \textbf{Shutdown.} I chose \textbf{File \(\to\) Shut Down} and confirmed separately for each server. All six tabs closed automatically. At 05:50:07 all six logs contained shutdown messages and no matching Python fatal error, assertion, traceback, ignored exception, socket error 10038 or Jupyter error line. No Python or posim processes, Jupyter server or kernel records, or listeners on the six ports remained.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries \textbullet}\enspace \textbf{Repeat after shutdown.} All six {\ttfamily check} and six {\ttfamily execute} commands returned zero. The fresh kernels reproduced all 122 results and the 59 numerical checks passed again. Each execution's error stream was empty. The shutdown checks still passed and all seven executable fingerprints were unchanged. From 05:33:24 to 05:50:56 the Windows Application log showed no event numbered 1000, 1001 or 1002 mentioning {\ttfamily python.\allowbreak{}e\allowbreak{}xe}, {\ttfamily posim.\allowbreak{}ex\allowbreak{}e} or {\ttfamily dwm.\allowbreak{}exe} (Desktop Window Manager). The viewer stayed responsive throughout the interactive test. These observations cover this run only.\par
+\section*{\sffamily\color{ink}Apple silicon and Ubuntu ports}
+
+The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/README.md}{installation guide} and \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/PORTING.md}{port notes} cover the two native builds. The initial \href{https://github.com/once-ere/kelvin-wave/commit/72db98076822f60c7812cea042ff8d8888e9bbea}{code change} selects the platform executable and interpreter and registers the actual font family for new plots. It keeps each lesson's own Cargo project and output directory. No scientific model or notebook expression changed. Only the first cell and its associated file fingerprint changed in each published lesson.\par
+
+Both project names use \textbf{rustSolveIt} with a capital I. The downloaded \href{https://github.com/once-ere/rustSolveIt_macos-silicon_SUNDIALS_7_8_0/tree/f656982a9eed262f5d99a7dba1753f3f19171f87}{Apple silicon source} and \href{https://github.com/once-ere/rustSolveIt_linux_SUNDIALS_7_8_0/tree/c5eb83d9e27a7b3c7fc98823a87686e001121b2c}{Linux source} each supply a Cargo lock file, the calculator, the kernel module and the kernel specification. The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/engine.sh}{setup script} fixes the two revisions and checks the processor and Rust host before building.\par
+
+\subsection*{\sffamily\color{sea}Ubuntu under Windows on 18 December 2026}
+
+A separate Ubuntu 24.04 environment under Windows Subsystem for Linux 2 used the x86-64 Linux engine, Rust 1.93.1, Python 3.12.3, JupyterLab 4.7.0, ipykernel 7.4.0, nbconvert 7.18.0 and FFmpeg 6.1.1. The engine was built from a full Linux clone with {\ttfamily cargo bu\allowbreak{}ild -\allowbreak{}-\allowbreak{}re\allowbreak{}lease -\allowbreak{}-\allowbreak{}locked -\allowbreak{}p posim}. All six terminal transcripts agreed with the published transcripts. The revised first cells passed \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verify.sh}{the verification script} in that checkout. All 19 physics tests, eight shared tests, 59 numerical comparisons and 122 displays passed. The 12 curves, six initial figures and 576 decoded frames passed. The largest mean absolute colour difference in one frame was 1.4411 out of 255. This was a command-line test including fresh kernel execution.\par
+
+\subsection*{\sffamily\color{sea}Native runs on 18 December 2026}
+
+The \href{https://github.com/once-ere/kelvin-wave/actions/runs/50315326707}{first run} tested \href{https://github.com/once-ere/kelvin-wave/commit/72db98076822f60c7812cea042ff8d8888e9bbea}{72db980}. A \href{https://github.com/once-ere/kelvin-wave/actions/runs/50316867130}{second run} tested \href{https://github.com/once-ere/kelvin-wave/commit/f908f5b449b20ff0d5922bb06ae39bb9666e887e}{f908f5b}, including all six revised first cells. All six jobs passed. The \href{https://github.com/once-ere/kelvin-wave/blob/main/.github/workflows/native-ports.yml}{workflow} used GitHub-hosted machines with development tools preinstalled. Each machine used Rust and Cargo 1.100.1, JupyterLab 4.7.0, ipykernel 7.4.0 and nbconvert 7.18.0.\par
+
+
+{\small\begin{longtable}{>{\raggedright\arraybackslash}p{0.2244\linewidth}>{\raggedright\arraybackslash}p{0.1234\linewidth}>{\raggedright\arraybackslash}p{0.1094\linewidth}>{\raggedright\arraybackslash}p{0.2338\linewidth}>{\raggedright\arraybackslash}p{0.244\linewidth}}
+\toprule
+Second run and processor & Python & FFmpeg & Worst frame average, published & Worst frame average, regenerated\\
+\midrule\endhead
+\href{https://github.com/once-ere/kelvin-wave/actions/runs/50316867130/job/155209124265}{macOS 15.8.3, Apple silicon} & 3.13.17 & 9.1 & 1.5992 & 1.5992\\
+\href{https://github.com/once-ere/kelvin-wave/actions/runs/50316867130/job/155209123895}{Ubuntu 24.04.5, x86-64} & 3.13.18 & 6.1.1 & 1.4411 & 1.4338\\
+\href{https://github.com/once-ere/kelvin-wave/actions/runs/50316867130/job/155209124371}{Ubuntu 26.04.1, x86-64} & 3.13.18 & 8.0.1 & 1.4411 & 1.4338\\
+\bottomrule\end{longtable}}
+Each job compiled its pinned engine and six independent lesson programs. The 19 physics and eight shared Rust tests passed. Each machine checked the saved notebooks and executed all six through fresh kernels. Across the six lessons, 122 displayed results matched the terminal scripts and 59 numerical comparisons passed. The server test then started JupyterLab separately for each study, confirmed the posim kernel specification and notebook, requested the Lab page and shut the server down. The runner regenerated all six notebooks, tables, graphs, figures and movies in its own copy and repeated the checks, including fresh execution and all eight shared tests.\par
+
+The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/2026-12-18.csv}{per-lesson record} contains 72 rows. Each combination of run, machine and lesson has one row for the published files and one for the regenerated files. Display and numerical counts describe one execution or check. Each set of six movies passed the model comparison at 16,767 field locations in every one of 576 frames. The frame average measures absolute colour differences on the 0 to 255 scale. Every average was below 5. Every rebuilt movie also reported AV1, 1,000 by 560 pixels, 96 frames at 12 frames per second and 8 seconds duration.\par
+
+In the separate local Ubuntu checkout I inspected all six regenerated graphs and six regenerated field pictures. The titles, legends, units and axes were visible without clipping. The native jobs tested JupyterLab servers, kernels, decoded movies and label presence automatically. They did not exercise browser controls or test installation on a bare Mac. The Windows visual records describe separate interactive runs.\par
+
+\section*{\sffamily\color{ink}Windows Sandbox installer delay on 18 December 2026}
+
+\textbf{Historical record of the morning attempt.} The follow-up was skipped in that guest. The \href{https://github.com/once-ere/kelvin-wave/blob/main/PROVENANCE.md\#clean-windows-11-sandbox-build-and-interactive-test}{earlier interactive run} used tools extracted in that guest. A \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/sandbox-148eab7/README.md}{separate evening test in a new guest} completed the selected Build Tools installation and ran the rewritten notebooks interactively.\par
+
+In the same Windows 11 build 26100 guest, the Visual Studio installer was waiting for Windows Software Development Kit (SDK) packages. The main setup log stayed on one line while the individual Windows Installer logs advanced. At 07:11:49 Pacific time, \href{https://github.com/once-ere/kelvin-wave/blob/main/support/verification/windows-sandbox-sdk-timing-2026-12-18.csv}{36 completed SDK packages} each showed a delay of 120.151 to 120.247 seconds between \textbf{Verifying package} and \textbf{has a digital signature} in the software restriction policy check. Together these intervals accounted for 72 minutes and 7.206 seconds. Each selected package subsequently reported success code zero.\par
+
+The table uses local time on 18 December, UTC\(-\)08:00. For each numbered package log under the guest's temporary folder, the first interval is the difference between those two timestamps. The second runs from the signature message to the success message. Both durations are in milliseconds. These measurements locate the wait in the log. They do not identify the internal operation responsible for every second of it.\par
+
+The symptom matches \href{https://github.com/microsoft/Windows-Sandbox/issues/68}{Windows Sandbox issue 68}. The reported workaround changes Smart App Control. This test left the security settings alone and ended the monitoring command while the installer continued in the guest. No completed installation, subsequent build or additional Windows playback result is inferred.\par
+\end{document}

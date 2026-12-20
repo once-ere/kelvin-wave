@@ -1,5 +1,29 @@
 # Provenance and reproduction
 
+## Adoption of the Kelvin-wave hard rules
+
+**Effective 20 December 2026.** The owner approved the 40 rules in `create_rules/HARD-RULES-proposed.md` at commit `e54c46e6dd6c4ce3389cdfd752b2f074ce84ca96`. The active editions are `HARD-RULES.md`, `HARD-RULES.tex` and `HARD-RULES.pdf` in the repository root. They apply to the six lessons and their supporting software. The adoption changes the title and opening decision notice only. The text from A1 through J3, including the response to a timeout, is unchanged. The proposal, the original templates and earlier verification results retain their historical status.
+
+**Execution record.** Work began at 14:43:54 UTC on 20 December 2026 with a 360-second deadline of 14:49:54 UTC. The local Windows working copy was on `main`, clean at the commit above. The commands `git rev-parse --show-toplevel`, `git remote get-url origin`, `git status --short --branch` and `git rev-parse HEAD` identified the checkout and the destination `https://github.com/once-ere/kelvin-wave.git`. The owner requested a single publication to main. No recurring process is required.
+
+**Reproduction.** In the repository root, compare the approved and active Markdown and LaTeX files. Replace the title and decision notice with the adoption wording. Keep every numbered paragraph and the timeout response unchanged. Run each of the following commands twice with MiKTeX 26.5, using pdfTeX 1.40.29. This build directed temporary files to `tmp/pdfs/adoption` and copied the completed documents to the root.
+
+~~~powershell
+pdflatex -interaction=nonstopmode -halt-on-error -file-line-error HARD-RULES.tex
+pdflatex -interaction=nonstopmode -halt-on-error -file-line-error PROVENANCE.tex
+~~~
+
+**Checks.** I used Python to compare the source files to the approved Git objects, then compared the full rule text after the opening notice in both formats. The six-page rules PDF contains all 40 identifiers in order. I used text extraction and page rendering to check the compiled documents. The historical record below is preserved in the master Markdown. I used Mistune 3.1.4 to parse headings, paragraphs, equations, links, lists, tables and code for the corresponding LaTeX edition. The printed record retains the earlier results, including failures. This was document verification. Independent review is pending. No notebook or scientific computation was rerun for this adoption.
+
+**File checks.** A SHA-256 fingerprint identifies the bytes of a file. From the root use `Get-FileHash -Algorithm SHA256 HARD-RULES.*` in PowerShell. A subsequent compilation can change PDF metadata, so compare the text and the original recorded files separately.
+
+| Document | SHA-256 fingerprint |
+| --- | --- |
+| Approved Markdown | `b019004ca5b62708901cf38ce51f47eb86ffd707996e6e6dc14cfeac019b2252` |
+| Active Markdown | `6bfe0d01fc2d859505c6eac2b6b695c7fa0c5a25f342a8605362f6f8eb7a4b3a` |
+| Active LaTeX | `97d2e0f4de8659777cb223225e53e2caae5d3f16f67d03963201b6182244d5b3` |
+| Active PDF | `7a016e857bb1929dd83252636b95cda6b57a6fa96b9fea73fc24b59341106c61` |
+
 ## A5 failure on the Apple silicon source rehearsal
 
 **FAIL.** On 20 December 2026 the [hosted Mac run](https://github.com/once-ere/kelvin-wave/actions/runs/50631782558/job/156231986809) at [6679fd8](https://github.com/once-ere/kelvin-wave/tree/6679fd85516d33f383b0634d685718420b60aa60) exceeded the 360-second limit. The workflow started at 13:33:04 UTC. The installation and test step ran from 13:33:09 to 14:06:53 UTC, 2,024 seconds. The original job timeout was 90 minutes. When the six-minute rule was supplied, I requested cancellation and stopped the watcher. GitHub recorded the workflow as completed with conclusion `cancelled` at 14:06:59 UTC. The archive count was zero. I did not restart the run.
