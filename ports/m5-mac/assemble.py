@@ -53,7 +53,8 @@ def assemble():
         evidence["stages/" + path.name] = path
     # Retain normal browser assertions. Capture the actual machine details
     # separately in every JSON report since these are different runners.
-    collect(ROOT, raw, output, revision, rebuild=output, distributed=True)
+    linux = os.environ.get("KELVIN_LINUX") == "ubuntu-26.04"
+    collect(ROOT, raw, output, revision, rebuild=output, distributed=True, linux=linux)
     for project in publications.PROJECTS:
         for name in (*publications.OUTPUTS, publications.REGISTER):
             evidence["rebuilt/" + project + "/" + name] = ROOT / project / "build" / name

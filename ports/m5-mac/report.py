@@ -17,6 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
 ENGINE = "f656982a9eed262f5d99a7dba1753f3f19171f87"
+LINUX_ENGINE = "c5eb83d9e27a7b3c7fc98823a87686e001121b2c"
 SUBJECTS = ("01-shallow-water", "02-baroclinic-ocean", "03-rotating-channel",
             "04-equatorial-topology", "05-warming-climate", "06-fjords-lakes")
 EDITIONS = ("rust", "c3", "wolframscript")
@@ -83,7 +84,7 @@ def verify_media(project, info, reference, folder):
         movie = name.endswith(".webm")
         require(len(item["rgb"]) == (96 if movie else 1), tag + " frame count")
         for i, digest in enumerate(item["rgb"], 1):
-            require(digest == reference[project, name, i], f"{tag} picture {i} vs Mac reference")
+            require(digest == reference[project, name, i], f"{tag} picture {i} vs platform reference")
             frames.append((project, name, i, digest))
         if movie:
             times = item["times"]
@@ -102,13 +103,13 @@ def verify_media(project, info, reference, folder):
     return measurements, frames
 
 
-def sheet(raw, lesson, destination):
+def sheet(raw, lesson, destination, system="Apple silicon"):
     """Arrange the seven actual browser views in each of three columns."""
     page = Image.new("RGB", (1620, 2330), "#f3f7fa")
     draw = ImageDraw.Draw(page)
     title = ImageFont.load_default(size=28)
     label = ImageFont.load_default(size=20)
-    draw.text((22, 12), lesson + "   /   JupyterLab on Apple silicon", font=title, fill="#133b50")
+    draw.text((22, 12), lesson + "   /   JupyterLab on " + system, font=title, fill="#133b50")
     for col, edition in enumerate(EDITIONS):
         x = 20 + 530 * col
         draw.text((x, 54), ("Rust", "C3", "WolframScript")[col], font=title, fill="#15435b")
@@ -123,12 +124,15 @@ def sheet(raw, lesson, destination):
     page.save(destination, quality=91, subsampling=0)
 
 
-def collect(root, raw, dest, revision, *, rebuild=None, distributed=False):
+def collect(root, raw, dest, revision, *, rebuild=None, distributed=False, linux=False):
     """Read this run only. Never walk the private Jupyter configuration tree."""
+    platform = "Linux x86_64" if linux else "Darwin arm64"
+    runner = "ubuntu-26.04" if linux else "macos-15"
+    engine = LINUX_ENGINE if linux else ENGINE
     with (root / "ports/verification/first-install-66c79bf/decoded.csv").open(encoding="utf-8") as f:
         reference = {(r["project"], r["file"], int(r["picture"])): r["rgb24_sha256"]
-                     for r in csv.DictReader(f) if r["runner"] == "macos-15"}
-    require(len(reference) == 3546, "Mac reference")
+                     for r in csv.DictReader(f) if r["runner"] == runner}
+    require(len(reference) == 3546, runner + " reference")
     if rebuild is not None:
         from publications import check
         reference.update(check(root, rebuild))
@@ -153,8 +157,8 @@ def collect(root, raw, dest, revision, *, rebuild=None, distributed=False):
             info = load(report)
             machine = info["machine"] if distributed else machine or info["machine"]
             require(info["project"] == project and info["machine"] == machine
-                    and machine["platform"] == "Darwin arm64" and machine["revision"] == revision
-                    and machine["engine"] == ENGINE, project + " configuration")
+                    and machine["platform"] == platform and machine["revision"] == revision
+                    and machine["engine"] == engine, project + " configuration")
             folder = root / project
             if rebuild is not None and edition != "rust":
                 folder /= "build"
@@ -193,7 +197,7 @@ def collect(root, raw, dest, revision, *, rebuild=None, distributed=False):
     require((len(sessions), sum(s[1] for s in sessions), len(replies), sum(s[3] for s in sessions),
              len(media), len(frames)) == (18, 60, 366, 177, 126, 3546), "course totals")
     for lesson in SUBJECTS:
-        sheet(raw, lesson, dest / (lesson[:2] + ".jpg"))
+        sheet(raw, lesson, dest / (lesson[:2] + ".jpg"), "Ubuntu 26.04" if linux else "Apple silicon")
     table(dest / "sessions.csv", "project cells replies comparisons last saved_sha256", sessions)
     table(dest / "media.csv", "project file sha256 pictures seconds notifications dropped", media)
     table(dest / "decoded.csv", "project file picture rgb24_sha256", frames)

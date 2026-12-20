@@ -1,7 +1,7 @@
 # Both CMake entry points use the installed C3 standard library and linker.
 # On Apple silicon, keep the compiler, standard library and runtime from
 # the same verified archive. Use Apple's system linker and the selected SDK.
-if(CMAKE_HOST_SYSTEM_NAME STREQUAL "Darwin")
+if(CMAKE_HOST_SYSTEM_NAME MATCHES "^(Darwin|Linux)$")
     set(home "$ENV{KELVIN_C3_HOME}")
     if(NOT IS_ABSOLUTE "${home}")
         message(FATAL_ERROR "Set KELVIN_C3_HOME to the extracted c3 directory.")
@@ -13,10 +13,15 @@ elseif(CMAKE_HOST_WIN32)
     set(c3 "${home}/c3c.exe")
     set(program kelvin.exe)
 else()
-    message(FATAL_ERROR "The C3 source build supports Windows and Apple silicon macOS.")
+    message(FATAL_ERROR "The C3 source build supports Windows, Apple silicon macOS and Linux.")
 endif()
 set(stdlib "${home}/lib")
-if(NOT EXISTS "${c3}" OR NOT IS_DIRECTORY "${stdlib}" OR NOT IS_DIRECTORY "${home}/c3c_rt")
+# The official Linux archive ships the compiler and lib without a separate
+# c3c_rt directory. Keep the runtime check on the platforms that ship it.
+if(NOT EXISTS "${c3}" OR NOT IS_DIRECTORY "${stdlib}")
+    message(FATAL_ERROR "Expected ${c3} and ${stdlib} together")
+endif()
+if(NOT CMAKE_HOST_SYSTEM_NAME STREQUAL "Linux" AND NOT IS_DIRECTORY "${home}/c3c_rt")
     message(FATAL_ERROR "Expected ${c3}, lib and c3c_rt together in ${home}")
 endif()
 set(inputs "")

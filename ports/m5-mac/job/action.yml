@@ -1,4 +1,4 @@
-name: One timed Mac stage
+name: One timed notebook stage
 description: Check input provenance and retain a separate output before the runner is released
 inputs:
   stage:
@@ -19,16 +19,23 @@ runs:
         set -euo pipefail
         mkdir record
         test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-        test "$(uname -sm)" = "Darwin arm64"
+        if [[ "${KELVIN_LINUX:-}" == ubuntu-26.04 ]]; then
+          test "$(uname -sm)" = 'Linux x86_64'
+          grep -Fx 'VERSION_ID="26.04"' /etc/os-release
+          timestamp() { date -u -d "@$1" "+$2 %Y-%m-%dT%H:%M:%SZ"; }
+        else
+          test "$(uname -sm)" = 'Darwin arm64'
+          timestamp() { date -u -r "$1" "+$2 %Y-%m-%dT%H:%M:%SZ"; }
+        fi
         t=$(date +%s)
         {
           echo "bash ports/m5-mac/bounded.sh $STAGE"
           echo "$PURPOSE"
           echo "Revision $GITHUB_SHA"
-          date -u -r "$t" '+Start %Y-%m-%dT%H:%M:%SZ'
-          date -u -r "$((t+300))" '+Work deadline %Y-%m-%dT%H:%M:%SZ'
+          timestamp "$t" Start
+          timestamp "$((t+300))" 'Work deadline'
           echo "Whole job limit 360 seconds from runner start including checkout and upload"
-          sw_vers
+          if [[ "$RUNNER_OS" == Linux ]]; then cat /etc/os-release; else sw_vers; fi
           uname -sm
         } | tee "record/$STAGE.txt"
         echo "STAGE_START=$t" >> "$GITHUB_ENV"

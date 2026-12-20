@@ -6,7 +6,29 @@ cd "$(git rev-parse --show-toplevel)"
 stage=$1
 test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
 test "$RUNNER_ENVIRONMENT" = github-hosted
-test "$(uname -sm)" = 'Darwin arm64'
+if [[ "${KELVIN_LINUX:-}" == ubuntu-26.04 ]]; then
+    test "$(uname -sm)" = 'Linux x86_64'
+    native='x86-64'
+    engine=c5eb83d9e27a7b3c7fc98823a87686e001121b2c
+    display=(xvfb-run -a -s "-screen 0 1920x1200x24")
+    python=/usr/bin/python3
+    # Provision the disposable runner only. No host licenses or host cache.
+    packages=(python3-venv)
+    case "$stage" in
+        engine) ;;
+        publishers-*) packages+=(ffmpeg fonts-liberation fontconfig cmake) ;;
+        readers-*|archive) packages+=(ffmpeg) ;;
+        *) packages+=(ffmpeg fonts-liberation xvfb xauth) ;;
+    esac
+    sudo apt-get update -qq
+    sudo apt-get install -y --no-install-recommends "${packages[@]}"
+else
+    test "$(uname -sm)" = 'Darwin arm64'
+    native=arm64
+    engine=f656982a9eed262f5d99a7dba1753f3f19171f87
+    display=(caffeinate -di)
+    python=python3.13
+fi
 git status --short --branch
 git remote get-url origin
 log="record/$stage.txt"
@@ -26,12 +48,13 @@ save_bundle() {
 }
 restore() {
     grep -Fx "Revision $GITHUB_SHA" "incoming/$1.txt"
+    grep -Fx "$(uname -sm)" "incoming/$1.txt"
     grep '^Completed ' "incoming/$1.txt"
     (cd incoming && shasum -a 256 -c "$1.sha256")
     tar -xzf "incoming/$1.tgz"
 }
 python_env() {
-    python3.13 -m venv .venv
+    "$python" -m venv .venv
     . .venv/bin/activate
     python3 -m pip install -q --disable-pip-version-check pillow "$@"
     python3 -m pip check
@@ -45,7 +68,7 @@ case "$stage" in
     git -C .upstream rev-parse HEAD >> "$log"
     file .upstream/target/release/posim | tee -a "$log"
     shasum -a 256 .upstream/target/release/posim >> "$log"
-    brew install python@3.13
+    if [[ "$RUNNER_OS" == macOS ]]; then brew install python@3.13; fi
     python_env
     if command -v wolframscript; then
         echo "Local Wolfram installation detected. License and approval must be checked separately." >> "$log"
@@ -64,9 +87,10 @@ case "$stage" in
             cd "$s/rust"
             cargo build --locked --release
             cargo test --locked --release
+            if [[ "$RUNNER_OS" == Linux ]]; then cargo run --release --locked -- media; fi
         ) | tee -a "$log"
         bin="$s/rust/target/release/${s#*-}"
-        file "$bin" | grep arm64 | tee -a "$log"
+        file "$bin" | grep "$native" | tee -a "$log"
         shasum -a 256 "$bin" >> "$log"
         bins+=("$bin")
     done
@@ -74,8 +98,10 @@ case "$stage" in
     ;;
   publishers-*)
     restore engine
-    brew install cmake python@3.13 ffmpeg-full
-    export PATH="$(brew --prefix ffmpeg-full)/bin:$PATH"
+    if [[ "$RUNNER_OS" == macOS ]]; then
+        brew install cmake python@3.13 ffmpeg-full
+        export PATH="$(brew --prefix ffmpeg-full)/bin:$PATH"
+    fi
     python_env jupyterlab nbconvert ipykernel
     export KELVIN_C3_HOME="$RUNNER_TEMP/c3"
     bash ports/m5-mac/compiler.sh "${studies[@]}" | tee -a "$log"
@@ -100,7 +126,7 @@ case "$stage" in
     restore "readers-$pair"
     edition=${stage%-*}
     if [[ "$edition" == c3 ]]; then restore "publishers-$pair"; fi
-    brew install python@3.13 ffmpeg
+    if [[ "$RUNNER_OS" == macOS ]]; then brew install python@3.13 ffmpeg; fi
     python_env jupyterlab nbconvert ipykernel
     ffmpeg -version | sed -n '1p' >> "$log"
     npm ci --prefix ports/browser --ignore-scripts --no-audit --no-fund
@@ -108,13 +134,13 @@ case "$stage" in
     # Verify the transferred calculator before identifying it to the driver.
     grep '  .upstream/target/release/posim$' incoming/engine.txt | shasum -a 256 -c -
     export KELVIN_STAGED_ENGINE=$(grep -Ex '[a-f0-9]{40}' incoming/engine.txt)
-    test "$KELVIN_STAGED_ENGINE" = f656982a9eed262f5d99a7dba1753f3f19171f87
+    test "$KELVIN_STAGED_ENGINE" = "$engine"
     export KELVIN_REBUILT=1
     # Store each finished session separately. Do not collect live server files.
     mkdir -p record/"$stage"
     raw=support/target/native-browser
     for s in "${studies[@]}"; do
-        caffeinate -di node ports/browser/windows-projects.cjs . --native "$edition" "$s"
+        "${display[@]}" node ports/browser/windows-projects.cjs . --native "$edition" "$s"
         cp "$raw/$s-$edition.json" "$raw/$s-$edition-"*.png \
             "$raw/$s-$edition-saved.ipynb" "$raw/$s-$edition-practice.ipynb" "record/$stage/"
         cp "$raw/$edition-attempts.json" "record/$stage/$s-$edition-attempts.json"
@@ -126,7 +152,7 @@ case "$stage" in
         restore "readers-$p"
         restore "publishers-$p"
     done
-    brew install python@3.13 ffmpeg
+    if [[ "$RUNNER_OS" == macOS ]]; then brew install python@3.13 ffmpeg; fi
     python_env
     python3 ports/m5-mac/assemble.py
     ;;

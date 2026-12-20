@@ -1,0 +1,93 @@
+name: Ubuntu JupyterLab notebook stages
+on: workflow_dispatch
+permissions:
+  contents: read
+
+# Each job is independently timed. Downloads and uploads count towards its
+# six minutes. Outputs are immutable within a workflow run and tied to its SHA.
+defaults:
+  run:
+    shell: bash
+env:
+  KELVIN_LINUX: "ubuntu-26.04"
+  RUSTUP_TOOLCHAIN: stable
+  PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: "45000"
+
+jobs:
+  engine:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: ./ports/m5-mac/job
+        with:
+          stage: engine
+          purpose: Build the native calculator and verify the six licensed Windows publications
+
+  readers:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        pair: [12, 34, 56]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: ./ports/m5-mac/job
+        with:
+          stage: readers-${{ matrix.pair }}
+          purpose: Compile and test a pair of independent Rust lesson programs
+
+  publishers:
+    needs: engine
+    runs-on: ubuntu-26.04
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        pair: [12, 34, 56]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: ./ports/m5-mac/job
+        with:
+          stage: publishers-${{ matrix.pair }}
+          purpose: Rebuild two C3 publications via CMake and check the corresponding Wolfram media
+
+  browsers:
+    needs: [engine, readers, publishers]
+    if: ${{ !cancelled() && needs.engine.result == 'success' }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [wolframscript, rust, c3]
+        pair: [34, 56, 12]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: ./ports/m5-mac/job
+        with:
+          stage: ${{ matrix.edition }}-${{ matrix.pair }}
+          purpose: Test two notebooks in JupyterLab including every still, frame, reply, restart and save
+
+  archive:
+    needs: browsers
+    if: ${{ !cancelled() && needs.browsers.result == 'success' }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: ./ports/m5-mac/job
+        with:
+          stage: archive
+          purpose: Join all 18 sessions, independently validate the products and preserve the checked archive

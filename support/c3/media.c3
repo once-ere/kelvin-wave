@@ -174,14 +174,25 @@ fn String caption_filter(String text)
         return text.treplace("C\\:/Windows/Fonts/arial.ttf","/System/Library/Fonts/Supplemental/Arial.ttf")
                    .treplace("C\\:/Windows/Fonts/arialbd.ttf","/System/Library/Fonts/Supplemental/Arial Bold.ttf");
     $else
-        return text;
+        $if $feat(POSIX):
+            // Ubuntu packages can place Liberation Sans in different folders.
+            // Resolve both faces through Fontconfig, without shell expansion.
+            String regular=capture({"fc-match","-f","%{file}","Liberation Sans:style=Regular"});
+            String bold=capture({"fc-match","-f","%{file}","Liberation Sans:style=Bold"});
+            require(regular.ends_with("/LiberationSans-Regular.ttf") && bold.ends_with("/LiberationSans-Bold.ttf"),
+                "install fonts-liberation and fontconfig");
+            return text.treplace("C\\:/Windows/Fonts/arial.ttf",regular)
+                       .treplace("C\\:/Windows/Fonts/arialbd.ttf",bold);
+        $else
+            return text;
+        $endif
     $endif
 }
 fn void labelled_axes(int kind)
 {
     String[3] labels={"comparison","field","profiles"};
     String f=string::tformat("support/plot-labels/%s/%s.txt",STUDY,labels[kind]);
-    $if $feat(DARWIN):
+    $if $feat(POSIX):
         save_text(output("axes.txt"),caption_filter(read_text(f)));
         f=output("axes.txt");
     $endif

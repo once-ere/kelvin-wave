@@ -135,6 +135,16 @@ async function play(page, video, file, shot) {
     await video.evaluate(v => {
         if (!v.controls || v.error) throw Error('Video is unavailable');
         v.testTimes = [];
+        // Keep playback interruptions separate from dropped frames and the
+        // intentional pause on replay. Report media time in milliseconds.
+        v.testEvents = [];
+        for (const name of ['playing', 'waiting', 'stalled', 'pause', 'seeking', 'error', 'ended']) {
+            v.addEventListener(name, () => {
+                if (!(v.ended && name === 'pause')) {
+                    v.testEvents.push([name, Math.round(v.currentTime * 1000)]);
+                }
+            });
+        }
         const observe = (_, frame) => {
             v.testTimes.push(Math.round(frame.mediaTime * 1000));
             if (!v.ended) v.requestVideoFrameCallback(observe);
@@ -150,7 +160,7 @@ async function play(page, video, file, shot) {
         const q = v.getVideoPlaybackQuality();
         return {duration: v.duration, end: v.currentTime, width: v.videoWidth,
                 height: v.videoHeight, dropped: q.droppedVideoFrames,
-                total: q.totalVideoFrames, times: [...new Set(v.testTimes)]};
+                total: q.totalVideoFrames, events: v.testEvents, times: [...new Set(v.testTimes)]};
     });
     assert.deepEqual([result.duration, result.end, result.width, result.height], [8, 8, 1000, 560]);
     assert.ok(result.times.every(t => clock.includes(t)), 'Unexpected presentation time');
