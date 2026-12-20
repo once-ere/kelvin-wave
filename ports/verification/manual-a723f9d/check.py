@@ -27,6 +27,50 @@ def read(path):
     return path.read_text(encoding='utf8')
 
 
+
+def reject(check, reason):
+    """A control passes only when the expected check fails for the expected reason."""
+    try:
+        check()
+    except ValueError as error:
+        if str(error) == f'Verification failed for {reason}':
+            return
+        raise
+    raise ValueError(f'Accepted a deliberately wrong input for {reason}')
+
+
+def registration(lines, unix, name):
+    python = '.venv/bin/python3' if unix else r'.\.venv\Scripts\python.exe'
+    installer = 'support/register_posim.py' if unix else r'support\windows\register_posim.py'
+    pair = [python + ' ' + installer, python + ' -m jupyter kernelspec list']
+    positions = [k for k in range(len(lines)-1) if lines[k:k+2] == pair]
+    require(len(positions) == 2 and lines.count(pair[0]) == lines.count(pair[1]) == 2,
+            name + ' registration pairs')
+    first, last = positions
+    require(lines[first-2:first] == ['cargo build --release --locked -p posim',
+                                     'cd ..' if unix else 'Set-Location ..'], name + ' build first')
+    return first,last
+
+
+def check_registration_lines(lines, route):
+    # Edit a list in memory. The real manual retains every command.
+    args = (route['execution'] == 'Unix', route['file'])
+    positions = registration(lines, *args)
+    for k in positions:
+        shortened = lines[:k]+lines[k+1:]
+        reject(lambda: registration(shortened, *args), route['file'] + ' registration pairs')
+
+
+def check_wrong_kernel(copy, src, label):
+    # Work only on the temporary extraction. This test deliberately bypasses
+    # file fingerprints, so that the metadata check must stand on its own.
+    notebook = json.loads(read(copy))
+    notebook['metadata']['kernelspec']['name'] = 'python3'
+    invalid = copy.with_name('wrong-kernel.ipynb')
+    invalid.write_text(json.dumps(notebook),encoding='utf8')
+    reject(lambda: report.book(src,invalid,label),label+' kernel')
+
+
 def check_manual():
     # Preserve the order of repeated commands and check complete printed lines.
     markdown = re.split(r'(?m)^## |^<a id="box[0-9]{2}[CW]"></a>\n', read(ROOT/'instructions.md'))
@@ -53,6 +97,7 @@ def check_manual():
             page = pdf[int(route[key])-1]
             require('register_posim.py' in page and '-m jupyter kernelspec list' in page, name)
         lines = '\n'.join(raw).splitlines()
+        check_registration_lines(lines,route)
         require(len(lines) == int(route['lines']),name)
         cursor = iter(x.strip() for x in '\n'.join(book).splitlines())
         for line in lines:
@@ -110,6 +155,8 @@ def check_runs():
                 copy.write_bytes(z.read(label+'-'+kind+'.ipynb'))
                 require(report.sha(copy) == r[kind+'_sha256'],label)
                 count,answers = report.book(src,copy,label)
+                if kind == 'saved':
+                    check_wrong_kernel(copy,src,label)
                 require(count == j['codeCells'] == j['practice']['shiftEnter']
                         == j['practice']['restartAndRunAll'] == int(r['direct_cells']) == int(r['cells'])
                         and len(answers) == j['replies'] == j['reopened']['replies']
@@ -143,7 +190,7 @@ def check_runs():
 def check_claims():
     claims = rows('claims.csv')
     md = read(ROOT/'PROVENANCE.md')
-    require(len(claims) == 4 and {x['id'] for x in claims} == {f'GUIDE-50649092111-{i}' for i in range(1,5)},'IDs')
+    require(len(claims) == 5 and {x['id'] for x in claims} == {f'GUIDE-50649092111-{i}' for i in range(1,6)},'IDs')
     for row in claims:
         require(md.count(row['id'])==1 and md.count(row['statement'])==1
                 and row['status']=='COMPUTED' and all((HERE/f).is_file() for f in row['evidence'].split()),row['id'])
@@ -152,7 +199,7 @@ def check_claims():
                                          and p.name!='SHA256SUMS'},'manifest')
     for entry in entries:
         require(report.sha(HERE/entry[66:])==entry[:64],entry)
-    print('PASS evidence fingerprints and four claims')
+    print('PASS 114 negative controls, evidence fingerprints and five claims')
 
 
 if __name__ == '__main__':

@@ -42,6 +42,8 @@ ffmpeg -nostdin -v error -xerror -threads 1 -filter_threads 1 -i "$file" -map 0:
 
 **Scope.** The [native results](ports/verification/manual-a723f9d/native.csv) came from the Jupyter execution library without a browser. The jobs took 84 and 88 seconds. To repeat from an authorized checkout with the GitHub command line installed, run `gh workflow run posim-registration.yml --ref main`. The Windows Sandbox procedures received line checks only. Fresh operating system installations and interactive Mac and Ubuntu browser sessions were **NOT RUN** in this test.
 
+**GUIDE-50649092111-5. PASS.** The verifier rejected 96 missing registration commands and 18 incorrect Python kernel selections. I first checked a fresh download of revision `03c93a0f457b4e957e2b93a48f05ea69839b5f8f`. The permanent test now omits each registration command in turn from an in-memory copy of the printed lines. For every saved Windows lesson it changes only the requested kernel name in a temporary file. Each test must fail for the expected reason. This checks the kernel field independently of file fingerprints. The verifier leaves the original files intact.
+
 **Read back the evidence.** From the repository root with Python 3.14.5, Pillow 12.2.0 and the PDF text extractor `pdftotext` available, run `python ports/verification/manual-a723f9d/check.py`. Expect three **PASS** lines. To reproduce the PDF from the root with MiKTeX, run `pdflatex -interaction=nonstopmode -halt-on-error instructions.tex` twice. The test used the additional output option `--output-directory=tmp/pdfs/manual-posim` for temporary files.
 
 ## Why JupyterLab offered only Python and No Kernel
