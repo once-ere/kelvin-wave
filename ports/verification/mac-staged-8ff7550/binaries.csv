@@ -1,0 +1,14 @@
+stage,package_sha256,executable,format,compiler,executable_sha256
+engine,a93e0be7db317c029ed03e63477296b18b31a1e343586c3aade861fde69087e2,.upstream/target/release/posim,Mach-O arm64,Rust,e355046fbe488e6b82ad062f6e88f55ed8f9524cbad9edb6573e9378973bc0bc
+publishers-12,87fbe1167f6563066b7ef425c14f02a3535236de382f1c01ae28d2edbbdd8fc8,01-shallow-water/c3/build/kelvin,Mach-O arm64,C3 0.8.7 / CMake 4.5.1,bb03cfe5b9ff4734832c37d68a43f2660fe52dd915778a7387edf33d2f538517
+publishers-12,87fbe1167f6563066b7ef425c14f02a3535236de382f1c01ae28d2edbbdd8fc8,02-baroclinic-ocean/c3/build/kelvin,Mach-O arm64,C3 0.8.7 / CMake 4.5.1,73b38855ff2a1824ad7755c34a6f6f3a2e8ee797abd3bd379c7554c33fda884b
+publishers-34,bae0724b111ec1c24aec5b627846971116d18d3fd63f1ae8c22c60718eab252d,03-rotating-channel/c3/build/kelvin,Mach-O arm64,C3 0.8.7 / CMake 4.5.1,5ab14a708b1d9c40b8662ff6cf8875aa72c17e7603efd1ea8640deb14fd88235
+publishers-34,bae0724b111ec1c24aec5b627846971116d18d3fd63f1ae8c22c60718eab252d,04-equatorial-topology/c3/build/kelvin,Mach-O arm64,C3 0.8.7 / CMake 4.5.1,d9f8e85e2836d06b0927dffee2bca58a2df93ab15add55d553d993a4125b7099
+publishers-56,ab8d109ba96694530937db8cde1f76404581def10eb739d9f746f8f32a3909ca,05-warming-climate/c3/build/kelvin,Mach-O arm64,C3 0.8.7 / CMake 4.5.1,bfb2747769567778d5027842ddab3c3fb503c5385c6053ea930a0eddb97d05dc
+publishers-56,ab8d109ba96694530937db8cde1f76404581def10eb739d9f746f8f32a3909ca,06-fjords-lakes/c3/build/kelvin,Mach-O arm64,C3 0.8.7 / CMake 4.5.1,cddeebbe99ae66c95bd06d2b29f81ef45043e4fa9d73227d32b41201ed7644ab
+readers-12,9e766d9e10c1418a04780659e9cf1a3f815339a4425a52ea13ac7878a58a64f0,01-shallow-water/rust/target/release/shallow-water,Mach-O arm64,rustc 1.100.1,e050f957d42aa8228f0b53cd7cbfa8c26fbae6fb5a4c574b78f8495a7b8e7e38
+readers-12,9e766d9e10c1418a04780659e9cf1a3f815339a4425a52ea13ac7878a58a64f0,02-baroclinic-ocean/rust/target/release/baroclinic-ocean,Mach-O arm64,rustc 1.100.1,404eed1647b444f48b46ee0e9b619caa68bad5fb1dd80e64e7502c2196199577
+readers-34,f103718e524952a11c5bd5b446d3f4456498b159f8bfc2811203a56db55ae206,03-rotating-channel/rust/target/release/rotating-channel,Mach-O arm64,rustc 1.100.1,b456b9d1a3eeb474b4c235ce17ea32e280040ee1725b7e299298940d33b40e08
+readers-34,f103718e524952a11c5bd5b446d3f4456498b159f8bfc2811203a56db55ae206,04-equatorial-topology/rust/target/release/equatorial-topology,Mach-O arm64,rustc 1.100.1,5ad263a1c5f01765a329bbecb05b27814afa37f1bc9df68d9f7eb5f4ca5bf604
+readers-56,c1105057b687711d65107fb61a0721732431c754defaa4798c3fd8593c4a366f,05-warming-climate/rust/target/release/warming-climate,Mach-O arm64,rustc 1.100.1,8d280b0b2e8deca55904969089f448895004136766a09e6817e241beda5b7dc9
+readers-56,c1105057b687711d65107fb61a0721732431c754defaa4798c3fd8593c4a366f,06-fjords-lakes/rust/target/release/fjords-lakes,Mach-O arm64,rustc 1.100.1,50ac47a8bf42dc64b74e91a13c65f9cb1dab99a30ff6b536bf001a14e3acb08c
