@@ -6,6 +6,8 @@ Start with a **new installation of macOS** in a virtual machine on the M5. The p
 
 This procedure uses [install.sh](install.sh) in the guest. You do not need Git, Xcode, Python, Homebrew, Rust or a separate browser to download it. The default installation builds all six C3 projects with CMake and regenerates all six WolframScript editions from source. You need permission to install and activate Wolfram software inside this guest. You perform that sign-in yourself. Keep the activation on the physical Mac separate. Keep the Mac awake and connected to power and the internet. The first few steps require you at the keyboard.
 
+**Source test status — FAIL.** The [hosted Apple silicon test](../verification/mac-source-6679fd8/HANDOFF-MAC-50631782558.md) was cancelled under the 360-second rule after 13 complete browser checks. The Wolfram publications in that test came from licensed Windows. A native Wolfram rebuild in a new M5 guest remains unverified. The full unattended procedure exceeds six minutes. Do not start it as a single stage under that limit.
+
 **Earlier test of the published editions.** The [Apple silicon rehearsal and measurements](../verification/mac-script-122acc8/README.md) cover all 18 notebooks. That machine had been provisioned before the rehearsal. The first installation on a new M5 guest and the interactive Apple prompts still require a real guest run.
 
 ## 1. Check the guest

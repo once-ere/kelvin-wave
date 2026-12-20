@@ -1,5 +1,25 @@
 # Provenance and reproduction
 
+## A5 failure on the Apple silicon source rehearsal
+
+**FAIL.** On 20 December 2026 the [hosted Mac run](https://github.com/once-ere/kelvin-wave/actions/runs/50631782558/job/156231986809) at [6679fd8](https://github.com/once-ere/kelvin-wave/tree/6679fd85516d33f383b0634d685718420b60aa60) exceeded the 360-second limit. The workflow started at 13:33:04 UTC. The installation and test step ran from 13:33:09 to 14:06:53 UTC, 2,024 seconds. The original job timeout was 90 minutes. When the six-minute rule was supplied, I requested cancellation and stopped the watcher. GitHub recorded the workflow as completed with conclusion `cancelled` at 14:06:59 UTC. The archive count was zero. I did not restart the run.
+
+These were the dispatch, monitoring and cancellation commands. The first starts the complete installation and browser test, the second observes progress and the third stops that run.
+
+~~~bash
+gh workflow run macos-reinstall.yml --ref main -f suite=guest-script
+gh run watch 50631782558 --interval 80 --exit-status --compact
+gh run cancel 50631782558 --repo once-ere/kelvin-wave
+~~~
+
+The over-limit step ran the following command in the temporary Mac's clean shell. It installs the tools, builds the Rust calculator and six C3 projects, verifies six licensed Windows WolframScript rebuilds on the Mac, and exercises the newly generated publications in JupyterLab. Its purpose is to detect build, execution, media and persistence errors that testing the original files would miss.
+
+~~~bash
+/bin/bash "$TMPDIR/install.sh" --rehearsal
+~~~
+
+The [per-notebook record](ports/verification/mac-source-6679fd8/sessions.csv) shows 13 completed browser checks, one interruption and four unstarted notebooks. The [selected log lines](ports/verification/mac-source-6679fd8/events.txt) and [named A5 handoff](ports/verification/mac-source-6679fd8/HANDOFF-MAC-50631782558.md) preserve the evidence and remaining work. The [Windows source test](ports/verification/wolfram-d1077b4/README.md) used local Wolfram 15.0.1. The [separate Apple silicon compiler test](https://github.com/once-ere/kelvin-wave/actions/runs/50631089667) passed. The hosted Mac had no activated Wolfram kernel. The [guest installation](ports/m5-mac/AUTOMATIC.md) requires local activation to run the twelve publishers from source. A new M5 guest, native Mac Wolfram publishing and all 18 browser results in one run remain unverified.
+
 ## Automatic installation and verification in an Apple silicon guest
 
 **20 December 2026, Coordinated Universal Time.** The [guest procedure](ports/m5-mac/AUTOMATIC.md) starts with the standard macOS shell and requires no previous developer installation. The [rehearsal at 122acc8](ports/verification/mac-script-122acc8/README.md) ran on a disposable GitHub virtual Mac that originally had Xcode installed. It tested reinstallation, compilation, JupyterLab execution and evidence collection. A new guest on an M5 and Apple’s interactive installation dialog remain untested.

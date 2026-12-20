@@ -17,7 +17,8 @@ jobs:
   reinstall:
     if: github.repository == 'once-ere/kelvin-wave' && github.ref == 'refs/heads/main' && inputs.suite != 'c3-compiler'
     runs-on: macos-15
-    timeout-minutes: 90
+    # A5 caps the entire hosted job, including setup, at 360 seconds.
+    timeout-minutes: 6
     defaults:
       run:
         shell: /bin/bash --noprofile --norc -eo pipefail {0}
@@ -102,7 +103,6 @@ jobs:
           retention-days: 14
       - name: Download the Apple command line tools and install Homebrew
         if: inputs.suite != 'guest-script'
-        timeout-minutes: 18
         run: |
           /bin/bash "$RUNNER_TEMP/standard-shell" -s <<'BASH'
           # The official installer requests the CLT through Apple Software
@@ -174,7 +174,7 @@ jobs:
   compiler:
     if: github.repository == 'once-ere/kelvin-wave' && github.ref == 'refs/heads/main' && inputs.suite == 'c3-compiler'
     runs-on: macos-15
-    timeout-minutes: 25
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:

@@ -1,0 +1,302 @@
+2026-12-20T13:48:25.0859820Z PASS  All six rust lessons passed the saved, fresh execution and media checks.
+2026-12-20T13:48:44.6415030Z PASS  All six c3 lessons passed the saved, fresh execution and media checks.
+2026-12-20T13:49:05.7184860Z PASS  All six wolframscript lessons passed the saved, fresh execution and media checks.
+2026-12-20T13:49:06.8012820Z C3 Compiler Version:       0.8.7
+2026-12-20T13:49:06.8621250Z cmake version 4.5.2
+2026-12-20T13:49:10.4890590Z 01-shallow-water/c3/build/kelvin: Mach-O 64-bit executable arm64
+2026-12-20T13:49:13.7682210Z 02-baroclinic-ocean/c3/build/kelvin: Mach-O 64-bit executable arm64
+2026-12-20T13:49:16.6581090Z 03-rotating-channel/c3/build/kelvin: Mach-O 64-bit executable arm64
+2026-12-20T13:49:19.4698170Z 04-equatorial-topology/c3/build/kelvin: Mach-O 64-bit executable arm64
+2026-12-20T13:49:22.3188150Z 05-warming-climate/c3/build/kelvin: Mach-O 64-bit executable arm64
+2026-12-20T13:49:25.0564450Z 06-fjords-lakes/c3/build/kelvin: Mach-O 64-bit executable arm64
+2026-12-20T13:49:25.2667790Z Rehearsal only. Loading 6 exact WolframScript rebuilds from licensed Windows.
+2026-12-20T13:49:25.5421600Z Verified all 19 files from licensed Windows build 01-shallow-water
+2026-12-20T13:49:25.5522630Z Verified all 19 files from licensed Windows build 02-baroclinic-ocean
+2026-12-20T13:49:25.5623950Z Verified all 19 files from licensed Windows build 03-rotating-channel
+2026-12-20T13:49:25.5667850Z Verified all 19 files from licensed Windows build 04-equatorial-topology
+2026-12-20T13:49:25.5704680Z Verified all 19 files from licensed Windows build 05-warming-climate
+2026-12-20T13:49:25.5738880Z Verified all 19 files from licensed Windows build 06-fjords-lakes
+2026-12-20T13:49:44.3090110Z 96 frames, 16767 sites each, worst mean error 1.50824 / 255
+2026-12-20T13:49:44.6047750Z 96 frames, minimum hits 480 480 / 480
+2026-12-20T13:49:44.6169320Z PASS 01-shallow-water: 14 replies, 6 comparisons
+2026-12-20T13:49:45.2856580Z 96 frames, 16767 sites each, worst mean error 1.63064 / 255
+2026-12-20T13:49:45.5305280Z 96 frames, minimum hits 480 480 / 480
+2026-12-20T13:50:04.4931540Z 96 frames, 16767 sites each, worst mean error 1.51701 / 255
+2026-12-20T13:50:04.8004540Z 96 frames, minimum hits 480 480 / 480
+2026-12-20T13:50:04.8129900Z PASS 02-baroclinic-ocean: 19 replies, 9 comparisons
+2026-12-20T13:50:05.5751310Z 96 frames, 16767 sites each, worst mean error 1.55184 / 255
+2026-12-20T13:50:05.9309590Z 96 frames, minimum hits 480 480 / 480
+2026-12-20T13:50:22.9278920Z 96 frames, 16767 sites each, worst mean error 1.42339 / 255
+2026-12-20T13:50:23.1877100Z 96 frames, minimum hits 480 480 / 480
+2026-12-20T13:50:23.1974540Z PASS 03-rotating-channel: 21 replies, 9 comparisons
+2026-12-20T13:50:23.9634850Z 96 frames, 16767 sites each, worst mean error 2.08399 / 255
+2026-12-20T13:50:24.3677700Z 96 frames, minimum hits 480 480 / 480
+2026-12-20T13:50:44.2121380Z 96 frames, 16767 sites each, worst mean error 1.48142 / 255
+2026-12-20T13:50:44.4902870Z 96 frames, minimum hits 480 480 / 480
+2026-12-20T13:50:44.5050010Z PASS 04-equatorial-topology: 14 replies, 9 comparisons
+2026-12-20T13:50:45.1610350Z 96 frames, 16767 sites each, worst mean error 1.73645 / 255
+2026-12-20T13:50:45.4425540Z 96 frames, minimum hits 480 480 / 480
+2026-12-20T13:51:06.5473830Z 96 frames, 16767 sites each, worst mean error 1.53740 / 255
+2026-12-20T13:51:06.8521680Z 96 frames, minimum hits 480 480 / 480
+2026-12-20T13:51:06.8681450Z PASS 05-warming-climate: 21 replies, 10 comparisons
+2026-12-20T13:51:07.6542710Z 96 frames, 16767 sites each, worst mean error 1.61490 / 255
+2026-12-20T13:51:08.0294250Z 96 frames, minimum hits 480 480 / 480
+2026-12-20T13:51:26.3175740Z 96 frames, 16767 sites each, worst mean error 1.53699 / 255
+2026-12-20T13:51:26.5688120Z 96 frames, minimum hits 480 480 / 480
+2026-12-20T13:51:26.5829050Z PASS 06-fjords-lakes: 33 replies, 16 comparisons
+2026-12-20T13:51:27.2987700Z 96 frames, 16767 sites each, worst mean error 1.60458 / 255
+2026-12-20T13:51:27.5795040Z 96 frames, minimum hits 480 480 / 480
+2026-12-20T13:51:27.8890970Z Reviewing 197 pictures in 01-shallow-water/c3
+2026-12-20T13:51:30.1614120Z Reviewing 197 pictures in 01-shallow-water/wolframscript
+2026-12-20T13:51:31.5071690Z Reviewing 197 pictures in 02-baroclinic-ocean/c3
+2026-12-20T13:51:33.6445950Z Reviewing 197 pictures in 02-baroclinic-ocean/wolframscript
+2026-12-20T13:51:35.0465340Z Reviewing 197 pictures in 03-rotating-channel/c3
+2026-12-20T13:51:37.2177440Z Reviewing 197 pictures in 03-rotating-channel/wolframscript
+2026-12-20T13:51:38.5434400Z Reviewing 197 pictures in 04-equatorial-topology/c3
+2026-12-20T13:51:40.6909560Z Reviewing 197 pictures in 04-equatorial-topology/wolframscript
+2026-12-20T13:51:42.0280570Z Reviewing 197 pictures in 05-warming-climate/c3
+2026-12-20T13:51:44.1003530Z Reviewing 197 pictures in 05-warming-climate/wolframscript
+2026-12-20T13:51:45.4466790Z Reviewing 197 pictures in 06-fjords-lakes/c3
+2026-12-20T13:51:47.6226380Z Reviewing 197 pictures in 06-fjords-lakes/wolframscript
+2026-12-20T13:52:04.2199380Z 01-shallow-water/rust starting local JupyterLab
+2026-12-20T13:52:14.2517740Z 01-shallow-water/rust ran 3 code cells, 14 matching replies
+2026-12-20T13:52:14.5580580Z 01-shallow-water/rust scrolling to the five images and two video controls
+2026-12-20T13:52:17.8202930Z 01-shallow-water-rust geometry.png pixels match
+2026-12-20T13:52:18.8059810Z 01-shallow-water-rust balance.png pixels match
+2026-12-20T13:52:21.3980820Z 01-shallow-water-rust comparison.png pixels match
+2026-12-20T13:52:22.0766670Z 01-shallow-water-rust field.png pixels match
+2026-12-20T13:52:35.1071450Z 01-shallow-water-rust wave.webm [ 8, 95, 0 ]
+2026-12-20T13:52:35.9475620Z 01-shallow-water-rust profiles.png pixels match
+2026-12-20T13:52:48.8228650Z 01-shallow-water-rust profiles.webm [ 8, 96, 0 ]
+2026-12-20T13:52:49.5915330Z PASS 01-shallow-water/rust checked
+2026-12-20T13:52:52.7812960Z 01-shallow-water/rust starting local JupyterLab
+2026-12-20T13:52:57.4937000Z 01-shallow-water/rust reopened 3 code cells, 14 matching replies
+2026-12-20T13:52:59.7344630Z 01-shallow-water/rust Shift+Enter on cell 1
+2026-12-20T13:53:00.9180490Z 01-shallow-water/rust Shift+Enter on cell 2
+2026-12-20T13:53:01.8265060Z 01-shallow-water/rust Shift+Enter on cell 3
+2026-12-20T13:53:02.7698750Z 01-shallow-water/rust Kernel > Restart Kernel and Run All Cells
+2026-12-20T13:53:07.4825780Z PASS 01-shallow-water/rust reopened
+2026-12-20T13:53:09.3481070Z 02-baroclinic-ocean/rust starting local JupyterLab
+2026-12-20T13:53:17.1872570Z 02-baroclinic-ocean/rust ran 3 code cells, 19 matching replies
+2026-12-20T13:53:17.2816070Z 02-baroclinic-ocean/rust scrolling to the five images and two video controls
+2026-12-20T13:53:20.3518180Z 02-baroclinic-ocean-rust geometry.png pixels match
+2026-12-20T13:53:22.1097760Z 02-baroclinic-ocean-rust balance.png pixels match
+2026-12-20T13:53:23.8834630Z 02-baroclinic-ocean-rust comparison.png pixels match
+2026-12-20T13:53:24.8796130Z 02-baroclinic-ocean-rust field.png pixels match
+2026-12-20T13:53:37.7799900Z 02-baroclinic-ocean-rust wave.webm [ 8, 95, 0 ]
+2026-12-20T13:53:38.4317150Z 02-baroclinic-ocean-rust profiles.png pixels match
+2026-12-20T13:53:51.5369170Z 02-baroclinic-ocean-rust profiles.webm [ 8, 96, 0 ]
+2026-12-20T13:53:52.3074670Z PASS 02-baroclinic-ocean/rust checked
+2026-12-20T13:53:55.5531740Z 02-baroclinic-ocean/rust starting local JupyterLab
+2026-12-20T13:54:01.2427440Z 02-baroclinic-ocean/rust reopened 3 code cells, 19 matching replies
+2026-12-20T13:54:04.1073670Z 02-baroclinic-ocean/rust Shift+Enter on cell 1
+2026-12-20T13:54:05.4320740Z 02-baroclinic-ocean/rust Shift+Enter on cell 2
+2026-12-20T13:54:06.3993200Z 02-baroclinic-ocean/rust Shift+Enter on cell 3
+2026-12-20T13:54:07.4852500Z 02-baroclinic-ocean/rust Kernel > Restart Kernel and Run All Cells
+2026-12-20T13:54:12.5439710Z PASS 02-baroclinic-ocean/rust reopened
+2026-12-20T13:54:15.2978810Z 03-rotating-channel/rust starting local JupyterLab
+2026-12-20T13:54:24.7205600Z 03-rotating-channel/rust ran 3 code cells, 21 matching replies
+2026-12-20T13:54:24.8140730Z 03-rotating-channel/rust scrolling to the five images and two video controls
+2026-12-20T13:54:28.1659560Z 03-rotating-channel-rust geometry.png pixels match
+2026-12-20T13:54:29.2661360Z 03-rotating-channel-rust balance.png pixels match
+2026-12-20T13:54:31.4019410Z 03-rotating-channel-rust comparison.png pixels match
+2026-12-20T13:54:32.4711060Z 03-rotating-channel-rust field.png pixels match
+2026-12-20T13:54:45.4597380Z 03-rotating-channel-rust wave.webm [ 8, 95, 0 ]
+2026-12-20T13:54:46.1782260Z 03-rotating-channel-rust profiles.png pixels match
+2026-12-20T13:54:59.3316660Z 03-rotating-channel-rust profiles.webm [ 8, 96, 0 ]
+2026-12-20T13:55:00.3987850Z PASS 03-rotating-channel/rust checked
+2026-12-20T13:55:04.6826780Z 03-rotating-channel/rust starting local JupyterLab
+2026-12-20T13:55:09.8854980Z 03-rotating-channel/rust reopened 3 code cells, 21 matching replies
+2026-12-20T13:55:12.7203260Z 03-rotating-channel/rust Shift+Enter on cell 1
+2026-12-20T13:55:13.9104900Z 03-rotating-channel/rust Shift+Enter on cell 2
+2026-12-20T13:55:14.9163610Z 03-rotating-channel/rust Shift+Enter on cell 3
+2026-12-20T13:55:15.8216900Z 03-rotating-channel/rust Kernel > Restart Kernel and Run All Cells
+2026-12-20T13:55:20.8885890Z PASS 03-rotating-channel/rust reopened
+2026-12-20T13:55:23.0759040Z 04-equatorial-topology/rust starting local JupyterLab
+2026-12-20T13:55:31.9457420Z 04-equatorial-topology/rust ran 4 code cells, 14 matching replies
+2026-12-20T13:55:32.0363100Z 04-equatorial-topology/rust scrolling to the five images and two video controls
+2026-12-20T13:55:35.4797550Z 04-equatorial-topology-rust geometry.png pixels match
+2026-12-20T13:55:36.8637020Z 04-equatorial-topology-rust balance.png pixels match
+2026-12-20T13:55:38.5832500Z 04-equatorial-topology-rust comparison.png pixels match
+2026-12-20T13:55:39.6671030Z 04-equatorial-topology-rust field.png pixels match
+2026-12-20T13:55:52.6460240Z 04-equatorial-topology-rust wave.webm [ 8, 95, 0 ]
+2026-12-20T13:55:53.3265480Z 04-equatorial-topology-rust profiles.png pixels match
+2026-12-20T13:56:06.4623010Z 04-equatorial-topology-rust profiles.webm [ 8, 96, 0 ]
+2026-12-20T13:56:07.2530700Z PASS 04-equatorial-topology/rust checked
+2026-12-20T13:56:10.4199380Z 04-equatorial-topology/rust starting local JupyterLab
+2026-12-20T13:56:16.7349650Z 04-equatorial-topology/rust reopened 4 code cells, 14 matching replies
+2026-12-20T13:56:19.2132070Z 04-equatorial-topology/rust Shift+Enter on cell 1
+2026-12-20T13:56:20.3008550Z 04-equatorial-topology/rust Shift+Enter on cell 2
+2026-12-20T13:56:21.4673680Z 04-equatorial-topology/rust Shift+Enter on cell 3
+2026-12-20T13:56:22.4335630Z 04-equatorial-topology/rust Shift+Enter on cell 4
+2026-12-20T13:56:23.3948940Z 04-equatorial-topology/rust Kernel > Restart Kernel and Run All Cells
+2026-12-20T13:56:28.3780920Z PASS 04-equatorial-topology/rust reopened
+2026-12-20T13:56:30.6881860Z 05-warming-climate/rust starting local JupyterLab
+2026-12-20T13:56:39.3972460Z 05-warming-climate/rust ran 3 code cells, 21 matching replies
+2026-12-20T13:56:39.4899630Z 05-warming-climate/rust scrolling to the five images and two video controls
+2026-12-20T13:56:42.9203080Z 05-warming-climate-rust geometry.png pixels match
+2026-12-20T13:56:43.9307330Z 05-warming-climate-rust balance.png pixels match
+2026-12-20T13:56:45.9634590Z 05-warming-climate-rust comparison.png pixels match
+2026-12-20T13:56:47.0637540Z 05-warming-climate-rust field.png pixels match
+2026-12-20T13:56:59.8748490Z 05-warming-climate-rust wave.webm [ 8, 95, 0 ]
+2026-12-20T13:57:00.5044580Z 05-warming-climate-rust profiles.png pixels match
+2026-12-20T13:57:13.3934420Z 05-warming-climate-rust profiles.webm [ 8, 96, 0 ]
+2026-12-20T13:57:14.1766910Z PASS 05-warming-climate/rust checked
+2026-12-20T13:57:18.0706260Z 05-warming-climate/rust starting local JupyterLab
+2026-12-20T13:57:25.1452720Z 05-warming-climate/rust reopened 3 code cells, 21 matching replies
+2026-12-20T13:57:27.9503150Z 05-warming-climate/rust Shift+Enter on cell 1
+2026-12-20T13:57:28.9338970Z 05-warming-climate/rust Shift+Enter on cell 2
+2026-12-20T13:57:29.8686120Z 05-warming-climate/rust Shift+Enter on cell 3
+2026-12-20T13:57:30.8380440Z 05-warming-climate/rust Kernel > Restart Kernel and Run All Cells
+2026-12-20T13:57:35.5629730Z PASS 05-warming-climate/rust reopened
+2026-12-20T13:57:37.7349590Z 06-fjords-lakes/rust starting local JupyterLab
+2026-12-20T13:57:47.0954470Z 06-fjords-lakes/rust ran 4 code cells, 33 matching replies
+2026-12-20T13:57:47.2050830Z 06-fjords-lakes/rust scrolling to the five images and two video controls
+2026-12-20T13:57:50.7425740Z 06-fjords-lakes-rust geometry.png pixels match
+2026-12-20T13:57:52.5078720Z 06-fjords-lakes-rust balance.png pixels match
+2026-12-20T13:57:54.5669540Z 06-fjords-lakes-rust comparison.png pixels match
+2026-12-20T13:57:55.6107470Z 06-fjords-lakes-rust field.png pixels match
+2026-12-20T13:58:08.6102320Z 06-fjords-lakes-rust wave.webm [ 8, 95, 0 ]
+2026-12-20T13:58:09.2687910Z 06-fjords-lakes-rust profiles.png pixels match
+2026-12-20T13:58:22.4942400Z 06-fjords-lakes-rust profiles.webm [ 8, 96, 0 ]
+2026-12-20T13:58:23.5060340Z PASS 06-fjords-lakes/rust checked
+2026-12-20T13:58:27.6186420Z 06-fjords-lakes/rust starting local JupyterLab
+2026-12-20T13:58:33.9983520Z 06-fjords-lakes/rust reopened 4 code cells, 33 matching replies
+2026-12-20T13:58:37.2276300Z 06-fjords-lakes/rust Shift+Enter on cell 1
+2026-12-20T13:58:38.6740160Z 06-fjords-lakes/rust Shift+Enter on cell 2
+2026-12-20T13:58:39.6335850Z 06-fjords-lakes/rust Shift+Enter on cell 3
+2026-12-20T13:58:40.6035770Z 06-fjords-lakes/rust Shift+Enter on cell 4
+2026-12-20T13:58:41.5903860Z 06-fjords-lakes/rust Kernel > Restart Kernel and Run All Cells
+2026-12-20T13:58:46.3281960Z PASS 06-fjords-lakes/rust reopened
+2026-12-20T13:58:54.1883310Z 01-shallow-water/c3 starting local JupyterLab
+2026-12-20T13:59:03.4610130Z 01-shallow-water/c3 ran 3 code cells, 14 matching replies
+2026-12-20T13:59:03.5560700Z 01-shallow-water/c3 scrolling to the five images and two video controls
+2026-12-20T13:59:07.0229390Z 01-shallow-water-c3 geometry.png pixels match
+2026-12-20T13:59:08.0356880Z 01-shallow-water-c3 balance.png pixels match
+2026-12-20T13:59:10.9574680Z 01-shallow-water-c3 comparison.png pixels match
+2026-12-20T13:59:11.6679190Z 01-shallow-water-c3 field.png pixels match
+2026-12-20T13:59:24.5930420Z 01-shallow-water-c3 wave.webm [ 8, 95, 0 ]
+2026-12-20T13:59:25.3191240Z 01-shallow-water-c3 profiles.png pixels match
+2026-12-20T13:59:38.3623750Z 01-shallow-water-c3 profiles.webm [ 8, 96, 0 ]
+2026-12-20T13:59:39.1347200Z PASS 01-shallow-water/c3 checked
+2026-12-20T13:59:42.2249880Z 01-shallow-water/c3 starting local JupyterLab
+2026-12-20T13:59:48.7108370Z 01-shallow-water/c3 reopened 3 code cells, 14 matching replies
+2026-12-20T13:59:51.2707690Z 01-shallow-water/c3 Shift+Enter on cell 1
+2026-12-20T13:59:52.3123180Z 01-shallow-water/c3 Shift+Enter on cell 2
+2026-12-20T13:59:53.2837070Z 01-shallow-water/c3 Shift+Enter on cell 3
+2026-12-20T13:59:54.2846490Z 01-shallow-water/c3 Kernel > Restart Kernel and Run All Cells
+2026-12-20T13:59:59.3080860Z PASS 01-shallow-water/c3 reopened
+2026-12-20T14:00:01.5828870Z 02-baroclinic-ocean/c3 starting local JupyterLab
+2026-12-20T14:00:11.1748800Z 02-baroclinic-ocean/c3 ran 3 code cells, 19 matching replies
+2026-12-20T14:00:11.2677480Z 02-baroclinic-ocean/c3 scrolling to the five images and two video controls
+2026-12-20T14:00:14.3254020Z 02-baroclinic-ocean-c3 geometry.png pixels match
+2026-12-20T14:00:16.1362500Z 02-baroclinic-ocean-c3 balance.png pixels match
+2026-12-20T14:00:17.8523290Z 02-baroclinic-ocean-c3 comparison.png pixels match
+2026-12-20T14:00:18.9424480Z 02-baroclinic-ocean-c3 field.png pixels match
+2026-12-20T14:00:31.8725170Z 02-baroclinic-ocean-c3 wave.webm [ 8, 95, 0 ]
+2026-12-20T14:00:32.5465150Z 02-baroclinic-ocean-c3 profiles.png pixels match
+2026-12-20T14:00:45.6393130Z 02-baroclinic-ocean-c3 profiles.webm [ 8, 96, 0 ]
+2026-12-20T14:00:46.4057690Z PASS 02-baroclinic-ocean/c3 checked
+2026-12-20T14:00:49.8260760Z 02-baroclinic-ocean/c3 starting local JupyterLab
+2026-12-20T14:00:55.2612130Z 02-baroclinic-ocean/c3 reopened 3 code cells, 19 matching replies
+2026-12-20T14:00:58.3498820Z 02-baroclinic-ocean/c3 Shift+Enter on cell 1
+2026-12-20T14:00:59.3121510Z 02-baroclinic-ocean/c3 Shift+Enter on cell 2
+2026-12-20T14:01:00.2835350Z 02-baroclinic-ocean/c3 Shift+Enter on cell 3
+2026-12-20T14:01:01.2345650Z 02-baroclinic-ocean/c3 Kernel > Restart Kernel and Run All Cells
+2026-12-20T14:01:05.8775740Z PASS 02-baroclinic-ocean/c3 reopened
+2026-12-20T14:01:07.8682880Z 03-rotating-channel/c3 starting local JupyterLab
+2026-12-20T14:01:16.4270040Z 03-rotating-channel/c3 ran 3 code cells, 21 matching replies
+2026-12-20T14:01:16.5140650Z 03-rotating-channel/c3 scrolling to the five images and two video controls
+2026-12-20T14:01:19.6361570Z 03-rotating-channel-c3 geometry.png pixels match
+2026-12-20T14:01:20.6647010Z 03-rotating-channel-c3 balance.png pixels match
+2026-12-20T14:01:22.7995930Z 03-rotating-channel-c3 comparison.png pixels match
+2026-12-20T14:01:23.8051800Z 03-rotating-channel-c3 field.png pixels match
+2026-12-20T14:01:36.6536580Z 03-rotating-channel-c3 wave.webm [ 8, 95, 0 ]
+2026-12-20T14:01:37.3299640Z 03-rotating-channel-c3 profiles.png pixels match
+2026-12-20T14:01:50.1960880Z 03-rotating-channel-c3 profiles.webm [ 8, 96, 0 ]
+2026-12-20T14:01:51.1735780Z PASS 03-rotating-channel/c3 checked
+2026-12-20T14:01:54.8656600Z 03-rotating-channel/c3 starting local JupyterLab
+2026-12-20T14:02:00.7890070Z 03-rotating-channel/c3 reopened 3 code cells, 21 matching replies
+2026-12-20T14:02:04.0291910Z 03-rotating-channel/c3 Shift+Enter on cell 1
+2026-12-20T14:02:05.0514390Z 03-rotating-channel/c3 Shift+Enter on cell 2
+2026-12-20T14:02:06.0193490Z 03-rotating-channel/c3 Shift+Enter on cell 3
+2026-12-20T14:02:07.0460120Z 03-rotating-channel/c3 Kernel > Restart Kernel and Run All Cells
+2026-12-20T14:02:12.0124760Z PASS 03-rotating-channel/c3 reopened
+2026-12-20T14:02:14.5649780Z 04-equatorial-topology/c3 starting local JupyterLab
+2026-12-20T14:02:23.8732550Z 04-equatorial-topology/c3 ran 4 code cells, 14 matching replies
+2026-12-20T14:02:23.9708180Z 04-equatorial-topology/c3 scrolling to the five images and two video controls
+2026-12-20T14:02:27.4646490Z 04-equatorial-topology-c3 geometry.png pixels match
+2026-12-20T14:02:28.8162390Z 04-equatorial-topology-c3 balance.png pixels match
+2026-12-20T14:02:30.5991280Z 04-equatorial-topology-c3 comparison.png pixels match
+2026-12-20T14:02:31.6511960Z 04-equatorial-topology-c3 field.png pixels match
+2026-12-20T14:02:44.5961110Z 04-equatorial-topology-c3 wave.webm [ 8, 95, 0 ]
+2026-12-20T14:02:45.2646330Z 04-equatorial-topology-c3 profiles.png pixels match
+2026-12-20T14:02:58.2116820Z 04-equatorial-topology-c3 profiles.webm [ 8, 96, 0 ]
+2026-12-20T14:02:58.9983830Z PASS 04-equatorial-topology/c3 checked
+2026-12-20T14:03:02.0108410Z 04-equatorial-topology/c3 starting local JupyterLab
+2026-12-20T14:03:07.2164430Z 04-equatorial-topology/c3 reopened 4 code cells, 14 matching replies
+2026-12-20T14:03:09.9720900Z 04-equatorial-topology/c3 Shift+Enter on cell 1
+2026-12-20T14:03:11.0431590Z 04-equatorial-topology/c3 Shift+Enter on cell 2
+2026-12-20T14:03:12.0745850Z 04-equatorial-topology/c3 Shift+Enter on cell 3
+2026-12-20T14:03:12.9837590Z 04-equatorial-topology/c3 Shift+Enter on cell 4
+2026-12-20T14:03:13.9214530Z 04-equatorial-topology/c3 Kernel > Restart Kernel and Run All Cells
+2026-12-20T14:03:18.8057330Z PASS 04-equatorial-topology/c3 reopened
+2026-12-20T14:03:20.9540080Z 05-warming-climate/c3 starting local JupyterLab
+2026-12-20T14:03:29.2877920Z 05-warming-climate/c3 ran 3 code cells, 21 matching replies
+2026-12-20T14:03:29.3646800Z 05-warming-climate/c3 scrolling to the five images and two video controls
+2026-12-20T14:03:32.8210700Z 05-warming-climate-c3 geometry.png pixels match
+2026-12-20T14:03:33.8238140Z 05-warming-climate-c3 balance.png pixels match
+2026-12-20T14:03:35.9971660Z 05-warming-climate-c3 comparison.png pixels match
+2026-12-20T14:03:37.1077080Z 05-warming-climate-c3 field.png pixels match
+2026-12-20T14:03:49.9960220Z 05-warming-climate-c3 wave.webm [ 8, 95, 0 ]
+2026-12-20T14:03:50.6502530Z 05-warming-climate-c3 profiles.png pixels match
+2026-12-20T14:04:03.6756440Z 05-warming-climate-c3 profiles.webm [ 8, 96, 0 ]
+2026-12-20T14:04:04.6738580Z PASS 05-warming-climate/c3 checked
+2026-12-20T14:04:07.8765410Z 05-warming-climate/c3 starting local JupyterLab
+2026-12-20T14:04:13.4655600Z 05-warming-climate/c3 reopened 3 code cells, 21 matching replies
+2026-12-20T14:04:16.1636210Z 05-warming-climate/c3 Shift+Enter on cell 1
+2026-12-20T14:04:17.2240630Z 05-warming-climate/c3 Shift+Enter on cell 2
+2026-12-20T14:04:18.2230660Z 05-warming-climate/c3 Shift+Enter on cell 3
+2026-12-20T14:04:19.1922740Z 05-warming-climate/c3 Kernel > Restart Kernel and Run All Cells
+2026-12-20T14:04:23.8313000Z PASS 05-warming-climate/c3 reopened
+2026-12-20T14:04:25.8589230Z 06-fjords-lakes/c3 starting local JupyterLab
+2026-12-20T14:04:34.5929780Z 06-fjords-lakes/c3 ran 4 code cells, 33 matching replies
+2026-12-20T14:04:34.7025580Z 06-fjords-lakes/c3 scrolling to the five images and two video controls
+2026-12-20T14:04:38.1601030Z 06-fjords-lakes-c3 geometry.png pixels match
+2026-12-20T14:04:39.8694160Z 06-fjords-lakes-c3 balance.png pixels match
+2026-12-20T14:04:41.9142430Z 06-fjords-lakes-c3 comparison.png pixels match
+2026-12-20T14:04:43.0006130Z 06-fjords-lakes-c3 field.png pixels match
+2026-12-20T14:04:55.7983220Z 06-fjords-lakes-c3 wave.webm [ 8, 95, 0 ]
+2026-12-20T14:04:56.5081380Z 06-fjords-lakes-c3 profiles.png pixels match
+2026-12-20T14:05:09.4236680Z 06-fjords-lakes-c3 profiles.webm [ 8, 96, 0 ]
+2026-12-20T14:05:10.1986060Z PASS 06-fjords-lakes/c3 checked
+2026-12-20T14:05:13.2838920Z 06-fjords-lakes/c3 starting local JupyterLab
+2026-12-20T14:05:19.6416600Z 06-fjords-lakes/c3 reopened 4 code cells, 33 matching replies
+2026-12-20T14:05:22.4314370Z 06-fjords-lakes/c3 Shift+Enter on cell 1
+2026-12-20T14:05:23.4595870Z 06-fjords-lakes/c3 Shift+Enter on cell 2
+2026-12-20T14:05:24.4324050Z 06-fjords-lakes/c3 Shift+Enter on cell 3
+2026-12-20T14:05:25.3503290Z 06-fjords-lakes/c3 Shift+Enter on cell 4
+2026-12-20T14:05:26.5060610Z 06-fjords-lakes/c3 Kernel > Restart Kernel and Run All Cells
+2026-12-20T14:05:31.1513430Z PASS 06-fjords-lakes/c3 reopened
+2026-12-20T14:05:36.7585190Z 01-shallow-water/wolframscript starting local JupyterLab
+2026-12-20T14:05:46.3603960Z 01-shallow-water/wolframscript ran 3 code cells, 14 matching replies
+2026-12-20T14:05:46.5049950Z 01-shallow-water/wolframscript scrolling to the five images and two video controls
+2026-12-20T14:05:50.0018620Z 01-shallow-water-wolframscript geometry.png pixels match
+2026-12-20T14:05:51.0511080Z 01-shallow-water-wolframscript balance.png pixels match
+2026-12-20T14:05:53.8894610Z 01-shallow-water-wolframscript comparison.png pixels match
+2026-12-20T14:05:54.5923450Z 01-shallow-water-wolframscript field.png pixels match
+2026-12-20T14:06:07.8052110Z 01-shallow-water-wolframscript wave.webm [ 8, 95, 0 ]
+2026-12-20T14:06:08.5135140Z 01-shallow-water-wolframscript profiles.png pixels match
+2026-12-20T14:06:21.7572410Z 01-shallow-water-wolframscript profiles.webm [ 8, 96, 0 ]
+2026-12-20T14:06:22.5527000Z PASS 01-shallow-water/wolframscript checked
+2026-12-20T14:06:25.8406410Z 01-shallow-water/wolframscript starting local JupyterLab
+2026-12-20T14:06:30.8408910Z 01-shallow-water/wolframscript reopened 3 code cells, 14 matching replies
+2026-12-20T14:06:33.4405920Z 01-shallow-water/wolframscript Shift+Enter on cell 1
+2026-12-20T14:06:34.4602120Z 01-shallow-water/wolframscript Shift+Enter on cell 2
+2026-12-20T14:06:35.4984730Z 01-shallow-water/wolframscript Shift+Enter on cell 3
+2026-12-20T14:06:36.6685500Z 01-shallow-water/wolframscript Kernel > Restart Kernel and Run All Cells
+2026-12-20T14:06:41.6290480Z PASS 01-shallow-water/wolframscript reopened
+2026-12-20T14:06:43.7830430Z 02-baroclinic-ocean/wolframscript starting local JupyterLab
+2026-12-20T14:06:52.1636990Z 02-baroclinic-ocean/wolframscript ran 3 code cells, 19 matching replies
+2026-12-20T14:06:52.2690350Z 02-baroclinic-ocean/wolframscript scrolling to the five images and two video controls
+2026-12-20T14:06:53.9703900Z ##[error]The operation was canceled.
