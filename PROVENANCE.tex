@@ -27,6 +27,74 @@
 \sloppy
 {\sffamily\bfseries\Large\color{ink}Provenance and reproduction}\par
 
+\section*{\sffamily\color{ink}Linux verification of the 18 JupyterLab notebooks}
+
+\textbf{20 December 2026.} A notebook holds a lesson and its executable cells. JupyterLab opens the notebook in a browser. The kernel is the program that evaluates the cells. The \href{https://github.com/once-ere/kelvin-wave/actions/runs/50644142155}{Ubuntu run} tested six subjects in each of the Rust, C3 and WolframScript editions using the Linux posim kernel. It started from main at {\ttfamily a25bc4c6\allowbreak{}8bbc3e59\allowbreak{}df97f493\allowbreak{}6c9ac708\allowbreak{}f9a3cb05\allowbreak{}}. The tested revision was {\ttfamily 7f878e41\allowbreak{}014d221e\allowbreak{}5c23f7f6\allowbreak{}1d3511f9\allowbreak{}6bfadf6d\allowbreak{}}. No tracked lesson source was changed for this run.\par
+
+\textbf{Environment.} GitHub supplied x86-64 virtual computers with Ubuntu 26.04.1 LTS and developer tools already installed. A job is an independently timed stage executed by one of these computers. Each job used a fresh copy of the repository. The first began at 15:30:32 and the last finished at 15:37:52 Coordinated Universal Time. This was an execution and rebuild test. A first installation without developer tools was \textbf{NOT RUN}. I used clean Git copies for local verification as well, to preserve edits in the working folder. The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/linux-staged-7f878e4/software.csv}{software record} lists the versions. They included Python 3.14.4, rustc 1.100.1, CMake 4.5.1, C3 0.8.7, FFmpeg 8.0.1-3ubuntu2, JupyterLab 4.7.0, Playwright 1.66.1, and Chromium 161.0.8219.4.\par
+
+\textbf{What changed.} CMake previously rejected the Linux platform. On Linux the official C3 0.8.7 package contains the compiler and standard library without a separate runtime directory. The build now checks the files shipped for each platform. The Linux drawing code asks Fontconfig to locate Liberation Sans Regular and Bold, then verifies the selected filenames. The browser now reports playback interruptions separately from the number of pictures shown. Offline tests initially failed because Windows could not start the default {\ttfamily /\allowbreak{}bin/\allowbreak{}bas\allowbreak{}h}. I selected Git Bash with {\ttfamily KELVIN\_\allowbreak{}T\allowbreak{}EST\_\allowbreak{}BASH\allowbreak{}}. Ten tests passed and three required the earlier Mac captures. Supplying those captures in a separate copy allowed all 13 tests to pass. The server readiness test also passed.\par
+
+\textbf{Origin of the notebooks.} A publisher constructs a notebook and its associated files. Rust used the published lessons. CMake compiled and linked all six C3 publishers on Linux. Their results went into fresh build folders. A native WolframScript rebuild was \textbf{BLOCKED} because the Linux host had no local WolframScript command. The six \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/wolfram-d1077b4/README.md}{licensed Windows Wolfram 15.0.1 builds} supplied those files. No activation was copied. All 18 sessions used Linux. The three editions share a calculator, so agreement is a consistency check.\par
+
+\subsection*{\sffamily\color{sea}Build and execution results}
+
+The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/linux-staged-7f878e4/claims.csv}{claims ledger} gives the four checks, evidence and limits. Independent review is pending. A SHA-256 fingerprint is a 64-digit hexadecimal value computed from a file's bytes.\par
+
+\textbf{LINUX-50644142155-1. PASS.} All 17 jobs finished within their deadlines. The 114 files from the licensed Wolfram build matched their recorded fingerprints. Each job had a 360-second limit from runner start through upload. Its work budget was 300 seconds starting before dependency retrieval. An elapsed-time limit covered the command and its children. The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/linux-staged-7f878e4/stages.csv}{job record} includes start and end times in Coordinated Universal Time, commands, deadlines and purposes. The longest job took 196 seconds. Cargo reported 25 passing tests. I checked the seven package fingerprints, 13 \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/linux-staged-7f878e4/binaries.csv}{executables} and all 12 lists of \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/linux-staged-7f878e4/outputs.csv}{published files}.\par
+
+\textbf{LINUX-50644142155-2. PASS.} All 18 JupyterLab sessions passed with posim. The 60 code cells produced 366 matching replies. The lesson programs passed 177 numerical comparisons. Playwright controlled the visible Chromium browser on a virtual display. The driver verified posim, cleared the output, ran every cell, saved, closed the server, reopened the saved file and checked the answers. It ran a separate practice copy one cell at a time with Shift+Enter, restarted the kernel, ran every cell again and checked shutdown. See the \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/linux-staged-7f878e4/phases.csv}{phase records} and \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/linux-staged-7f878e4/attempts.csv}{attempts}. All 18 sessions passed on the first attempt. All 366 replies also matched the earlier Apple silicon run.\par
+
+\clearpage
+\subsection*{\sffamily\color{sea}Linux media results}
+
+A frame is one picture in a video. A decoder reads the stored pictures in order. A browser notification records the time of a frame observed during playback. Gaps in the notification list and drops reported by the player are different measurements.\par
+
+\textbf{LINUX-50644142155-3. PASS.} All 90 still images and 36 eight-second videos passed the display checks. The independent decoder read 96 frames per video, or 3,456 video frames. The driver checked 36 diagrams, 36 graphs and 18 field maps. In a separate \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/linux-staged-7f878e4/screens.csv}{comparison} I located each 1,000 by 560 pixel picture in its browser capture at the original scale. All 560,000 pixels matched in each case. The driver played each video to its end and captured a still on replay. Each player had to report at least 90 distinct frame times, the first by 100 milliseconds and the last after 7,800 milliseconds. Chromium reported zero dropped frames and 3,438 distinct frame times in total. The browser recorded no waiting, stalls, pauses, seeking or errors during measured playback. Eighteen players reported 96 distinct times. The other eighteen reported 95, omitting only time zero. See \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/linux-staged-7f878e4/playback.csv}{playback times} and \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/linux-staged-7f878e4/events.csv}{player events}.\par
+
+\textbf{LINUX-50644142155-4. PASS.} The 18 model checks passed. All 2,364 pictures from the twelve C3 and WolframScript publications passed the comparison with the corresponding project files. The Rust checks require at least 475 matches out of 481 comparison samples and 475 out of 480 samples per profile curve. Each wave movie was checked against its field model at 16,767 positions per frame. The smallest match counts were 479 and 480 respectively. The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/linux-staged-7f878e4/models.csv}{worst mean colour error} was 1.5461 on a scale from 0 to 255, below the limit of 5.\par
+
+The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/linux-staged-7f878e4/rendered.csv}{picture comparison} checks C3 and WolframScript results against the published versions. The largest mean absolute colour difference was 1.971892. Dividing a picture into a 20 by 14 grid and comparing the average colours in corresponding blocks gave a maximum difference of 4. The limits of 6 and 55 allow for font rendering and video compression. Each tested build also had to match its own independently decoded pictures exactly. All 1,182 C3 pictures differed from the earlier Ubuntu 26.04 reference at {\ttfamily 66c79bf} and passed both limits. All 1,182 Rust and 1,182 WolframScript pictures matched that reference exactly.\par
+
+\textbf{Visual review.} The columns on each sheet show Rust, C3 and WolframScript in that order. Replay times vary slightly between columns. In \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/linux-staged-7f878e4/01.jpg}{01} the wave amplitude decreases offshore. In \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/linux-staged-7f878e4/02.jpg}{02} the two layer currents have opposite signs. The descending face in \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/linux-staged-7f878e4/03.jpg}{03} steepens while the map shows the pulse moving along the channel. Both branches in \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/linux-staged-7f878e4/04.jpg}{04} have positive slopes at the marked frequency. The two warming scenarios in \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/linux-staged-7f878e4/05.jpg}{05} separate as temperature increases. In \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/linux-staged-7f878e4/06.jpg}{06} both mean currents weaken along the shore. I inspected all 126 views for labels, axes and consistency with the plotted predictions.\par
+
+\textbf{Second decoder check.} Each RGB pixel has red, green and blue intensity values. On the local Windows computer, FFmpeg 8.1.1 decoded the exact movie inputs from the Ubuntu builds and the Rust publication. All 3,456 RGB frame fingerprints matched Linux FFmpeg 8.0.1 with the default processor settings on both machines. The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/linux-staged-7f878e4/cross-decode.csv}{video record} gives the fingerprint of each movie and of the sequence of 96 frame fingerprints. To reproduce the latter, concatenate the 96 binary SHA-256 values in display order, then calculate SHA-256 on those bytes.\par
+
+\clearpage
+\subsection*{\sffamily\color{sea}Reproduce the Linux checks}
+
+Start at the root of a clean checkout that contains the \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/linux-staged-7f878e4/sessions.zip}{Linux evidence}. The archive contains the 18 browser reports and 36 saved copies. On Ubuntu with Python 3.11 or later and its virtual environment package installed, use a new folder for the temporary environment. The following commands check the saved evidence. A mismatch stops the verifier. A successful run prints {\ttfamily PASS 17 job reco\allowbreak{}rds}.\par
+
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,xleftmargin=5pt,frame=leftline,rulecolor=\color{sea}]
+python3 -m venv tmp/linux-evidence-env
+. tmp/linux-evidence-env/bin/activate
+python3 -m pip install Pillow
+python3 ports/verification/linux-staged-7f878e4/check.py
+deactivate
+\end{Verbatim}
+
+The full archive has a 14-day retention setting. I verified its \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/linux-staged-7f878e4/archive.sha256}{fingerprint} and all 454 internal records after download. While it is available, use the GitHub command-line tool, called {\ttfamily gh}, in a checkout of this repository. Choose a new destination. Expect {\ttfamily evidence\allowbreak{}.\allowbreak{}zip: OK\allowbreak{}}.\par
+
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,xleftmargin=5pt,frame=leftline,rulecolor=\color{sea}]
+gh run download 50644142155 -n archive -D tmp/linux-50644142155
+(cd tmp/linux-50644142155 && sha256sum -c archive.sha256)
+\end{Verbatim}
+
+To decode one movie, replace {\ttfamily INPUT} with its quoted path. Use the published Rust files or the corresponding files under {\ttfamily rebuilt} in the extracted evidence for C3 and WolframScript. Enter these lines in Bash. In PowerShell, remove the backslash and join the lines with a space. Expect 96 frame records.\par
+
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,xleftmargin=5pt,frame=leftline,rulecolor=\color{sea}]
+ffmpeg -nostdin -v error -xerror -threads 1 -filter_threads 1 -i INPUT \
+    -map 0:v:0 -pix_fmt rgb24 -fps_mode passthrough -threads 1 -f framehash -hash sha256 -
+\end{Verbatim}
+
+The original launch command was {\ttfamily gh workf\allowbreak{}low run linux-\allowbreak{}no\allowbreak{}tebooks.\allowbreak{}yml -\allowbreak{}-\allowbreak{}re\allowbreak{}f main}. It requires permission to start a GitHub Actions run. Check {\ttfamily git ls-\allowbreak{}r\allowbreak{}emote or\allowbreak{}igin ref\allowbreak{}s/\allowbreak{}heads/\allowbreak{}main} before any authorized repeat. A later revision requires its own evidence. The \href{https://github.com/once-ere/kelvin-wave/blob/7f878e41014d221e5c23f7f61d3511f96bfadf6d/.github/workflows/linux-notebooks.yml}{workflow} calls the \href{https://github.com/once-ere/kelvin-wave/blob/7f878e41014d221e5c23f7f61d3511f96bfadf6d/ports/m5-mac/bounded.sh}{shared stage script}. It selects \href{https://github.com/once-ere/rustSolveIt_linux_SUNDIALS_7_8_0/tree/c5eb83d9e27a7b3c7fc98823a87686e001121b2c}{rustSolveIt for Linux}, runs Cargo with locked dependencies, uses CMake for each C3 program and launches two notebooks per browser job with a separate server for each session. The final job checks the files and records before accepting the archive.\par
+
+I used Python 3.14.5 and Mistune 3.1.4 on Windows for the Markdown conversion and MiKTeX for the PDF. To compile the corresponding LaTeX source, run {\ttfamily pdflatex\allowbreak{} -\allowbreak{}intera\allowbreak{}ction=no\allowbreak{}nstopmod\allowbreak{}e -\allowbreak{}halt-\allowbreak{}on-\allowbreak{}error\allowbreak{} PROVENA\allowbreak{}NCE.\allowbreak{}tex} twice from the root. Compare the printed commands with the Markdown and inspect all pages. The historical entries below retain their original scope.\par
+
+\clearpage
 \section*{\sffamily\color{ink}Apple silicon verification after the 50631782558 handoff}
 
 \textbf{20 December 2026.} This entry follows \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/mac-source-6679fd8/HANDOFF-MAC-50631782558.md}{the stopped run}. Its original failure remains in the record. The replacement test used GitHub virtual Macs with developer tools already installed. A notebook is the lesson document. Its kernel is the program that evaluates its code. A publisher creates that document and its media before the lesson opens.\par
