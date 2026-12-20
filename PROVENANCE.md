@@ -1,5 +1,11 @@
 # Provenance and reproduction
 
+## Automatic installation and verification in an Apple silicon guest
+
+**20 December 2026, Coordinated Universal Time.** The [guest procedure](ports/m5-mac/AUTOMATIC.md) starts with the standard macOS shell and requires no previous developer installation. The [rehearsal at 122acc8](ports/verification/mac-script-122acc8/README.md) ran on a disposable GitHub virtual Mac that originally had Xcode installed. It tested reinstallation, compilation, JupyterLab execution and evidence collection. A new guest on an M5 and Apple’s interactive installation dialog remain untested.
+
+All [18 notebook runs](ports/verification/mac-script-122acc8/sessions.csv) completed on their first attempts. The 366 replies, 90 still images and 3,456 video frames matched the earlier Mac results. All 36 videos ran for eight seconds. Chromium [reported two dropped frames](ports/verification/mac-script-122acc8/playback.csv) in the C3 profile movie for lesson 05. Independent decoding verified both pictures. The local archive passed readback of all 202 files listed in its manifest. Nine offline tests covered the evidence, simulated starting conditions, interruption and recovery, and the optional summary publication using simulated GitHub responses.
+
 ## First installations on Ubuntu and a separate Apple silicon reinstallation
 
 **20 December 2026, Coordinated Universal Time.** The [installation report](ports/verification/first-install-66c79bf/README.md) covers [revision 66c79bf](https://github.com/once-ere/kelvin-wave/tree/66c79bf072dd286531bae42ead48e8ae45eb844a). Two new Ubuntu Minimal guests passed 33 starting checks each. Their [24.04](ports/verification/first-install-66c79bf/ubuntu-24.04/before.tsv) and [26.04](ports/verification/first-install-66c79bf/ubuntu-26.04/before.tsv) inventories were recorded before installing developer tools. Each guest built its own rustSolveIt calculator and six Rust lesson programs, then ran all 18 published notebooks through JupyterLab with Playwright. All 732 replies, 180 still images and 72 video playbacks passed. The test used the existing published C3 and WolframScript files.

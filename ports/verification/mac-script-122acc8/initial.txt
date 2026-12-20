@@ -1,0 +1,21 @@
+Time 2026-12-20T05:05:10Z
+Model VirtualMac2,1
+Darwin arm64
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+REINSTALLATION ONLY. GitHub supplied a developer image before this test.
+ABSENT brew
+ABSENT rustup
+ABSENT cargo
+ABSENT rustc
+ABSENT python3.13
+ABSENT jupyter
+ABSENT jupyter-lab
+ABSENT ffmpeg
+ABSENT ffprobe
+ABSENT posim
+ABSENT node
+ABSENT npm
+No selected developer directory, project or prior test results.
+GitHub reinstallation

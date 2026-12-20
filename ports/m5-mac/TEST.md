@@ -1,5 +1,7 @@
 # Install the tools and test all 18 Kelvin wave notebooks
 
+**This is the manual route.** To use the [automatic installer](AUTOMATIC.md), switch to it before installing any tools.
+
 **Start inside Kelvin-Test.** Finish [creating and inspecting the guest](README.md) first. A guest is the copy of macOS in the UTM window. Keep your [test record](RECORD.md) and the guest Terminal window from that inspection. All commands here belong to the guest. Do not run the automated machine preparation in `ports/clean-install` or in the GitHub workflows on your Mac.
 
 A **notebook** is a document made of blocks called **cells**. Some cells contain explanations and pictures. A **code cell** contains instructions for a calculation. **JupyterLab** displays notebooks in a browser. A **kernel** connects the cell to the program that evaluates it. This project uses **posim**, the rustSolveIt calculator. Python runs JupyterLab and the connection to posim. Rust is the language used to write the calculator and the six programs that check the lessons.

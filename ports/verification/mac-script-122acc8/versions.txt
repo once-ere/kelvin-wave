@@ -1,0 +1,21 @@
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+package-id: com.apple.pkg.CLTools_Executables
+version: 16.4.0.0.1.1747106510
+volume: /
+location: /
+install-time: 1797743267
+Apple clang version 17.0.0 (clang-1700.0.13.5)
+git version 2.39.5 (Apple Git-154)
+Homebrew 7.0.21
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+rustc 1.100.1 (20ddd0171 2026-11-25)
+binary: rustc
+commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+commit-date: 2026-11-25
+host: aarch64-apple-darwin
+release: 1.100.1
+LLVM version: 23.1.5
+Python 3.13.18
+ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers

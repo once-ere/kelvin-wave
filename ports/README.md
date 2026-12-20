@@ -12,7 +12,7 @@ The [first-install report](verification/first-install-66c79bf/README.md) documen
 
 ## 1. Choose your computer
 
-To test a first installation without changing your M5 Mac’s development tools, follow the [self-contained macOS virtual machine guide](m5-mac/README.md) instead of running the commands below on your usual desktop.
+To test a first installation without changing your M5 Mac’s development tools, follow the [self-contained macOS virtual machine guide](m5-mac/README.md) instead of running the commands below on your usual desktop. Inside a new guest the [installer and automatic test](m5-mac/AUTOMATIC.md) can run all 18 notebooks and collect the results.
 
 If you are checking what a new computer needs before anything has been installed, use the [first installation checklist](clean-install/README.md) before step 2. You can skip that checklist when you simply want to study the lessons.
 
