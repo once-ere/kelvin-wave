@@ -107,6 +107,7 @@ inspect_start() {
     echo "first-inspection"
 }
 install_tools() { echo "mock installer"; }
+wolfram_ready() { echo "mock kernel"; }
 run_course() {
     if [[ "$action" == --install ]]; then
         echo "deliberate failure"

@@ -1,0 +1,66 @@
+Starting 01-shallow-water 2026-12-20T13:24:24.5562718Z
+01-shallow-water scalars: 6 rows agree
+01-shallow-water experiment: 6 rows agree
+01-shallow-water graph: 481 rows agree
+01-shallow-water field: 4410 rows agree
+01-shallow-water profiles: 4704 rows agree
+Comparison {481, 481} / 481. Profiles {480, 480} / 480
+96 frames, 16767 sites each, worst mean error 1.3219419097035845 / 255
+96 frames, minimum hits {480, 480} / 480
+PASS 01-shallow-water: 14 replies, 6 comparisons
+Completed 01-shallow-water 2026-12-20T13:25:15.3822976Z
+Starting 02-baroclinic-ocean 2026-12-20T13:25:15.3831990Z
+02-baroclinic-ocean scalars: 9 rows agree
+02-baroclinic-ocean experiment: 39 rows agree
+02-baroclinic-ocean graph: 481 rows agree
+02-baroclinic-ocean field: 4410 rows agree
+02-baroclinic-ocean profiles: 4704 rows agree
+Comparison {481, 481} / 481. Profiles {480, 480} / 480
+96 frames, 16767 sites each, worst mean error 1.307111190632393 / 255
+96 frames, minimum hits {480, 480} / 480
+PASS 02-baroclinic-ocean: 19 replies, 9 comparisons
+Completed 02-baroclinic-ocean 2026-12-20T13:25:55.7906211Z
+Starting 03-rotating-channel 2026-12-20T13:25:55.7913323Z
+03-rotating-channel scalars: 9 rows agree
+03-rotating-channel experiment: 6 rows agree
+03-rotating-channel graph: 481 rows agree
+03-rotating-channel field: 4410 rows agree
+03-rotating-channel profiles: 4704 rows agree
+Comparison {481, 481} / 481. Profiles {480, 480} / 480
+96 frames, 16767 sites each, worst mean error 1.5461322836524125 / 255
+96 frames, minimum hits {480, 480} / 480
+PASS 03-rotating-channel: 21 replies, 9 comparisons
+Completed 03-rotating-channel 2026-12-20T13:26:36.2359530Z
+Starting 04-equatorial-topology 2026-12-20T13:26:36.2367293Z
+04-equatorial-topology scalars: 9 rows agree
+04-equatorial-topology experiment: 5 rows agree
+04-equatorial-topology graph: 481 rows agree
+04-equatorial-topology field: 4410 rows agree
+04-equatorial-topology profiles: 4704 rows agree
+Comparison {481, 481} / 481. Profiles {480, 480} / 480
+96 frames, 16767 sites each, worst mean error 1.3779447724697322 / 255
+96 frames, minimum hits {480, 480} / 480
+PASS 04-equatorial-topology: 14 replies, 9 comparisons
+Completed 04-equatorial-topology 2026-12-20T13:27:17.9909068Z
+Starting 05-warming-climate 2026-12-20T13:27:17.9915279Z
+05-warming-climate scalars: 10 rows agree
+05-warming-climate experiment: 153 rows agree
+05-warming-climate graph: 481 rows agree
+05-warming-climate field: 4410 rows agree
+05-warming-climate profiles: 4704 rows agree
+Comparison {481, 481} / 481. Profiles {480, 480} / 480
+96 frames, 16767 sites each, worst mean error 1.3642671119858452 / 255
+96 frames, minimum hits {480, 480} / 480
+PASS 05-warming-climate: 21 replies, 10 comparisons
+Completed 05-warming-climate 2026-12-20T13:28:01.3926317Z
+Starting 06-fjords-lakes 2026-12-20T13:28:01.3931942Z
+06-fjords-lakes scalars: 16 rows agree
+06-fjords-lakes experiment: 492 rows agree
+06-fjords-lakes graph: 481 rows agree
+06-fjords-lakes field: 4410 rows agree
+06-fjords-lakes profiles: 4704 rows agree
+Comparison {481, 481} / 481. Profiles {480, 480} / 480
+96 frames, 16767 sites each, worst mean error 1.3448042782449654 / 255
+96 frames, minimum hits {480, 480} / 480
+PASS 06-fjords-lakes: 33 replies, 16 comparisons
+Completed 06-fjords-lakes 2026-12-20T13:28:41.8379121Z

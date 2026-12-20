@@ -21,10 +21,29 @@ function prepare(root, project) {
     fs.symlinkSync(path.join(root,'.upstream'), path.join(workspace,'.upstream'), 'dir');
     const dir = path.join(workspace, project);
     fs.mkdirSync(path.dirname(dir));
-    fs.cpSync(path.join(root,project),dir,{
-        recursive:true,
-        filter:file=>!['build','target','.ipynb_checkpoints'].includes(path.basename(file))
-    });
+    const rebuilt = process.env.KELVIN_REBUILT === '1' && !project.endsWith('/rust');
+    if (rebuilt) {
+        // Copy only registered products, never compiler files or Jupyter
+        // configuration. A missing build must not select the published copy.
+        const source = path.join(root,project,'build');
+        const register = 'verification/SHA256SUMS';
+        const rows = fs.readFileSync(path.join(source,register),'utf8').trimEnd().split('\n');
+        assert.equal(rows.length,18);
+        for (const line of rows) {
+            const match = line.match(/^([0-9a-f]{64})  ((?:[a-z]+\/)?[a-zA-Z_]+\.[a-zA-Z]+)$/);
+            assert.ok(match,'Invalid register entry');
+            const from = path.join(source,match[2]), to = path.join(dir,match[2]);
+            fs.mkdirSync(path.dirname(to),{recursive:true});
+            fs.copyFileSync(from,to,fs.constants.COPYFILE_EXCL);
+            assert.equal(digest(to),match[1]);
+        }
+        fs.copyFileSync(path.join(source,register),path.join(dir,register));
+    } else {
+        fs.cpSync(path.join(root,project),dir,{
+            recursive:true,
+            filter:file=>!['build','target','.ipynb_checkpoints'].includes(path.basename(file))
+        });
+    }
     const study = project.split('/')[0];
     // Follow the exact row in step 6. Link only the compiled reader into
     // this disposable copy. Each lesson keeps its own Jupyter files.
@@ -36,7 +55,7 @@ function prepare(root, project) {
     const bin = path.resolve(dir,relative);
     fs.mkdirSync(path.dirname(bin),{recursive:true});
     fs.symlinkSync(path.join(root,study,'rust/target/release',study.slice(3)),bin);
-    return {dir,bin,relative};
+    return {dir,bin,relative,rebuilt};
 }
 
 async function testEditions(root, evidence, subjects, language, run) {
@@ -88,6 +107,7 @@ async function testEditions(root, evidence, subjects, language, run) {
                     assert.equal(first.practice.shiftEnter,first.codeCells);
                     assert.equal(first.practice.restartAndRunAll,first.codeCells);
                     first.model = model;
+                    if (local.rebuilt) first.buildRegister = digest(path.join(local.dir,'verification/SHA256SUMS'));
                     first.executable = digest(local.bin);
                     for (const item of first.media) {
                         const folder = item.encoded ? 'videos' :

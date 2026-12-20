@@ -123,12 +123,15 @@ def sheet(raw, lesson, destination):
     page.save(destination, quality=91, subsampling=0)
 
 
-def collect(root, raw, dest, revision):
+def collect(root, raw, dest, revision, *, rebuild=None):
     """Read this run only. Never walk the private Jupyter configuration tree."""
     with (root / "ports/verification/first-install-66c79bf/decoded.csv").open(encoding="utf-8") as f:
         reference = {(r["project"], r["file"], int(r["picture"])): r["rgb24_sha256"]
                      for r in csv.DictReader(f) if r["runner"] == "macos-15"}
     require(len(reference) == 3546, "Mac reference")
+    if rebuild is not None:
+        from publications import check
+        reference.update(check(root, rebuild))
     sessions, media, frames, replies, attempts, copies = [], [], [], [], [], []
     machine = None
     for edition in EDITIONS:
@@ -152,7 +155,14 @@ def collect(root, raw, dest, revision):
             require(info["project"] == project and info["machine"] == machine
                     and machine["platform"] == "Darwin arm64" and machine["revision"] == revision
                     and machine["engine"] == ENGINE, project + " configuration")
-            source = root / project / "lesson.ipynb"
+            folder = root / project
+            if rebuild is not None and edition != "rust":
+                folder /= "build"
+                require(info.get("buildRegister") == sha(folder / "verification/SHA256SUMS"),
+                        project + " rebuilt files")
+            else:
+                require("buildRegister" not in info, project + " unexpected rebuild")
+            source = folder / "lesson.ipynb"
             saved = raw / (tag + "-saved.ipynb")
             exercise = raw / (tag + "-practice.ipynb")
             copies.extend((report, saved, exercise))
@@ -166,7 +176,7 @@ def collect(root, raw, dest, revision):
                     replies=len(answers), visibleLast=info["last"]), project + " reopening")
             require(info["practice"] == dict(shiftEnter=count, restartAndRunAll=count),
                     project + " keyboard and restart")
-            with (root / project / "verification/comparisons.csv").open(encoding="utf-8") as f:
+            with (folder / "verification/comparisons.csv").open(encoding="utf-8") as f:
                 numeric = len(list(csv.DictReader(f)))
             require(info["guide"]["reader"] == "../rust/target/release/" + lesson[3:], tag)
             for check, kind in [(info["guide"]["initial"], "saved"), (info["check"], "saved"),
@@ -175,7 +185,7 @@ def collect(root, raw, dest, revision):
                         and f"{numeric} numerical comparisons and project file checks" in check, tag)
             require("96 frames, 16767 sites per frame" in info["model"]
                     and "minima across 96 frames" in info["model"], tag + " physical model")
-            measurements, rgb = verify_media(project, info, reference, root / project)
+            measurements, rgb = verify_media(project, info, reference, folder)
             media.extend(measurements)
             frames.extend(rgb)
             replies.extend((project, *r) for r in answers)
@@ -205,7 +215,24 @@ def main(attempt):
                 "No Apple command line tools receipt" in initial, "initial guest record")
         kind = "New guest reported by operator, initial software checks passed"
     raw = ROOT / "support/target/native-browser"
-    machine, cases, media, attempts, copies = collect(ROOT, raw, attempt, revision)
+    mode = (records / "mode").read_text().strip()
+    require(mode in ("source", "published", "rehearsal") and
+            (mode == "rehearsal") == initial.endswith("GitHub reinstallation\n"), "mode")
+    rebuild = None if mode == "published" else attempt
+    build_text = "Used existing C3 and WolframScript publications."
+    picture_text = "All 3,456 decoded movie frames matched the Apple silicon reference at revision 66c79bf."
+    if rebuild:
+        builds = (attempt / "builds.txt").read_text().splitlines()
+        wolfram = "WolframScript local build" if mode == "source" else "WolframScript Windows transfer"
+        require([line[21:] for line in builds] == [s + " " + action for s in SUBJECTS
+                for action in ("C3 build", wolfram, "both completed")], "publisher history")
+        build_text = ("CMake compiled and linked six C3 projects on Apple silicon. " +
+                      ("WolframScript rebuilt six projects locally on Apple silicon." if mode == "source"
+                       else "Six WolframScript projects were rebuilt on licensed Windows and transferred to this Mac."))
+        picture_text = ("All 3,456 video frames were decoded. The Rust pictures matched the earlier Mac reference. "
+                        "The C3 and WolframScript pictures matched the independently decoded builds. "
+                        "Each was also compared with the corresponding published picture.")
+    machine, cases, media, attempts, copies = collect(ROOT, raw, attempt, revision, rebuild=rebuild)
     require(machine["calculator"] == sha(ROOT / ".upstream/target/release/posim"), "calculator")
     for lesson in SUBJECTS:
         executable = sha(ROOT / lesson / "rust/target/release" / lesson[3:])
@@ -222,12 +249,12 @@ def main(attempt):
              f"Tested [revision {revision}](https://github.com/once-ere/kelvin-wave/tree/{revision}).",
              f"Apple silicon, rustSolveIt revision {ENGINE}.", "",
              "The posim kernel executed the six lessons in all three published editions in JupyterLab.",
-             "The Rust calculator and lesson programs were built locally. The C3 and WolframScript publications were used as supplied.", "",
+             "The Rust calculator and lesson programs were built locally. " + build_text, "",
              f"All 18 passed in {len(attempts)} attempts. The 60 code cells produced 366 replies including 177 numerical comparisons.",
              "Both shutdowns, reopening, individual cell execution and kernel restart passed for each notebook.", "",
              "All 90 still images matched the displayed pixels. All 36 videos reached eight seconds.",
              f"Chromium reported {sum(r[6] for r in movies)} dropped frames and {min(r[5] for r in movies)} to {max(r[5] for r in movies)} distinct frame notifications per movie.",
-             "All 3,456 decoded movie frames matched the Apple silicon reference at revision 66c79bf.", "",
+             picture_text, "",
              "| Component | Version |", "|---|---|", *versions, "",
              "| Subject and edition | Cells | Replies | Comparisons | Final answer |",
              "|---|---:|---:|---:|---:|"]
@@ -237,11 +264,18 @@ def main(attempt):
     summary.write_text("\n".join(lines) + "\n", encoding="utf-8")
     files = [records / n for n in ("initial.txt", "installer.sha256", "revision")]
     files += [attempt / n for n in ("start.txt", "versions.txt", "python-packages.txt", "brew-packages.txt")]
+    files.append(records / "mode")
+    if rebuild:
+        files.append(attempt / "builds.txt")
     files += [summary, *attempt.glob("*.csv"), *attempt.glob("*.jpg")]
     # Each original view is archived losslessly. Exclude server configuration,
     # raw logs, connection files, private receipts and failure screenshots.
     copies += [raw / f"{s}-{e}-{Path(m).name}.png" for s in SUBJECTS for e in EDITIONS for m in MEDIA]
     payload = {p.name: p for p in files}
+    if rebuild:
+        from publications import OUTPUTS, PROJECTS, REGISTER
+        payload.update({"rebuilt/" + p + "/" + n: ROOT / p / "build" / n
+                        for p in PROJECTS for n in (*OUTPUTS, REGISTER)})
     payload.update({"browser/" + p.name: p for p in copies})
     checks = "".join(f"{sha(p)}  {n}\n" for n, p in sorted(payload.items()))
     archive = attempt / "evidence.zip"

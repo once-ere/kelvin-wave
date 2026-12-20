@@ -17,7 +17,7 @@ jobs:
   reinstall:
     if: github.repository == 'once-ere/kelvin-wave' && github.ref == 'refs/heads/main' && inputs.suite != 'c3-compiler'
     runs-on: macos-15
-    timeout-minutes: 60
+    timeout-minutes: 90
     defaults:
       run:
         shell: /bin/bash --noprofile --norc -eo pipefail {0}
