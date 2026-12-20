@@ -1,7 +1,8 @@
 // From the repository root, run node ports/browser/printed-lessons.cjs
-// to check the published examples. Add --saved to read all twelve local
+// to check the published examples. Add --saved to read the local
 // notebooks after following the PDF. No command taken from the book is run.
 // --sandbox selects the 13-page Sandbox procedures and checks each ZIP.
+// --sandbox --originals checks the six 11-page Rust procedures instead.
 'use strict';
 const assert = require('node:assert/strict');
 const {execFileSync} = require('node:child_process');
@@ -15,38 +16,52 @@ const read = file => fs.readFileSync(file,'utf8').replaceAll('\r','');
 const text = value => Array.isArray(value) ? value.join('') : value;
 const saved = process.argv.includes('--saved');
 const sandbox = process.argv.includes('--sandbox');
-const start = sandbox ? 262 : 177;
-const size = sandbox ? 13 : 7;
+const rust = process.argv.includes('--originals');
+assert.ok(!rust || sandbox, 'Use --sandbox with --originals');
+const start = rust ? 110 : sandbox ? 262 : 177;
+const size = rust ? 11 : sandbox ? 13 : 7;
+const count = rust ? 6 : 12;
 const sections = read('instructions.md').split('<a id="sandbox-publications"></a>');
 const sources = read('instructions.tex').split('\\pdfbookmark[0]{Sandbox / C3 and published Wolfram lessons}');
-const md = sandbox ? sections[1].split(/^<a id="box\d\d[CW]"><\/a>/gm).slice(1) :
+const md = rust ? sections[0].split('## Windows 11 lessons built with C3')[0]
+    .split(/^## (?=0\d .* on Windows Sandbox$)/gm).slice(1) :
+    sandbox ? sections[1].split(/^<a id="box\d\d[CW]"><\/a>/gm).slice(1) :
     sections[0].split(/^## (?=0\d .* with (?:C3|WolframScript)$)/gm).slice(1);
-const tex = sandbox ? sources[1].split(/^\\route(?=\{\d\d\}\{[^}]+\}\{Sandbox \/ )/gm).slice(1) :
+const tex = rust ? sources[0].split('\\pdfbookmark[0]{Windows 11 / C3 and WolframScript}')[0]
+    .split(/^\\route(?=\{\d\d\}\{[^}]+\}\{Windows Sandbox\})/gm).slice(1) :
+    sandbox ? sources[1].split(/^\\route(?=\{\d\d\}\{[^}]+\}\{Sandbox \/ )/gm).slice(1) :
     sources[0].split(/^\\route(?=\{\d\d\}\{[^}]+\}\{Windows 11 \/ (?:C3|WolframScript)\})/gm).slice(1);
-const pages = execFileSync('pdftotext',['-layout','-f',String(start),'-l',String(start+12*size-1),'instructions.pdf','-'],
+const pages = execFileSync('pdftotext',['-layout','-f',String(start),'-l',String(start+count*size-1),'instructions.pdf','-'],
     {encoding:'utf8',windowsHide:true,maxBuffer:4*1024*1024}).replaceAll('\r','').split('\f');
-assert.equal(md.length,12);
-assert.equal(tex.length,12);
+assert.equal(md.length,count);
+assert.equal(tex.length,count);
 let commands=0, numbers=0, replies=0, cells=0;
 for (const [i,section] of md.entries()) {
-    const id=String(1+Math.floor(i/2)).padStart(2,'0');
-    const folder='Kelvin'+(i%2?'W':'C')+id;
-    const project=section.match(/\$project = '(?:\.\\)?([^']+)'/)[1];
+    const id=String(1+(rust?i:Math.floor(i/2))).padStart(2,'0');
+    const folder='Kelvin'+(rust?'':i%2?'W':'C')+id;
+    const project=rust ? section.match(/^Set-Location (0\d-[a-z-]+\/rust)$/m)[1] :
+        section.match(/\$project = '(?:\.\\)?([^']+)'/)[1];
+    const relative=project+(rust?'':'/build')+'/lesson.ipynb';
     const [study,language]=project.split('/');
     assert.ok(study.startsWith(id+'-'));
-    assert.equal(language,i%2?'wolframscript':'c3');
+    assert.equal(language,rust?'rust':i%2?'wolframscript':'c3');
     const book=pages.slice(size*i,size*(i+1));
     assert.equal(book.length,size);
     for(const [j,page] of book.entries()){
-        assert.ok(page.includes('PART '+(j+1)+' OF '+size) && page.includes(project+'/build/lesson.ipynb'));
+        assert.ok(page.includes('PART '+(j+1)+' OF '+size) && page.includes(relative));
         assert.match(page.trimEnd(),new RegExp('\\s'+(start+size*i+j)+'$'));
     }
     const runtime=['%USERPROFILE%',folder,study,language,'build','jupyter','runtime'].join('\\');
-    const launch=book[sandbox?9:4], answersPage=book[sandbox?10:5];
-    assert.ok(section.includes(runtime) && launch.includes(runtime));
-    assert.ok(launch.includes('jpserver-file-to-run-'));
+    const launch=book[rust?7:sandbox?9:4], answersPage=book[rust?8:sandbox?10:5];
+    if(rust) {
+        assert.ok(launch.includes('cargo run --release --locked -- lab'));
+        assert.ok(launch.includes('http://127.0.0.1:'));
+    } else {
+        assert.ok(section.includes(runtime) && launch.includes(runtime));
+        assert.ok(launch.includes('jpserver-file-to-run-'));
+    }
     for(const option of ['--detach','--locked','--release']) assert.ok(book[sandbox?6:2].includes(' '+option+' '));
-    if(sandbox && i%2){
+    if(sandbox && !rust && i%2){
         const data=fs.readFileSync(path.join(project,'publication.zip'));
         const digest=createHash('sha256').update(data).digest('hex').toUpperCase();
         assert.ok(section.includes(digest) && book[8].includes(digest),'Archive mismatch '+project);
@@ -68,14 +83,14 @@ for (const [i,section] of md.entries()) {
     // Compare every numeric reply, in cell order, to the six significant
     // digits on the answer page. Compare all replies with the reference text.
     const reference=JSON.parse(read(path.join(study,'rust','lesson.ipynb')));
-    const file=path.join(home,folder,project,'build','lesson.ipynb');
+    const file=path.join(home,folder,relative);
     const notebook=saved?JSON.parse(read(file)):reference;
     assert.equal(notebook.metadata.kernelspec.name,'posim');
     assert.equal(notebook.cells.length,reference.cells.length);
     const outputs=notebook.cells.filter(c=>c.cell_type==='code');
     const expected=reference.cells.filter(c=>c.cell_type==='code');
     const [,count,length]=answersPage.match(/Look for (\d+) replies across (\d+) code cells/);
-    const answers=answersPage.split('16. Inspect')[0].split(/^Cell /m).slice(1);
+    const answers=answersPage.split(rust?'14. Inspect':'16. Inspect')[0].split(/^Cell /m).slice(1);
     assert.equal(outputs.length,+length);
     assert.equal(answers.length,+length);
     let observed=0;
@@ -98,6 +113,6 @@ for (const [i,section] of md.entries()) {
     replies+=observed;
     console.log('PASS',project,ps.length,'lines,',observed,'replies');
 }
-assert.deepEqual([cells,replies,numbers],[40,244,118]);
-assert.equal(commands,sandbox?2490:678);
-console.log({lines:commands,cells,replies,numbers,saved,sandbox});
+assert.deepEqual([cells,replies,numbers],rust?[20,122,59]:[40,244,118]);
+assert.equal(commands,rust?1044:sandbox?2490:678);
+console.log({lines:commands,cells,replies,numbers,saved,sandbox,rust});

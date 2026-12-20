@@ -1,4 +1,5 @@
-// Windows browser regression for the C3 and WolframScript publishers.
+// Windows browser regression for Rust, C3 and WolframScript.
+// The Sandbox manual also accepts --manual 01-shallow-water/rust.
 // Pass --originals after the checkout to run the six Rust lessons instead.
 // --manual PROJECT exercises the printed Windows commands for a fresh build.
 // --fallback PROJECT tests the local HTML launch file after a successful run.
@@ -26,7 +27,8 @@ const manual = fallback || process.argv[3] === '--manual';
 const sandbox = process.argv.includes('--sandbox');
 const published = process.argv.includes('--published');
 const currentShell = process.argv.includes('--current-shell');
-const originals = process.argv[3] === '--originals';
+const originals = process.argv[3] === '--originals' ||
+    (manual && sandbox && process.argv[4]?.endsWith('/rust'));
 const evidence = path.join(root,'support/target/windows-browser');
 const sha = f => createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 const read = f => JSON.parse(fs.readFileSync(f,'utf8'));
@@ -72,8 +74,22 @@ $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 // document. The test compares these fixed commands to the printed manual.
 function manualLauncher(project,config,reopen) {
     const c3=project.endsWith('/c3');
-    const folder='Kelvin'+(c3?'C':'W')+project.slice(0,2);
+    const folder='Kelvin'+(originals?'':c3?'C':'W')+project.slice(0,2);
     assert.equal(root.toLowerCase(),path.join(process.env.USERPROFILE,folder).toLowerCase());
+    if(originals) {
+        // The first launch uses the student's PowerShell session. After
+        // shutdown the last PDF page has to work in a new PowerShell.
+        assert.ok(currentShell || reopen, 'Start the Rust test with current-shell.ps1');
+        if(!reopen) return [];
+        const lines=["$ErrorActionPreference = 'Stop'", ...sandboxPaths,
+            'Set-Location "$HOME\\'+folder+'"',
+            '$env:Path = "$PWD\\.venv\\Scripts;$env:Path"',
+            'Set-Location '+project, 'cargo run --release --locked -- lab',
+            "if ($LASTEXITCODE) { throw 'Launcher failed' }"];
+        const file=path.join(config,'lesson.ps1');
+        fs.writeFileSync(file,lines.join('\r\n')+'\r\n');
+        return ['-NoProfile','-NonInteractive','-ExecutionPolicy','RemoteSigned','-File',file];
+    }
     const tool=c3||published?'$cm':'$ws';
     const setup=tool+" = '"+programs[c3||published?'c3':'wolframscript']+"'";
     const transferred=a=>'& $cm "-DPROJECT=$project" -DACTION='+a+' -P .\\support\\windows\\Published.cmake';
@@ -371,7 +387,23 @@ async function run(browser, project, machine, previous=null) {
             assert.match(info.check,/PASS +\d+ numerical comparisons and project file checks/);
             assert.equal(sha(file),info.saved);
         }
-        if(manual && !previous) {
+        if(manual && !previous && originals) {
+            // The observer records the exact post-shutdown commands in
+            // the same shell that launched the Rust lesson.
+            assert.ok(log.includes(counts.replies+' posim outputs match the saved notebook'));
+            assert.ok(log.includes(counts.replies+' posim outputs match the freshly executed notebook'));
+            assert.ok(log.includes('96 frames, 16767 sites per frame'));
+            assert.ok(log.includes('minima across 96 frames'));
+            // Matching just the last output number misses character encoding
+            // errors in earlier function definitions. Check the entire script.
+            const transcript=fs.readFileSync(path.join(dir,'verification','transcript.txt'),'utf8')
+                .replaceAll('\r','').trim();
+            assert.ok(transcript.includes('Out['+counts.replies+']'));
+            assert.ok(log.replaceAll('\r','').includes(transcript),'Terminal transcript differs from posim');
+            info.verifiedAfterSave=true;
+            info.publication='checked-in Rust lesson with guest build';
+        }
+        if(manual && !previous && !originals) {
             assert.ok(log.includes('PASS '+lang+' '+study+' including the canonical notebook and 192 frames'));
             assert.ok(log.includes('96 frames, 16767 sites each') && log.includes('96 frames, minimum hits'));
             info.verifiedAfterSave=true;

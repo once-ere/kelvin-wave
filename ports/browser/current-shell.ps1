@@ -10,8 +10,16 @@ $ErrorActionPreference = 'Stop'
 if ($env:USERNAME -ne 'WDAGUtilityAccount' -or !$env:KELVIN_INITIAL_PATH) {
     throw 'Record the initial command search path in the guest before using the test driver.'
 }
-if ($Lesson -notmatch '^0[1-6]-[a-z-]+/(c3|wolframscript)$') { throw 'Unknown lesson' }
+if ($Lesson -notmatch '^0[1-6]-[a-z-]+/(rust|c3|wolframscript)$') { throw 'Unknown lesson' }
 $working = (Get-Location).Path
+# Rust's printed launch command runs inside the individual Cargo project.
+# The observer still needs the checkout root to verify the original file.
+if ($Lesson.EndsWith('/rust')) {
+    $working = (Resolve-Path -LiteralPath '..\..').Path
+    if ((Resolve-Path -LiteralPath (Join-Path $working $Lesson)).Path -ne (Get-Location).Path) {
+        throw 'Start in the selected Rust project.'
+    }
+}
 $test = Join-Path $working 'support\target\windows-browser'
 if (Test-Path -LiteralPath $test) { throw 'Use a new test checkout to preserve previous results.' }
 $null = New-Item -ItemType Directory -Path $test
@@ -46,15 +54,23 @@ $config = $ready[0].FullName
 if ((Get-Content -LiteralPath "$config\ready" -Raw) -ne $Lesson) { throw 'Unexpected lesson' }
 $priorConfig = $env:JUPYTER_CONFIG_DIR
 $priorSettings = $env:JUPYTERLAB_SETTINGS_DIR
+$priorEncoding = [Console]::OutputEncoding
 try {
     # The browser opens the local HTML launch file. Suppress a second tab.
     $env:JUPYTER_CONFIG_DIR = $config
     $env:JUPYTERLAB_SETTINGS_DIR = "$config\settings"
     $result = '1'
+    # In Windows PowerShell 5.1, Out-File selects the file encoding only.
+    # The pipe must also decode the posim transcript as UTF-8. Otherwise
+    # a function definition's em dash is decoded using the OEM code page.
+    if ($Lesson.EndsWith('/rust')) {
+        [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+    }
     & $LaunchAndCheck | Out-File -LiteralPath "$config\verification.txt" -Width 1024 -Encoding utf8
     if ($LASTEXITCODE) { throw 'Launch or verification command failed.' }
     $result = '0'
 } finally {
+    if ($Lesson.EndsWith('/rust')) { [Console]::OutputEncoding = $priorEncoding }
     $env:JUPYTER_CONFIG_DIR = $priorConfig
     $env:JUPYTERLAB_SETTINGS_DIR = $priorSettings
     # Publish the status after closing the output file.

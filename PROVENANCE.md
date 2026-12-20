@@ -1,5 +1,11 @@
 # Provenance and reproduction
 
+## Fresh Windows 11 Sandbox after the six lessons were reorganized
+
+**19 December 2026.** The [test report and reproduction procedure](support/verification/sandbox-8825fd5/README.md) cover commit [8825fd5](https://github.com/once-ere/kelvin-wave/commit/8825fd5f77bab6d2f66c63b07401cef57b206b8d). One new Windows 11 guest started without the [checked developer tools](support/verification/sandbox-8825fd5/baseline.csv). The [command record](support/verification/sandbox-8825fd5/commands.csv) distinguishes the 3,300 PowerShell lines on pages 110–175 and 262–417, including shared prerequisites and the unused alternative FFmpeg installation. Six Rust and six C3 lessons built inside the guest. The other six used the supplied WolframScript publications. This procedure does not rebuild them with a licensed Wolfram installation.
+
+All [18 JupyterLab runs](support/verification/sandbox-8825fd5/runs.csv) used posim in Edge under browser automation. All 366 replies matched, including 177 numerical answers at the precision printed in the manual. The [media records](support/verification/sandbox-8825fd5/media.csv) cover 90 stills and 36 complete video playbacks. All [3,546 decoded pictures](support/verification/sandbox-8825fd5/decoded.csv) matched the published pixels. The [repeat results](support/verification/sandbox-8825fd5/repeats.csv) cover two new downloads after errors in the test recorder and Windows PowerShell text capture. The corrections affect the verification tools. The lessons and manual remain unchanged.
+
 ## Six lessons, each with Rust, C3 and WolframScript
 
 **19 December 2026, local Windows 11.** The [lesson index](README.md#choose-a-lesson-and-language) links to all 18 notebooks. Each numbered folder contains three language folders with their source, calculations, reports, images and videos. Shared programs remain under [support](support/). The [stand-alone manual](instructions.md) and [417-page PDF](instructions.pdf) use the new paths. The [CMake and WolframScript guide](C3-WOLFRAM.md) distinguishes the published files from editable build copies.

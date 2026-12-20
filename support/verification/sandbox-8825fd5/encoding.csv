@@ -1,0 +1,4 @@
+mode,code_page,full_match,number_count,all_numbers_match
+original,437,False,9,True
+explicit,65001,True,9,True
+restored,437,False,9,True
