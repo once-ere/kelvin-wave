@@ -62,7 +62,7 @@ Expect `Linux x86_64`. The absence of output from the loop means that the shell 
 
 ## Both systems
 
-1. Continue through steps 3 to 5. A working installation ends with `PASS  All six lessons passed the saved, fresh execution and media checks.`
+1. Continue through steps 3 to 5. A working installation ends with `PASS  All six rust lessons passed the saved, fresh execution and media checks.`
 2. Before opening a notebook, identify the exact lesson and calculator revisions. A **revision** is a saved version of a project. Run these commands from the folder containing all six lesson folders.
 
    ```sh

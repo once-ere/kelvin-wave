@@ -133,7 +133,7 @@ kelvin_guest && cd "$HOME/kelvin-wave" && bash ports/verify.sh
 Allow all six builds to finish. Each numbered folder has its own Rust project and its own `target` folder for compiled files. Cargo tests these programs and the shared code. The programs check the saved answers, execute the calculations again, and examine the graphs, maps and both video files. Some individual test groups contain zero tests. Require this final line.
 
 ```text
-PASS  All six lessons passed the saved, fresh execution and media checks.
+PASS  All six rust lessons passed the saved, fresh execution and media checks.
 ```
 
 This checks the files. You still need to see what the browser displays and confirm that you can run and save the cells yourself.

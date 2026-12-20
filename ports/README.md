@@ -1,10 +1,10 @@
-# Run the six Kelvin wave notebooks on a Mac or on Linux
+# Run all 18 Kelvin wave notebooks on a Mac or on Linux
 
-Start here with an **Apple silicon Mac** or an **Intel or AMD computer running 64-bit Ubuntu Linux**. You will download two projects, build seven programs, check the answers, and open your first lesson. You can stop after one lesson or work through all six.
+Start here with an **Apple silicon Mac** or an **Intel or AMD computer running 64-bit Ubuntu Linux**. There are six lessons. Each comes in three editions, published with Rust, C3 and WolframScript. You will build seven programs, check the answers and open the edition you choose.
 
 A **notebook** is a page containing explanations, calculations, pictures and two videos. Each block on the page is a **cell**. JupyterLab is the program that shows the notebook in your browser. A **kernel** connects a code cell to the program that evaluates it. Here that program is **posim**, the calculator in rustSolveIt. Python runs JupyterLab and the connection to posim. Rust runs the calculations.
 
-A **port** makes a project work on another operating system. Both ports use the same six lesson folders. Each has its own Rust source in `src`, tests in `tests` and compiled files in `target`. A **compiler** translates source code into instructions for your processor. A **linker** joins those instructions and the libraries they need into a program. **Cargo** is the Rust tool that runs these steps and the tests.
+A **port** makes a project work on another operating system. Both ports use the same six lesson folders. Inside each numbered folder the `rust` project has source in `src`, tests in `tests` and compiled files in `target`. The `c3` and `wolframscript` folders each contain a complete published notebook, data and media. A **compiler** translates source code into instructions for your processor. A **linker** joins those instructions and the libraries they need into a program. **Cargo** is the Rust tool that runs these steps and the tests.
 
 ## 1. Choose your computer
 
@@ -128,10 +128,14 @@ The path should end in `/kelvin-wave/.venv/bin/python3`. The last line should sa
 
 ```sh
 bash ports/engine.sh
-bash ports/verify.sh
+bash ports/verify.sh rust
+bash ports/verify.sh c3
+bash ports/verify.sh wolframscript
 ```
 
-The first script chooses the repository in step 1. It downloads the necessary files into `.upstream`, checks the exact recorded Git revision and compiles the calculator. Look for **Engine ready in .upstream/target/release/posim**. The second script builds each lesson and runs tests. A first build takes longer because all six projects have separate output folders. Let it finish. A line about zero tests can refer to a single program file. Check the final line for **PASS  All six lessons passed the saved, fresh execution and media checks.**
+The first script chooses the repository in step 1. It downloads the necessary files into `.upstream`, checks the exact recorded Git revision and compiles the calculator. Look for **Engine ready in .upstream/target/release/posim**. The second script builds each lesson and runs tests. A first build takes longer because all six projects have separate output folders. Let it finish. The three calls to `verify.sh` select one edition at a time. Each call should end with **PASS** and the name of the edition. Without an edition name, the script checks Rust. A line about zero tests can refer to a single program file.
+
+The **publisher** is the program that created the notebook and its pictures. All three editions contain posim code cells. The Mac and Linux commands build a native calculator and a Rust program for each subject. The subject program opens the edition in the current folder and independently checks its results. Running the published C3 and WolframScript editions requires neither a C3 compiler nor a Wolfram license. Generating new publications from their source requires the tools in the [Windows publishing guide](../C3-WOLFRAM.md).
 
 * `check` compares the calculator's terminal output with the saved lesson and the independent Rust model. It also checks the project files.
 * `execute` runs the cells through a new Jupyter kernel and checks the answers.
@@ -141,58 +145,84 @@ The checks run locally. You can repeat both commands. Neither script replaces yo
 
 ## 6. Open and run a lesson
 
-From the project root start with shallow water.
+Begin in the Terminal window where you activated the Python environment. Each row selects one of the 18 notebooks. Copy the command in the **Folder** column first. It starts from the directory in step 4, so you can also use it to switch lessons after shutting down the previous server. Next copy the command in **Program**. It stores the path of the matching subject program in a variable called `reader`. The two dots in the path mean the parent directory. A single program can open three editions because each edition uses posim.
+
+| Lesson | Edition | Folder | Program |
+|---|---|---|---|
+| 01 | Rust | `cd "$HOME/kelvin-wave/01-shallow-water/rust"` | `reader=../rust/target/release/shallow-water` |
+| 01 | C3 | `cd "$HOME/kelvin-wave/01-shallow-water/c3"` | `reader=../rust/target/release/shallow-water` |
+| 01 | WolframScript | `cd "$HOME/kelvin-wave/01-shallow-water/wolframscript"` | `reader=../rust/target/release/shallow-water` |
+| 02 | Rust | `cd "$HOME/kelvin-wave/02-baroclinic-ocean/rust"` | `reader=../rust/target/release/baroclinic-ocean` |
+| 02 | C3 | `cd "$HOME/kelvin-wave/02-baroclinic-ocean/c3"` | `reader=../rust/target/release/baroclinic-ocean` |
+| 02 | WolframScript | `cd "$HOME/kelvin-wave/02-baroclinic-ocean/wolframscript"` | `reader=../rust/target/release/baroclinic-ocean` |
+| 03 | Rust | `cd "$HOME/kelvin-wave/03-rotating-channel/rust"` | `reader=../rust/target/release/rotating-channel` |
+| 03 | C3 | `cd "$HOME/kelvin-wave/03-rotating-channel/c3"` | `reader=../rust/target/release/rotating-channel` |
+| 03 | WolframScript | `cd "$HOME/kelvin-wave/03-rotating-channel/wolframscript"` | `reader=../rust/target/release/rotating-channel` |
+| 04 | Rust | `cd "$HOME/kelvin-wave/04-equatorial-topology/rust"` | `reader=../rust/target/release/equatorial-topology` |
+| 04 | C3 | `cd "$HOME/kelvin-wave/04-equatorial-topology/c3"` | `reader=../rust/target/release/equatorial-topology` |
+| 04 | WolframScript | `cd "$HOME/kelvin-wave/04-equatorial-topology/wolframscript"` | `reader=../rust/target/release/equatorial-topology` |
+| 05 | Rust | `cd "$HOME/kelvin-wave/05-warming-climate/rust"` | `reader=../rust/target/release/warming-climate` |
+| 05 | C3 | `cd "$HOME/kelvin-wave/05-warming-climate/c3"` | `reader=../rust/target/release/warming-climate` |
+| 05 | WolframScript | `cd "$HOME/kelvin-wave/05-warming-climate/wolframscript"` | `reader=../rust/target/release/warming-climate` |
+| 06 | Rust | `cd "$HOME/kelvin-wave/06-fjords-lakes/rust"` | `reader=../rust/target/release/fjords-lakes` |
+| 06 | C3 | `cd "$HOME/kelvin-wave/06-fjords-lakes/c3"` | `reader=../rust/target/release/fjords-lakes` |
+| 06 | WolframScript | `cd "$HOME/kelvin-wave/06-fjords-lakes/wolframscript"` | `reader=../rust/target/release/fjords-lakes` |
+
+Now type these lines, one at a time. The printed path should end in the lesson and edition you selected. The last line opens JupyterLab.
 
 ```sh
-cd 01-shallow-water/rust
-cargo run --release --locked -- lab
+pwd
+"$reader" check
+"$reader" lab
 ```
-
-`--release` selects an optimized program. `--locked` requires the dependency versions recorded in `Cargo.lock`. The separate `--` passes the next word to the lesson program. Here `lab` starts JupyterLab.
 
 1. Leave Terminal running. A browser tab should open. If it does not, copy the full local address printed by JupyterLab into the browser on this computer. It begins with `http://localhost:` or `http://127.0.0.1:`. The long login code in it is private.
 2. Open **lesson.ipynb** in the file list if needed. The ending `.ipynb` identifies a Jupyter notebook. At the bottom wait for **posim (physical_object)** and **Idle**, meaning the kernel is ready. The setup block for Windows can be skipped.
-3. Click inside the notebook. Choose **Run → Run All Cells**. Wait for **Idle** again. Each code cell should have a number. A red error or a permanent star in place of a number needs attention. The last answer and number of code cells appear in the table below.
+3. Click inside the notebook. Choose **Edit → Clear Outputs of All Cells**, save and confirm that the previous results have disappeared. Choose **Run → Run All Cells**. Wait for **Idle** again. Each code cell should have a number. A red error or a permanent star in place of a number needs attention. The last answer and number of code cells appear in the table below.
 4. Scroll up if the page jumps to the last answer. The expert derivation includes two diagrams. The next section explains the same problem with high-school mathematics. After the calculations locate the first graph, the colour map and the first video. Check the second graph against its comparison video. Click the triangle inside each player. Move the pointer away from it to see the axis labels. Both players should advance from **0:00 to 0:08**. The clock inside each picture gives simulated time.
 5. Use **File → Save Notebook**. To change an input, first use **File → Save Notebook As** and choose a different name. An edit changes the calculated answers. The saved pictures display the original inputs.
 6. Choose **File → Shut Down** and confirm. The tab may close by itself. Wait until Terminal accepts another command. If you closed only the browser tab, press **Ctrl+C** in the Terminal running this server and confirm if prompted.
 
-### Expected results for all six lessons
+### Expected results for the six lessons in every edition
 
 The [Mac and Linux test record](verification/native-2026-12-19/README.md) shows the results of running all six lessons in JupyterLab. It includes checks for every diagram, graph, map and video and explains how to repeat them.
 
-Numbers in the last answer column are rounded. Each row describes the original graph and map video. See the [second comparison in each lesson](../support/verification/two-treatments.md) for the new graphs and videos. The lesson explains the axes and units.
+Numbers in the last answer column are rounded. Each row describes the comparison graph and map video. See the [second comparison in each lesson](../support/verification/two-treatments.md) for the new graphs and videos. The lesson explains the axes and units.
 
-| Folder | Code cells | Last answer | Graph | Picture and motion |
+| Lesson | Code cells | Last answer | Graph | Picture and motion |
 |---|---:|---:|---|---|
-| `01-shallow-water/rust` | 3 | 0.864665 | Energy decreases faster than height. | A coastal crest moves from 400 to 800 km in 5.609 model hours. |
-| `02-baroclinic-ocean/rust` | 3 | 49.55372 | The two layers move in opposite directions. | The blue centre turns red and back to blue over 49.554 days. |
-| `03-rotating-channel/rust` | 3 | 2.41446 | The dashed wave front is steeper. | The separate solitary crest moves from 2 to 10 m in 7.947 seconds. |
-| `04-equatorial-topology/rust` | 4 | 0.606531 | One branch is straight and one curves. | Follow the central crest east from 4 to 8 in four model time units. |
-| `05-warming-climate/rust` | 3 | 837.09481 | Two speeds start together and separate. | Two wet regions move east. The pattern repeats after 4.309 days. |
-| `06-fjords-lakes/rust` | 4 | 0.736403 | The stronger fjord and weaker lake currents both decrease. | The red band moves inland and weakens. The cycle takes 12 hours. |
+| `01-shallow-water` | 3 | 0.864665 | Energy decreases faster than height. | A coastal crest moves from 400 to 800 km in 5.609 model hours. |
+| `02-baroclinic-ocean` | 3 | 49.55372 | The two layers move in opposite directions. | The blue centre turns red and back to blue over 49.554 days. |
+| `03-rotating-channel` | 3 | 2.41446 | The dashed wave front is steeper. | The separate solitary crest moves from 2 to 10 m in 7.947 seconds. |
+| `04-equatorial-topology` | 4 | 0.606531 | One branch is straight and one curves. | Follow the central crest east from 4 to 8 in four model time units. |
+| `05-warming-climate` | 3 | 837.09481 | Two speeds start together and separate. | Two wet regions move east. The pattern repeats after 4.309 days. |
+| `06-fjords-lakes` | 4 | 0.736403 | The stronger fjord and weaker lake currents both decrease. | The red band moves inland and weakens. The cycle takes 12 hours. |
 
-After shutdown, check your saved lesson, repeat it with a fresh kernel and return to the project root. The two dots mean the parent folder.
+After shutdown, in the same Terminal window, check the saved notebook, run a fresh calculation and check the pictures and movies. The last line reopens the saved copy.
 
 ```sh
-cargo run --release --locked -- check
-cargo run --release --locked -- execute
-cd ../..
+"$reader" check
+"$reader" execute
+"$reader" media
+"$reader" lab
 ```
 
-Repeat step 6 using the next folder in the table. For example, start the second lesson with `cd 02-baroclinic-ocean/rust` followed by `cargo run --release --locked -- lab`. Across all six lessons expect 20 code cells, 122 displayed results and 59 numerical comparisons. When finished, type `deactivate` to leave the Python environment.
+Scroll to the last answer before running any cells. It should agree with the row for this lesson. For practice, choose **File → Save Notebook As** and save a different name in the same folder. Select the first code cell and press **Shift+Enter**. Do this for each code cell in order. Choose **Kernel → Restart Kernel and Run All Cells** and confirm. Check the answers again. Close the practice copy, select **File → Shut Down** and confirm. Wait for Terminal to return before choosing the next row.
+
+Each edition has 20 code cells, 122 displayed replies and 59 numerical results across its six lessons. Across all 18 notebooks expect 60 code cells, 366 replies and 177 numerical results. Run `deactivate` when you finish.
 
 ## 7. Return another day
 
-Open Terminal. If you installed Homebrew in its standard location on a Mac, first run `eval "$(/opt/homebrew/bin/brew shellenv)"`. Assuming you used the original folder name, run these commands. Choose a different numbered folder to open another lesson.
+Open Terminal. If you installed Homebrew in its standard location on a Mac, first run `eval "$(/opt/homebrew/bin/brew shellenv)"`. The example below opens the WolframScript edition of lesson 01. For another edition, replace its folder and the `reader` assignment with the two entries in the appropriate row in step 6.
 
 ```sh
 . "$HOME/.cargo/env"
 export RUSTUP_TOOLCHAIN=stable
 cd "$HOME/kelvin-wave"
 . .venv/bin/activate
-cd 01-shallow-water/rust
-cargo run --release --locked -- lab
+cd 01-shallow-water/wolframscript
+reader=../rust/target/release/shallow-water
+"$reader" lab
 ```
 
 ## Troubleshooting
@@ -205,7 +235,7 @@ cargo run --release --locked -- lab
 | `python3` points outside the project or JupyterLab is missing | From the project root repeat the activation and package checks in step 4. If installation says the environment is externally managed, check the path again. Install packages inside `.venv`. |
 | Cargo uses a different output directory | In this window run `unset CARGO_TARGET_DIR CARGO_BUILD_TARGET`, then repeat step 5. If you configured a different directory in Cargo's own settings, use the default layout for this checkout. |
 | No posim kernel or no calculator | Stop the server. Repeat step 5 and launch from the rust subfolder with `lab`. Starting a separate JupyterLab directly can miss the project settings. |
-| A picture is missing or the player is blank | Keep the lesson beside its `graphs`, `figures` and `videos` folders. Use a current Chrome or Firefox browser. Drag `videos/wave.webm` or `videos/profiles.webm` from Finder or Files to a new browser tab. Run `cargo run --release --locked -- media` from the rust subfolder to check the actual file. |
+| A picture is missing or the player is blank | Keep the lesson beside its `graphs`, `figures` and `videos` folders. Use a current Chrome or Firefox browser. Drag `videos/wave.webm` or `videos/profiles.webm` from Finder or Files to a new browser tab. Run `"$reader" media` from the edition you selected in step 6 to check its files. |
 | A check fails after editing | Save your work under another name. Compare with a separate fresh clone. Running the publishing command would replace your reference files. |
 | A test reports a missing font | Viewing and testing the supplied pictures do not need a drawing font. For new pictures see the [port notes](PORTING.md). |
 

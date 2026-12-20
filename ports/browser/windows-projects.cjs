@@ -292,7 +292,11 @@ async function run(browser, project, machine, previous=null, local=null) {
             if(!name) return false;
             try{return read(path.join(rt,name));}catch{return false;}
         },'local runtime record',75000);
-        assert.equal(path.resolve(server.root_dir).toLowerCase(),dir.toLowerCase());
+        // macOS can spell the same temporary directory as /var/... or
+        // /private/var/.... Resolve links on both sides before sending
+        // the token, and preserve case on case-sensitive file systems.
+        if (native) assert.equal(fs.realpathSync(server.root_dir),fs.realpathSync(dir));
+        else assert.equal(path.resolve(server.root_dir).toLowerCase(),dir.toLowerCase());
         assert.ok(server.token && Number.isInteger(server.port));
         secret=server.token;
         address='http://127.0.0.1:'+server.port;
