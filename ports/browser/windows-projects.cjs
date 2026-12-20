@@ -313,9 +313,14 @@ async function run(browser, project, machine, previous=null, local=null) {
             await page.goto(address+'/lab/tree/lesson.ipynb?token='+encodeURIComponent(secret),{waitUntil:'domcontentloaded'});
         }
         const heading=page.locator('.jp-Notebook .jp-RenderedMarkdown h1').filter({hasText:'Using this notebook · '+study}).first();
-        const idle=()=>page.waitForFunction(()=>document.body.innerText.includes('posim (physical_object) | Idle'));
+        const idle=options=>page.waitForFunction(
+            ()=>document.body.innerText.includes('posim (physical_object) | Idle'),null,options);
         await heading.waitFor({state:'visible'});
-        await idle();
+        // The first kernel start launches both a Python adapter and posim.
+        // Allow the same interval as server startup. Keep the usual timeout
+        // for running cells once the kernel has reported that it is ready.
+        if(native) progress('waiting for initial posim idle state');
+        await idle(native ? {timeout:75000} : undefined);
         await heading.click();
         await sleep(600);
         let counts;

@@ -53,8 +53,9 @@ async function testEditions(root, evidence, subjects, language, run) {
         for (const subject of subjects) {
             const project = subject+'/'+language;
             const label = subject+'-'+language;
-            // Repeat only an incomplete browser observation. A content,
-            // kernel, numerical or model mismatch must fail immediately.
+            // Only a missed startup deadline or incomplete frame reports
+            // qualify for another complete attempt. A wrong kernel name,
+            // altered answer or a model mismatch must fail immediately.
             for (let attempt=1; attempt<=3; attempt++) {
                 const local = prepare(root,project);
                 const file = path.join(local.dir,'lesson.ipynb');
@@ -84,10 +85,11 @@ async function testEditions(root, evidence, subjects, language, run) {
                     break;
                 } catch(error) {
                     const incomplete = String(error).match(/Incomplete playback (\{.*\})/);
-                    entry.result = incomplete ? 'incomplete playback':'failed';
-                    if (!incomplete || attempt===3) throw error;
-                    entry.playback = JSON.parse(incomplete[1]);
-                    console.warn('Repeating',project,'after',entry.playback.times.length,'reported times');
+                    const startup = String(error).includes('waiting for initial posim idle state TimeoutError: page.waitForFunction:');
+                    entry.result = incomplete ? 'incomplete playback' : startup ? 'initial idle timeout':'failed';
+                    if (incomplete) entry.playback = JSON.parse(incomplete[1]);
+                    if ((!incomplete && !startup) || attempt===3) throw error;
+                    console.warn('Repeating',project,'after',entry.result);
                 } finally {
                     entry.end=new Date().toISOString();
                     fs.writeFileSync(path.join(evidence,language+'-attempts.json'),JSON.stringify(attempts,null,2)+'\n');
