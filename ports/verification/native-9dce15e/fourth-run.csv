@@ -1,0 +1,10 @@
+runner,edition,run,job,revision,result,observation,url
+macos-15,c3,50577664764,156063579335,153134572ebe75f6bccf0dec7f657015b7d5a598,success,All six browser tests passed,https://github.com/once-ere/kelvin-wave/actions/runs/50577664764/job/156063579335
+macos-15,rust,50577664764,156063579342,153134572ebe75f6bccf0dec7f657015b7d5a598,success,All six browser tests passed,https://github.com/once-ere/kelvin-wave/actions/runs/50577664764/job/156063579342
+macos-15,wolframscript,50577664764,156063579305,153134572ebe75f6bccf0dec7f657015b7d5a598,success,All six browser tests passed,https://github.com/once-ere/kelvin-wave/actions/runs/50577664764/job/156063579305
+ubuntu-24.04,c3,50577664764,156063579300,153134572ebe75f6bccf0dec7f657015b7d5a598,success,All six browser tests passed,https://github.com/once-ere/kelvin-wave/actions/runs/50577664764/job/156063579300
+ubuntu-24.04,rust,50577664764,156063579111,153134572ebe75f6bccf0dec7f657015b7d5a598,success,All six browser tests passed,https://github.com/once-ere/kelvin-wave/actions/runs/50577664764/job/156063579111
+ubuntu-24.04,wolframscript,50577664764,156063579314,153134572ebe75f6bccf0dec7f657015b7d5a598,success,All six browser tests passed,https://github.com/once-ere/kelvin-wave/actions/runs/50577664764/job/156063579314
+ubuntu-26.04,c3,50577664764,156063579341,153134572ebe75f6bccf0dec7f657015b7d5a598,success,All six browser tests passed,https://github.com/once-ere/kelvin-wave/actions/runs/50577664764/job/156063579341
+ubuntu-26.04,rust,50577664764,156063579324,153134572ebe75f6bccf0dec7f657015b7d5a598,success,All six browser tests passed,https://github.com/once-ere/kelvin-wave/actions/runs/50577664764/job/156063579324
+ubuntu-26.04,wolframscript,50577664764,156063579339,153134572ebe75f6bccf0dec7f657015b7d5a598,failure,Lesson 04 first server log contained a Python traceback and zmq.error.ZMQError after both videos had played,https://github.com/once-ere/kelvin-wave/actions/runs/50577664764/job/156063579339

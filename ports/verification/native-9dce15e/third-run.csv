@@ -1,0 +1,10 @@
+runner,edition,run,job,revision,result,observation,url
+macos-15,c3,50576654939,156060453288,c48323846dfd268a0db1e527763e60692a6d135f,success,All six browser tests passed,https://github.com/once-ere/kelvin-wave/actions/runs/50576654939/job/156060453288
+macos-15,rust,50576654939,156060453527,c48323846dfd268a0db1e527763e60692a6d135f,success,All six browser tests passed,https://github.com/once-ere/kelvin-wave/actions/runs/50576654939/job/156060453527
+macos-15,wolframscript,50576654939,156060453515,c48323846dfd268a0db1e527763e60692a6d135f,success,All six browser tests passed,https://github.com/once-ere/kelvin-wave/actions/runs/50576654939/job/156060453515
+ubuntu-24.04,c3,50576654939,156060453555,c48323846dfd268a0db1e527763e60692a6d135f,success,All six browser tests passed,https://github.com/once-ere/kelvin-wave/actions/runs/50576654939/job/156060453555
+ubuntu-24.04,rust,50576654939,156060453646,c48323846dfd268a0db1e527763e60692a6d135f,success,All six browser tests passed,https://github.com/once-ere/kelvin-wave/actions/runs/50576654939/job/156060453646
+ubuntu-24.04,wolframscript,50576654939,156060453499,c48323846dfd268a0db1e527763e60692a6d135f,success,All six browser tests passed,https://github.com/once-ere/kelvin-wave/actions/runs/50576654939/job/156060453499
+ubuntu-26.04,c3,50576654939,156060453453,c48323846dfd268a0db1e527763e60692a6d135f,success,All six browser tests passed,https://github.com/once-ere/kelvin-wave/actions/runs/50576654939/job/156060453453
+ubuntu-26.04,rust,50576654939,156060453497,c48323846dfd268a0db1e527763e60692a6d135f,success,All six browser tests passed,https://github.com/once-ere/kelvin-wave/actions/runs/50576654939/job/156060453497
+ubuntu-26.04,wolframscript,50576654939,156060453606,c48323846dfd268a0db1e527763e60692a6d135f,failure,Lesson 04 second server error detected at shutdown. Original check did not report the error category.,https://github.com/once-ere/kelvin-wave/actions/runs/50576654939/job/156060453606

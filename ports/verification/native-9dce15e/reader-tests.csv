@@ -1,0 +1,13 @@
+project,test_input,command,expected_rejection,rejected,no_build_overwrite
+01-shallow-water/c3,missing diagram,check,No such file|cannot find|system cannot,True,True
+01-shallow-water/c3,changed graph,check,publication mismatch in graphs/comparison.png,True,True
+01-shallow-water/c3,changed saved answer,check,publication mismatch in lesson.ipynb,True,True
+01-shallow-water/c3,duplicate register entry,check,publication mismatch in videos/wave.webm,True,True
+01-shallow-water/c3,altered comparison and matching new file fingerprint,check,speed_m_s,True,True
+01-shallow-water/c3,Rust build in a publication directory,build,"use check, execute, media or lab",True,True
+01-shallow-water/wolframscript,missing diagram,check,No such file|cannot find|system cannot,True,True
+01-shallow-water/wolframscript,changed graph,check,publication mismatch in graphs/comparison.png,True,True
+01-shallow-water/wolframscript,changed saved answer,check,publication mismatch in lesson.ipynb,True,True
+01-shallow-water/wolframscript,duplicate register entry,check,publication mismatch in videos/wave.webm,True,True
+01-shallow-water/wolframscript,altered comparison and matching new file fingerprint,check,speed_m_s,True,True
+01-shallow-water/wolframscript,Rust build in a publication directory,build,"use check, execute, media or lab",True,True

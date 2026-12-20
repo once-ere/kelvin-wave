@@ -1,0 +1,10 @@
+runner,edition,run,job,revision,result,observation,url
+macos-15,c3,50575845946,156057965508,10dcbc7147e300ef8e2eb7ac6f54fc1464b200a8,success,All six browser tests passed,https://github.com/once-ere/kelvin-wave/actions/runs/50575845946/job/156057965508
+macos-15,rust,50575845946,156057965420,10dcbc7147e300ef8e2eb7ac6f54fc1464b200a8,success,All six browser tests passed,https://github.com/once-ere/kelvin-wave/actions/runs/50575845946/job/156057965420
+macos-15,wolframscript,50575845946,156057965304,10dcbc7147e300ef8e2eb7ac6f54fc1464b200a8,success,All six browser tests passed,https://github.com/once-ere/kelvin-wave/actions/runs/50575845946/job/156057965304
+ubuntu-24.04,c3,50575845946,156057965496,10dcbc7147e300ef8e2eb7ac6f54fc1464b200a8,success,All six browser tests passed,https://github.com/once-ere/kelvin-wave/actions/runs/50575845946/job/156057965496
+ubuntu-24.04,rust,50575845946,156057965458,10dcbc7147e300ef8e2eb7ac6f54fc1464b200a8,failure,First JupyterLab kernel readiness check timed out after 24 seconds,https://github.com/once-ere/kelvin-wave/actions/runs/50575845946/job/156057965458
+ubuntu-24.04,wolframscript,50575845946,156057965481,10dcbc7147e300ef8e2eb7ac6f54fc1464b200a8,success,All six browser tests passed,https://github.com/once-ere/kelvin-wave/actions/runs/50575845946/job/156057965481
+ubuntu-26.04,c3,50575845946,156057965466,10dcbc7147e300ef8e2eb7ac6f54fc1464b200a8,success,All six browser tests passed,https://github.com/once-ere/kelvin-wave/actions/runs/50575845946/job/156057965466
+ubuntu-26.04,rust,50575845946,156057965580,10dcbc7147e300ef8e2eb7ac6f54fc1464b200a8,success,All six browser tests passed,https://github.com/once-ere/kelvin-wave/actions/runs/50575845946/job/156057965580
+ubuntu-26.04,wolframscript,50575845946,156057965517,10dcbc7147e300ef8e2eb7ac6f54fc1464b200a8,success,All six browser tests passed,https://github.com/once-ere/kelvin-wave/actions/runs/50575845946/job/156057965517

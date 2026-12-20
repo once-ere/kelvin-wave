@@ -6,6 +6,8 @@ A **notebook** is a page containing explanations, calculations, pictures and two
 
 A **port** makes a project work on another operating system. Both ports use the same six lesson folders. Inside each numbered folder the `rust` project has source in `src`, tests in `tests` and compiled files in `target`. The `c3` and `wolframscript` folders each contain a complete published notebook, data and media. A **compiler** translates source code into instructions for your processor. A **linker** joins those instructions and the libraries they need into a program. **Cargo** is the Rust tool that runs these steps and the tests.
 
+The [JupyterLab test report](verification/native-9dce15e/README.md) shows all 18 notebooks on Apple silicon, Ubuntu 24.04 and Ubuntu 26.04. It includes pictures of the diagrams, graphs and video playback for each lesson.
+
 ## 1. Choose your computer
 
 To test a first installation without changing your M5 Mac’s development tools, follow the [self-contained macOS virtual machine guide](m5-mac/README.md) instead of running the commands below on your usual desktop.
@@ -185,7 +187,7 @@ pwd
 
 ### Expected results for the six lessons in every edition
 
-The [Mac and Linux test record](verification/native-2026-12-19/README.md) shows the results of running all six lessons in JupyterLab. It includes checks for every diagram, graph, map and video and explains how to repeat them.
+The [Mac and Linux test record](verification/native-9dce15e/README.md) shows the results of running all three editions of all six lessons in JupyterLab. It includes checks for every diagram, graph, map and video and explains how to repeat them.
 
 Numbers in the last answer column are rounded. Each row describes the comparison graph and map video. See the [second comparison in each lesson](../support/verification/two-treatments.md) for the new graphs and videos. The lesson explains the axes and units.
 
@@ -234,7 +236,7 @@ reader=../rust/target/release/shallow-water
 | `cargo` is missing, or the linker cannot be found | Complete step 2 for your system, run `. "$HOME/.cargo/env"` and check the host in step 3. |
 | `python3` points outside the project or JupyterLab is missing | From the project root repeat the activation and package checks in step 4. If installation says the environment is externally managed, check the path again. Install packages inside `.venv`. |
 | Cargo uses a different output directory | In this window run `unset CARGO_TARGET_DIR CARGO_BUILD_TARGET`, then repeat step 5. If you configured a different directory in Cargo's own settings, use the default layout for this checkout. |
-| No posim kernel or no calculator | Stop the server. Repeat step 5 and launch from the rust subfolder with `lab`. Starting a separate JupyterLab directly can miss the project settings. |
+| No posim kernel or no calculator | Stop the server. Return to the project root and activate the Python environment. Repeat step 5, select the folder and program in the same row of step 6, then run `"$reader" lab` from that edition’s directory. Starting JupyterLab directly can miss the project settings. |
 | A picture is missing or the player is blank | Keep the lesson beside its `graphs`, `figures` and `videos` folders. Use a current Chrome or Firefox browser. Drag `videos/wave.webm` or `videos/profiles.webm` from Finder or Files to a new browser tab. Run `"$reader" media` from the edition you selected in step 6 to check its files. |
 | A check fails after editing | Save your work under another name. Compare with a separate fresh clone. Running the publishing command would replace your reference files. |
 | A test reports a missing font | Viewing and testing the supplied pictures do not need a drawing font. For new pictures see the [port notes](PORTING.md). |

@@ -1,5 +1,11 @@
 # Provenance and reproduction
 
+## Apple silicon and Ubuntu JupyterLab verification
+
+**20 December 2026, Coordinated Universal Time.** The [native test report](ports/verification/native-9dce15e/README.md) covers [revision 9dce15e](https://github.com/once-ere/kelvin-wave/tree/9dce15e6c15e5a0a0c2c4f109d3f18c77dabb0ec) on GitHub's macOS 15 Apple silicon, Ubuntu 24.04 and Ubuntu 26.04 computers. All three systems built their own rustSolveIt calculator and six Rust programs. Each ran the six Rust notebooks and the twelve published C3 and WolframScript notebooks with posim. The C3 and WolframScript publishers were last rebuilt on the licensed Windows workstation described below.
+
+The [54 JupyterLab tests](ports/verification/native-9dce15e/sessions.csv) included clearing outputs, running the calculations, saving, reopening, executing individual cells and restarting the kernel. All [1,098 replies](ports/verification/native-9dce15e/replies.csv) matched the Windows records. The [media results](ports/verification/native-9dce15e/media.csv) cover 270 still images and 108 video playbacks. All 10,368 encoded video frames decoded. A [controlled comparison](ports/verification/native-9dce15e/conversion.csv) reproduced the small Mac colour differences using identical uncompressed video data. The report preserves four earlier attempts and explains the corrected macOS directory comparison, the longer startup timeout and changes to the handling of temporary notebooks and kernel connections during shutdown.
+
 ## Local Windows 11 rebuild with licensed Wolfram 15.0.1
 
 **19 December 2026.** The [report and reproduction commands](support/verification/host-41a06ee/README.md) cover the [tested revision 41a06ee](https://github.com/once-ere/kelvin-wave/commit/41a06eebe16005176b0215d8ed9a2fda0b34972c). All six WolframScript projects regenerated their notebooks, calculations, diagrams, graphs and videos from source with the licensed local engine. Cargo built the six Rust projects and passed 25 tests. CMake compiled and linked all six C3 projects. The runs reused the local Python installation and rustSolveIt calculator.

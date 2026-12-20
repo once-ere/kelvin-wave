@@ -33,7 +33,7 @@ The [JupyterLab test report](support/verification/layout-985f3d9/README.md) cove
 
 For evidence about starting without developer tools, see the [first installation checklist](ports/clean-install/README.md) and [installation and browser results](ports/verification/clean-install-2026-12-19/README.md).
 
-**Apple silicon Mac or Ubuntu Linux** · Start with the [step-by-step setup and six worked checks](ports/README.md). Each system builds its own version of rustSolveIt. See the [port notes](ports/PORTING.md) and [JupyterLab results for all six rewritten notebooks](ports/verification/native-2026-12-19/README.md).
+**Apple silicon Mac or Ubuntu Linux** · The [setup guide for all 18 notebooks](ports/README.md) shows how to build rustSolveIt and open the Rust, C3 or WolframScript edition of each lesson. See the [port notes](ports/PORTING.md) and [JupyterLab results with pictures from all three systems](ports/verification/native-9dce15e/README.md).
 
 Start with the first cell of any notebook or follow the [Windows setup instructions](PROVENANCE.md#first-build-and-execution-on-windows). Keep the six project folders beside the shared `support` library. Build and run Cargo from the chosen lesson’s `rust` folder. Run the printed CMake and WolframScript commands from the repository root. Every project includes a terminal script, an executed notebook, tables, two explanatory diagrams, two graphs, a colour map, two eight-second videos and numerical checks.
 
