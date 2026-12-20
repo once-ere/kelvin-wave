@@ -10,7 +10,7 @@ A **virtual machine** (VM) is a computer created by software. Your physical M5 M
 |---|---|---|
 | 1 | Your usual Mac desktop | Follow sections 1 and 2 below. No Terminal commands. |
 | 2 | The new desktop inside the window | Follow sections 3 and 4 before installing any tools. |
-| 3 | That same new desktop | Choose the [installer and automatic test](AUTOMATIC.md) or the [manual test](TEST.md). |
+| 3 | That same new desktop | Choose the [installer and automatic test](AUTOMATIC.md) for source builds or the [manual test](TEST.md) for published copies. |
 | 4 | On paper | Use the [blank test record](RECORD.md) throughout. Keep it when you shut down. |
 
 ```text
@@ -22,6 +22,8 @@ M5 Mac desktop (host)
         └── Its own disk and account named kelvinlab
             └── Install tools and work on the six lessons here
 ```
+
+**Before starting a source build.** The automatic installer's `--install` option builds C3 with CMake, runs the six Wolfram Language programs and tests the regenerated notebooks in JupyterLab. You need a Wolfram license usable in the guest and must complete activation in that guest when prompted. A license on your physical Mac does not establish guest activation. For the existing publications only, choose `--published` or the manual test. Neither of these alternatives verifies source generation.
 
 **What changes on the host.** UTM, its settings, the macOS download and the VM files use storage. Running the guest uses memory, processor time and the network. Other applications can slow down. Nothing here requires changing your host’s developer tools, login settings, command search path, disk layout or security settings. If even the app or these files are unacceptable, stop here. The procedure does not require the use of another personal Mac.
 

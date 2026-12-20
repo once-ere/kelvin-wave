@@ -1,5 +1,7 @@
 # Install and test all 18 notebooks inside a new macOS virtual machine
 
+A **notebook** contains text, pictures and commands arranged in blocks called **cells**. **JupyterLab** opens and runs notebooks in a browser.
+
 Start with a **new installation of macOS** in a virtual machine on the M5. The physical Mac is the **host**. The window containing a separate macOS desktop is the **guest**. Use the [virtual machine setup guide](README.md) through **Inspect the starting state once**. Stop before installing software. If the guest is already running and meets the conditions below, start at step 1 here.
 
 This procedure uses [install.sh](install.sh) in the guest. You do not need Git, Xcode, Python, Homebrew, Rust or a separate browser to download it. The default installation builds all six C3 projects with CMake and regenerates all six WolframScript editions from source. You need permission to install and activate Wolfram software inside this guest. You perform that sign-in yourself. Keep the activation on the physical Mac separate. Keep the Mac awake and connected to power and the internet. The first few steps require you at the keyboard.
@@ -52,7 +54,7 @@ The checks cover the selected Apple developer directory, the installation receip
 
 ## 3. Install, rebuild and run
 
-A **publisher** is a program that computes the tables, constructs the notebook and draws the images and movies. **CMake** reads the instructions for building a program. Here it runs the **C3 compiler** to translate the C3 source and links the result into a program the Mac can run. **WolframScript** starts the Wolfram Language program with a local Wolfram kernel. This kernel evaluates the source while publishing. The **posim kernel** later executes the calculation cells in JupyterLab.
+A **publisher** is a program that computes the tables, constructs the notebook and draws the images and movies. **CMake** reads the instructions for building a program. Here it runs the **C3 compiler** to translate the C3 source and links the result into a program the Mac can run. A **kernel** is the program that evaluates commands for a notebook or script. **WolframScript** starts the Wolfram Language program with a local Wolfram kernel. This kernel evaluates the source while publishing. The **posim kernel** later executes the calculation cells in JupyterLab.
 
 Use the following command for the full source test. A different option, `--published`, is available only for reading and testing the supplied editions without the source builds. Choose exactly one mode before you start. The installer remembers that choice after an interruption. It never substitutes published files when a requested build fails.
 
@@ -64,13 +66,13 @@ Use the following command for the full source test. A different option, `--publi
 2. In the guest, Apple’s [Command Line Tools installer](https://developer.apple.com/documentation/xcode/installing-the-command-line-tools) opens. These tools include a compiler, a linker and Git. A compiler translates program text for the processor. A linker combines compiled parts into a working program. Git obtains a versioned copy of this project. Choose **Install**, read the terms, accept only if you agree, and wait for **Done**. A notification that installation was requested is insufficient. Only after it finishes, return to Terminal and press Return.
 3. [Homebrew](https://docs.brew.sh/Installation) installs Python, CMake and [FFmpeg with the extra video and text features](https://formulae.brew.sh/formula/ffmpeg-full). FFmpeg encodes and decodes the movies. Review its list of changes. Expect `/opt/homebrew` in the guest. If asked for an administrator password, enter the **guest account’s password** at the operating system prompt. Terminal does not show the characters. Press Return to confirm the installation if requested. You can skip suggestions to edit login files.
 4. The script checks the fingerprints of the Homebrew installer and the [Apple silicon Rust installer](https://rust-lang.github.io/rustup/installation/other.html) before running them. It installs the stable Rust compiler and Cargo, the Rust build program. It pauses for the local Wolfram installation.
-5. Leave Terminal open. Use guest Safari to follow [Wolfram’s macOS setup](https://support.wolfram.com/46070). Use a license that allows this installation and intended use. Obtain the Apple silicon package from Wolfram. For Wolfram Engine, open the downloaded disk image, drag **Wolfram Engine.app** into **Applications**, then double-click **wolframscript.pkg** in the disk image. Complete installation with the default location. Open **Wolfram Engine** from Applications and finish activation in Wolfram’s own window. If you have a licensed Wolfram desktop product, install and activate it and its local WolframScript command instead. Never enter credentials into the Kelvin installer.
+5. Leave Terminal open. Use guest Safari to follow [Wolfram’s macOS setup](https://support.wolfram.com/46070). Use a license that allows this installation and intended use. Obtain the Apple silicon package from Wolfram. For Wolfram Engine, open the downloaded disk image, drag **Wolfram Engine.app** into **Applications**, then double-click **wolframscript.pkg** in the disk image. Complete installation with the default location. Open **Wolfram Engine** from Applications and finish activation in Wolfram’s own window. For a [licensed Wolfram desktop product](https://support.wolfram.com/65634), open the Wolfram installer, drag **Wolfram** into **Applications** and open it to activate your product. Return to the installer and install **wolframscript.pkg**. Although Wolfram calls the command optional, this test uses it for every lesson. The publisher needs graphics support for Wolfram’s [Rasterize function](https://reference.wolfram.com/language/ref/Rasterize.html) to turn a drawing into an image. Never enter credentials into the Kelvin installer.
 6. Back in the original Terminal, type **READY** and press Return. Wait for **MacOSX-ARM64**, Wolfram’s identifier for a native Apple silicon kernel. If activation is unavailable, stop and use the recovery procedure after activation. The installer downloads `main` into `~/kelvin-wave`. Here `~` means the guest account’s home folder. Git records the exact revision used. The downloaded script must match the copy in the project.
 7. Python 3.13 creates a private environment inside the project. It installs JupyterLab, the software that connects it to the calculator, a tool for running notebooks from Terminal and Pillow for making comparison pictures. FFmpeg reads the videos. Cargo builds the Mac version of the rustSolveIt calculator and the six programs that check the lessons. Each edition gets a separate check of the answers and media. Look for three lines beginning with **PASS  All six**, one each for Rust, C3 and WolframScript.
 8. The installer downloads the [Apple silicon C3 compiler, version 0.8.7](https://github.com/c3lang/c3c/releases/tag/v0.8.7), verifies its fingerprint and checks that FFmpeg can draw text and encode AV1 video. It configures six separate CMake builds. Look for six lines identifying `build/kelvin` as an arm64 executable. Each program checks five tables. Each source publisher writes a notebook, script, tables, diagrams, graphs, field map and two movies to its own `build` folder. C3 independently checks the WolframScript plots and movies. Each folder has a list of fingerprints in `build/verification/SHA256SUMS`. Expect twelve lines beginning with **Reviewing 197 pictures**. Each covers five still images and 192 movie frames.
 9. The script downloads Node.js, checks its fingerprint and installs Playwright and Chromium. Playwright operates Chromium to open JupyterLab, run the notebooks and test the players. Leave the guest desktop unlocked and visible. Do not close the windows, move the pointer into them or use the guest keyboard until testing finishes. The script makes temporary copies so the published notebook files remain unchanged.
 
-A **notebook** contains text, pictures and calculations arranged in blocks called **cells**. A **kernel** runs the commands in a code cell. All three editions run the posim calculator. Each of the six subjects has three notebooks. In the full test JupyterLab uses copies of the twelve newly generated publications and the six Rust lessons. GitHub sign-in is unnecessary for the test.
+All three editions run the posim calculator. Each of the six subjects has three notebooks. In the full test JupyterLab uses copies of the twelve newly generated publications and the six Rust lessons. GitHub sign-in is unnecessary for the test.
 
 ## 4. Recognize a successful test
 
@@ -99,6 +101,39 @@ Require **evidence.zip: OK**. In this folder you will find the following records
 For each of 18 notebooks the browser clears existing answers, saves the empty outputs, runs all cells, saves and closes the server. The test verifies a fresh execution, checks the media, reopens the saved notebook and checks the last answer. A separate copy is used for **Shift+Enter** and **Restart Kernel and Run All Cells**. It checks both server shutdowns. It permits at most three attempts for a kernel readiness timeout or missing playback notifications. Every attempt is recorded.
 
 The main runs should total **60 code cells, 366 replies and 177 numerical comparisons**. The test checks all **90 still images** and **36 videos**. A **frame** is one picture in a movie. Each video lasts eight seconds and contains 96 frames. The test requires playback to finish and at least 90 distinct browser time notifications spanning the movie. It checks the Rust pictures against the [earlier Apple silicon measurements](../verification/first-install-66c79bf/decoded.csv). The regenerated C3 and WolframScript pictures must match independent decodes of their new files exactly. The test also compares all of them with their published counterparts. Different fonts and video compression can change pixels. On a colour scale from 0 to 255, the mean absolute difference over the three colour channels and all pixels must be at most 6 per picture. In each of 20 columns and 14 rows of 50 by 40 pixel blocks the difference between average channel values must be at most 55. These are regression thresholds. Independent checks compare the plotted positions and field colours with the equations. Browser notifications may omit a time even when the file is complete. Review the dropped-frame count and the pictures. Automatic checks cannot certify what a person sees on a particular display.
+
+### Confirm the twelve source builds
+
+For the full source test, use this box in the same guest Terminal. It checks the record of which programs ran. The final three commands count rows including the column headings.
+
+~~~bash
+cd "$HOME/Kelvin-Verification" &&
+cd "$(cat completed)" &&
+test "$(cat ../mode)" = source &&
+test "$(grep -c ' C3 build$' builds.txt)" -eq 6 &&
+test "$(grep -c ' WolframScript local build$' builds.txt)" -eq 6 &&
+test "$(grep -c ' both completed$' builds.txt)" -eq 6 &&
+echo "Six local C3 and six local WolframScript builds" &&
+wc -l outputs.csv &&
+wc -l rendered.csv &&
+wc -l sessions.csv
+~~~
+
+Require the printed confirmation followed by **235**, **2,365** and **19**. The first count covers 228 publication files and six C3 executables. The second covers sixty still pictures and 2,304 movie frames. The third covers the eighteen JupyterLab sessions. Each count includes one extra line for its headings. In `RESULTS.md` require the sentence **WolframScript rebuilt six projects locally on Apple silicon.** A result from `--published` or a GitHub rehearsal cannot pass these checks.
+
+To check every archived file again, use the following box. It creates a separate temporary folder for the contents of this guest’s own archive. It does not replace project files.
+
+~~~bash
+cd "$HOME/Kelvin-Verification" &&
+cd "$(cat completed)" &&
+/usr/bin/shasum -a 256 -c archive.sha256 &&
+review=$(mktemp -d) &&
+/usr/bin/unzip -q evidence.zip -d "$review" &&
+(cd "$review" && /usr/bin/shasum -a 256 -c SHA256SUMS) &&
+echo "All listed files verified"
+~~~
+
+Every listed file should say **OK**. The archive holds data and pictures. It omits executable programs, activation details and raw logs. Preserve the original experiment before trying another installation. The two kinds of fingerprints for each video answer different questions. The file fingerprint covers the encoded movie, including its identifying information. Each picture fingerprint covers the decoded red, green and blue values.
 
 ## 5. Save the results and optionally publish the summary
 

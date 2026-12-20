@@ -34,6 +34,13 @@ The **host** is the physical Mac. The **guest** is the new macOS desktop inside 
 | Optional Gemini comparison, if run. Give the counts for both Rust builds, Python and Notebook 01. | |
 | Did the notebook reproduce 14 replies? Did each example match all nine inputs and pass all 13 comparisons? | |
 | Did the files in the ZIP and both calculator reports match their respective references? Record any differences. | |
+| Test selected before installation, source or published | |
+| CMake, C3 and FFmpeg versions and six arm64 executables, if rebuilt | |
+| Local Wolfram version and system identifier, if rebuilt. Omit activation data. | |
+| Number of C3 builds, local WolframScript builds and completed pairs in `builds.txt` | |
+| Number of file fingerprints in `outputs.csv` and pictures in `rendered.csv` | |
+| Largest average and block colour differences in `rendered.csv` | |
+| Archive fingerprint and result of checking every entry | |
 | Final verification line for the Rust edition | |
 | Final verification line for the C3 edition | |
 | Final verification line for the WolframScript edition | |

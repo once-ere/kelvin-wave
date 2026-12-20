@@ -1,6 +1,8 @@
 # Running the Kelvin-wave projects in C3 and Wolfram Language
 
-**Apple silicon Mac or Ubuntu Linux.** The [Mac and Linux guide](ports/README.md) explains how to run the published C3 and WolframScript notebooks in JupyterLab. The [test report](ports/verification/native-9dce15e/README.md) compares their results with the Rust editions. The instructions below for generating a new publication use Windows.
+**Rebuild on Apple silicon.** Use the [M5 virtual machine installer and source verification](ports/m5-mac/AUTOMATIC.md). The `--install` option builds the six C3 projects with CMake, runs all six WolframScript publishers with an activated local kernel and opens the newly generated copies in JupyterLab. The guest procedure is separate from the Windows commands below.
+
+**Read the published notebooks on Apple silicon or Ubuntu Linux.** The [Mac and Linux guide](ports/README.md) explains how to run the published C3 and WolframScript notebooks in JupyterLab. The [test report](ports/verification/native-9dce15e/README.md) compares their results with the Rust editions. The instructions below for generating a new publication use Windows.
 
 **Clean Windows Sandbox.** Use the [Sandbox procedures](instructions.md#sandbox-publications) on pages 261–417 for a temporary guest without developer tools. The guest compiles C3 with CMake. A licensed computer produced the six [Wolfram archives](support/windows/published/README.md). A student can run their cells in the guest with posim and verify the images against the C3 calculations without installing Wolfram. The ordinary Windows WolframScript procedures below cover rebuilding with a local activation. See the [local rebuild and JupyterLab results](support/verification/host-41a06ee/README.md) for the licensed Windows test. The [Windows 11 Sandbox report](support/verification/sandbox-8825fd5/README.md) shows the results for all three editions side by side.
 

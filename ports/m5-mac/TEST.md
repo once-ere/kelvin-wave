@@ -126,7 +126,7 @@ For a calculator-only test, finish with the [shutdown instructions](README.md#sh
 
 ### Check all six lessons in each edition
 
-Each numbered folder contains three **editions** of the lesson. The folder names are `rust`, `c3` and `wolframscript`. A **publisher** creates a notebook and its pictures. Here the C3 and WolframScript publishers have already created their files. The code cells in all three editions use posim. You can run them in this guest without installing C3 or Wolfram software. This procedure checks the published editions. To regenerate the publications you would need the [separate Windows build instructions](../../C3-WOLFRAM.md).
+Each numbered folder contains three **editions** of the lesson. The folder names are `rust`, `c3` and `wolframscript`. A **publisher** creates a notebook and its pictures. Here the C3 and WolframScript publishers have already created their files. The code cells in all three editions use posim. You can run them in this guest without installing C3 or Wolfram software. This procedure checks the published editions. To regenerate the publications from source, start with the [automatic installer in a separate new Mac guest](AUTOMATIC.md) or follow the [Windows build instructions](../../C3-WOLFRAM.md).
 
 Before altering any saved answers, run the [verification script](../verify.sh) once for each edition. Copy the whole box. Each line ending in `&&` requires the preceding command to succeed.
 

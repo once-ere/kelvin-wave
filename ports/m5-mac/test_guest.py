@@ -16,6 +16,7 @@ from unittest.mock import patch
 import zipfile
 
 import publish
+import publications
 import report
 
 
@@ -146,6 +147,103 @@ run_course() {
             run("--resume", 1)
 
 
+class SourceBuild(unittest.TestCase):
+    """Exercise the real installation branches with local stand-in commands."""
+
+    def run_shell(self, program, answer=""):
+        with tempfile.TemporaryDirectory() as home:
+            return subprocess.run([os.environ.get("KELVIN_TEST_BASH", "/bin/bash"), "-c", program],
+                                  cwd=home, capture_output=True, input=answer.encode("utf-8"))
+
+    def test_local_kernel_required(self):
+        text = (HERE / "install.sh").read_text()
+        code = text[:text.index("guest_only()")] + text[text.index("wolfram_ready()"):text.index("publishers()")]
+        code += """
+attempt=$PWD
+wolframscript() {
+    [[ "$1" == -local && "$2" == -code && "$3" == *MacOSX-ARM64* ]] || return 1
+    echo "$kernel"
+}
+wolfram_ready
+"""
+        for answer, kernel, success in [("NO", "MacOSX-ARM64", False), ("READY", "Windows-x86-64", False),
+                                        ("READY", "MacOSX-ARM64", True)]:
+            result = self.run_shell(f"kernel={kernel}\n" + code, answer + "\n")
+            self.assertEqual(result.returncode == 0, success, result.stderr)
+
+    def test_source_commands_and_failure_propagation(self):
+        text = (HERE / "install.sh").read_text()
+        code = text[:text.index("guest_only()")] + text[text.index("publishers()"):text.index("run_course()")]
+        code += r"""
+mode=source
+action=--install
+attempt="$PWD/private"
+mkdir -p "$attempt" ports/m5-mac
+printf 'MacOSX-ARM64\nWolfram 15.0.1\n' > "$attempt/kernel.txt"
+for x in 01 02 03 04 05 06; do mkdir -p "$x-test/c3" "$x-test/wolframscript"; done
+cat > ports/m5-mac/compiler.sh <<'TEST'
+set -eu
+mkdir "$KELVIN_C3_HOME"
+printf '#!/bin/bash\necho C3\n' > "$KELVIN_C3_HOME/c3c"
+chmod +x "$KELVIN_C3_HOME/c3c"
+for p in 0*-test/c3; do
+    mkdir "$p/build"
+    printf '#!/bin/bash\necho "$0 $1"\n' > "$p/build/kelvin"
+    chmod +x "$p/build/kelvin"
+done
+TEST
+cmake() { echo 'CMake'; }
+wolframscript() {
+    [[ "$1" == -local && "$2" == -script && "$3" == "$PWD"/0*-test/wolframscript/main.wls &&
+       "$4" == build ]] || return 1
+    echo "source $3"
+    if [[ "$3" == *03-test* && "$scenario" == broken ]]; then return 9; fi
+}
+python3() { [[ "$1" == ports/m5-mac/publications.py ]] && echo reviewed; }
+if [[ "$scenario" == stale ]]; then mkdir 03-test/c3/build; fi
+publishers
+test "$KELVIN_REBUILT" = 1
+"""
+        for scenario, expected in (("good", 0), ("broken", 9), ("stale", 1)):
+            result = self.run_shell(f"scenario={scenario}\n" + code)
+            result.stdout = result.stdout.decode("utf-8")
+            self.assertEqual(result.returncode, expected, (result.stdout, result.stderr))
+            if expected:
+                self.assertNotIn("reviewed", result.stdout)
+            else:
+                self.assertEqual(result.stdout.count("source "), 6)
+                self.assertEqual(result.stdout.count("kelvin build"), 6)
+                self.assertEqual(result.stdout.count("kelvin media-wolfram"), 6)
+                self.assertIn("reviewed", result.stdout)
+
+    def test_register_and_changed_video(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            for name in (*publications.OUTPUTS, publications.REGISTER):
+                dest = folder / name
+                dest.parent.mkdir(exist_ok=True)
+                dest.write_bytes((ROOT / report.SUBJECTS[0] / "c3" / name).read_bytes())
+            self.assertEqual(len(publications.files(folder)), 19)
+            video = folder / "videos/wave.webm"
+            video.write_bytes(video.read_bytes()[:-1])
+            with self.assertRaises(ValueError):
+                publications.files(folder)
+            register = folder / publications.REGISTER
+            register.write_bytes(register.read_bytes() + b"0  ../extra\n")
+            with self.assertRaises(ValueError):
+                publications.files(folder)
+
+    def test_frame_comparison(self):
+        dark = bytes(1000 * 560 * 3)
+        self.assertEqual(publications.measure(dark, dark), (0, 0))
+        # A removed label region can leave the overall error below six.
+        # Its 50 x 40 block must still trip the independent local check.
+        changed = (bytes([255]) * 150 + bytes(2850)) * 40 + dark[120000:]
+        mean, worst = publications.measure(dark, changed)
+        self.assertLess(mean, 6)
+        self.assertEqual(worst, 255)
+
+
 class Publication(unittest.TestCase):
     def setUp(self):
         work = tempfile.TemporaryDirectory()
@@ -213,7 +311,14 @@ class SavedEvidence(unittest.TestCase):
     def test_all_18(self):
         revision = report.load(RAW / "01-shallow-water-rust.json")["machine"]["revision"]
         with tempfile.TemporaryDirectory() as temp:
-            _, cases, items, _, _ = report.collect(ROOT, RAW, Path(temp), revision)
+            attempt = None
+            if "buildRegister" in report.load(RAW / "01-shallow-water-c3.json"):
+                records = Path.home() / "Kelvin-Verification"
+                if "KELVIN_TEST_BUILD" in os.environ:
+                    attempt = Path(os.environ["KELVIN_TEST_BUILD"])
+                else:
+                    attempt = records / (records / "completed").read_text().strip()
+            _, cases, items, _, _ = report.collect(ROOT, RAW, Path(temp), revision, rebuild=attempt)
             self.assertEqual((len(cases), len(items)), (18, 126))
             self.assertEqual(len(list(Path(temp).glob("*.jpg"))), 6)
 

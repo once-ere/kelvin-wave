@@ -12,7 +12,7 @@ The [first-install report](verification/first-install-66c79bf/README.md) documen
 
 ## 1. Choose your computer
 
-To test a first installation without changing your M5 Mac’s development tools, follow the [self-contained macOS virtual machine guide](m5-mac/README.md) instead of running the commands below on your usual desktop. Inside a new guest the [installer and automatic test](m5-mac/AUTOMATIC.md) can run all 18 notebooks and collect the results.
+To test a first installation without changing your M5 Mac’s development tools, follow the [self-contained macOS virtual machine guide](m5-mac/README.md) instead of running the commands below on your usual desktop. Inside a new guest the [installer and automatic test](m5-mac/AUTOMATIC.md) can rebuild the six C3 projects with CMake, run six locally activated WolframScript publishers and test all 18 notebooks.
 
 If you are checking what a new computer needs before anything has been installed, use the [first installation checklist](clean-install/README.md) before step 2. You can skip that checklist when you simply want to study the lessons.
 
@@ -139,7 +139,7 @@ bash ports/verify.sh wolframscript
 
 The first script chooses the repository in step 1. It downloads the necessary files into `.upstream`, checks the exact recorded Git revision and compiles the calculator. Look for **Engine ready in .upstream/target/release/posim**. The second script builds each lesson and runs tests. A first build takes longer because all six projects have separate output folders. Let it finish. The three calls to `verify.sh` select one edition at a time. Each call should end with **PASS** and the name of the edition. Without an edition name, the script checks Rust. A line about zero tests can refer to a single program file.
 
-The **publisher** is the program that created the notebook and its pictures. All three editions contain posim code cells. The Mac and Linux commands build a native calculator and a Rust program for each subject. The subject program opens the edition in the current folder and independently checks its results. Running the published C3 and WolframScript editions requires neither a C3 compiler nor a Wolfram license. Generating new publications from their source requires the tools in the [Windows publishing guide](../C3-WOLFRAM.md).
+The **publisher** is the program that created the notebook and its pictures. All three editions contain posim code cells. The Mac and Linux commands build a native calculator and a Rust program for each subject. The subject program opens the edition in the current folder and independently checks its results. Running the published C3 and WolframScript editions requires neither a C3 compiler nor a Wolfram license. To regenerate both editions from source, use the [Apple silicon guest installer](m5-mac/AUTOMATIC.md) or the [Windows publishing guide](../C3-WOLFRAM.md).
 
 * `check` compares the calculator's terminal output with the saved lesson and the independent Rust model. It also checks the project files.
 * `execute` runs the cells through a new Jupyter kernel and checks the answers.

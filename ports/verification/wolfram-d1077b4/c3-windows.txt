@@ -1,0 +1,60 @@
+Program linked to executable '.\kelvin.exe'.
+01-shallow-water scalars: 6 rows agree
+01-shallow-water experiment: 6 rows agree
+01-shallow-water graph: 481 rows agree
+01-shallow-water field: 4410 rows agree
+01-shallow-water profiles: 4704 rows agree
+Comparison 481 481 / 481. Profiles 480 480 / 480
+96 frames, 16767 sites each, worst mean error 1.32194 / 255
+96 frames, minimum hits 480 480 / 480
+PASS 01-shallow-water: 14 replies, 6 comparisons
+Program linked to executable '.\kelvin.exe'.
+02-baroclinic-ocean scalars: 9 rows agree
+02-baroclinic-ocean experiment: 39 rows agree
+02-baroclinic-ocean graph: 481 rows agree
+02-baroclinic-ocean field: 4410 rows agree
+02-baroclinic-ocean profiles: 4704 rows agree
+Comparison 481 481 / 481. Profiles 480 480 / 480
+96 frames, 16767 sites each, worst mean error 1.30711 / 255
+96 frames, minimum hits 480 480 / 480
+PASS 02-baroclinic-ocean: 19 replies, 9 comparisons
+Program linked to executable '.\kelvin.exe'.
+03-rotating-channel scalars: 9 rows agree
+03-rotating-channel experiment: 6 rows agree
+03-rotating-channel graph: 481 rows agree
+03-rotating-channel field: 4410 rows agree
+03-rotating-channel profiles: 4704 rows agree
+Comparison 481 481 / 481. Profiles 480 480 / 480
+96 frames, 16767 sites each, worst mean error 1.54613 / 255
+96 frames, minimum hits 480 480 / 480
+PASS 03-rotating-channel: 21 replies, 9 comparisons
+Program linked to executable '.\kelvin.exe'.
+04-equatorial-topology scalars: 9 rows agree
+04-equatorial-topology experiment: 5 rows agree
+04-equatorial-topology graph: 481 rows agree
+04-equatorial-topology field: 4410 rows agree
+04-equatorial-topology profiles: 4704 rows agree
+Comparison 481 481 / 481. Profiles 480 480 / 480
+96 frames, 16767 sites each, worst mean error 1.37794 / 255
+96 frames, minimum hits 480 480 / 480
+PASS 04-equatorial-topology: 14 replies, 9 comparisons
+Program linked to executable '.\kelvin.exe'.
+05-warming-climate scalars: 10 rows agree
+05-warming-climate experiment: 153 rows agree
+05-warming-climate graph: 481 rows agree
+05-warming-climate field: 4410 rows agree
+05-warming-climate profiles: 4704 rows agree
+Comparison 481 481 / 481. Profiles 480 480 / 480
+96 frames, 16767 sites each, worst mean error 1.36427 / 255
+96 frames, minimum hits 480 480 / 480
+PASS 05-warming-climate: 21 replies, 10 comparisons
+Program linked to executable '.\kelvin.exe'.
+06-fjords-lakes scalars: 16 rows agree
+06-fjords-lakes experiment: 492 rows agree
+06-fjords-lakes graph: 481 rows agree
+06-fjords-lakes field: 4410 rows agree
+06-fjords-lakes profiles: 4704 rows agree
+Comparison 481 481 / 481. Profiles 480 480 / 480
+96 frames, 16767 sites each, worst mean error 1.34480 / 255
+96 frames, minimum hits 480 480 / 480
+PASS 06-fjords-lakes: 33 replies, 16 comparisons
