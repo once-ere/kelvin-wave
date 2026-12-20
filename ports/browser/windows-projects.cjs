@@ -1,6 +1,9 @@
 // Windows browser regression for Rust, C3 and WolframScript.
 // The Sandbox manual also accepts --manual 01-shallow-water/rust.
 // Pass --originals after the checkout to run the six Rust lessons instead.
+// For a local desktop build, add --reopen after the optional --originals.
+// A second server must display the saved result. The keyboard and kernel
+// restart exercises then run on a separate copy in that server.
 // --manual PROJECT exercises the printed Windows commands for a fresh build.
 // --fallback PROJECT tests the local HTML launch file after a successful run.
 // --practice PROJECT also checks Shift+Enter and kernel restart on a copy.
@@ -24,6 +27,7 @@ const root = path.resolve(process.argv[2] || '.');
 const practice = process.argv[3] === '--practice';
 const fallback = practice || process.argv[3] === '--fallback';
 const manual = fallback || process.argv[3] === '--manual';
+const desktopReopen = process.argv.includes('--reopen');
 const sandbox = process.argv.includes('--sandbox');
 const published = process.argv.includes('--published');
 const currentShell = process.argv.includes('--current-shell');
@@ -355,7 +359,7 @@ async function run(browser, project, machine, previous=null) {
             media=await inspectMedia(page,dir,label,evidence);
             if(manual) await save();
         }
-        if(practice) previous.practice=await practiceCells(page,address,dir,original,menu,save,progress,
+        if(practice || (desktopReopen && previous)) previous.practice=await practiceCells(page,address,dir,original,menu,save,progress,
             path.join(evidence,label+'-practice.ipynb'));
         progress('File > Shut Down');
         await menu('File',/^Shut Down(?:…|\.\.\.)?$/);
@@ -439,7 +443,8 @@ async function main() {
     assert.equal(process.platform,'win32');
     assert.ok(process.argv[2] && path.resolve(__dirname,'../..').toLowerCase()!==root.toLowerCase(),
         'Give the separate disposable checkout as the first argument');
-    const chosen=process.argv.slice(originals || manual ? 4 : 3).filter(x=>!['--sandbox','--published','--current-shell'].includes(x));
+    const chosen=process.argv.slice(originals || manual ? 4 : 3).filter(x=>!['--sandbox','--published','--current-shell','--reopen'].includes(x));
+    if(desktopReopen) assert.ok(!manual && !sandbox, 'Use --reopen with a local desktop build');
     if(currentShell) assert.ok(sandbox && manual && !fallback && process.env.KELVIN_INITIAL_PATH,
         'Use current-shell.ps1 in a fresh Sandbox manual checkout');
     const list=chosen.length ? chosen : targets;
@@ -463,7 +468,7 @@ async function main() {
                 continue;
             }
             const first=await run(browser,project,machine);
-            if(manual) await run(browser,project,machine,first);
+            if(manual || desktopReopen) await run(browser,project,machine,first);
         }
     } finally {await browser.close();}
 }

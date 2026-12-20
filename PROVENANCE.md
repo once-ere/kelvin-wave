@@ -1,5 +1,13 @@
 # Provenance and reproduction
 
+## Local Windows 11 rebuild with licensed Wolfram 15.0.1
+
+**19 December 2026.** The [report and reproduction commands](support/verification/host-41a06ee/README.md) cover the [tested revision 41a06ee](https://github.com/once-ere/kelvin-wave/commit/41a06eebe16005176b0215d8ed9a2fda0b34972c). All six WolframScript projects regenerated their notebooks, calculations, diagrams, graphs and videos from source with the licensed local engine. Cargo built the six Rust projects and passed 25 tests. CMake compiled and linked all six C3 projects. The runs reused the local Python installation and rustSolveIt calculator.
+
+The [18 browser records](support/verification/host-41a06ee/runs.csv) cover execution, saving, reopening, individual cell execution and a kernel restart in JupyterLab. The 366 replies included 177 numerical answers that agreed with the printed desktop manual. The [attempt history](support/verification/host-41a06ee/attempts.csv) preserves incomplete playback observations separately from completed tests. All [90 still images and 36 videos](support/verification/host-41a06ee/media.csv) were checked in Chrome. The [decoded comparisons](support/verification/host-41a06ee/decoded.csv) show that all 3,546 pictures matched the publication. The only differences in the 24 regenerated video files were track identifiers and their references.
+
+The verification tools now compare the Windows desktop Rust answer pages, check all printed video paths, reopen local notebooks and compare every decoded picture. These changes leave the published course materials intact.
+
 ## Fresh Windows 11 Sandbox after the six lessons were reorganized
 
 **19 December 2026.** The [test report and reproduction procedure](support/verification/sandbox-8825fd5/README.md) cover commit [8825fd5](https://github.com/once-ere/kelvin-wave/commit/8825fd5f77bab6d2f66c63b07401cef57b206b8d). One new Windows 11 guest started without the [checked developer tools](support/verification/sandbox-8825fd5/baseline.csv). The [command record](support/verification/sandbox-8825fd5/commands.csv) distinguishes the 3,300 PowerShell lines on pages 110–175 and 262–417, including shared prerequisites and the unused alternative FFmpeg installation. Six Rust and six C3 lessons built inside the guest. The other six used the supplied WolframScript publications. This procedure does not rebuild them with a licensed Wolfram installation.

@@ -8,7 +8,7 @@ A Kelvin wave is a travelling disturbance confined near a coast or the equator b
 
 The **expert treatment** states the assumptions and derives the equations. The **high-school treatment** develops the same physical problem with measurements and arithmetic. The worked calculations that follow serve both readers. Each numbered folder contains three projects. Cargo builds and tests Rust. CMake runs the C3 compiler. WolframScript runs the Wolfram Language program. All three editions use **posim**, the calculator that executes the notebook cells.
 
-The **map video** shows motion over an area. The **comparison video** shows two solutions on matching scales. Use a local copy to run the cells and play both videos. [Build, verification and sources](PROVENANCE.md) explain how to reproduce the results.
+The **map video** shows motion over an area. The **comparison video** shows two solutions on matching scales. Use a local copy to run the cells and play both videos. [Local Windows 11 verification](support/verification/host-41a06ee/README.md) shows the three editions side by side after rebuilding all six WolframScript projects with licensed Wolfram 15.0.1. [Build, verification and sources](PROVENANCE.md) explain how to reproduce the results.
 
 ## Choose a lesson and language
 
