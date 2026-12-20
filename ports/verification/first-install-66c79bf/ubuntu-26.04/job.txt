@@ -1,0 +1,72 @@
+https://cloud-images.ubuntu.com/minimal/releases/resolute/release-20261215/ubuntu-26.04-minimal-cloudimg-amd64.img
+Verified SHA256 6276f470cea9c21de7398fddc0bc4fece670cded8b054792a797e5f80586fd2b
+Linux x86_64
+kvm
+Python 3.14.4
+PASS empty development environment
+git version 2.53.0
+Python 3.14.4
+ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
+cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+GNU ld (GNU Binutils for Ubuntu) 2.46
+rustc 1.100.1 (20ddd0171 2026-11-25)
+host: x86_64-unknown-linux-gnu
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+66c79bf072dd286531bae42ead48e8ae45eb844a
+Python 3.14.4
+ipykernel                 7.4.0
+jupyterlab                4.7.0
+nbconvert                 7.18.0
+pyzmq                     27.3.0
+ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
+host: x86_64-unknown-linux-gnu
+Engine ready in .upstream/target/release/posim
+PASS  All six rust lessons passed the saved, fresh execution and media checks.
+PASS  All six c3 lessons passed the saved, fresh execution and media checks.
+PASS  All six wolframscript lessons passed the saved, fresh execution and media checks.
+66c79bf072dd286531bae42ead48e8ae45eb844a
+c5eb83d9e27a7b3c7fc98823a87686e001121b2c
+.upstream/target/release/posim: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=216ad3179fdec4bb4f0f8fbff0c00cac95a13885, not stripped
+01-shallow-water/rust/target/release/shallow-water: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=6a308af3901047f6faf0d7fb5bb3a7838252f8bf, not stripped
+02-baroclinic-ocean/rust/target/release/baroclinic-ocean: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=193cee9c521c9810c82bb767b0673c3dba0a688b, not stripped
+03-rotating-channel/rust/target/release/rotating-channel: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=357cd82cd29ef331bed5f0375891513b0c142a17, not stripped
+04-equatorial-topology/rust/target/release/equatorial-topology: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=1a7b9a09ff8698a357668e3a298084a2fff253d2, not stripped
+05-warming-climate/rust/target/release/warming-climate: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=9718685e1ba2d7e0cf7c9aa642cdda72c430c27a, not stripped
+06-fjords-lakes/rust/target/release/fjords-lakes: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=0de13bd7b1a246fb1226a3c135a3f939f8bb60be, not stripped
+PASS 01-shallow-water/rust checked
+PASS 01-shallow-water/rust reopened
+PASS 02-baroclinic-ocean/rust checked
+PASS 02-baroclinic-ocean/rust reopened
+PASS 03-rotating-channel/rust checked
+PASS 03-rotating-channel/rust reopened
+PASS 04-equatorial-topology/rust checked
+PASS 04-equatorial-topology/rust reopened
+PASS 05-warming-climate/rust checked
+PASS 05-warming-climate/rust reopened
+PASS 06-fjords-lakes/rust checked
+PASS 06-fjords-lakes/rust reopened
+PASS 01-shallow-water/c3 checked
+PASS 01-shallow-water/c3 reopened
+PASS 02-baroclinic-ocean/c3 checked
+PASS 02-baroclinic-ocean/c3 reopened
+PASS 03-rotating-channel/c3 checked
+PASS 03-rotating-channel/c3 reopened
+PASS 04-equatorial-topology/c3 checked
+PASS 04-equatorial-topology/c3 reopened
+PASS 05-warming-climate/c3 checked
+PASS 05-warming-climate/c3 reopened
+PASS 06-fjords-lakes/c3 checked
+PASS 06-fjords-lakes/c3 reopened
+PASS 01-shallow-water/wolframscript checked
+PASS 01-shallow-water/wolframscript reopened
+PASS 02-baroclinic-ocean/wolframscript checked
+PASS 02-baroclinic-ocean/wolframscript reopened
+PASS 03-rotating-channel/wolframscript checked
+PASS 03-rotating-channel/wolframscript reopened
+PASS 04-equatorial-topology/wolframscript checked
+PASS 04-equatorial-topology/wolframscript reopened
+PASS 05-warming-climate/wolframscript checked
+PASS 05-warming-climate/wolframscript reopened
+PASS 06-fjords-lakes/wolframscript checked
+PASS 06-fjords-lakes/wolframscript reopened
+git version 2.56.1

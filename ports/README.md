@@ -8,6 +8,8 @@ A **port** makes a project work on another operating system. Both ports use the 
 
 The [JupyterLab test report](verification/native-9dce15e/README.md) shows all 18 notebooks on Apple silicon, Ubuntu 24.04 and Ubuntu 26.04. It includes pictures of the diagrams, graphs and video playback for each lesson.
 
+The [first-install report](verification/first-install-66c79bf/README.md) documents two new Ubuntu systems without developer tools. Its Apple silicon results cover a reinstallation on a Mac that came with developer tools.
+
 ## 1. Choose your computer
 
 To test a first installation without changing your M5 Mac’s development tools, follow the [self-contained macOS virtual machine guide](m5-mac/README.md) instead of running the commands below on your usual desktop.

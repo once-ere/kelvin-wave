@@ -1,6 +1,6 @@
 # Test Kelvin waves in a new copy of macOS on an M5 Mac
 
-**Goal.** Install macOS in a window, start with no developer tools in that copy, then install the tools there and run all six lessons. Keep your usual Mac account, projects and development tools in place. You need only the M5 Mac.
+**Goal.** Install macOS in a window, start with no developer tools in that copy, then install the tools there and run the three editions of all six lessons. Each edition has its own notebook and pictures. There are 18 notebooks to test. Keep your usual Mac account, projects and development tools in place. You need only the M5 Mac.
 
 A **virtual machine** (VM) is a computer created by software. Your physical M5 Mac is the **host**. The second copy of macOS running inside the VM is the **guest**. **UTM** is the Mac application that creates and runs the VM. It uses [Apple’s virtualization software](https://developer.apple.com/documentation/virtualization/virtualize-macos-on-a-mac). The guest uses a **virtual disk**, storage that looks like a disk inside the window and is kept in files on the host.
 
@@ -10,7 +10,7 @@ A **virtual machine** (VM) is a computer created by software. Your physical M5 M
 |---|---|---|
 | 1 | Your usual Mac desktop | Follow sections 1 and 2 below. No Terminal commands. |
 | 2 | The new desktop inside the window | Follow sections 3 and 4 before installing any tools. |
-| 3 | That same new desktop | [Build the calculator and test all six notebooks](TEST.md). |
+| 3 | That same new desktop | [Build the calculator and test all 18 notebooks](TEST.md). |
 | 4 | On paper | Use the [blank test record](RECORD.md) throughout. Keep it when you shut down. |
 
 ```text
@@ -27,7 +27,7 @@ M5 Mac desktop (host)
 
 **What counts as unprovisioned.** To provision a computer is to prepare it for a job. For this [first installation test](../clean-install/README.md#what-unprovisioned-means-for-this-test), the guest must start from an original macOS installation with no previously supplied developer tools, lesson software, saved settings or downloaded packages for the project. A local account, internet access and the ordinary apps supplied with macOS are expected. Record the starting history **and** inspect the guest. Creating another account on the development Mac, hiding tools, or uninstalling them cannot establish that history. Once you install the first tool the guest is provisioned.
 
-**What has been tested.** All six notebooks passed a [separate JupyterLab test on Apple silicon](../../PROVENANCE.md#separate-jupyterlab-test-on-computers-supplied-by-github). That Mac already had developer tools. The first installation in a new UTM guest on an M5 remains unverified.
+**What has been tested.** All 18 notebooks passed a [separate JupyterLab test on Apple silicon](../verification/native-9dce15e/README.md). That Mac already had developer tools. The first installation in a new UTM guest on an M5 remains unverified.
 
 ## 1. Prepare the host
 
@@ -135,7 +135,7 @@ kelvin_guest && {
 
 Check **guest Finder → Applications** for Xcode under any other name. Expect the guest confirmation, **No selected Apple developer directory**, **No Apple tools receipt**, then **Inspection finished**, with no **FOUND** lines. A fresh Mac may supply launchers named `git`, `clang` or `python3` that ask to install tools. Leave them unopened until the next part. Record the output and the history of the installation. If something was already supplied, keep the evidence and stop the first installation test. Removing a tool cannot repair the history.
 
-**Next step.** In guest Safari open [Build and test all six notebooks](TEST.md). The next step installs software. To repeat the first installation later, create a new, empty VM from section 2 with another name. An existing guest remains useful for ordinary lessons.
+**Next step.** In guest Safari open [Build and test all 18 notebooks](TEST.md). The next step installs software. To repeat the first installation later, create a new, empty VM from section 2 with another name. An existing guest remains useful for ordinary lessons.
 
 ## Shut down the guest
 

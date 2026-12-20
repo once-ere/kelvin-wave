@@ -34,40 +34,66 @@ The **host** is the physical Mac. The **guest** is the new macOS desktop inside 
 | Optional Gemini comparison, if run. Give the counts for both Rust builds, Python and Notebook 01. | |
 | Did the notebook reproduce 14 replies? Did each example match all nine inputs and pass all 13 comparisons? | |
 | Did the files in the ZIP and both calculator reports match their respective references? Record any differences. | |
-| Final line of the six-lesson verification | |
+| Final verification line for the Rust edition | |
+| Final verification line for the C3 edition | |
+| Final verification line for the WolframScript edition | |
 
 Use **Chrome → About Google Chrome** inside the guest for its version. Use the versions printed in Terminal for the other programs.
 
 ## Run and save each notebook
 
-Write the lesson number in any separate notes. For **Start** check that saved code outputs were absent. For **Run** check the kernel, cell numbering, absence of errors and completed save. Enter the observed numbers. In **Checks** record the outcomes of `check`, `execute` and `media` in that order.
+Write the lesson number and edition in any separate notes. For **Start** check that saved code outputs were absent. For **Run** check the kernel, cell numbering, absence of errors and completed save. Enter the observed numbers. In **Checks** record the outcomes of `check`, `execute` and `media` in that order. In **Repeat** check the reopened answer, individual code cells and kernel restart. In **Shutdown** record the outcomes for both servers.
 
-| Lesson | Start | Run | Cells | Final answer | Results | Comparisons | Shutdown | Checks |
-|---|---|---|---:|---|---:|---:|---|---|
-| 01 Shallow water | | | | | | | | |
-| 02 Baroclinic ocean | | | | | | | | |
-| 03 Rotating channel | | | | | | | | |
-| 04 Equatorial waves | | | | | | | | |
-| 05 Warming climate | | | | | | | | |
-| 06 Fjords and lakes | | | | | | | | |
+| Lesson and edition | Start | Run | Cells | Final answer | Results | Comparisons | Shutdown | Checks | Repeat |
+|---|---|---|---:|---|---:|---:|---|---|---|
+| 01 Rust | | | | | | | | | |
+| 01 C3 | | | | | | | | | |
+| 01 WolframScript | | | | | | | | | |
+| 02 Rust | | | | | | | | | |
+| 02 C3 | | | | | | | | | |
+| 02 WolframScript | | | | | | | | | |
+| 03 Rust | | | | | | | | | |
+| 03 C3 | | | | | | | | | |
+| 03 WolframScript | | | | | | | | | |
+| 04 Rust | | | | | | | | | |
+| 04 C3 | | | | | | | | | |
+| 04 WolframScript | | | | | | | | | |
+| 05 Rust | | | | | | | | | |
+| 05 C3 | | | | | | | | | |
+| 05 WolframScript | | | | | | | | | |
+| 06 Rust | | | | | | | | | |
+| 06 C3 | | | | | | | | | |
+| 06 WolframScript | | | | | | | | | |
 
 ## Inspect each item in JupyterLab
 
 Check the [individual visual predictions](TEST.md#c-inspect-all-seven-visual-items). **Geometry** and **Balance** refer to the two diagram filenames. For the movies record the time reached, the observed motion and any pauses or missing pictures. Use the notes area for detail. A completed player clock alone cannot establish smooth playback.
 
-| Lesson | Geometry | Balance | Graph 1 | Map | Map movie | Graph 2 | Comparison movie |
+| Lesson and edition | Geometry | Balance | Graph 1 | Map | Map movie | Graph 2 | Comparison movie |
 |---|---|---|---|---|---|---|---|
-| 01 | | | | | | | |
-| 02 | | | | | | | |
-| 03 | | | | | | | |
-| 04 | | | | | | | |
-| 05 | | | | | | | |
-| 06 | | | | | | | |
+| 01 Rust | | | | | | | |
+| 01 C3 | | | | | | | |
+| 01 WolframScript | | | | | | | |
+| 02 Rust | | | | | | | |
+| 02 C3 | | | | | | | |
+| 02 WolframScript | | | | | | | |
+| 03 Rust | | | | | | | |
+| 03 C3 | | | | | | | |
+| 03 WolframScript | | | | | | | |
+| 04 Rust | | | | | | | |
+| 04 C3 | | | | | | | |
+| 04 WolframScript | | | | | | | |
+| 05 Rust | | | | | | | |
+| 05 C3 | | | | | | | |
+| 05 WolframScript | | | | | | | |
+| 06 Rust | | | | | | | |
+| 06 C3 | | | | | | | |
+| 06 WolframScript | | | | | | | |
 
 | Final review | Observed |
 |---|---|
-| Completed notebooks out of 6, cells out of 20, results out of 122, comparisons out of 59 | |
-| Diagrams out of 12, graphs out of 12, maps out of 6, videos completed out of 12 | |
+| Completed notebooks out of 18, cells out of 60, results out of 366, comparisons out of 177 | |
+| Diagrams out of 36, graphs out of 36, maps out of 18, videos completed out of 36 | |
 | Any missed checks, first error, changes to the instructions, retries and outcomes | |
 | First installation verdict and reason | |
 | Notebook and media verdict and reason | |

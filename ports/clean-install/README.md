@@ -19,7 +19,7 @@ An Apple silicon development Mac can run these notebooks normally. For a first i
 
 ## Apple silicon
 
-For the complete procedure on an M5 development Mac, follow the [macOS virtual machine guide](../m5-mac/README.md). It includes the inspection below, installation inside the guest, all six JupyterLab runs and a [blank test record](../m5-mac/RECORD.md).
+For the complete procedure on an M5 development Mac, follow the [macOS virtual machine guide](../m5-mac/README.md). It includes the inspection below, installation inside the guest, all 18 JupyterLab runs and a [blank test record](../m5-mac/RECORD.md).
 
 Apple supplies the compiler and linker with both Xcode, its application for writing programs, and the smaller Command Line Tools package. Homebrew installs software. Rustup installs Rust. The programs below look for signs of an earlier installation. They do not change the selected tools.
 
@@ -62,7 +62,7 @@ Expect `Linux x86_64`. The absence of output from the loop means that the shell 
 
 ## Both systems
 
-1. Continue through steps 3 to 5. A working installation ends with `PASS  All six rust lessons passed the saved, fresh execution and media checks.`
+1. Continue through [steps 3 to 5](../README.md#3-install-rust). Run all three verification commands in step 5. The three successful endings name the Rust, C3 and WolframScript editions. Each must report that all six lessons passed the saved, fresh execution and media checks. Keep the same project copy and Python environment for the entire test.
 2. Before opening a notebook, identify the exact lesson and calculator revisions. A **revision** is a saved version of a project. Run these commands from the folder containing all six lesson folders.
 
    ```sh
@@ -73,9 +73,12 @@ Expect `Linux x86_64`. The absence of output from the loop means that the shell 
    python3 -m jupyterlab --version
    ```
 
-3. A **notebook** is a document with explanations and calculations divided into blocks called **cells**. The published notebooks already contain results. To see that your installation can produce them, use a disposable copy. From the numbered folder, with the Python environment active, run `python3 -m nbconvert --ClearOutputPreprocessor.enabled=True --inplace --to notebook lesson.ipynb`. This removes the saved outputs and execution numbers from that copy. Follow [step 6](../README.md#6-open-and-run-a-lesson) in each numbered folder. The [verification record](../verification/clean-install-2026-12-19/README.md) describes what to compare after running the notebook.
-4. Each notebook contains two diagrams, two graphs, a map and two videos. Check the axis labels and the direction of the arrows. Play each video all the way to eight seconds and compare the motion with the [expected results](../README.md#expected-results-for-all-six-lessons). After saving and shutting down, run both final checks in step 6. Keep the terminal results. Never publish the login link to your notebook server.
+3. A **notebook** is a document divided into blocks called **cells**. From [the table in step 6](../README.md#6-open-and-run-a-lesson) select a folder and the matching program. The folder must end with the edition name. Use the new test copy only. The program first checks the supplied answers. Open JupyterLab with `"$reader" lab`, wait for the posim kernel to be ready, choose **Edit → Clear Outputs of All Cells**, save and confirm that the code cells have no answers. Choose **Run → Run All Cells**, wait for **Idle**, save and check the results.
+4. Each notebook contains two diagrams, two graphs, a map and two videos. Compare all seven with the [visual predictions](../m5-mac/TEST.md#c-inspect-all-seven-visual-items). Read the axes and arrow directions. Watch both players advance to eight seconds. The clock drawn in each movie represents simulated time.
+5. Shut down through the **File** menu, wait for Terminal and follow the `check`, `execute`, `media` and second `lab` commands in [step 6](../README.md#6-open-and-run-a-lesson). Check the saved answer before executing any cells. Use a separate practice file for individual cells and the kernel restart. Shut down again. Keep the terminal results private and never publish a server login link. Repeat steps 3 through 5 of this checklist for all 18 rows. The [expected results](../README.md#expected-results-for-the-six-lessons-in-every-edition) include the number of code cells and final answer for each subject. Count only the first complete run for each row.
+
+The [installation report with inventories and browser captures](../verification/first-install-66c79bf/README.md) covers the two fresh Ubuntu systems and the separate Mac reinstallation.
 
 ## About the files in this folder
 
-The scripts here are for automatic testing on disposable machines. Students should follow the guide above. The Ubuntu test starts with a new disk from Canonical. The Mac workflow has a different purpose. It checks a reinstallation after setting aside the tools from GitHub's image. **Never run the Mac workflow's machine preparation commands on a personal or shared computer.** They change the location of installed programs.
+The scripts here are for automatic testing on disposable machines. Students can use the manual steps above. Each installation runs the three editions in sequence. The browser test follows the 18 program paths from the guide and runs the post-save checks before reopening each notebook. The Ubuntu test starts with a new disk from Canonical. The Mac workflow has a different purpose. It checks a reinstallation after setting aside the tools from GitHub's image. **Never run the Mac workflow's machine preparation commands on a personal or shared computer.** They change the location of installed programs.

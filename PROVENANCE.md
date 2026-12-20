@@ -1,5 +1,13 @@
 # Provenance and reproduction
 
+## First installations on Ubuntu and a separate Apple silicon reinstallation
+
+**20 December 2026, Coordinated Universal Time.** The [installation report](ports/verification/first-install-66c79bf/README.md) covers [revision 66c79bf](https://github.com/once-ere/kelvin-wave/tree/66c79bf072dd286531bae42ead48e8ae45eb844a). Two new Ubuntu Minimal guests passed 33 starting checks each. Their [24.04](ports/verification/first-install-66c79bf/ubuntu-24.04/before.tsv) and [26.04](ports/verification/first-install-66c79bf/ubuntu-26.04/before.tsv) inventories were recorded before installing developer tools. Each guest built its own rustSolveIt calculator and six Rust lesson programs, then ran all 18 published notebooks through JupyterLab with Playwright. All 732 replies, 180 still images and 72 video playbacks passed. The test used the existing published C3 and WolframScript files.
+
+**The macOS first installation remains unverified.** The [starting Mac inventory](ports/verification/first-install-66c79bf/macos-15/initial.txt) shows Xcode 16.4. On that temporary machine, the separate reinstallation passed all 18 notebooks, 90 still images and 36 videos. The [Mac guest guide](ports/m5-mac/README.md) and [worksheet](ports/m5-mac/RECORD.md) now cover all 18 notebooks from the first inspection onward.
+
+The extended test reads each directory and program from the user guide, verifies a new execution after saving, rechecks the media and reopens the saved notebook. The [54 attempts](ports/verification/first-install-66c79bf/attempts.csv) all succeeded without retries. The [10,638 decoded pictures](ports/verification/first-install-66c79bf/decoded.csv) matched the earlier run on their respective systems.
+
 ## Apple silicon and Ubuntu JupyterLab verification
 
 **20 December 2026, Coordinated Universal Time.** The [native test report](ports/verification/native-9dce15e/README.md) covers [revision 9dce15e](https://github.com/once-ere/kelvin-wave/tree/9dce15e6c15e5a0a0c2c4f109d3f18c77dabb0ec) on GitHub's macOS 15 Apple silicon, Ubuntu 24.04 and Ubuntu 26.04 computers. All three systems built their own rustSolveIt calculator and six Rust programs. Each ran the six Rust notebooks and the twelve published C3 and WolframScript notebooks with posim. The C3 and WolframScript publishers were last rebuilt on the licensed Windows workstation described below.

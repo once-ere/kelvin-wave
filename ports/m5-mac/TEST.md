@@ -1,4 +1,4 @@
-# Install the tools and test six Kelvin wave notebooks
+# Install the tools and test all 18 Kelvin wave notebooks
 
 **Start inside Kelvin-Test.** Finish [creating and inspecting the guest](README.md) first. A guest is the copy of macOS in the UTM window. Keep your [test record](RECORD.md) and the guest Terminal window from that inspection. All commands here belong to the guest. Do not run the automated machine preparation in `ports/clean-install` or in the GitHub workflows on your Mac.
 
@@ -120,84 +120,217 @@ PASS gemini_default: 9 identical inputs and 13 quantities
 
 Keep the folder `support/target/calculator-evidence` inside the guest. The script refuses to overwrite it. In guest Finder use **Go → Go to Folder** and enter `~/kelvin-wave/support/target/calculator-evidence`. Record the software versions in `system.txt`, the test counts and any differences from the published table. In `comparison.csv` the six rows marked `notebook` are the lesson’s numerical answers. The other rows test additional calculations. A message about a difference between files requires inspection even if all numerical checks passed.
 
-For a calculator-only test, finish with the [shutdown instructions](README.md#shut-down-the-guest) after saving the results. To test all six notebooks, continue below.
+For a calculator-only test, finish with the [shutdown instructions](README.md#shut-down-the-guest) after saving the results. To test all 18 notebooks, continue below.
 
-### Check all six lessons
+### Check all six lessons in each edition
 
-Run the [project checks](../verify.sh) **before clearing any results**.
+Each numbered folder contains three **editions** of the lesson. The folder names are `rust`, `c3` and `wolframscript`. A **publisher** creates a notebook and its pictures. Here the C3 and WolframScript publishers have already created their files. The code cells in all three editions use posim. You can run them in this guest without installing C3 or Wolfram software. This procedure checks the published editions. To regenerate the publications you would need the [separate Windows build instructions](../../C3-WOLFRAM.md).
+
+Before altering any saved answers, run the [verification script](../verify.sh) once for each edition. Copy the whole box. Each line ending in `&&` requires the preceding command to succeed.
 
 ```bash
-kelvin_guest && cd "$HOME/kelvin-wave" && bash ports/verify.sh
+kelvin_guest && cd "$HOME/kelvin-wave" &&
+bash ports/verify.sh rust &&
+bash ports/verify.sh c3 &&
+bash ports/verify.sh wolframscript
 ```
 
-Allow all six builds to finish. Each numbered folder has its own Rust project and its own `target` folder for compiled files. Cargo tests these programs and the shared code. The programs check the saved answers, execute the calculations again, and examine the graphs, maps and both video files. Some individual test groups contain zero tests. Require this final line.
+Each lesson has a Rust program that starts JupyterLab and checks its subject’s calculations and pictures. The script uses Cargo to compile, link and test the programs. Each program is stored in its own `rust/target/release` folder. Within a subject the same program serves all three editions. Each edition has its own set of files. Look for these three lines among the results. They may be far apart.
 
 ```text
 PASS  All six rust lessons passed the saved, fresh execution and media checks.
+PASS  All six c3 lessons passed the saved, fresh execution and media checks.
+PASS  All six wolframscript lessons passed the saved, fresh execution and media checks.
 ```
 
-This checks the files. You still need to see what the browser displays and confirm that you can run and save the cells yourself.
+Record each outcome. If any of these lines is missing, stop at that edition and record the first error. No test of the files by itself confirms that you can operate JupyterLab.
+
+### Optional automated comparison in the guest
+
+You can record extra measurements before starting the manual tests. This step requires the new guest copy with all the published files still untouched. The [browser inspection script](../clean-install/inspect.sh) installs a private copy of Node.js, the program used to run the browser test, and downloads Chromium for the test. Playwright is the software that uses Chromium to select menus and operate the video players. This is separate from your work in Chrome in section 6. You can go straight to section 6 for the manual test.
+
+In the guest Terminal with the environment from step 4 active, use this box once. It checks the machine and account again and refuses to overwrite an earlier set of browser measurements.
+
+```bash
+kelvin_guest && cd "$HOME/kelvin-wave" &&
+test ! -e support/target/native-browser &&
+git diff --quiet HEAD -- &&
+bash ports/clean-install/inspect.sh &&
+echo "All 18 browser tests passed"
+```
+
+Leave the guest open and connected. Wait for **All 18 browser tests passed**. The script works on temporary copies and stops with a nonzero exit status if an edition fails. If the final line is missing, record that fact and the first error. The guest folder `support/target/native-browser` holds the measurements, screenshots and copies. Keep it private. Server settings and temporary addresses are unsuitable for a public report. The test does not establish when the guest was created or whether it came with tools. Keep the first inspection record.
 
 ## 6. Run each notebook in JupyterLab
 
-Do **one row at a time**. Start with 01. Complete A through D for it before moving to 02. Continue through 06. The last answers are rounded. A **result** is one displayed calculator response. A **comparison** is a separate numerical check against the Rust model. One code cell can return many results.
+The **code cells** are numbered in the order that you run them. A **result** is one displayed calculator reply. One code cell can produce several replies. A **comparison** checks a number against an independent calculation using the Rust model. Final answers in this table are rounded.
 
 | Lesson folder | Code cells | Results | Comparisons | Last answer |
 |---|---:|---:|---:|---:|
 | `01-shallow-water/rust` | 3 | 14 | 6 | 0.864665 |
+| `01-shallow-water/c3` | 3 | 14 | 6 | 0.864665 |
+| `01-shallow-water/wolframscript` | 3 | 14 | 6 | 0.864665 |
 | `02-baroclinic-ocean/rust` | 3 | 19 | 9 | 49.55372 |
+| `02-baroclinic-ocean/c3` | 3 | 19 | 9 | 49.55372 |
+| `02-baroclinic-ocean/wolframscript` | 3 | 19 | 9 | 49.55372 |
 | `03-rotating-channel/rust` | 3 | 21 | 9 | 2.41446 |
+| `03-rotating-channel/c3` | 3 | 21 | 9 | 2.41446 |
+| `03-rotating-channel/wolframscript` | 3 | 21 | 9 | 2.41446 |
 | `04-equatorial-topology/rust` | 4 | 14 | 9 | 0.606531 |
+| `04-equatorial-topology/c3` | 4 | 14 | 9 | 0.606531 |
+| `04-equatorial-topology/wolframscript` | 4 | 14 | 9 | 0.606531 |
 | `05-warming-climate/rust` | 3 | 21 | 10 | 837.09481 |
+| `05-warming-climate/c3` | 3 | 21 | 10 | 837.09481 |
+| `05-warming-climate/wolframscript` | 3 | 21 | 10 | 837.09481 |
 | `06-fjords-lakes/rust` | 4 | 33 | 16 | 0.736403 |
-| **Total** | **20** | **122** | **59** | |
+| `06-fjords-lakes/c3` | 4 | 33 | 16 | 0.736403 |
+| `06-fjords-lakes/wolframscript` | 4 | 33 | 16 | 0.736403 |
+| **Total** | **60** | **366** | **177** | |
 
 ### A. Select one lesson
 
-Copy just **one** of these lines. The path must end with the folder in the chosen row.
+Start with the first row in the table. Complete sections A through E for that row, then repeat for the next row. Keep the guest Terminal open. The variable `reader` stores the path to the compiled program for that subject. The two dots in the path mean the parent directory. The program reads files from the edition you selected. This is why the directory printed by `pwd` must end with **both** the subject and its edition.
+
+Copy just the box for your row. Wait for **PASS** with the correct number of numerical comparisons before you open the notebook.
+
+**01 · Rust**
 
 ```bash
-kelvin_guest && cd "$HOME/kelvin-wave/01-shallow-water/rust" && pwd
+kelvin_guest && cd "$HOME/kelvin-wave/01-shallow-water/rust" && pwd &&
+reader=../rust/target/release/shallow-water && "$reader" check
 ```
+
+**01 · C3**
 
 ```bash
-kelvin_guest && cd "$HOME/kelvin-wave/02-baroclinic-ocean/rust" && pwd
+kelvin_guest && cd "$HOME/kelvin-wave/01-shallow-water/c3" && pwd &&
+reader=../rust/target/release/shallow-water && "$reader" check
 ```
+
+**01 · WolframScript**
 
 ```bash
-kelvin_guest && cd "$HOME/kelvin-wave/03-rotating-channel/rust" && pwd
+kelvin_guest && cd "$HOME/kelvin-wave/01-shallow-water/wolframscript" && pwd &&
+reader=../rust/target/release/shallow-water && "$reader" check
 ```
+
+**02 · Rust**
 
 ```bash
-kelvin_guest && cd "$HOME/kelvin-wave/04-equatorial-topology/rust" && pwd
+kelvin_guest && cd "$HOME/kelvin-wave/02-baroclinic-ocean/rust" && pwd &&
+reader=../rust/target/release/baroclinic-ocean && "$reader" check
 ```
+
+**02 · C3**
 
 ```bash
-kelvin_guest && cd "$HOME/kelvin-wave/05-warming-climate/rust" && pwd
+kelvin_guest && cd "$HOME/kelvin-wave/02-baroclinic-ocean/c3" && pwd &&
+reader=../rust/target/release/baroclinic-ocean && "$reader" check
 ```
+
+**02 · WolframScript**
 
 ```bash
-kelvin_guest && cd "$HOME/kelvin-wave/06-fjords-lakes/rust" && pwd
+kelvin_guest && cd "$HOME/kelvin-wave/02-baroclinic-ocean/wolframscript" && pwd &&
+reader=../rust/target/release/baroclinic-ocean && "$reader" check
 ```
 
-### B. Remove the published answers and start JupyterLab
-
-The published notebook already contains correct answers. The next box changes **only the selected guest copy** of `lesson.ipynb`. It first requires the file to match the downloaded revision. It then clears the answers and execution numbers, leaving the questions, code and links to the pictures. Never use it on work you wish to preserve. If **Ready to run** does not appear, stop. The file may contain earlier work.
+**03 · Rust**
 
 ```bash
-kelvin_guest && git diff --quiet HEAD -- lesson.ipynb &&
-python3 -m nbconvert --ClearOutputPreprocessor.enabled=True --inplace --to notebook lesson.ipynb &&
-echo "Ready to run"
+kelvin_guest && cd "$HOME/kelvin-wave/03-rotating-channel/rust" && pwd &&
+reader=../rust/target/release/rotating-channel && "$reader" check
 ```
 
-Start the lesson program. `--release` uses the optimized build. `--locked` requires the versions listed in `Cargo.lock`. The separate `--` sends the word after it to the lesson program. `lab` starts a **server**, a program that answers browser requests. Leave Terminal running.
+**03 · C3**
 
 ```bash
-kelvin_guest && cargo run --release --locked -- lab
+kelvin_guest && cd "$HOME/kelvin-wave/03-rotating-channel/c3" && pwd &&
+reader=../rust/target/release/rotating-channel && "$reader" check
 ```
+
+**03 · WolframScript**
+
+```bash
+kelvin_guest && cd "$HOME/kelvin-wave/03-rotating-channel/wolframscript" && pwd &&
+reader=../rust/target/release/rotating-channel && "$reader" check
+```
+
+**04 · Rust**
+
+```bash
+kelvin_guest && cd "$HOME/kelvin-wave/04-equatorial-topology/rust" && pwd &&
+reader=../rust/target/release/equatorial-topology && "$reader" check
+```
+
+**04 · C3**
+
+```bash
+kelvin_guest && cd "$HOME/kelvin-wave/04-equatorial-topology/c3" && pwd &&
+reader=../rust/target/release/equatorial-topology && "$reader" check
+```
+
+**04 · WolframScript**
+
+```bash
+kelvin_guest && cd "$HOME/kelvin-wave/04-equatorial-topology/wolframscript" && pwd &&
+reader=../rust/target/release/equatorial-topology && "$reader" check
+```
+
+**05 · Rust**
+
+```bash
+kelvin_guest && cd "$HOME/kelvin-wave/05-warming-climate/rust" && pwd &&
+reader=../rust/target/release/warming-climate && "$reader" check
+```
+
+**05 · C3**
+
+```bash
+kelvin_guest && cd "$HOME/kelvin-wave/05-warming-climate/c3" && pwd &&
+reader=../rust/target/release/warming-climate && "$reader" check
+```
+
+**05 · WolframScript**
+
+```bash
+kelvin_guest && cd "$HOME/kelvin-wave/05-warming-climate/wolframscript" && pwd &&
+reader=../rust/target/release/warming-climate && "$reader" check
+```
+
+**06 · Rust**
+
+```bash
+kelvin_guest && cd "$HOME/kelvin-wave/06-fjords-lakes/rust" && pwd &&
+reader=../rust/target/release/fjords-lakes && "$reader" check
+```
+
+**06 · C3**
+
+```bash
+kelvin_guest && cd "$HOME/kelvin-wave/06-fjords-lakes/c3" && pwd &&
+reader=../rust/target/release/fjords-lakes && "$reader" check
+```
+
+**06 · WolframScript**
+
+```bash
+kelvin_guest && cd "$HOME/kelvin-wave/06-fjords-lakes/wolframscript" && pwd &&
+reader=../rust/target/release/fjords-lakes && "$reader" check
+```
+
+### B. Start JupyterLab and recalculate the answers
+
+Use only the new guest copy for these checks. The first command confirms that the selected notebook still matches the downloaded version. If `git diff` detects changes, the server will not start. Keep any earlier work and check the folder you chose.
+
+```bash
+kelvin_guest && git diff --quiet HEAD -- lesson.ipynb && "$reader" lab
+```
+
+The word `lab` starts a **server**, a program that answers requests from the browser. Leave Terminal running.
 
 1. In guest Chrome, wait for JupyterLab. If needed, copy the complete local address printed in Terminal into **guest Chrome**. Use the address beginning with `http://localhost:` or `http://127.0.0.1:`. Both refer to this guest. The `token` in the address is a private login code. Do not send it, photograph it or paste it into a search engine.
-2. Double-click **lesson.ipynb** in the left file list if needed. Confirm the lesson number at the top. Ignore the Windows setup instructions. Verify the code cells have empty execution brackets and no calculated outputs. Static text, expected answers and pictures remain visible.
+2. Double-click **lesson.ipynb** in the left file list if needed. Confirm the lesson number at the top. Ignore the Windows setup instructions. The published notebook already has answers. Click inside the notebook and choose **Edit → Clear Outputs of All Cells**. Choose **File → Save Notebook**. Confirm that the execution brackets are empty and that calculated outputs have disappeared. Static text and pictures remain visible.
 3. Wait for **posim (physical_object) | Idle** at the bottom. **Idle** means the kernel is ready. Click in the notebook, choose **Run → Run All Cells** once, and let it return to **Idle**. A star indicates work in progress. Require consecutive cell numbers starting at 1, no errors and the final answer in the table to the precision shown.
 4. Choose **File → Save Notebook** in JupyterLab. Wait for saving to finish. Use the original filename. Leave the tab open for C.
 
@@ -220,12 +353,12 @@ Record each of the seven observations separately. A file that opens in a separat
 
 ### D. Shut down and verify the saved answers
 
-Choose **File → Shut Down** in JupyterLab and confirm **Shut Down**. Wait for the guest Terminal prompt. Closing the browser tab alone can leave the server running. Check for a clean shutdown without an error report. In that same numbered folder run the next box.
+Choose **File → Shut Down** in JupyterLab and confirm **Shut Down**. Wait for the guest Terminal prompt. Closing the browser tab alone can leave the server running. Check for a clean shutdown without an error report. In that same edition folder run the next box.
 
 ```bash
-kelvin_guest && cargo run --release --locked -- check &&
-cargo run --release --locked -- execute &&
-cargo run --release --locked -- media &&
+kelvin_guest && "$reader" check &&
+"$reader" execute &&
+"$reader" media &&
 echo "All three checks finished"
 ```
 
@@ -233,7 +366,20 @@ echo "All three checks finished"
 * `execute` must report the same number matching the **freshly executed** notebook and a second **PASS**. It uses a new kernel.
 * `media` compares plotted positions with the equations and samples both videos in every frame. A **frame** is one stored picture. Look for the graph samples, **96 frames** in the map check and the profile samples across **96 frames**. Small differences can occur where lines cross or video compression changes colours. Require **All three checks finished**. The decoder reading 96 frames does not establish how many frames the browser displayed.
 
-Record the numbers and any playback interruptions. Return to [A](#a-select-one-lesson) with the next row. After 06 require **six** successful saves and shutdowns, **20** executed code cells, **122** results, **59** comparisons, **12** diagrams, **12** graphs, **6** maps and **12** completed videos. Count each lesson once. Mark any skipped or failed check separately.
+Record the numbers and any playback interruptions.
+
+### E. Reopen and repeat the calculations
+
+```bash
+kelvin_guest && "$reader" lab
+```
+
+1. Open `lesson.ipynb` again. Check the final answer before running anything. It should still be there.
+2. Use **File → Save Notebook As** to create a separate file called `practice.ipynb` in the same folder. Choose an unused name if it already exists. Check that the new name appears on the active tab.
+3. Choose **Edit → Clear Outputs of All Cells**, then **File → Save Notebook**. Click inside the first code cell. Press **Shift+Enter** to run it. Wait for **Idle**. Click the next code cell and repeat in order. Skip the blocks of explanation. Compare the final answer with your chosen row.
+4. Choose **Kernel → Restart Kernel and Run All Cells**, confirm the restart and wait for **Idle**. Check the numbering and answers again. Save this practice file. Choose **File → Shut Down**, confirm, then wait for the Terminal prompt. Record both shutdowns and any errors.
+
+Return to [A](#a-select-one-lesson) for the next row. Count only the first complete run of each notebook in your totals. Expect **18** notebooks, **60** code cells, **366** results, **177** comparisons, **36** diagrams, **36** graphs, **18** maps and **36** completed videos. Record any retries separately.
 
 ## 7. If something goes wrong
 
@@ -242,10 +388,10 @@ Record the numbers and any playback interruptions. Return to [A](#a-select-one-l
 | The guest check fails or you cannot tell which desktop is active | Stop. Locate the UTM window and use its Finder. Repeat the [account check](README.md#confirm-the-computer-and-account). Never remove the check to make a command run. |
 | Apple tools are unavailable or the installation stops | Check the guest’s internet access and free space. Inspect **guest System Settings → General → Software Update** for a compatible Command Line Tools package. Record any deviation. Keep the host as it is. |
 | A program is missing after opening another Terminal | Reload the settings in section 8 for the steps already completed. Check the Python path. |
-| The notebook has answers before Run All Cells or the ready message is missing | Verify the folder and filename. Keep the existing copy. For a new attempt use a separate fresh guest if the history or saved work is uncertain. |
-| No posim, or the kernel stays disconnected | Shut down the server. Check the environment and calculator path from steps 4 and 5. Use the lesson’s `lab` command from its numbered folder. A separately launched JupyterLab lacks the lesson settings. |
+| Answers remain after clearing the outputs or the first server does not open | Check the selected file and edition. The downloaded file contains answers until you clear them in the Edit menu. A previous edit can stop the first launch in B. Keep that work. Use section 8 to resume. |
+| No posim, or the kernel stays disconnected | Shut down the server. Check the environment and calculator path from steps 4 and 5. Repeat the selected row in A and use `"$reader" lab` from that edition folder. A separately launched JupyterLab lacks the lesson settings. |
 | The tab closed and no prompt returned | In the guest Terminal running this server press **Control+C** once and confirm shutdown if asked. Record that the normal menu shutdown was missed. |
-| A picture or player is blank | Keep the numbered folder intact. In guest Finder open its `videos` folder. Drag `wave.webm` or `profiles.webm` to a new guest Chrome tab. Check `media` in D and retry in the notebook. Record which display failed. |
+| A picture or player is blank | Keep the edition folder intact. In guest Finder open the selected edition’s `videos` folder. Drag `wave.webm` or `profiles.webm` to a new guest Chrome tab. Check `media` in D and retry in the notebook. Record which display failed. |
 | A check fails | Write down the lesson, command and first error without the login address. Keep the guest for diagnosis. Do not publish new reference answers or discard your copy. |
 
 ## 8. Finish or resume
@@ -266,4 +412,4 @@ kelvin_guest && . "$HOME/.cargo/env" && export RUSTUP_TOOLCHAIN=stable
 kelvin_guest && cd "$HOME/kelvin-wave" && . .venv/bin/activate && command -v python3
 ```
 
-With the environment restored, choose the next untouched row in [section 6](#6-run-each-notebook-in-jupyterlab). If you stopped after clearing the answers, select that same folder and restart at the `lab` command without clearing again. For ordinary study of a completed lesson, select the folder and go directly to `lab`. A return visit is not a new first installation.
+With the environment restored, choose the next untouched row in [section 6](#6-run-each-notebook-in-jupyterlab). If you stopped after clearing the answers, repeat only the folder change and the `reader=...` assignment from A for that row. Omit `&& "$reader" check` while the outputs are empty. Start with `kelvin_guest && "$reader" lab` and resume with **Run → Run All Cells**. For ordinary study of a completed lesson, repeat A and open it with `kelvin_guest && "$reader" lab`. A return visit is not a new first installation.

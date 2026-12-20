@@ -1,0 +1,39 @@
+VERSION="24.04.5 LTS (Noble Numbat)"
+Before installation
+Linux kelvin 6.8.0-155-generic #155-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 12:32:28 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+Python 3.12.3
+ABSENT cc
+ABSENT gcc
+ABSENT clang
+ABSENT c++
+ABSENT g++
+ABSENT ld
+ABSENT as
+ABSENT make
+ABSENT cmake
+ABSENT git
+ABSENT rustup
+ABSENT rustc
+ABSENT cargo
+ABSENT pip
+ABSENT pip3
+ABSENT jupyter
+ABSENT jupyter-lab
+ABSENT posim
+ABSENT ffmpeg
+ABSENT ffprobe
+ABSENT node
+ABSENT npm
+ABSENT build-essential
+ABSENT libc6-dev
+ABSENT python3-dev
+ABSENT python3-pip
+ABSENT python3-venv
+ABSENT ~/.cargo
+ABSENT ~/.rustup
+ABSENT ~/.venv
+ABSENT ~/.jupyter
+ABSENT ~/.local/share/jupyter
+ABSENT ~/.cache/pip
+ABSENT ~/kelvin-wave
+PASS empty development environment
