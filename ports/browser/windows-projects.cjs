@@ -214,7 +214,8 @@ async function practiceCells(page,address,dir,original,menu,save,progress,eviden
 }
 
 // Never dump the server log. It can contain signed launch URLs, tokens or
-// local paths. Report only the category and any Python exception class.
+// local paths. Report exception classes and the last few library frames,
+// with no directories, message text, argument values or notebook source.
 function checkServerLog(log) {
     const markers = [
         ['Python traceback', /Traceback \(most recent call last\)/],
@@ -225,7 +226,9 @@ function checkServerLog(log) {
     const failures = markers.filter(([,pattern])=>pattern.test(log)).map(([name])=>name);
     if (failures.length) {
         const classes = [...log.matchAll(/^([A-Za-z][\w.]*(?:Error|Exception)):/gm)].map(m=>m[1]);
-        throw Error('Server log failed checks ('+[...new Set([...failures,...classes])].join(', ')+')');
+        const frames = [...log.matchAll(/^\s*File "[^"\r\n]*[\\/]([\w]+\.py)", line (\d+), in (\w+)\s*$/gm)]
+            .slice(-6).map(m=>m[1]+':'+m[2]+' '+m[3]);
+        throw Error('Server log failed checks ('+[...new Set([...failures,...classes,...frames])].join(', ')+')');
     }
 }
 

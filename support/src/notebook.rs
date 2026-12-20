@@ -10,11 +10,12 @@ use std::{
 
 // Jupyter owns the Python process that connects to the Rust engine. The
 // upstream module starts IPKernelApp and returns after the event loop stops.
-// On Windows, finish its normal socket cleanup *before* Python finalization.
+// Finish normal socket cleanup *before* Python finalization. This gives the
+// kernel's messaging threads a live interpreter while they stop and join.
 // The same bound method was registered at startup. Unregister it only after
 // a normal return, so errors during startup still have the fallback handler.
 // The argument to Python's -c runs the pinned module, never notebook text.
-const WINDOWS_KERNEL: &str = "import atexit, runpy
+const POSIM_KERNEL: &str = "import atexit, runpy
 from ipykernel.kernelapp import IPKernelApp
 runpy.run_module('posim_kernel', run_name='__main__')
 app = IPKernelApp.instance()
@@ -22,17 +23,17 @@ atexit.unregister(app.close)
 app.close()";
 
 fn local_kernel_spec(mut spec: Value, windows: bool) -> Value {
+    // Keep the upstream interpreter (python or python3), the connection
+    // file and every trailing argument. Only wrap the pinned module.
+    let args = spec["argv"].as_array_mut().expect("kernel command");
+    assert_eq!(
+        args.get(1..3),
+        Some([json!("-m"), json!("posim_kernel")].as_slice()),
+        "review the upstream kernel entry point"
+    );
+    args[1] = json!("-c");
+    args[2] = json!(POSIM_KERNEL);
     if windows {
-        // Guard the pinned entry point. Preserve the connection-file argument
-        // and any flags after the module name verbatim, without a shell.
-        let args = spec["argv"].as_array_mut().expect("kernel command");
-        assert_eq!(
-            args.get(1..3),
-            Some([json!("-m"), json!("posim_kernel")].as_slice()),
-            "review the upstream kernel entry point"
-        );
-        args[1] = json!("-c");
-        args[2] = json!(WINDOWS_KERNEL);
         // Windows ipykernel rejects a message interrupt during shutdown.
         spec["interrupt_mode"] = json!("signal");
     }
@@ -47,11 +48,23 @@ fn windows_wraps_only_the_pinned_module_and_selects_signal() {
         "language": "posim",
         "interrupt_mode": "message"
     });
-    assert_eq!(local_kernel_spec(original.clone(), false), original);
     let mut expected = original.clone();
-    expected["argv"] = json!(["python", "-c", WINDOWS_KERNEL, "-f", "{connection_file}"]);
+    expected["argv"] = json!(["python", "-c", POSIM_KERNEL, "-f", "{connection_file}"]);
     expected["interrupt_mode"] = json!("signal");
     assert_eq!(local_kernel_spec(original, true), expected);
+}
+
+#[test]
+fn unix_closes_sockets_explicitly_without_changing_the_interrupt_mode() {
+    let spec = json!({
+        "argv": ["python3", "-m", "posim_kernel", "-f", "{connection_file}", "--debug"],
+        "interrupt_mode": "message",
+        "language": "posim"
+    });
+    let mut expected = spec.clone();
+    expected["argv"][1] = json!("-c");
+    expected["argv"][2] = json!(POSIM_KERNEL);
+    assert_eq!(local_kernel_spec(spec, false), expected);
 }
 
 #[test]
@@ -67,6 +80,8 @@ fn kernel_failed(stderr: &str) -> bool {
             || line.contains("Fatal Python error:")
             || line.contains("Windows fatal exception:")
             || line.contains("Exception ignored in atexit callback")
+            || line.contains("Traceback (most recent call last)")
+            || line.contains("zmq.error.ZMQError:")
     })
 }
 
@@ -79,6 +94,8 @@ fn reject_shutdown_failures_even_after_the_last_answer() {
     assert!(kernel_failed(
         "Exception ignored in atexit callback: cleanup"
     ));
+    assert!(kernel_failed("zmq.error.ZMQError: socket closed"));
+    assert!(kernel_failed("Traceback (most recent call last):"));
     assert!(!kernel_failed("[NbConvertApp] Converting notebook"));
 }
 
