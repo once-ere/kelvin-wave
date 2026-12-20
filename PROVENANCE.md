@@ -1,5 +1,79 @@
 # Provenance and reproduction
 
+## Why JupyterLab offered only Python and No Kernel
+
+**Windows 11, 20 December 2026.** A notebook is a file containing text, pictures and blocks of code called cells. A kernel is the program that runs the cells. All 18 lessons use the same calculator, `posim`. Rust, C3 and WolframScript identify the programs that produced the lessons. Those names do not determine which kernel to choose.
+
+**The choice is available now.** The JupyterLab server is the program that supplies the page in your browser. It lists the kernels it can start. A file can request a kernel that the server cannot find. When only **Python 3 (ipykernel)** and **No Kernel** are available, choose **No Kernel** to read the file. Python cannot evaluate these lesson commands. There was no usable calculation option in that list.
+
+### If the lesson is already open
+
+1. Keep any new work in a separate copy before reloading a page. An old browser tab can still contain an earlier version of a restored file. Avoid saving that version over the restored original.
+2. Click the lesson tab. If it already shows **posim (physical_object)** and **Idle**, the calculator is ready. If it shows Python or No Kernel, open **Kernel**, choose **Change Kernel...**, select **posim (physical_object)** and click **Select**.
+3. Wait for **Idle**. In a working copy, choose **Run**, then **Run All Cells**. Check the new results for errors. Choose **File**, then **Save Notebook**. Close and reopen the copy and check the kernel name again.
+4. If the list is stale, reload the page after preserving your work. If the choice is still missing, use the following commands and open the page supplied by that new process.
+
+### Start from PowerShell or restore the missing registration
+
+A Python environment is a folder containing a particular Python installation and its packages. This project uses `.venv`. A kernel specification is a file named `kernel.json` that tells Jupyter how to start a kernel. Registration places that file where this environment looks for it. I completed the registration here. The repair is safe to repeat with the same configuration.
+
+Open a normal PowerShell window. Run one line at a time. The first line selects the project folder. The second uses this project's Python to register the existing calculator. The third lists available kernels. Stop on an error. Expect **PASS** and entries for both `posim` and `python3` before the fourth line starts JupyterLab.
+
+~~~powershell
+Set-Location -LiteralPath 'D:\Developer\github\kelvin-wave'
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+.\.venv\Scripts\python.exe -m jupyterlab
+~~~
+
+Keep the window open. Use the new browser page or the private link printed in that window. In the file pane, open a numbered subject folder, then `rust`, `c3` or `wolframscript`, then `lesson.ipynb`. Use the steps above. To stop a server you started, protect work in all its tabs, choose **File**, then **Shut Down**, and confirm.
+
+This repair requires JupyterLab in `.venv`, the existing calculator and its Python interface. If Python is missing, the project environment needs installation. A missing calculator or interface requires the Windows project build. A conflicting registration causes the [repair program](support/windows/register_posim.py) to stop. Keep the old file and inspect its location in the kernel list before making any change. A different JupyterLab installation may use different search folders.
+
+### What changed in the two files
+
+**Inputs.** The two filenames remained `01-shallow-water/wolframscript/lesson.ipynb` and `03-rotating-channel/rust/lesson.ipynb`. The working folder is the copy on this computer. Git stores revisions of the project. The online branch `main`, its local reference `origin/main` and the local revision agreed at `f17f20f30927daf1d0f5095df89f4dfd3364252f` before restoration. I preserved the earlier local files privately and restored only the named files. The recovery command below is a historical record. Running it again would discard new uncommitted edits to those files.
+
+~~~powershell
+git restore --source=origin/main --worktree -- 01-shallow-water/wolframscript/lesson.ipynb 03-rotating-channel/rust/lesson.ipynb
+git diff --exit-code origin/main -- "*.ipynb"
+~~~
+
+**The saved request.** Metadata means information stored alongside the cells. In each earlier copy the field `metadata.kernelspec.name` was `python3`. Its menu label was **Python 3 (ipykernel)**. The language description recorded Python 3.12.13 and the suffix `.py`. In the restored files these values are `posim`, **posim (physical_object)**, the language `posim` and the suffix `.posim`. Both still refer to `lesson.posim`. Joining text fragments into strings for comparison left identical cells, counts and saved answers. Only the kernel specification and language description differed after that conversion.
+
+**POSIM-50645410921-1. PASS.** Saving after choosing Python reproduced both earlier local files byte for byte. A fingerprint is a value calculated from file bytes using SHA-256. The [control record](ports/verification/posim-f17f20f/control.csv) gives the original, pre-restoration and reproduced fingerprints. I restricted two temporary servers to Python and repeated the experiment after the repair. The only enabled choices were **No Kernel** and **Python 3 (ipykernel)**. I selected Python and saved without executing a lesson cell. This demonstrates how the change can occur. The files cannot establish which earlier server or save event produced it.
+
+**The missing registration.** The lesson launcher can supply a temporary kernel search location through a process setting named `JUPYTER_PATH`. That setting need not reach a separately launched server. [Jupyter Client 8.10.0, Kernel specs](https://jupyter-client.readthedocs.io/en/stable/kernels.html#kernel-specs) documents the environment directory and extra search locations. Having `posim.exe` on disk is only one prerequisite.
+
+**POSIM-50645410921-2. PASS.** The Windows project environment listed only python3 before registration and both python3 and posim afterward. The [registration record](ports/verification/posim-f17f20f/registration.json) includes the before and after lists. At 15:52 Coordinated Universal Time a read-only request to `/api/kernelspecs` on the running project server returned success code 200 and both names. This check did not close the server or change an open tab.
+
+**Scope of the repair.** Revision `48a670b5a8bdb552a89d42b0d136a42cee2fde6c` supplies the installer. It used `support/c3/kernel.json` as a template and created `.venv/share/jupyter/kernels/posim/kernel.json` locally. It specifies this environment's Python, `.upstream/jupyter` for the interface and `.upstream/target/release/posim.exe` for the calculator. It leaves the Python kernel in place. A repeat succeeded. A test with the system Python stopped as intended. Recreating the environment removes its registration. Run the repair again in a rebuilt environment.
+
+### Verification of all 18 lessons
+
+**POSIM-50645410921-3. PASS.** Both copies switched from Python to posim through the Kernel menu and saved the correct results. The [two menu tests](ports/verification/posim-f17f20f/switch.json) began with the exact Python copies. After the change, lesson 01 returned 14 expected replies and lesson 03 returned 21. Both saved files requested posim.
+
+**POSIM-50645410921-4. PASS.** All 18 Windows lessons ran with posim and returned all 366 expected replies in each of two configurations. The [Windows records](ports/verification/posim-f17f20f/windows.csv) separate two sets of 18 disposable copies. First I supplied a temporary specification like a lesson launcher. Then I removed the extra search settings and launched through `.venv` with the new registration. Each new server offered both kernels. The browser cleared prior results, ran all cells and saved. I checked the active session, the replies and shutdown. The saved files matched the Ubuntu copies byte for byte. The three editions share the calculator.
+
+**Windows reproduction.** Tests used Windows 11 x64 build 26300, Python 3.12.13, JupyterLab 4.7.0, [Windows rustSolveIt](https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0/tree/266393f94aeae2f2bdc30c1062e0d3b69052a5ae), Node.js 24.13.0 and Chrome 159.0.8154.108 without a visible window. Playwright 1.66.1 controlled the real menus. With those tools and the repaired environment, run from the repository root. The first command installs the locked browser library. The second creates disposable Python copies for the third. The last three each run six lessons. Each invocation has a separate 300-second work limit.
+
+~~~powershell
+npm ci --prefix ports/browser
+node ports/verification/posim-f17f20f/windows.cjs unavailable
+node ports/verification/posim-f17f20f/windows.cjs switch
+node ports/verification/posim-f17f20f/windows.cjs rust
+node ports/verification/posim-f17f20f/windows.cjs c3
+node ports/verification/posim-f17f20f/windows.cjs wolframscript
+~~~
+
+The [Windows command log](ports/verification/posim-f17f20f/windows-stages.csv) gives original and replay commands. Append `--temporary` to each edition command to reproduce the earlier temporary setup. Its kernel inventory was not recorded. Check `results.jsonl` under each new folder in `tmp/posim-recheck` for **PASS**. Private working copies and connection details remain local.
+
+**POSIM-50645410921-5. PASS.** All 18 Ubuntu sessions passed with posim, 60 code cells and 366 matching replies. The [Ubuntu run](https://github.com/once-ere/kelvin-wave/actions/runs/50645410921) used `gh workflow run linux-notebooks.yml --ref main` at the input revision. Its 17 [jobs](ports/verification/posim-f17f20f/stages.csv) took at most 275 seconds each. The [first wait](ports/verification/posim-f17f20f/attempts.csv) for Rust lesson 05 to become idle failed. The second attempt passed inside the same deadline. The [phase checks](ports/verification/posim-f17f20f/phases.csv) include save, reopen, running individual cells, restart, rerun and shutdown. Ubuntu 26.04.1 used existing Rust lessons, rebuilt C3 publications and verified Windows Wolfram 15.0.1 publications. A Linux Wolfram rebuild was **BLOCKED**. This was an execution test on prepared machines.
+
+I inspected the six sheets in the evidence folder. The 36 diagrams, 36 graphs and 18 maps matched the displayed files. All 36 eight-second videos finished. The browser reported 3,438 distinct frame times and zero dropped frames. Decoding each movie separately on Windows and Linux gave identical fingerprints for all 3,456 frames.
+
+**Offline check.** With Python 3.14.5 and Pillow 12.2.0, run `python ports/verification/posim-f17f20f/check.py` from the project root. Expect two **PASS** lines. The verifier reads the [saved sessions](ports/verification/posim-f17f20f/sessions.zip), the [claims ledger](ports/verification/posim-f17f20f/claims.csv) and the [file fingerprints](ports/verification/posim-f17f20f/SHA256SUMS). Independent review is pending.
+
 ## Linux verification of the 18 JupyterLab notebooks
 
 **20 December 2026.** A notebook holds a lesson and its executable cells. JupyterLab opens the notebook in a browser. The kernel is the program that evaluates the cells. The [Ubuntu run](https://github.com/once-ere/kelvin-wave/actions/runs/50644142155) tested six subjects in each of the Rust, C3 and WolframScript editions using the Linux posim kernel. It started from main at `a25bc4c68bbc3e59df97f4936c9ac708f9a3cb05`. The tested revision was `7f878e41014d221e5c23f7f61d3511f96bfadf6d`. No tracked lesson source was changed for this run.

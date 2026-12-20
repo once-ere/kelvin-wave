@@ -1,0 +1,48 @@
+[
+  {
+    "project": "01-shallow-water/wolframscript",
+    "began": "2026-12-20T15:55:03.434Z",
+    "end": "2026-12-20T15:55:14.622Z",
+    "original": "4c240f4081289e0e018a0549110f85ea04720fb4c9ad90834d95fc3b6240c0ae",
+    "saved": "3c99ab191d5763a683af2e0294c956f72b8c47d6a8fa06e5fad7ccc9e613f01e",
+    "name": "posim",
+    "state": "idle",
+    "offered": [
+      "posim",
+      "python3"
+    ],
+    "change": {
+      "from": "python3",
+      "input": "24f42f95f2a4cbda2e1b5d1414486e4ad4c1f39e8f21cce18d10d405d0cf9b10",
+      "menuLabel": "Change Kernel\u2026",
+      "label": "posim (physical_object)",
+      "confirm": "Select"
+    },
+    "cells": 3,
+    "replies": 14,
+    "shutdown": "clean"
+  },
+  {
+    "project": "03-rotating-channel/rust",
+    "began": "2026-12-20T15:55:14.684Z",
+    "end": "2026-12-20T15:55:23.532Z",
+    "original": "6a87dbab9829f0b535ea2e9171ca5bfe75af62b7362e37904a781f034bb27628",
+    "saved": "e48cb15534f944a22caceb8c821ad71fab8c4b1a5bddd24b4988ce7838eb49b7",
+    "name": "posim",
+    "state": "idle",
+    "offered": [
+      "posim",
+      "python3"
+    ],
+    "change": {
+      "from": "python3",
+      "input": "8a4151850eb5ede2cf5b10984fc3ab5d2a5b6673f6436599e5b3f71e0455e11a",
+      "menuLabel": "Change Kernel\u2026",
+      "label": "posim (physical_object)",
+      "confirm": "Select"
+    },
+    "cells": 3,
+    "replies": 21,
+    "shutdown": "clean"
+  }
+]

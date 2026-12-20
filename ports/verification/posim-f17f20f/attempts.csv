@@ -1,0 +1,20 @@
+project,attempt,start_utc,end_utc,outcome
+01-shallow-water/rust,1,2026-12-20T15:45:52.291Z,2026-12-20T15:47:00.642Z,passed
+02-baroclinic-ocean/rust,1,2026-12-20T15:47:03.245Z,2026-12-20T15:48:08.506Z,passed
+03-rotating-channel/rust,1,2026-12-20T15:46:01.127Z,2026-12-20T15:47:07.872Z,passed
+04-equatorial-topology/rust,1,2026-12-20T15:47:10.161Z,2026-12-20T15:48:16.226Z,passed
+05-warming-climate/rust,1,2026-12-20T15:46:02.873Z,2026-12-20T15:47:23.339Z,initial idle timeout
+05-warming-climate/rust,2,2026-12-20T15:47:23.343Z,2026-12-20T15:48:26.021Z,passed
+06-fjords-lakes/rust,1,2026-12-20T15:48:28.429Z,2026-12-20T15:49:32.069Z,passed
+01-shallow-water/c3,1,2026-12-20T15:45:49.421Z,2026-12-20T15:46:49.060Z,passed
+02-baroclinic-ocean/c3,1,2026-12-20T15:46:51.145Z,2026-12-20T15:47:55.423Z,passed
+03-rotating-channel/c3,1,2026-12-20T15:45:56.556Z,2026-12-20T15:47:01.525Z,passed
+04-equatorial-topology/c3,1,2026-12-20T15:47:04.120Z,2026-12-20T15:48:10.820Z,passed
+05-warming-climate/c3,1,2026-12-20T15:45:48.886Z,2026-12-20T15:46:52.346Z,passed
+06-fjords-lakes/c3,1,2026-12-20T15:46:55.021Z,2026-12-20T15:48:04.655Z,passed
+01-shallow-water/wolframscript,1,2026-12-20T15:45:56.531Z,2026-12-20T15:47:00.797Z,passed
+02-baroclinic-ocean/wolframscript,1,2026-12-20T15:47:03.524Z,2026-12-20T15:48:07.021Z,passed
+03-rotating-channel/wolframscript,1,2026-12-20T15:46:01.064Z,2026-12-20T15:47:10.195Z,passed
+04-equatorial-topology/wolframscript,1,2026-12-20T15:47:12.850Z,2026-12-20T15:48:20.031Z,passed
+05-warming-climate/wolframscript,1,2026-12-20T15:45:48.443Z,2026-12-20T15:46:53.592Z,passed
+06-fjords-lakes/wolframscript,1,2026-12-20T15:46:56.016Z,2026-12-20T15:48:02.028Z,passed

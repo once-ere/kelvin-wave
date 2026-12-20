@@ -1,0 +1,45 @@
+{
+  "date_utc": "2026-12-20",
+  "revision": "f17f20f30927daf1d0f5095df89f4dfd3364252f",
+  "repair_commit": "48a670b5a8bdb552a89d42b0d136a42cee2fde6c",
+  "repair_sha256": "934996a4275ae1e3d1ff03fd2d336e3b586b06c309fc09adb98a33943d640543",
+  "template_sha256": "bc2193ea6c09c3b5380ec806e61216d1711e1ee3b3df7237b49180cdece4afdf",
+  "location": ".venv/share/jupyter/kernels/posim/kernel.json",
+  "before_list": [
+    "python3"
+  ],
+  "after_list": [
+    "posim",
+    "python3"
+  ],
+  "post_repair_running_project_server": {
+    "time_utc_minute": "15:52",
+    "method": "GET /api/kernelspecs",
+    "status": 200,
+    "kernels": {
+      "posim": [
+        "posim (physical_object)",
+        "posim"
+      ],
+      "python3": [
+        "Python 3 (ipykernel)",
+        "python"
+      ]
+    }
+  },
+  "repair_tests": [
+    "Created in project environment",
+    "Repeated with identical configuration",
+    "Declined system Python"
+  ],
+  "before_notebook_metadata": {
+    "display_name": "Python 3 (ipykernel)",
+    "language": "python",
+    "name": "python3"
+  },
+  "restored_notebook_metadata": {
+    "display_name": "posim (physical_object)",
+    "language": "posim",
+    "name": "posim"
+  }
+}

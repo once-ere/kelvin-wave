@@ -27,6 +27,85 @@
 \sloppy
 {\sffamily\bfseries\Large\color{ink}Provenance and reproduction}\par
 
+\section*{\sffamily\color{ink}Why JupyterLab offered only Python and No Kernel}
+
+\textbf{Windows 11, 20 December 2026.} A notebook is a file containing text, pictures and blocks of code called cells. A kernel is the program that runs the cells. All 18 lessons use the same calculator, {\ttfamily posim}. Rust, C3 and WolframScript identify the programs that produced the lessons. Those names do not determine which kernel to choose.\par
+
+\textbf{The choice is available now.} The JupyterLab server is the program that supplies the page in your browser. It lists the kernels it can start. A file can request a kernel that the server cannot find. When only \textbf{Python 3 (ipykernel)} and \textbf{No Kernel} are available, choose \textbf{No Kernel} to read the file. Python cannot evaluate these lesson commands. There was no usable calculation option in that list.\par
+
+\subsection*{\sffamily\color{sea}If the lesson is already open}
+
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 1.}\enspace Keep any new work in a separate copy before reloading a page. An old browser tab can still contain an earlier version of a restored file. Avoid saving that version over the restored original.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 2.}\enspace Click the lesson tab. If it already shows \textbf{posim (physical\_object)} and \textbf{Idle}, the calculator is ready. If it shows Python or No Kernel, open \textbf{Kernel}, choose \textbf{Change Kernel...}, select \textbf{posim (physical\_object)} and click \textbf{Select}.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 3.}\enspace Wait for \textbf{Idle}. In a working copy, choose \textbf{Run}, then \textbf{Run All Cells}. Check the new results for errors. Choose \textbf{File}, then \textbf{Save Notebook}. Close and reopen the copy and check the kernel name again.\par
+\par\hangindent=1.5em\noindent{\color{sea}\bfseries 4.}\enspace If the list is stale, reload the page after preserving your work. If the choice is still missing, use the following commands and open the page supplied by that new process.\par
+\subsection*{\sffamily\color{sea}Start from PowerShell or restore the missing registration}
+
+A Python environment is a folder containing a particular Python installation and its packages. This project uses {\ttfamily .\allowbreak{}venv}. A kernel specification is a file named {\ttfamily kernel.\allowbreak{}j\allowbreak{}son} that tells Jupyter how to start a kernel. Registration places that file where this environment looks for it. I completed the registration here. The repair is safe to repeat with the same configuration.\par
+
+Open a normal PowerShell window. Run one line at a time. The first line selects the project folder. The second uses this project's Python to register the existing calculator. The third lists available kernels. Stop on an error. Expect \textbf{PASS} and entries for both {\ttfamily posim} and {\ttfamily python3} before the fourth line starts JupyterLab.\par
+
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,xleftmargin=5pt,frame=leftline,rulecolor=\color{sea}]
+Set-Location -LiteralPath 'D:\Developer\github\kelvin-wave'
+.\.venv\Scripts\python.exe support\windows\register_posim.py
+.\.venv\Scripts\python.exe -m jupyter kernelspec list
+.\.venv\Scripts\python.exe -m jupyterlab
+\end{Verbatim}
+
+Keep the window open. Use the new browser page or the private link printed in that window. In the file pane, open a numbered subject folder, then {\ttfamily rust}, {\ttfamily c3} or {\ttfamily wolframs\allowbreak{}cript}, then {\ttfamily lesson.\allowbreak{}i\allowbreak{}pynb}. Use the steps above. To stop a server you started, protect work in all its tabs, choose \textbf{File}, then \textbf{Shut Down}, and confirm.\par
+
+This repair requires JupyterLab in {\ttfamily .\allowbreak{}venv}, the existing calculator and its Python interface. If Python is missing, the project environment needs installation. A missing calculator or interface requires the Windows project build. A conflicting registration causes the \href{https://github.com/once-ere/kelvin-wave/blob/main/support/windows/register_posim.py}{repair program} to stop. Keep the old file and inspect its location in the kernel list before making any change. A different JupyterLab installation may use different search folders.\par
+
+\clearpage
+\subsection*{\sffamily\color{sea}What changed in the two files}
+
+\textbf{Inputs.} The two filenames remained {\ttfamily 01-\allowbreak{}shall\allowbreak{}ow-\allowbreak{}water\allowbreak{}/\allowbreak{}wolfram\allowbreak{}script/\allowbreak{}l\allowbreak{}esson.\allowbreak{}ip\allowbreak{}ynb} and {\ttfamily 03-\allowbreak{}rotat\allowbreak{}ing-\allowbreak{}chan\allowbreak{}nel/\allowbreak{}rust\allowbreak{}/\allowbreak{}lesson.\allowbreak{}ipynb}. The working folder is the copy on this computer. Git stores revisions of the project. The online branch {\ttfamily main}, its local reference {\ttfamily origin/\allowbreak{}m\allowbreak{}ain} and the local revision agreed at {\ttfamily f17f20f3\allowbreak{}0927daf1\allowbreak{}d0f5095d\allowbreak{}f89f4dfd\allowbreak{}3364252f\allowbreak{}} before restoration. I preserved the earlier local files privately and restored only the named files. The recovery command below is a historical record. Running it again would discard new uncommitted edits to those files.\par
+
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,xleftmargin=5pt,frame=leftline,rulecolor=\color{sea}]
+git restore --source=origin/main --worktree -- 01-shallow-water/wolframscript/lesson.ipynb 03-rotating-channel/rust/lesson.ipynb
+git diff --exit-code origin/main -- "*.ipynb"
+\end{Verbatim}
+
+\textbf{The saved request.} Metadata means information stored alongside the cells. In each earlier copy the field {\ttfamily metadata\allowbreak{}.\allowbreak{}kernels\allowbreak{}pec.\allowbreak{}name\allowbreak{}} was {\ttfamily python3}. Its menu label was \textbf{Python 3 (ipykernel)}. The language description recorded Python 3.12.13 and the suffix {\ttfamily .\allowbreak{}py}. In the restored files these values are {\ttfamily posim}, \textbf{posim (physical\_object)}, the language {\ttfamily posim} and the suffix {\ttfamily .\allowbreak{}posim}. Both still refer to {\ttfamily lesson.\allowbreak{}p\allowbreak{}osim}. Joining text fragments into strings for comparison left identical cells, counts and saved answers. Only the kernel specification and language description differed after that conversion.\par
+
+\textbf{POSIM-50645410921-1. PASS.} Saving after choosing Python reproduced both earlier local files byte for byte. A fingerprint is a value calculated from file bytes using SHA-256. The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/posim-f17f20f/control.csv}{control record} gives the original, pre-restoration and reproduced fingerprints. I restricted two temporary servers to Python and repeated the experiment after the repair. The only enabled choices were \textbf{No Kernel} and \textbf{Python 3 (ipykernel)}. I selected Python and saved without executing a lesson cell. This demonstrates how the change can occur. The files cannot establish which earlier server or save event produced it.\par
+
+\textbf{The missing registration.} The lesson launcher can supply a temporary kernel search location through a process setting named {\ttfamily JUPYTER\_\allowbreak{}PATH}. That setting need not reach a separately launched server. \href{https://jupyter-client.readthedocs.io/en/stable/kernels.html\#kernel-specs}{Jupyter Client 8.10.0, Kernel specs} documents the environment directory and extra search locations. Having {\ttfamily posim.\allowbreak{}ex\allowbreak{}e} on disk is only one prerequisite.\par
+
+\textbf{POSIM-50645410921-2. PASS.} The Windows project environment listed only python3 before registration and both python3 and posim afterward. The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/posim-f17f20f/registration.json}{registration record} includes the before and after lists. At 15:52 Coordinated Universal Time a read-only request to {\ttfamily /\allowbreak{}api/\allowbreak{}ker\allowbreak{}nelspecs\allowbreak{}} on the running project server returned success code 200 and both names. This check did not close the server or change an open tab.\par
+
+\textbf{Scope of the repair.} Revision {\ttfamily 48a670b5\allowbreak{}a8bdb552\allowbreak{}a89d42b0\allowbreak{}d136a42c\allowbreak{}ee2fde6c\allowbreak{}} supplies the installer. It used {\ttfamily support/\allowbreak{}c3/\allowbreak{}kerne\allowbreak{}l.\allowbreak{}json} as a template and created {\ttfamily .\allowbreak{}venv/\allowbreak{}sh\allowbreak{}are/\allowbreak{}jupy\allowbreak{}ter/\allowbreak{}kern\allowbreak{}els/\allowbreak{}posi\allowbreak{}m/\allowbreak{}kernel\allowbreak{}.\allowbreak{}json} locally. It specifies this environment's Python, {\ttfamily .\allowbreak{}upstrea\allowbreak{}m/\allowbreak{}jupyte\allowbreak{}r} for the interface and {\ttfamily .\allowbreak{}upstrea\allowbreak{}m/\allowbreak{}target\allowbreak{}/\allowbreak{}release\allowbreak{}/\allowbreak{}posim.\allowbreak{}e\allowbreak{}xe} for the calculator. It leaves the Python kernel in place. A repeat succeeded. A test with the system Python stopped as intended. Recreating the environment removes its registration. Run the repair again in a rebuilt environment.\par
+
+\clearpage
+\subsection*{\sffamily\color{sea}Verification of all 18 lessons}
+
+\textbf{POSIM-50645410921-3. PASS.} Both copies switched from Python to posim through the Kernel menu and saved the correct results. The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/posim-f17f20f/switch.json}{two menu tests} began with the exact Python copies. After the change, lesson 01 returned 14 expected replies and lesson 03 returned 21. Both saved files requested posim.\par
+
+\textbf{POSIM-50645410921-4. PASS.} All 18 Windows lessons ran with posim and returned all 366 expected replies in each of two configurations. The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/posim-f17f20f/windows.csv}{Windows records} separate two sets of 18 disposable copies. First I supplied a temporary specification like a lesson launcher. Then I removed the extra search settings and launched through {\ttfamily .\allowbreak{}venv} with the new registration. Each new server offered both kernels. The browser cleared prior results, ran all cells and saved. I checked the active session, the replies and shutdown. The saved files matched the Ubuntu copies byte for byte. The three editions share the calculator.\par
+
+\textbf{Windows reproduction.} Tests used Windows 11 x64 build 26300, Python 3.12.13, JupyterLab 4.7.0, \href{https://github.com/once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0/tree/266393f94aeae2f2bdc30c1062e0d3b69052a5ae}{Windows rustSolveIt}, Node.js 24.13.0 and Chrome 159.0.8154.108 without a visible window. Playwright 1.66.1 controlled the real menus. With those tools and the repaired environment, run from the repository root. The first command installs the locked browser library. The second creates disposable Python copies for the third. The last three each run six lessons. Each invocation has a separate 300-second work limit.\par
+
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,xleftmargin=5pt,frame=leftline,rulecolor=\color{sea}]
+npm ci --prefix ports/browser
+node ports/verification/posim-f17f20f/windows.cjs unavailable
+node ports/verification/posim-f17f20f/windows.cjs switch
+node ports/verification/posim-f17f20f/windows.cjs rust
+node ports/verification/posim-f17f20f/windows.cjs c3
+node ports/verification/posim-f17f20f/windows.cjs wolframscript
+\end{Verbatim}
+
+The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/posim-f17f20f/windows-stages.csv}{Windows command log} gives original and replay commands. Append {\ttfamily -\allowbreak{}-\allowbreak{}tempor\allowbreak{}ary} to each edition command to reproduce the earlier temporary setup. Its kernel inventory was not recorded. Check {\ttfamily results.\allowbreak{}jsonl} under each new folder in {\ttfamily tmp/\allowbreak{}posi\allowbreak{}m-\allowbreak{}rechec\allowbreak{}k} for \textbf{PASS}. Private working copies and connection details remain local.\par
+
+\textbf{POSIM-50645410921-5. PASS.} All 18 Ubuntu sessions passed with posim, 60 code cells and 366 matching replies. The \href{https://github.com/once-ere/kelvin-wave/actions/runs/50645410921}{Ubuntu run} used {\ttfamily gh workf\allowbreak{}low run linux-\allowbreak{}no\allowbreak{}tebooks.\allowbreak{}yml -\allowbreak{}-\allowbreak{}re\allowbreak{}f main} at the input revision. Its 17 \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/posim-f17f20f/stages.csv}{jobs} took at most 275 seconds each. The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/posim-f17f20f/attempts.csv}{first wait} for Rust lesson 05 to become idle failed. The second attempt passed inside the same deadline. The \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/posim-f17f20f/phases.csv}{phase checks} include save, reopen, running individual cells, restart, rerun and shutdown. Ubuntu 26.04.1 used existing Rust lessons, rebuilt C3 publications and verified Windows Wolfram 15.0.1 publications. A Linux Wolfram rebuild was \textbf{BLOCKED}. This was an execution test on prepared machines.\par
+
+I inspected the six sheets in the evidence folder. The 36 diagrams, 36 graphs and 18 maps matched the displayed files. All 36 eight-second videos finished. The browser reported 3,438 distinct frame times and zero dropped frames. Decoding each movie separately on Windows and Linux gave identical fingerprints for all 3,456 frames.\par
+
+\textbf{Offline check.} With Python 3.14.5 and Pillow 12.2.0, run {\ttfamily python p\allowbreak{}orts/\allowbreak{}ver\allowbreak{}ificatio\allowbreak{}n/\allowbreak{}posim-\allowbreak{}f17f20f/\allowbreak{}check.\allowbreak{}py\allowbreak{}} from the project root. Expect two \textbf{PASS} lines. The verifier reads the \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/posim-f17f20f/sessions.zip}{saved sessions}, the \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/posim-f17f20f/claims.csv}{claims ledger} and the \href{https://github.com/once-ere/kelvin-wave/blob/main/ports/verification/posim-f17f20f/SHA256SUMS}{file fingerprints}. Independent review is pending.\par
+
+\clearpage
 \section*{\sffamily\color{ink}Linux verification of the 18 JupyterLab notebooks}
 
 \textbf{20 December 2026.} A notebook holds a lesson and its executable cells. JupyterLab opens the notebook in a browser. The kernel is the program that evaluates the cells. The \href{https://github.com/once-ere/kelvin-wave/actions/runs/50644142155}{Ubuntu run} tested six subjects in each of the Rust, C3 and WolframScript editions using the Linux posim kernel. It started from main at {\ttfamily a25bc4c6\allowbreak{}8bbc3e59\allowbreak{}df97f493\allowbreak{}6c9ac708\allowbreak{}f9a3cb05\allowbreak{}}. The tested revision was {\ttfamily 7f878e41\allowbreak{}014d221e\allowbreak{}5c23f7f6\allowbreak{}1d3511f9\allowbreak{}6bfadf6d\allowbreak{}}. No tracked lesson source was changed for this run.\par
