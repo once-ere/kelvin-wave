@@ -2,7 +2,7 @@
    Substitute a local function for RunProcess to reproduce a lost stream
    deterministically. An exit status other than zero must always be fatal. *)
 root=DirectoryName[DirectoryName[DirectoryName[DirectoryName[ExpandFileName[$InputFileName]]]]];
-Get[FileNameJoin[{root,"wolfram-support","Runtime.wl"}]];
+Get[FileNameJoin[{root,"support/wolframscript","Runtime.wl"}]];
 test[name_,program_,losses_,status_,expected_,attempts_]:=Module[{n=0,result},
  Block[{runLocal,need},
   need[ok_,why_]:=If[!TrueQ[ok],Throw["failed"]];

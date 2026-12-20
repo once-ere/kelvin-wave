@@ -32,11 +32,11 @@ const sha = f => createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 const read = f => JSON.parse(fs.readFileSync(f,'utf8'));
 const programs = {
     c3: 'C:\\Program Files\\CMake\\bin\\cmake.exe',
-    wolfram: 'C:\\Program Files\\Wolfram Research\\WolframScript\\wolframscript.exe'
+    wolframscript: 'C:\\Program Files\\Wolfram Research\\WolframScript\\wolframscript.exe'
 };
 const lessons = ['01-shallow-water','02-baroclinic-ocean','03-rotating-channel',
     '04-equatorial-topology','05-warming-climate','06-fjords-lakes'];
-const targets = originals ? lessons : lessons.flatMap(study => Object.keys(programs).map(lang => lang+'-'+study));
+const targets = lessons.flatMap(study => (originals ? ['rust'] : Object.keys(programs)).map(lang => study+'/'+lang));
 const command = (exe,args,cwd=root) => execFileSync(exe,args,{cwd,encoding:'utf8',windowsHide:true}).trim();
 
 // Recreate the guest's tool paths in the second PowerShell process.
@@ -71,11 +71,11 @@ $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
 // Use only known project names, never execute instructions scraped from a
 // document. The test compares these fixed commands to the printed manual.
 function manualLauncher(project,config,reopen) {
-    const c3=project.startsWith('c3-');
-    const folder='Kelvin'+(c3?'C':'W')+project.split('-')[1];
+    const c3=project.endsWith('/c3');
+    const folder='Kelvin'+(c3?'C':'W')+project.slice(0,2);
     assert.equal(root.toLowerCase(),path.join(process.env.USERPROFILE,folder).toLowerCase());
     const tool=c3||published?'$cm':'$ws';
-    const setup=tool+" = '"+programs[c3||published?'c3':'wolfram']+"'";
+    const setup=tool+" = '"+programs[c3||published?'c3':'wolframscript']+"'";
     const transferred=a=>'& $cm "-DPROJECT=$project" -DACTION='+a+' -P .\\support\\windows\\Published.cmake';
     const action=a=>c3 ? "& $cm '-DRUN="+a+"' -P \"$project\\CMakeLists.txt\"" :
         '& $ws -script "$project\\main.wls" '+a;
@@ -190,15 +190,16 @@ async function practiceCells(page,address,dir,original,menu,save,progress,eviden
 }
 
 async function run(browser, project, machine, previous=null) {
-    const lang=originals ? 'rust' : project.split('-')[0];
-    const study=originals ? project : project.slice(lang.length+1);
+    const [study,lang]=project.split('/');
+    // Keep evidence names flat while the lesson folders follow the subject.
+    const label=study+'-'+lang;
     const dir=originals ? path.join(root,project) : path.join(root,project,'build');
     const file=path.join(dir,'lesson.ipynb');
     // Read the original from Git before clearing a working copy. Comparing
     // the file to itself would silently permit clearing a student's edits.
     const reference=originals
-        ? execFileSync('git',['show','HEAD:'+study+'/lesson.ipynb'],{cwd:root,windowsHide:true})
-        : fs.readFileSync(path.join(root,study,'lesson.ipynb'));
+        ? execFileSync('git',['show','HEAD:'+project+'/lesson.ipynb'],{cwd:root,windowsHide:true})
+        : fs.readFileSync(path.join(root,study,'rust','lesson.ipynb'));
     const digest=createHash('sha256').update(reference).digest('hex');
     const original=JSON.parse(reference.toString('utf8'));
     assert.equal(original.metadata.kernelspec.name,'posim');
@@ -246,7 +247,7 @@ async function run(browser, project, machine, previous=null) {
         fs.writeFileSync(path.join(config,'ready'),project,{flag:'wx'});
     }
     const progress=s=>{stage=s; console.log(project,s);};
-    const shot=s=>path.join(evidence,project+(fallback ? '-fallback-' : previous ? '-reopen-' : '-')+s+'.png');
+    const shot=s=>path.join(evidence,label+(fallback ? '-fallback-' : previous ? '-reopen-' : '-')+s+'.png');
     const save=()=>menu('File',/^Save Notebook$/);
     async function menu(title,pattern) {
         await page.locator('.lm-MenuBar-item').filter({hasText:new RegExp('^'+title+'$')}).first().click();
@@ -333,11 +334,11 @@ async function run(browser, project, machine, previous=null) {
         let media=[];
         if(!previous) {
             progress('scrolling to the five images and two video controls');
-            media=await inspectMedia(page,dir,project,evidence);
+            media=await inspectMedia(page,dir,label,evidence);
             if(manual) await save();
         }
         if(practice) previous.practice=await practiceCells(page,address,dir,original,menu,save,progress,
-            path.join(evidence,project+'-practice.ipynb'));
+            path.join(evidence,label+'-practice.ipynb'));
         progress('File > Shut Down');
         await menu('File',/^Shut Down(?:…|\.\.\.)?$/);
         await page.locator('.jp-Dialog button').filter({hasText:/^Shut Down$/}).click();
@@ -383,7 +384,7 @@ async function run(browser, project, machine, previous=null) {
             assert.equal(info.saved,previous.saved,'The second launch changed the saved notebook');
             previous[fallback?'fallback':'reopened']={kernel,shutdown:info.shutdown,replies:counts.replies,visibleLast:counts.last,saved:info.saved};
         }
-        fs.writeFileSync(path.join(evidence,project+'.json'),JSON.stringify(previous||info,null,2)+'\n');
+        fs.writeFileSync(path.join(evidence,label+'.json'),JSON.stringify(previous||info,null,2)+'\n');
         console.log('PASS',project,previous?'reopened':'checked');
         return info;
     } catch(error) {
@@ -411,7 +412,7 @@ async function main() {
     assert.ok(list.every(name=>targets.includes(name)));
     if(manual) assert.equal(list.length,1,'Use --manual with one project in its own fresh manual checkout');
     if(sandbox) assert.ok(manual && process.env.USERNAME==='WDAGUtilityAccount','Sandbox account required');
-    if(published) assert.ok(manual && list[0].startsWith('wolfram-'),'Expected a published Wolfram lesson');
+    if(published) assert.ok(manual && list[0].endsWith('/wolframscript'),'Expected a published Wolfram lesson');
     fs.mkdirSync(evidence,{recursive:true});
     const browser=await chromium.launch({channel:manual?'msedge':'chrome',headless:false,timeout:45000});
     try {
@@ -421,7 +422,7 @@ async function main() {
         console.log(machine);
         for (const project of list) {
             if(fallback) {
-                const prior=read(path.join(evidence,project+'.json'));
+                const prior=read(path.join(evidence,project.replace('/','-')+'.json'));
                 assert.ok(prior.verifiedAfterSave && prior.reopened?.saved===prior.saved);
                 assert.deepEqual(prior.machine,machine);
                 await run(browser,project,machine,prior);

@@ -2,16 +2,16 @@
 port = DirectoryName[ExpandFileName[$InputFileName]];
 root = ExpandFileName[FileNameJoin[{port,"../"}]];
 args = Rest[$ScriptCommandLine];
-Get[FileNameJoin[{root, "wolfram-support", "Common.wl"}]];
+Get[FileNameJoin[{root, "support/wolframscript", "Common.wl"}]];
 Get[path["gemini","wolfram-coastal_kelvin_wave","Wave.wl"]];
-Get[path["wolfram-support","Runtime.wl"]];
+Get[path["support/wolframscript","Runtime.wl"]];
 destination=Which[args==={},None,args==={"--write"},path["gemini","verification","comparison.csv"],
  MatchQ[args,{"--output",_String}],need[!FileExistsQ[Last[args]],"output exists"];Last[args],
  True,fail["choose --write or --output FILE"]];
 cells=Select[bookCells[sourceBook["01-shallow-water"]],#["cell_type"]==="code"&];
 sourceText=StringJoin[StringTrim[multiline[#["source"]]]<>"\n"& /@ cells];
 saved=multiline[#["data"]["text/plain"]]& /@ Flatten[Lookup[cells,"outputs"]];
-need[Length[saved]==14&&sourceText===read[path["01-shallow-water","lesson.posim"]],"Notebook 01"];
+need[Length[saved]==14&&sourceText===read[path["01-shallow-water","rust","lesson.posim"]],"Notebook 01"];
 reportTable[s_]:=Module[{rows=ImportString[s,"CSV"]},
  need[Length[rows]==23 && First[rows]==={"quantity","value"} && Sort[Rest[rows][[All,1]]]===Sort[keys],"calculator schema"];
  Association[Rule@@@Rest[rows]]];

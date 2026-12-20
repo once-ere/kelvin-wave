@@ -19,7 +19,7 @@ fn studies() -> Vec<PathBuf> {
         "05-warming-climate",
         "06-fjords-lakes",
     ]
-    .map(|name| root.join(name))
+    .map(|name| root.join(name).join("rust"))
     .into()
 }
 
@@ -78,7 +78,7 @@ fn instructions_precede_executed_cells_and_all_displays_are_saved() {
         assert_eq!(book["nbformat"], 4);
         let cells = book["cells"].as_array().unwrap();
         let intro = cells[0]["source"].as_str().unwrap();
-        let lesson = dir.file_name().unwrap().to_str().unwrap();
+        let lesson = dir.parent().unwrap().file_name().unwrap().to_str().unwrap();
         assert_eq!(
             intro,
             include_str!("../start.md")
@@ -137,10 +137,10 @@ fn instructions_precede_executed_cells_and_all_displays_are_saved() {
         let setup = intro.split_once("cargo build").unwrap().0;
         assert!(setup.contains("ports/README.md"));
         assert!(setup.contains(&format!(
-            "cd {}\n",
-            dir.file_name().unwrap().to_str().unwrap()
+            "cd {}/rust\n",
+            dir.parent().unwrap().file_name().unwrap().to_str().unwrap()
         )));
-        assert!(setup.contains("../.upstream/target/release/posim --script lesson.posim"));
+        assert!(setup.contains("../../.upstream/target/release/posim --script lesson.posim"));
         assert!(setup.contains("py install 3.14"));
         assert!(setup.contains("$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-gnu'"));
         assert!(intro.contains("python -m pip check"));

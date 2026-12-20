@@ -2,7 +2,7 @@
 port = DirectoryName[ExpandFileName[$InputFileName]];
 root = ExpandFileName[FileNameJoin[{port,"../"}]];
 args = Rest[$ScriptCommandLine];
-Get[FileNameJoin[{root, "wolfram-support", "Common.wl"}]];
+Get[FileNameJoin[{root, "support/wolframscript", "Common.wl"}]];
 Get[path["gemini","wolfram-coastal_kelvin_wave","Wave.wl"]];
 expected={19.809088823063014,198.09088823063013,5.609097526068358,
  0.07357588823428847,0.09904544411531507,0.8646647167633873};

@@ -2,7 +2,7 @@
 port = DirectoryName[ExpandFileName[$InputFileName]];
 root = ExpandFileName[FileNameJoin[{port,"../../"}]];
 args = Rest[$ScriptCommandLine];
-Get[FileNameJoin[{root, "wolfram-support", "Common.wl"}]];
+Get[FileNameJoin[{root, "support/wolframscript", "Common.wl"}]];
 (* Piecewise linear interpolation gives a trapezoid or the part of a
    triangle above threshold. Negative discharge excess contributes zero. *)
 excess[s_,limit_]:=Module[{total=0.,dt,a,b,l,h},

@@ -2,7 +2,7 @@
 port = DirectoryName[ExpandFileName[$InputFileName]];
 root = ExpandFileName[FileNameJoin[{port,"../../"}]];
 args = Rest[$ScriptCommandLine];
-Get[FileNameJoin[{root, "wolfram-support", "Common.wl"}]];
+Get[FileNameJoin[{root, "support/wolframscript", "Common.wl"}]];
 (* Compare the native call with a second, centred least-squares fit.
    A size_t is an unsigned 64-bit count on this Windows machine. *)
 dll=path["windows-build-lab","build","python","fit.dll"];

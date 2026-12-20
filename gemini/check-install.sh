@@ -76,12 +76,12 @@ for example in notebook_01 gemini_default; do
   "$package/target/release/coastal_kelvin_wave" "${flags[@]}" | diff - "$out/$example-rust.csv"
 done
 (
-  cd 01-shallow-water
+  cd 01-shallow-water/rust
   cargo test --release --locked
   cargo run --release --locked -- check
   cargo run --release --locked -- execute
 ) 2>&1 | tee "$out/notebook.txt"
-file .upstream/target/release/posim 01-shallow-water/target/release/shallow-water \
+file .upstream/target/release/posim 01-shallow-water/rust/target/release/shallow-water \
   gemini/coastal_kelvin_wave/target/release/coastal_kelvin_wave \
   "$package/target/release/coastal_kelvin_wave" | tee -a "$out/system.txt"
 python gemini/verify.py --output "$out/comparison.csv" | tee "$out/verification.txt"

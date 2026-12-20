@@ -13,7 +13,7 @@ lessons=(01-shallow-water 02-baroclinic-ocean 03-rotating-channel
          04-equatorial-topology 05-warming-climate 06-fjords-lakes)
 for lesson in "${lessons[@]}"; do
   (
-    cd "$lesson"
+    cd "$lesson/rust"
     echo "Checking $lesson"
     cargo build --release --locked
     cargo test --release --locked

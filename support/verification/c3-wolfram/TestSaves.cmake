@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.22)
 # Create test inputs in an isolated folder. Never write into a student's notebook.
 get_filename_component(root "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
-set(study "01-shallow-water")
+set(study "01-shallow-water/rust")
 set(book "${root}/${study}/lesson.ipynb")
 file(STRINGS "${root}/${study}/verification/SHA256SUMS" record REGEX "  lesson[.]ipynb$")
 string(SUBSTRING "${record}" 0 64 original)
@@ -12,7 +12,7 @@ endif()
 string(RANDOM LENGTH 12 run)
 set(trial "${root}/support/target/saves-${run}")
 file(MAKE_DIRECTORY "${trial}")
-execute_process(COMMAND "${CMAKE_COMMAND}" -P "${root}/c3-support/CMakeLists.txt"
+execute_process(COMMAND "${CMAKE_COMMAND}" -P "${root}/support/c3/CMakeLists.txt"
   WORKING_DIRECTORY "${root}" COMMAND_ERROR_IS_FATAL ANY)
 
 function(test_save label data expected)
@@ -24,10 +24,10 @@ function(test_save label data expected)
   file(SHA256 "${input}" before)
   foreach(lang IN ITEMS c3 wolfram)
     if(lang STREQUAL "c3")
-      set(reader "${root}/c3-support/build/kelvin.exe")
+      set(reader "${root}/support/c3/build/kelvin.exe")
     else()
       set(reader "C:/Program Files/Wolfram Research/WolframScript/wolframscript.exe"
-          -script "./wolfram-support/main.wls")
+          -script "./support/wolframscript/main.wls")
     endif()
     execute_process(COMMAND ${reader} --saved-digest "${relative_input}"
       WORKING_DIRECTORY "${root}" OUTPUT_VARIABLE digest ERROR_VARIABLE diagnostic

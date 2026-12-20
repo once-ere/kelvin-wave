@@ -17,7 +17,7 @@ case "$(uname -sm)" in
   *) exit 1 ;;
 esac
 file .upstream/target/release/posim
-for lesson in 0[1-6]-*; do file "$lesson/target/release/${lesson#*-}"; done
+for lesson in 0[1-6]-*; do file "$lesson/rust/target/release/${lesson#*-}"; done
 tools=$(mktemp -d "$HOME/browser.XXXXXX")
 curl -fsSL --retry 3 "https://nodejs.org/dist/v24.24.0/$archive" -o "$tools/$archive"
 if [[ "$(uname)" == Darwin ]]; then

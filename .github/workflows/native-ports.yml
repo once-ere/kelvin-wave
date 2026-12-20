@@ -61,7 +61,7 @@ jobs:
           . .venv/bin/activate
           for lesson in 0[1-6]-*; do
             (
-              cd "$lesson"
+              cd "$lesson/rust"
               echo "Publishing $lesson"
               bin="target/release/${lesson#*-}"
               "$bin" build

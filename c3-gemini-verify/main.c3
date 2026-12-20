@@ -89,7 +89,7 @@ fn int main(String[] args)
         Object* values=cell.get("outputs")!!;
         for (sz j=0;j<values.len();j++) saved.appendfn("%s",multiline(values.get_at(j).get("data")!!.get("text/plain")!!))!!;
     }
-    require(script.str_view()==read_text("01-shallow-water/lesson.posim") && saved.str_view().count("\n")==14,"Notebook 01");
+    require(script.str_view()==read_text("01-shallow-water/rust/lesson.posim") && saved.str_view().count("\n")==14,"Notebook 01");
     table.append_string("case,source,quantity,reference,rust,python,abs_rust_reference,abs_python_reference,abs_rust_python,limit\n");
     compare_case(true,script.str_view(),saved.str_view(),&table);
     compare_case(false,script.str_view(),saved.str_view(),&table);

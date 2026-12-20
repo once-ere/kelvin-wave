@@ -6,17 +6,30 @@ A **notebook** is a document divided into blocks called **cells**. Text cells ex
 
 If this file is already open in JupyterLab, continue at **Run the lesson**. Otherwise keep the numbered folder and its contents together. **Git** copies a project and its revision history. **Rust** is the language used to calculate and plot the reference results. **Cargo** builds Rust programs and tests them.
 
+## Choose your implementation
+
+This lesson has three folders inside `@project@`. Each has a copy of this notebook and its own calculations, plots and movies. All three use the same posim code cells. The program that calculates independent reference values and draws the media differs.
+
+**C3 and WolframScript on Windows.** For installation from scratch open the matching section in the repository's `instructions.pdf` outside JupyterLab. With the tools installed, start PowerShell in the repository root. Choose **one** command. The first uses CMake to compile and run C3. The second runs the Wolfram Language script using a locally licensed installation. Each opens a working copy in its own build folder. Continue at **Run the lesson**. For the checks after shutdown use the corresponding language's README in place of the Cargo commands.
+
+```powershell
+& 'C:\Program Files\CMake\bin\cmake.exe' '-DRUN=lab' -P '@project@/c3/CMakeLists.txt'
+& 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe' -script '@project@/wolframscript/main.wls' lab
+```
+
+**Rust.** Use the instructions below for the Rust copy.
+
 ## Apple silicon Mac or Ubuntu Linux
 
 Follow the [Mac and Ubuntu instructions](https://github.com/once-ere/kelvin-wave/blob/main/ports/README.md) through step 5. In Terminal, the application for typing commands, start in the `kelvin-wave` folder. Activate the private Python installation, enter the lesson folder and start the server. A server is a program that responds to the browser's requests.
 
 ```sh
 . .venv/bin/activate
-cd @project@
+cd @project@/rust
 cargo run --release --locked -- lab
 ```
 
-Continue at **Run the lesson**. After shutdown, the command `../.upstream/target/release/posim --script lesson.posim` runs the same calculations in Terminal. Use `cd ..` to return to the project folder.
+Continue at **Run the lesson**. After shutdown, the command `../../.upstream/target/release/posim --script lesson.posim` runs the same calculations in Terminal. Use `cd ../..` to return to the project folder.
 
 ## Windows 11 installation
 
@@ -49,7 +62,7 @@ python -m pip check
 From the top folder of the project run the next commands. `--release` selects an optimized program. `--locked` requires the recorded dependency versions. The word after the separate `--` selects a lesson action. The tests must report zero failures. The check must print **PASS**. Keep this window open while the browser runs.
 
 ```powershell
-Set-Location @project@
+Set-Location @project@/rust
 cargo build --release --locked
 cargo test --release --locked
 cargo run --release --locked -- check
@@ -63,4 +76,4 @@ cargo run --release --locked -- lab
 3. Compare the results with the values beside the calculations. Scroll through the illustrations and press the triangle in **each** video. The player clock should advance from 0:00 to 0:08. Times printed in the picture describe the simulated process. If a player is blank, drag the corresponding file from the lesson's `videos` folder into a current Chrome or Firefox tab using Windows File Explorer, Finder on Mac or Files on Ubuntu.
 4. Use **File → Save Notebook As** before changing inputs. Cell edits change printed numbers. Pictures use the published inputs. **Kernel → Restart Kernel and Run All Cells** starts a fresh calculation. Use **File → Save Notebook** to save your work.
 5. Choose **File → Shut Down** and confirm. The tab may close automatically. If **Server stopped** appears, close that tab. Wait for the command window to accept input again. If you closed only the tab and the server continues to run, press **Ctrl+C** in its command window and confirm.
-6. From this folder, `cargo run --release --locked -- check` checks a saved lesson and `cargo run --release --locked -- execute` runs the published sources through a fresh kernel. Both should finish with **PASS** on the unedited lesson. For a Windows terminal calculation use `..\.upstream\target\release\posim.exe --script lesson.posim`. Use `Set-Location ..` to return to the parent folder in PowerShell. The separate action `build` replaces the notebook and media. Use it only in a spare copy.
+6. From this folder, `cargo run --release --locked -- check` checks a saved lesson and `cargo run --release --locked -- execute` runs the published sources through a fresh kernel. Both should finish with **PASS** on the unedited lesson. For a Windows terminal calculation use `..\..\.upstream\target\release\posim.exe --script lesson.posim`. Use `Set-Location ../..` to return to the repository root in PowerShell. The separate action `build` replaces the notebook and media. Use it only in a spare copy.

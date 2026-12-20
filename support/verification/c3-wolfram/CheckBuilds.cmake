@@ -3,16 +3,16 @@ cmake_minimum_required(VERSION 3.22)
 # packaging or browser action. Each project owns its own build folder.
 get_filename_component(root "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
 set(projects
-    c3-01-shallow-water
-    c3-02-baroclinic-ocean
-    c3-03-rotating-channel
-    c3-04-equatorial-topology
-    c3-05-warming-climate
-    c3-06-fjords-lakes
+    01-shallow-water/c3
+    02-baroclinic-ocean/c3
+    03-rotating-channel/c3
+    04-equatorial-topology/c3
+    05-warming-climate/c3
+    06-fjords-lakes/c3
     c3-gemini-calculator
     c3-gemini-tests
     c3-gemini-verify
-    c3-support
+    support/c3
     c3-windows-build-lab-typeset
     gemini/c3-coastal_kelvin_wave
     gemini/verification/c3-native-50496104822-review

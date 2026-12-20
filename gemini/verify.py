@@ -16,7 +16,7 @@ import sys
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-LESSON = HERE.parent / "01-shallow-water"
+LESSON = HERE.parent / "01-shallow-water" / "rust"
 RUST = HERE / "coastal_kelvin_wave"
 EVIDENCE = HERE / "verification"
 POSIM = HERE.parent / ".upstream/target/release" / ("posim.exe" if sys.platform == "win32" else "posim")

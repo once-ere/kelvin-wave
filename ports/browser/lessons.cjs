@@ -28,8 +28,8 @@ const command = (exe, args, cwd = root) =>
 // The new instance has its own temporary notebooks, credentials and workspace.
 // Run each compiled lesson's actual "lab" command from its own scratch copy.
 function prepare(project) {
-    const dir = path.join(copyRoot, project);
-    fs.cpSync(path.join(root, project), dir, {
+    const dir = path.join(copyRoot, project, 'rust');
+    fs.cpSync(path.join(root, project, 'rust'), dir, {
         recursive: true,
         filter: p => !['target', '.ipynb_checkpoints'].includes(path.basename(p))
     });
@@ -44,13 +44,13 @@ function prepare(project) {
     assert.ok(code(read(file)).every(c => !c.outputs.length && c.execution_count === null));
     // Reuse only this project's compiled files when repeating the exact
     // Cargo commands from the beginner guide in a disposable notebook copy.
-    if (guide) fs.symlinkSync(path.join(root, project, 'target'), path.join(dir, 'target'), 'dir');
+    if (guide) fs.symlinkSync(path.join(root, project, 'rust', 'target'), path.join(dir, 'target'), 'dir');
     const config = path.join(dir, 'target/config');
     fs.mkdirSync(config, {recursive: true});
     // Playwright opens the browser on this machine. Keep Jupyter authentication on.
     fs.writeFileSync(path.join(config, 'jupyter_server_config.py'),
         'c.ServerApp.open_browser = False\nc.ServerApp.ip = "127.0.0.1"\n');
-    const bin = path.join(root, project, 'target/release', project.slice(3));
+    const bin = path.join(root, project, 'rust', 'target/release', project.slice(3));
     return {project, file, original, dir, bin, config};
 }
 
@@ -349,7 +349,7 @@ async function run(browser, project, machine) {
         assert.match(check, /PASS/);
         checkSave(original, read(file));
         const info = {project, machine, ...summary, media, check, shutdown: 'clean',
-                      original: hash(fs.readFileSync(path.join(root, project, 'lesson.ipynb'))),
+                      original: hash(fs.readFileSync(path.join(root, project, 'rust', 'lesson.ipynb'))),
                       saved: hash(fs.readFileSync(file)), executable: hash(fs.readFileSync(bin))};
         if (guide) {
             progress('fresh kernel after browser shutdown', 120000);

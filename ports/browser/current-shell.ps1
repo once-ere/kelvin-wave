@@ -10,7 +10,7 @@ $ErrorActionPreference = 'Stop'
 if ($env:USERNAME -ne 'WDAGUtilityAccount' -or !$env:KELVIN_INITIAL_PATH) {
     throw 'Record the initial command search path in the guest before using the test driver.'
 }
-if ($Lesson -notmatch '^(c3|wolfram)-0[1-6]-[a-z-]+$') { throw 'Unknown lesson' }
+if ($Lesson -notmatch '^0[1-6]-[a-z-]+/(c3|wolframscript)$') { throw 'Unknown lesson' }
 $working = (Get-Location).Path
 $test = Join-Path $working 'support\target\windows-browser'
 if (Test-Path -LiteralPath $test) { throw 'Use a new test checkout to preserve previous results.' }

@@ -27,7 +27,7 @@ jobs:
           uname -sm
           test ! -e .upstream
           test ! -e .venv
-          for lesson in 0[1-6]-*; do test ! -e "$lesson/target"; done
+          for lesson in 0[1-6]-*; do test ! -e "$lesson/rust/target"; done
           if [[ "$RUNNER_OS" == macOS ]]; then
             sw_vers
             xcode-select -p
@@ -61,7 +61,7 @@ jobs:
           bash ports/engine.sh
           bash ports/verify.sh
           file .upstream/target/release/posim
-          for lesson in 0[1-6]-*; do file "$lesson/target/release/${lesson#*-}"; done
+          for lesson in 0[1-6]-*; do file "$lesson/rust/target/release/${lesson#*-}"; done
           git diff --exit-code --stat
       - name: Run, save, scroll, play and shut down in Chromium
         run: |

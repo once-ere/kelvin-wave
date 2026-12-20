@@ -86,8 +86,9 @@ fn reject_shutdown_failures_even_after_the_last_answer() {
 // called posim elsewhere on the machine might implement another grammar.
 fn engine(root: &Path) -> PathBuf {
     let path = root
-        .parent()
-        .unwrap()
+        .ancestors()
+        .nth(2)
+        .expect("expected <lesson>/rust")
         .join(".upstream/target/release")
         .join(format!("posim{}", std::env::consts::EXE_SUFFIX));
     assert!(
@@ -99,7 +100,7 @@ fn engine(root: &Path) -> PathBuf {
 }
 
 fn jupyter(root: &Path, module: &str) -> Command {
-    let upstream = root.parent().unwrap().join(".upstream");
+    let upstream = root.ancestors().nth(2).unwrap().join(".upstream");
     let local = root.join("target/jupyter");
     let kernel = local.join("kernels/posim");
     fs::create_dir_all(&kernel).unwrap();
@@ -251,7 +252,7 @@ pub fn verify(
     live: bool,
     publish: &impl Fn(&str, &str),
 ) {
-    let name = root.file_name().unwrap().to_str().unwrap();
+    let name = root.parent().unwrap().file_name().unwrap().to_str().unwrap();
     let intro = guide.replace("@project@", name);
     let mut cells = Vec::new();
     let mut script = String::new();

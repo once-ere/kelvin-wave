@@ -89,12 +89,12 @@ jobs:
           bash ports/engine.sh
           git -C .upstream rev-parse HEAD | tee -a results/system.txt
           (
-            cd 01-shallow-water
+            cd 01-shallow-water/rust
             cargo test --release --locked
             cargo run --release --locked -- check
             cargo run --release --locked -- execute
           ) 2>&1 | tee results/notebook.txt
-          file .upstream/target/release/posim 01-shallow-water/target/release/shallow-water gemini/coastal_kelvin_wave/target/release/coastal_kelvin_wave | tee -a results/system.txt
+          file .upstream/target/release/posim 01-shallow-water/rust/target/release/shallow-water gemini/coastal_kelvin_wave/target/release/coastal_kelvin_wave | tee -a results/system.txt
 
       - name: Compare the two sets of inputs and all 26 results
         run: |

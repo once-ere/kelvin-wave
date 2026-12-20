@@ -32,21 +32,22 @@ for (const [i,section] of md.entries()) {
     const id=String(1+Math.floor(i/2)).padStart(2,'0');
     const folder='Kelvin'+(i%2?'W':'C')+id;
     const project=section.match(/\$project = '(?:\.\\)?([^']+)'/)[1];
-    const study=project.slice(project.indexOf('-')+1);
-    assert.ok(project.startsWith((i%2?'wolfram-':'c3-')+id+'-'));
+    const [study,language]=project.split('/');
+    assert.ok(study.startsWith(id+'-'));
+    assert.equal(language,i%2?'wolframscript':'c3');
     const book=pages.slice(size*i,size*(i+1));
     assert.equal(book.length,size);
     for(const [j,page] of book.entries()){
         assert.ok(page.includes('PART '+(j+1)+' OF '+size) && page.includes(project+'/build/lesson.ipynb'));
         assert.match(page.trimEnd(),new RegExp('\\s'+(start+size*i+j)+'$'));
     }
-    const runtime=['%USERPROFILE%',folder,project,'build','jupyter','runtime'].join('\\');
+    const runtime=['%USERPROFILE%',folder,study,language,'build','jupyter','runtime'].join('\\');
     const launch=book[sandbox?9:4], answersPage=book[sandbox?10:5];
     assert.ok(section.includes(runtime) && launch.includes(runtime));
     assert.ok(launch.includes('jpserver-file-to-run-'));
     for(const option of ['--detach','--locked','--release']) assert.ok(book[sandbox?6:2].includes(' '+option+' '));
     if(sandbox && i%2){
-        const data=fs.readFileSync(path.join('support','windows','published',project+'.zip'));
+        const data=fs.readFileSync(path.join('support','windows','published','wolfram-'+study+'.zip'));
         const digest=createHash('sha256').update(data).digest('hex').toUpperCase();
         assert.ok(section.includes(digest) && book[8].includes(digest),'Archive mismatch '+project);
     }
@@ -66,7 +67,7 @@ for (const [i,section] of md.entries()) {
     }
     // Compare every numeric reply, in cell order, to the six significant
     // digits on the answer page. Compare all replies with the reference text.
-    const reference=JSON.parse(read(path.join(study,'lesson.ipynb')));
+    const reference=JSON.parse(read(path.join(study,'rust','lesson.ipynb')));
     const file=path.join(home,folder,project,'build','lesson.ipynb');
     const notebook=saved?JSON.parse(read(file)):reference;
     assert.equal(notebook.metadata.kernelspec.name,'posim');

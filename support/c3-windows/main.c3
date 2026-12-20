@@ -38,7 +38,7 @@ fn int main(String[] args)
     require(xml.contains("<HostFolder>D:\\R&amp;D\\input</HostFolder>") &&
         xml.count("<MappedFolder>")==1 && xml.contains("<ReadOnly>true</ReadOnly>") &&
         xml.contains("<VGpu>Disable</VGpu>") && !xml.contains("<LogonCommand>"),"mapping");
-    foreach (s : STUDIES) require(read_text(s.tconcat("/Cargo.toml")).contains(string::tformat("name = \"%s\"",s[3..])),s);
+    foreach (s : STUDIES) require(read_text(s.tconcat("/rust/Cargo.toml")).contains(string::tformat("name = \"%s\"",s[3..])),s);
     if (args.len==2 && args[1]=="--test") { io::printn("PASS mapping and six binary names"); return 0; }
     require(args.len==1 || args.len==3,"expected two absolute checkout paths");
     String repo=args.len==1 ? (String)path::tcwd()!! : args[1];
@@ -52,7 +52,7 @@ fn int main(String[] args)
     String pkg=input.tconcat("\\kelvin-wave");
     (void)path::mkdir(pkg,true)!!;
     String tar=dest.tconcat("\\lessons.tar");
-    require(run({"git","-C",repo,"archive","-o",tar,"HEAD","LICENSE",STUDIES[0],STUDIES[1],STUDIES[2],STUDIES[3],STUDIES[4],STUDIES[5]})==0,"archive");
+    require(run({"git","-C",repo,"archive","-o",tar,"HEAD","LICENSE",STUDIES[0].tconcat("/rust"),STUDIES[1].tconcat("/rust"),STUDIES[2].tconcat("/rust"),STUDIES[3].tconcat("/rust"),STUDIES[4].tconcat("/rust"),STUDIES[5].tconcat("/rust")})==0,"archive");
     require(run({"tar","-xf",tar,"-C",pkg})==0,"unpack");
     String dst=pkg.tconcat("\\.upstream");
     (void)path::mkdir(dst,true)!!;
@@ -62,7 +62,7 @@ fn int main(String[] args)
         "jupyter/posim_kernel/__init__.py","jupyter/posim_kernel/__main__.py","jupyter/posim_kernel/kernel.py"})==0,"adapter");
     require(run({"tar","-xf",archive,"-C",dst})==0,"extract adapter");
     payload(adapter,"posim",dst);
-    foreach (s : STUDIES) payload(repo.tconcat("\\").tconcat(s),s[3..],pkg.tconcat("\\").tconcat(s));
+    foreach (s : STUDIES) payload(repo.tconcat("\\").tconcat(s).tconcat("\\rust"),s[3..],pkg.tconcat("\\").tconcat(s).tconcat("\\rust"));
     save_text(dest.tconcat("\\Lessons.wsb"),configuration(input));
     io::printfn("Open %s\\Lessons.wsb",dest);
     return 0;

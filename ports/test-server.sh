@@ -6,7 +6,7 @@ test "${GITHUB_ACTIONS:-}" = true || { echo "This script is for the test runner.
 cd "$(dirname "$0")/.."
 for lesson in 0[1-6]-*; do
   (
-    cd "$lesson"
+    cd "$lesson/rust"
     export JUPYTER_CONFIG_DIR="$PWD/target/server-test"
     mkdir -p "$JUPYTER_CONFIG_DIR"
     echo 'c.ServerApp.open_browser = False' > "$JUPYTER_CONFIG_DIR/jupyter_server_config.py"

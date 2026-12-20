@@ -136,7 +136,7 @@ fn main() {
         .args(["archive", "-o"])
         .arg(&archive)
         .args(["HEAD", "LICENSE"])
-        .args(STUDIES));
+        .args(STUDIES.map(|study| format!("{study}/rust"))));
     run(Command::new("tar")
         .arg("-xf")
         .arg(&archive)
@@ -157,8 +157,8 @@ fn main() {
     }
     build(&upstream, "posim", &adapter);
     for study in STUDIES {
-        let dir = package.join(study);
-        let exe = build(&root.join(study), &study[3..], &dir);
+        let dir = package.join(study).join("rust");
+        let exe = build(&root.join(study).join("rust"), &study[3..], &dir);
         run(Command::new(exe).current_dir(&dir).arg("check"));
     }
 
@@ -187,7 +187,7 @@ fn each_lesson_has_its_own_executable() {
     for study in STUDIES {
         let manifest = Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("../..")
-            .join(study)
+            .join(study).join("rust")
             .join("Cargo.toml");
         assert!(
             fs::read_to_string(manifest)
